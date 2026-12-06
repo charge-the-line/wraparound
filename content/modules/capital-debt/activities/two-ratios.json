@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "id": "two-ratios",
+  "type": "calc",
+  "title": "Two ratios, by the book",
+  "summary": "Calculate Kestrel Bay's debt service coverage ratio and days cash on hand exactly as its loan documents define them.",
+  "minutes": 12,
+  "difficulty": 2,
+  "objectives": ["o2"],
+  "jurisdiction": ["federal"],
+  "basis": "market-practice",
+  "sources": [
+    { "ref": "msrb-glossary", "locator": "Entries for \"Debt Service Coverage\" and \"Covenant\"" }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "setup": "((practice)) A covenant ratio means whatever the loan agreement says it means. There is no legal definition of either ratio, and two lenders can define the same words differently. Kestrel Bay's documents define them this way:\n\n- **Debt service coverage ratio** = income available for debt service ÷ debt service for the year.\n- **Income available for debt service** = operating margin + depreciation + interest expense.\n- **Debt service** = principal and interest due in the year.\n- **Days cash on hand** = unrestricted cash ÷ one day of cash operating expenses, where cash operating expenses are operating expenses minus depreciation, divided by 365.\n\nCalculate both for last year, with the debt Kestrel Bay has today.",
+    "inputs": ["operatingMargin", "depreciation", "interestExpense", "bondInterest", "bondPrincipal", "locInterest", "operatingExpenses", "unrestrictedCash"],
+    "steps": [
+      {
+        "id": "incomeAvailable",
+        "prompt": "What is the income available for debt service?",
+        "expr": "operatingMargin + depreciation + interestExpense",
+        "expected": 6110000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{operatingMargin|usd}} + {{depreciation|usd}} + {{interestExpense|usd}} = {{incomeAvailable|usd}}. Depreciation is added back because no cash leaves. Interest is added back because the ratio asks what was available before paying lenders."
+      },
+      {
+        "id": "debtService",
+        "prompt": "What was debt service for the year: bond interest, bond principal, and interest on the line of credit?",
+        "expr": "bondInterest + bondPrincipal + locInterest",
+        "expected": 1210000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{bondInterest|usd}} + {{bondPrincipal|usd}} + {{locInterest|usd}} = {{debtService|usd}}."
+      },
+      {
+        "id": "dscr",
+        "prompt": "What is the debt service coverage ratio? Answer to two decimal places.",
+        "expr": "incomeAvailable / debtService",
+        "expected": 5.05,
+        "format": "x2",
+        "tolerance": 0.005,
+        "worked": "{{incomeAvailable|usd}} ÷ {{debtService|usd}} = {{dscr|x2}}. For every dollar owed to lenders this year, Kestrel Bay had about five available."
+      },
+      {
+        "id": "dailyCash",
+        "prompt": "What does one day of cash operating expenses cost? Round to the nearest dollar.",
+        "expr": "(operatingExpenses - depreciation) / 365",
+        "expected": 224658,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "({{operatingExpenses|usd}} − {{depreciation|usd}}) ÷ 365 = {{dailyCash|usd}}."
+      },
+      {
+        "id": "daysCash",
+        "prompt": "How many days cash on hand does Kestrel Bay have? Answer to one decimal place.",
+        "expr": "unrestrictedCash / dailyCash",
+        "expected": 62.3,
+        "format": "dec1",
+        "tolerance": 0.05,
+        "worked": "{{unrestrictedCash|usd}} ÷ {{dailyCash|usd}} = {{daysCash|dec1}} days."
+      }
+    ],
+    "takeaway": "With today's debt Kestrel Bay covers its debt service {{dscr|x2}} and holds {{daysCash|dec1}} days of cash. Both look comfortable, because the debt is small. The proposed bond changes the bottom of the first ratio from {{debtService|usd}} to {{newDebtService|usd}} a year, and the rest of this module is about what that does.\n\nThe habit to keep: never quote a covenant ratio without the definition beside it."
+  }
+}

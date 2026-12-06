@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 (Phase 2a, awaiting review)
+
+- Covenant (Capital and Debt): first 10 activities, federal only. Nine checked, one in draft.
+- Kestrel Bay's debt profile: existing bond and line of credit, a proposed $28,000,000 bond, and two covenants.
+- "Typical market practice" label for contract terms, enforced by the validator.
+- Ratio format (2.86x) for answers and figures.
+
 ## 0.1.0 (Phase 1, released December 6, 2026)
 
 - App shell: home, module page, activity players for all six types, progress with review spacing, backup and restore, sources, glossary, Kestrel Bay's figures.

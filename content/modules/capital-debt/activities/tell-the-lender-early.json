@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "tell-the-lender-early",
+  "type": "scenario",
+  "title": "Tell the lender early",
+  "summary": "Seven months into the year, the forecast shows a covenant miss at year end. Decide what to do with the five months you have.",
+  "minutes": 12,
+  "difficulty": 3,
+  "objectives": ["o3", "o4"],
+  "jurisdiction": ["federal"],
+  "basis": "mixed",
+  "sources": [
+    { "ref": "msrb-glossary", "locator": "Entries for \"Default\" and \"Covenant\"" },
+    { "ref": "sec-15c2-12", "locator": "17 CFR § 240.15c2-12(b)(5)(i)(C)(2), (7), (15) and (16)" }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "situation": "It is month seven of the first year after the new bond. Net pharmacy margin is running well below budget, and the new site is filling slowly. Your forecast puts year-end income available for debt service at {{forecastIncome|usd}}, against debt service of {{newDebtService|usd}}. That is a coverage ratio of {{forecastDscr|x2}}. The agreement requires {{dscrMinimum|x2}}, tested at year end.\n\n((practice)) What a lender or bondholders may do, and what they commonly agree to, comes from the loan documents and from negotiation. Nothing in this scenario is a legal requirement unless it says so.",
+    "values": { "forecastIncome": 2150000, "forecastDscr": "forecastIncome / newDebtService" },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "What do you do this month?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Wait. Five months is a long time and the numbers may recover.",
+            "guide": "If the numbers do not recover, what will the lender learn at year end, and what will it conclude about how long you knew?"
+          },
+          {
+            "id": "b",
+            "text": "Check the forecast against the agreement's definitions, brief the board chair, and call the lender now.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "Find ways to pass the test: push expenses into next year and book revenue early.",
+            "guide": "Would those entries survive the audit? And if they would not, what have you added to a covenant problem?"
+          }
+        ],
+        "reveal": "((practice)) A lender's choices are widest before a test date. A waiver or an amendment agreed in advance is a business decision. The same request after a miss, from a borrower who knew for months, is a credit problem and a trust problem. Checking the definitions first matters because the forecast is only as good as its match to the agreement's wording, and briefing the chair first means the board does not hear it from the bank."
+      },
+      "n2": {
+        "prompt": "The lender agrees to a call next week. What do you bring?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An apology and a promise to work hard on it.",
+            "guide": "What can a credit officer take to a credit committee? What would let them say yes to something?"
+          },
+          {
+            "id": "b",
+            "text": "The forecast with the covenant calculation shown, the causes, a remediation plan with dates and owners, and a specific request.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "text": "As little as possible, so as not to alarm them.",
+            "guide": "What does a lender assume about numbers it is not shown?"
+          }
+        ],
+        "reveal": "((practice)) Lenders respond to a borrower who has measured the problem and already begun fixing it. A useful package shows the calculation in the agreement's own terms, separates what is temporary (a site still filling) from what may last (pharmacy margin), lists actions with dates, and asks for something definite, such as a waiver for one test date or a temporary lower minimum. It should also say what Kestrel Bay will report, and how often, until the ratio recovers."
+      },
+      "n3": {
+        "prompt": "Now suppose the bonds had been sold to the public instead of placed with one bank. What else has to be considered?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Nothing more. Investors will see it in the next audit.",
+            "guide": "What did Kestrel Bay promise in writing when the bonds were sold, and how quickly does that promise run for certain events?"
+          },
+          {
+            "id": "b",
+            "text": "Kestrel Bay's written disclosure agreement. With bond counsel, decide whether a default, a waiver or new borrowing is a listed event that must be posted within ten business days.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "c",
+            "text": "Phone the largest bondholders privately and leave it there.",
+            "guide": "If some investors know and others do not, what was the point of a public repository? And who cannot be reached by phone at all?"
+          }
+        ],
+        "reveal": "The SEC's municipal disclosure rule has the borrower agree in writing to send notice of listed events to the Municipal Securities Rulemaking Board within ten business days. The list includes non-payment related defaults, if material; modifications to the rights of bondholders, if material; taking on a new financial obligation, if material; and defaults or modifications under another financial obligation that reflect financial difficulties. Whether a particular event is on the list and material is a judgment to make with bond counsel, quickly, because the ten days start when the event occurs."
+      }
+    },
+    "debrief": "The scenario rewards three things: knowing early, because someone was forecasting the covenant and not just the budget; telling early, with a plan; and knowing who else is owed the news. None of them is possible if the first time anyone calculates the ratio is after the year has closed."
+  }
+}

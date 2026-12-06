@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "id": "one-word",
+  "type": "calc",
+  "title": "One word in the definition",
+  "summary": "See how much a single definition choice moves days cash on hand, and what the difference is worth in dollars.",
+  "minutes": 12,
+  "difficulty": 2,
+  "objectives": ["o2"],
+  "jurisdiction": ["federal"],
+  "basis": "market-practice",
+  "sources": [
+    { "ref": "msrb-glossary", "locator": "Entries for \"Covenant\" and \"Debt Service Reserve Fund\"" }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "setup": "Kestrel Bay is negotiating the new bond. Part of the money borrowed, {{reserveFund|usd}}, will sit in a debt service reserve fund held by the trustee. The draft agreement sets a minimum of {{daysCashMinimum|int}} days cash on hand and counts only **unrestricted** cash.\n\n((practice)) Whether a trustee-held reserve counts toward days cash is a negotiated term. Some agreements count it and some do not.\n\nWork out the first year after the financing. Assume cash is unchanged, the old debt is gone, the new interest is being paid, and the new site is open and in its first year.",
+    "inputs": ["operatingExpenses", "depreciation", "interestExpense", "newBondInterest", "rampCost", "unrestrictedCash", "reserveFund", "daysCashMinimum"],
+    "steps": [
+      {
+        "id": "cashExpenses",
+        "prompt": "What are cash operating expenses in that first year? Start from today's operating expenses, take out depreciation and the old interest, then add the new bond's interest and the new site's operating cost.",
+        "expr": "operatingExpenses - depreciation - interestExpense + newBondInterest + rampCost",
+        "expected": 85690000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{operatingExpenses|usd}} − {{depreciation|usd}} − {{interestExpense|usd}} + {{newBondInterest|usd}} + {{rampCost|usd}} = {{cashExpenses|usd}}."
+      },
+      {
+        "id": "daily",
+        "prompt": "What is one day of those expenses? Round to the nearest dollar.",
+        "expr": "cashExpenses / 365",
+        "expected": 234767,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{cashExpenses|usd}} ÷ 365 = {{daily|usd}}."
+      },
+      {
+        "id": "daysStrict",
+        "prompt": "Counting only unrestricted cash, how many days cash on hand is that? Answer to one decimal place.",
+        "expr": "unrestrictedCash / daily",
+        "expected": 59.6,
+        "format": "dec1",
+        "tolerance": 0.05,
+        "worked": "{{unrestrictedCash|usd}} ÷ {{daily|usd}} = {{daysStrict|dec1}} days."
+      },
+      {
+        "id": "daysLoose",
+        "prompt": "If the agreement also counted the reserve fund, how many days would it be? Answer to one decimal place.",
+        "expr": "(unrestrictedCash + reserveFund) / daily",
+        "expected": 63.9,
+        "format": "dec1",
+        "tolerance": 0.05,
+        "worked": "({{unrestrictedCash|usd}} + {{reserveFund|usd}}) ÷ {{daily|usd}} = {{daysLoose|dec1}} days."
+      },
+      {
+        "id": "cushion",
+        "prompt": "Under the stricter definition, how many dollars of unrestricted cash does Kestrel Bay hold above the {{daysCashMinimum|int}}-day minimum? An answer within a hundred dollars is accepted.",
+        "expr": "unrestrictedCash - daysCashMinimum * daily",
+        "expected": 3435479,
+        "format": "usd",
+        "tolerance": 100,
+        "worked": "{{daysCashMinimum|int}} days × {{daily|usd}} = {{floor|usd}}. {{unrestrictedCash|usd}} − {{floor|usd}} = {{cushion|usd}}.",
+        "values": { "floor": "daysCashMinimum * daily" }
+      }
+    ],
+    "takeaway": "The same organization, on the same day, has {{daysStrict|dec1}} days cash or {{daysLoose|dec1}}, depending on one word. The difference is the {{reserveFund|usd}} reserve.\n\nUnder the stricter definition the cushion above the minimum is {{cushion|usd}}. That is the most Kestrel Bay could spend from cash, on anything, before the covenant is in play. Notice also that the cushion shrinks without any spending: every dollar added to daily expenses raises the bar.\n\nThe time to argue about the word is before signing."
+  }
+}

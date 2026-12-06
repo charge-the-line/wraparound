@@ -8,7 +8,8 @@ Read this file first in every session. The full schemas and one worked example o
 
 - **Phase 0: approved by the owner on December 6, 2026.**
 - **Phase 1: approved and merged to `main` on December 6, 2026.** App version 0.1.0.
-- **Phase 2: not started. Do not start it until the owner says so.**
+- **Phase 2a (Covenant, the Capital and Debt module): built on the `phase-2a` branch on December 6, 2026, awaiting the owner's review. Not merged.** App version 0.2.0. Nine activities are `checked`; `the-federal-interest` is `draft` because HRSA's own Notice of Federal Interest guidance has not been read.
+- **The rest of Phase 2 (finishing 340B to 20, Michigan rules, Reimbursement, the light theme): not started. Do not start it until the owner says so.**
 - What exists: the app shell (version 0.1.0), the 340B module with 10 activities, the validator, the tests, and `docs/VERIFY.md`.
 - All 10 activities were marked `verified` by the owner on December 6, 2026, after a spot-check. `docs/VERIFY.md` lists every claim and, at the end, what is still not confirmed.
 - A second source pass on December 6, 2026 re-read every claim in official sources, added the rebate pilot activity and the Genesis ruling, and logged Michigan research for Phase 2.
@@ -137,7 +138,9 @@ localStorage, one key (`wraparound`), with export and import to a JSON file. Acc
 | Pharmacy operating costs and fees | $7,200,000 ($4,200,000 in-house operations, $2,400,000 contract pharmacy fees, $600,000 administrator fees) |
 | **Net pharmacy margin** | **$9,300,000** |
 | **340B savings** | **$7,500,000** |
-| Debt | One tax-exempt bond, one line of credit, considering new building financing (terms set in the Capital and Debt module) |
+| Debt today | Tax-exempt bond, $12,000,000 outstanding at 4.0% ($480,000 interest, $600,000 principal a year); line of credit, $2,000,000 drawn of $5,000,000 at 6.5% ($130,000 interest). Interest expense $610,000, inside operating expenses. Debt service $1,210,000; coverage 5.05x |
+| Proposed bond (awaiting owner approval) | $28,000,000 at 5.0% over 30 years, $1,821,440 a year. Pays off the old bond and the line, buys ($6,500,000) and renovates ($6,000,000) a building, funds a $1,000,000 reserve and $500,000 of issuance costs. New depreciation $460,000. New site: first year $2,000,000 revenue against $2,900,000 cost; established, $4,500,000 against $4,000,000 |
+| Proposed covenants (awaiting owner approval) | Debt service coverage at least 1.25x; days cash on hand at least 45. First year: coverage 2.86x with $2,933,200 of headroom; 59.6 days cash with $3,435,479 of headroom. A $3,000,000 fall in net pharmacy margin takes coverage to 1.21x |
 
 **Net pharmacy margin and 340B savings are different figures and are never used interchangeably.** Net pharmacy margin is pharmacy revenue minus drug cost, operations and fees. 340B savings is the non-340B price minus the 340B price of the same drugs. The course teaches the difference. Two setups the owner wants kept: about 60 days cash, and an organization that loses money without its pharmacy ($2,500,000 − $9,300,000 = −$6,800,000).
 
@@ -169,6 +172,8 @@ Every module gets a display name, and the plain subject always shows beside it.
 3. The owner reviews the log and marks the activity `verified`. Only then is `lastVerified` set.
 4. Flag anything Michigan-specific with `jurisdiction: MI`.
 
+**Contract terms are not law.** In any module about debt, most covenant terms come from loan agreements. Set `requireBasis: true` in `module.json`, give every activity a `basis` (`rule`, `market-practice` or `mixed`), and put `((practice))` in front of any statement of market practice; the app shows it as a "Typical market practice" label and the validator refuses an unlabeled one. Only statutes, regulations and agency statements are written as rules. List the market-practice statements separately in `docs/VERIFY.md`.
+
 Source rules: read statutes, regulations and notices on official sites (govinfo.gov, ecfr.gov, federalregister.gov, hrsa.gov), not on Cornell or in summaries, and record each source's "current through" date in `docs/VERIFY.md`. hrsa.gov blocks automated fetching but opens in a browser. A fast-moving topic gets a dated `body.status` block (`asOf`, `text`), shown as a card headed "As of [date]", and its watch item may carry `nextCheck`.
 5. Items on a module's `regulatoryWatch` list are rechecked at least quarterly.
 6. The app shows "Last verified: [date]" on every module.
@@ -179,7 +184,8 @@ The examples in `PHASE0.md` were written from memory and one of their citations 
 
 - **Phase 0 (done):** brief reviewed, schemas and folder structure confirmed, questions answered.
 - **Phase 1:** core check (see Design system); app shell (home, module list, module page, activity player for all 6 types, progress, export and import); validation tools; the 340B module as the pilot with about 10 activities. Pilot activities are federal only, with one on state Medicaid carve-in versus carve-out in general terms.
-- **Phase 2:** finish 340B to 20 activities, including Michigan-specific rules after verification; light reading theme; add Capital and Debt and Reimbursement. No fixed date.
+- **Phase 2a:** Capital and Debt ("Covenant"), first 10 activities, federal only.
+- **Rest of Phase 2:** finish 340B and Covenant to 20 activities each, including Michigan-specific rules after verification; light reading theme; Reimbursement. No fixed date.
 - **Phase 3:** remaining modules; first role track beyond CFO.
 - **Phase 4:** sharing: invite testers, feedback page, decide on listing, statistics and accounts.
 
@@ -193,7 +199,8 @@ The examples in `PHASE0.md` were written from memory and one of their citations 
 
 1. Display names for the seven modules marked "to be proposed." Propose each when its module is built.
 2. Recheck the three `regulatoryWatch` items (rebate models, patient definition, contract pharmacy restrictions) at least quarterly. The rebate pilot starts January 1, 2027 and is in litigation; its watch item has `nextCheck: 2027-01-02`, and from that date the app shows "Recheck overdue" until `lastChecked`, `nextCheck` and the activity's `body.status` are updated.
-3. Phase 2 Michigan work starts from the research log in `docs/VERIFY.md`: no manufacturer-facing contract pharmacy law had been enacted as of December 6, 2026.
+3. HRSA's Notice of Federal Interest guidance is published as PDF files that could not be opened. Until they are read, `the-federal-interest` stays `draft`; the file list is in `docs/VERIFY.md`.
+4. Phase 2 Michigan work starts from the research log in `docs/VERIFY.md`: no manufacturer-facing contract pharmacy law had been enacted as of December 6, 2026.
 
 ## Recommended models
 

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "explain-the-covenant",
+  "type": "teach-back",
+  "title": "Explain the covenant",
+  "summary": "A board member asks why Kestrel Bay cannot simply spend the cash it has. Answer in plain words.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": ["o4"],
+  "jurisdiction": ["federal"],
+  "basis": "market-practice",
+  "sources": [
+    { "ref": "msrb-glossary", "locator": "Entries for \"Covenant\", \"Coverage\" and \"Default\"" }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "audience": "Marcus, a building contractor and the board's treasurer. He runs a business, reads a bank statement well, and distrusts anything that sounds like an excuse. ((practice)) Everything you tell him about the covenant comes from Kestrel Bay's loan agreement, not from law.",
+    "prompt": "It is the first year after the new bond. Marcus says: \"We have {{unrestrictedCash|usd0k}} in the bank. The dental clinic needs a new roof and chairs, call it {{spend|usd0k}}. Why are you telling me we can't write that check?\" Answer him.",
+    "limits": { "maxWords": 200, "avoid": ["DSCR", "liquidity", "covenant compliance", "MADS", "unrestricted net assets"] },
+    "mustCover": [
+      "When Kestrel Bay borrowed, it promised the lender to keep at least {{daysCashMinimum|int}} days of cash on hand",
+      "It has about {{daysStrict|dec1}} days, so the room above the promise is about {{cushion|usd0k}}",
+      "Spending {{spend|usd0k}} from cash would break the promise",
+      "Breaking it starts a process with the lender; it does not mean the loan is called tomorrow",
+      "There are other ways to pay for the roof: phase it, borrow for it, or ask the lender first"
+    ],
+    "values": {
+      "spend": 4000000,
+      "daily": "(operatingExpenses - depreciation - interestExpense + newBondInterest + rampCost) / 365",
+      "daysStrict": "unrestrictedCash / daily",
+      "cushion": "unrestrictedCash - daysCashMinimum * daily"
+    },
+    "modelAnswer": "The cash is ours, but part of it is spoken for by a promise. When we borrowed for the new building, we agreed to keep enough cash to run the whole organization for at least {{daysCashMinimum|int}} days. Right now we have about {{daysStrict|dec1}} days. In dollars, the room above that line is about {{cushion|usd0k}}.\n\nA {{spend|usd0k}} check would take us under it. That does not mean the lender takes the building the next morning. It means we would have broken our word, the agreement gives them rights when that happens, and we would be negotiating from a weak position, probably paying fees and reporting to them every month.\n\nSo the roof gets done another way. We can do the urgent part now from the room we have, borrow for the rest, or go to the lender first and ask. What we should not do is find out we crossed the line after the money is gone.",
+    "tutor": "You are a patient tutor helping a health center finance leader practice explaining a loan covenant to a board treasurer who runs a construction business and has no finance training.\n\nContext: the health center is fictional (Kestrel Bay Community Health Centers). Its loan agreement requires at least {{daysCashMinimum|int}} days cash on hand. It has {{unrestrictedCash|usd}} of unrestricted cash, about {{daysStrict|dec1}} days, so about {{cushion|usd}} above the minimum. The board member wants to spend {{spend|usd}} from cash. Covenant terms are contract terms, not law.\n\nMy explanation is below. Please:\n1. Tell me which of these points I covered and which I missed:\n{{mustCover}}\n2. Point out any jargon a non-finance person would not follow.\n3. Point out anything I stated as a legal requirement that is really a contract term, or any number that does not match the context above.\n4. Ask me one follow-up question Marcus might ask.\nDo not rewrite it for me.\n\nMy explanation:\n{{response}}"
+  }
+}

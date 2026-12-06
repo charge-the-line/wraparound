@@ -143,3 +143,121 @@ Recorded for Phase 2. **No activity, glossary entry or watch note mentions Michi
 - The carve-in activity said "how each state handles 340B in managed care differs from state to state" and that managed care claims "need some other way of being identified." Neither was sourced; both were removed.
 - The rebate activity's first draft said upfront discounts had been the rule "for three decades." That was not sourced and was replaced with HRSA's own phrase.
 - "In-house or contract" (a calculation) was removed to keep the module at ten activities. It overlapped with "When a channel shrinks."
+
+---
+
+# Covenant (Capital and Debt): verification log
+
+Phase 2a. Nine activities are `checked` and one is `draft` (`the-federal-interest`). **None is verified.** All rows were read on 2026-12-06.
+
+## The module's accuracy rule
+
+Most covenant terms are contract terms, not law. In this module:
+
+- Only statutes, regulations and agency statements are stated as rules, and each is in the claims table below.
+- Everything else about covenants is marked on screen with a "Typical market practice" label and is listed separately below. Those statements have **no primary source**. They describe how loan agreements are commonly written and come from general knowledge of the market, not from a document read for this course.
+- Every activity declares a `basis` (`rule`, `market-practice` or `mixed`). The validator refuses an activity that states market practice without showing the label.
+
+## Sources and how current they are
+
+| ID | Source | Read at | Current through |
+|---|---|---|---|
+| `irc-103`, `irc-141`, `irc-145`, `irc-147` | 26 U.S.C. §§ 103, 141, 145, 147 | govinfo.gov, United States Code, 2024 Edition | 2024 Edition |
+| `sec-15c2-12` | 17 CFR § 240.15c2-12 | ecfr.gov | "Up to date as of 12/03/2026. Title 17 was last amended 11/30/2026." |
+| `cfr2-200-311`, `cfr2-200-316`, `cfr2-300-106` | 2 CFR §§ 200.311, 200.316, 300.106 | ecfr.gov | "Up to date as of 12/03/2026. Title 2 was last amended 8/17/2026." |
+| `msrb-continuing-disclosure` | MSRB, "Continuing Disclosure" web page | msrb.org | No date shown |
+| `msrb-glossary` | MSRB, Glossary of Municipal Securities Terms, Third Edition, August 2013 | Text of the PDF served at msrb.org/Glossary | 2013. The glossary says its definitions are "for educational purposes only and are not comprehensive or official MSRB definitions." |
+
+## Claims stated as rules
+
+Short names: **borrow** = how-health-centers-borrow, **told** = who-gets-told, **fedint** = the-federal-interest, **miss** = after-a-miss, **early** = tell-the-lender-early.
+
+| # | Claim as the course states it | Used in | Source | Section | What the source says | Read |
+|---|---|---|---|---|---|---|
+| C1 | Interest on a state or local bond is not taxed as income. | borrow | `irc-103` | § 103(a) | "gross income does not include interest on any State or local bond." | Direct |
+| C2 | A bond for a private borrower loses that treatment unless it is a qualified bond; a qualified 501(c)(3) bond is one kind. | borrow | `irc-103`; `irc-141` | § 103(b)(1); § 141(e)(1)(G) | The exclusion does not apply to "Any private activity bond which is not a qualified bond." "Qualified bond" includes "a qualified 501(c)(3) bond." | Direct |
+| C3 | The financed property must be owned by a 501(c)(3) organization or a governmental unit. | borrow | `irc-145` | § 145(a)(1) | "all property which is to be provided by the net proceeds of the issue is to be owned by a 501(c)(3) organization or a governmental unit." | Direct |
+| C4 | The bonds must be approved by the issuing governmental unit and one with jurisdiction where the facility is, after a public hearing following reasonable public notice, or by referendum. | borrow | `irc-147` | § 147(f)(1)-(2) | "A private activity bond shall not be a qualified bond unless" it is approved by the governmental unit that issued it and each one "having jurisdiction over the area in which any facility … is located"; approval is "by the applicable elected representative … after a public hearing following reasonable public notice, or … by voter referendum." | Direct |
+| C5 | In a conduit financing a governmental unit issues the securities and the borrower is liable for debt service. | borrow, gloss | `msrb-glossary` | "Conduit Financing" | "The issuance of municipal securities by a governmental unit … to finance a project to be used primarily by a third party." "In a conduit financing, the conduit borrower is liable for making debt service payments on the bonds." | Direct (PDF text) |
+| C6 | An SEC rule governs underwriters of offerings of $1,000,000 or more. | told | `sec-15c2-12` | (a) | Unlawful for a dealer "to act as an underwriter in a primary offering of municipal securities with an aggregate principal amount of $1,000,000 or more" unless it complies. | Direct |
+| C7 | The underwriter must reasonably determine that the issuer or an obligated person has agreed in writing to send annual financial information, audited statements when available, and event notices to the MSRB. | told, early | `sec-15c2-12` | (b)(5)(i)(A)-(B) | The underwriter "shall not purchase or sell municipal securities … unless [it] has reasonably determined that an issuer … or an obligated person … has undertaken … in a written agreement or contract for the benefit of holders … to provide the following to the Municipal Securities Rulemaking Board." | Direct |
+| C8 | Event notices are due "in a timely manner not in excess of ten business days." | told, early, miss | `sec-15c2-12` | (b)(5)(i)(C) | "In a timely manner not in excess of ten business days after the occurrence of the event." | Direct |
+| C9 | Listed events include payment delinquencies; non-payment related defaults, if material; unscheduled draws on debt service reserves reflecting financial difficulties; modifications to rights of security holders, if material; rating changes; a new financial obligation, if material; and a default or modification under another financial obligation reflecting financial difficulties. | told, early, miss | `sec-15c2-12` | (b)(5)(i)(C)(1), (2), (3), (7), (11), (15), (16) | Each event is listed in those words. (15): "Incurrence of a financial obligation of the obligated person, if material." (16): "Default, event of acceleration, termination event, modification of terms, or other similar events under the terms of a financial obligation … any of which reflect financial difficulties." | Direct |
+| C10 | Notice is also due for a failure to file annual information on time. | told | `sec-15c2-12` | (b)(5)(i)(D) | "notice of a failure … to provide required annual financial information, on or before the date specified." | Direct |
+| C11 | An obligated person is anyone committed to support payment of the bonds. | told, gloss | `sec-15c2-12` | (f)(10) | "any person, including an issuer of municipal securities, who is … committed by contract or other arrangement to support payment of all, or part of the obligations on the municipal securities." | Direct |
+| C12 | The rule does not apply to offerings in denominations of $100,000 or more sold to no more than thirty-five buyers who can evaluate the investment and are not buying to resell. | told | `sec-15c2-12` | (d)(1)(i) | "authorized denominations of $100,000 or more, if such securities: (i) Are sold to no more than thirty-five persons each of whom the Participating Underwriter reasonably believes" has the needed knowledge and experience and "Is not purchasing for more than one account or with a view to distributing the securities." | Direct |
+| C13 | EMMA "is the official source for continuing disclosure documents." | told | `msrb-continuing-disclosure` | First paragraph | "EMMA® is the official source for continuing disclosure documents." | Direct |
+| C14 | A failure to comply with a covenant is a default (a "technical" or non-payment default); one not cured within a specified period, usually after notice, becomes an event of default. | miss | `msrb-glossary` | "Default" | "Other defaults, sometimes referred to as technical or non-payment defaults, result when specifically defined events occur, such as failure to comply with bond contract covenants." "if a technical default is not cured within a specified period (usually after notice) such default becomes an event of default." | Direct (PDF text). The glossary describes practice; it is not a rule. |
+| C15 | HHS has adopted the federal grant rules in 2 CFR part 200. | fedint | `cfr2-300-106` | § 300.106 | "The Department of Health and Human Services adopts the Office of Management and Budget (OMB) guidance in 2 CFR part 200." | Direct |
+| C16 | Title to real property acquired or improved under a federal award vests in the recipient, who may not encumber it while it is used for its original purpose, except as the federal agency provides. | fedint | `cfr2-200-311` | § 200.311(a)-(b) | "title … will vest upon acquisition in the recipient." "While the property is being used for the originally authorized purpose, the recipient or subrecipient must not dispose of or encumber its title or other interests except as provided by the Federal agency." | Direct |
+| C17 | Such property is held in trust, and the agency may require liens or notices of record. | fedint, gloss | `cfr2-200-316` | § 200.316 | Property "must be held in trust by the recipient or subrecipient as trustee for the beneficiaries of the project or program." The agency "may require the recipient or subrecipient to record liens or other appropriate notices of record." | Direct |
+
+## Statements labeled "typical market practice" (no primary source)
+
+These are shown on screen with the label. None is presented as a requirement. None was checked against a document.
+
+1. A covenant ratio means what the loan agreement says; lenders define the same words differently (two-ratios).
+2. Kestrel Bay's definitions of debt service coverage, income available for debt service and days cash on hand (two-ratios). These are invented for the case, in a common form.
+3. Whether a trustee-held reserve fund counts toward days cash is negotiated (one-word).
+4. A coverage minimum "between about 1.10 and 1.25, tested annually, is a common shape" (ramp-and-compression). The range is from general knowledge.
+5. Public offering, direct bank placement and line of credit as the usual routes, and how each typically works (borrow).
+6. A bank holding the whole issue typically requires statements, covenant certificates and notice of default (told).
+7. A consultant call-in is commonly the cure for a coverage miss (miss).
+8. Cross-default clauses are common (miss). The MSRB glossary has no entry for the term.
+9. Waivers commonly carry fees, more reporting or tighter terms (miss).
+10. Lenders' choices are widest before a test date, and what a useful remediation package contains (early). This is judgment as much as practice.
+11. A mortgage on the borrower's buildings is common security; leaving a property out, or an agreement among lender, borrower and agency, are common outcomes when a federal interest exists (fedint).
+
+## Kestrel Bay debt profile: the math
+
+All figures are synthetic. Existing figures (operating margin $2,500,000; depreciation $3,000,000; operating expenses $85,000,000; cash $14,000,000) are unchanged.
+
+**Debt today**
+
+| Item | Math | Amount |
+|---|---|---|
+| Bond interest | $12,000,000 × 4.0% | $480,000 |
+| Line of credit interest | $2,000,000 drawn × 6.5% | $130,000 |
+| Interest expense (already inside operating expenses) | $480,000 + $130,000 | $610,000 |
+| Debt service | $480,000 + $600,000 principal + $130,000 | $1,210,000 |
+| Income available for debt service | $2,500,000 + $3,000,000 + $610,000 | $6,110,000 |
+| Debt service coverage | $6,110,000 ÷ $1,210,000 | 5.05x |
+| Days cash on hand | $14,000,000 ÷ (($85,000,000 − $3,000,000) ÷ 365) | 62.3 days |
+
+**Proposed bond: $28,000,000 at 5.0% over 30 years, level payments**
+
+| Item | Math | Amount |
+|---|---|---|
+| Uses | $12,000,000 old bond + $2,000,000 line + $6,500,000 building + $6,000,000 renovation + $1,000,000 reserve + $500,000 issuance | $28,000,000 |
+| Annual debt service | $28,000,000 × 0.05 ÷ (1 − 1.05^−30) | $1,821,440 |
+| First-year interest and principal | $28,000,000 × 5.0%; $1,821,440 − $1,400,000 | $1,400,000; $421,440 |
+| New depreciation | ($6,500,000 − $1,000,000 land + $6,000,000) ÷ 25 years | $460,000 |
+| New site, first year | $2,000,000 revenue − $2,900,000 cost | −$900,000 |
+
+**First year after the bond**
+
+| Item | Math | Amount |
+|---|---|---|
+| Operating margin | $2,500,000 − ($1,400,000 − $610,000) − $460,000 − $900,000 | $350,000 |
+| Income available for debt service | $350,000 + $3,000,000 + $460,000 + $1,400,000 | $5,210,000 |
+| Debt service coverage | $5,210,000 ÷ $1,821,440 | 2.86x |
+| Coverage headroom at a 1.25x minimum | $5,210,000 − 1.25 × $1,821,440 | $2,933,200 |
+| Coverage after a $3,000,000 fall in net pharmacy margin | $2,210,000 ÷ $1,821,440 | 1.21x, below 1.25x |
+| Cash operating expenses | $85,000,000 − $3,000,000 − $610,000 + $1,400,000 + $2,900,000 | $85,690,000 |
+| Days cash on hand | $14,000,000 ÷ ($85,690,000 ÷ 365) | 59.6 days |
+| Cash headroom at a 45-day minimum | $14,000,000 − 45 × $234,767 | $3,435,479 |
+
+The validator recomputes every derived figure in the profile from its inputs, and the tests check the two headroom figures and the 1.21x result.
+
+**Simplifications:** cash is held at $14,000,000 (no change from the financing, operations or capital spending); a fall in pharmacy margin reduces income available dollar for dollar; debt service is level, so no separate "maximum annual" figure is needed.
+
+## Still not confirmed (Covenant)
+
+1. **HRSA's own guidance on the Notice of Federal Interest was not read.** HRSA publishes it as PDF files, which this course could not open. A research pass saw search-result snippets (a $500,000 project threshold in older documents; conflicting statements on how long the interest lasts; a statement that new mortgages need HRSA's prior approval once a notice is filed), but none was read in the document. The activity states only what the federal regulations say, tells the learner this, and stays `draft`. Files to open: `bphc.hrsa.gov/programopportunities/fundingopportunities/pdf/nfifilingguide.pdf`; `hrsa.gov/sites/default/files/hrsa/grants/manage/2026-hrsa-post-award-cds-webinar-october-2026.pdf`; `hrsa.gov/sites/default/files/hrsa/grants/manage/sample-nfi.pdf`; `hrsa.gov/sites/default/files/hrsa/grants/manage/property-actions-prior-approval-user-guide.pdf`; and the HHS Grants Policy Statement effective October 1, 2025.
+2. **"The recorded notice announces the conditions. It does not create them"** (fedint) is my reading of 2 CFR § 200.316, which says the property "must be held in trust" and separately that the agency "may require" a notice. It is not a quotation.
+3. **"A mortgage is an encumbrance"** (fedint) is my reading; the regulation does not define the word, though it says utility easements are not one.
+4. **The health center as the "obligated person"** (told) is my application of the definition in claim C11.
+5. **Whether a covenant miss is a "non-payment related default, if material"** for a particular bond depends on the documents and on materiality. The course says "could be" and sends the learner to bond counsel.
+6. **The tax-exempt rules were read only as far as claims C1 to C4.** Other conditions on qualified 501(c)(3) bonds (limits on private use, arbitrage, the hedge bond rules) are not covered. IRS Publication 4077 (Rev. 9-2019) was seen in extracted text and says of itself that it "isn't official guidance"; it is not cited.
+7. **The MSRB glossary is dated 2013** and disclaims being official.
+8. **The eleven market-practice statements above have no source.**

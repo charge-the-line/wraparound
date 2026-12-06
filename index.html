@@ -75,6 +75,7 @@ details[open]{padding-bottom:10px}
 .overlay .box{background:var(--deck);border:1px solid var(--line);border-radius:8px;padding:18px;max-width:480px;width:100%;margin:auto}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--deck2);border-top:2px solid var(--acc);padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:70vh;overflow:auto}
 .sheet .in{max-width:588px;margin:0 auto}
+.chip.practice{background:transparent;border:1px solid var(--warn);color:var(--warn);margin-right:4px;white-space:normal}
 .chip.st-done{background:var(--good);color:#06130a}.chip.st-due,.chip.st-again{background:var(--warn);color:#0a0c0f}
 .hidden{display:none!important}
 html[data-contrast="day"] .card{border-left-color:var(--acc)}
@@ -100,7 +101,7 @@ html[data-contrast="day"] .card{border-left-color:var(--acc)}
 
 <script>
 'use strict';
-const APP_VERSION = '0.1.0';
+const APP_VERSION = '0.2.0';
 const KEY = 'wraparound';
 const $ = id => document.getElementById(id);
 const esc = WA.esc;
@@ -251,7 +252,9 @@ function sourcesBlock(act, m) {
   else if (act.status === 'needs-recheck') st = 'Flagged for recheck. Treat with care until it is rechecked.';
   else st = 'Draft. Not yet checked against its sources.';
   const watch = (act.watch || []).map(w => m.regulatoryWatch.find(r => r.id === w)).filter(Boolean);
-  return '<details style="margin-top:22px"><summary>Sources and status</summary><p>' + esc(st) + '</p>' +
+  const basis = act.basis === 'market-practice' ? 'The covenant terms in this activity are typical market practice. They come from loan agreements, not from law, and differ from one agreement to the next.'
+    : act.basis === 'mixed' ? 'This activity mixes rules with typical market practice. Anything marked “Typical market practice” comes from loan agreements, not from law.' : '';
+  return '<details style="margin-top:22px"><summary>Sources and status</summary><p>' + esc(st) + '</p>' + (basis ? '<p>' + esc(basis) + '</p>' : '') +
     (watch.length ? '<p class="warnline" style="margin-bottom:12px">This activity touches an area under change: ' + watch.map(w => esc(w.topic)).join('; ') + '.</p>' : '') +
     '<ul>' + act.sources.map(c => { const s = SOURCES.find(s => s.id === c.ref) || {}; return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '</a><br><span class="small">' + esc(s.citation) + '. ' + esc(c.locator) + '</span></li>'; }).join('') + '</ul></details>';
 }
@@ -580,7 +583,9 @@ function importFile(e) {
 function viewCase() {
   const groups = {}; Object.keys(PROFILE.vars).forEach(k => { const top = PROFILE.vars[k].path.split('.')[0]; (groups[top] = groups[top] || []).push(k); });
   const names = { visits: 'People served', patients: 'People served', revenue: 'Revenue', expenses: 'Expenses and result', operatingMargin: 'Expenses and result', cash: 'Expenses and result', pharmacy: 'Pharmacy' };
-  const merged = {}; Object.keys(groups).forEach(g => { const n = names[g] || g; merged[n] = (merged[n] || []).concat(groups[g]); });
+  const merged = {}; Object.keys(PROFILE.vars).forEach(k => { const path = PROFILE.vars[k].path, g = path.split('.')[0];
+    const n = g !== 'debt' ? (names[g] || g) : path.indexOf('debt.existing') === 0 ? 'Debt today' : path.indexOf('covenants') > 0 ? 'Proposed bond: covenants' : path.indexOf('building') > 0 ? 'Proposed bond: the new site' : 'Proposed bond';
+    (merged[n] = merged[n] || []).push(k); });
   const f = PROFILE.facts;
   page('<a class="back" href="#/">◂ Wraparound</a><h1>' + esc(PROFILE.name) + '</h1><div class="card note"><p>' + esc(PROFILE.disclaimer) + '</p></div>' +
     '<p>' + f.sites.total + ' sites: ' + f.sites.medical + ' medical, ' + f.sites.dental + ' dental, ' + f.sites.schoolBased + ' school-based. Fiscal year ' + niceDate(PROFILE.fiscalYear.start) + ' to ' + niceDate(PROFILE.fiscalYear.end) + '.</p>' +

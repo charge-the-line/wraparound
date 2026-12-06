@@ -35,6 +35,19 @@ try { caseEnv = WA.caseEnv(profile); } catch (e) { err('profile.json', e.message
   chk(f.pharmacy.inHouse.revenue + f.pharmacy.contract.revenue === f.revenue.pharmacy, 'in-house plus contract revenue is not pharmacy revenue');
   chk(f.sites.medical + f.sites.dental + f.sites.schoolBased === f.sites.total, 'site counts do not sum to the total');
   for (const ch of ['inHouse', 'contract']) chk(f.pharmacy[ch].drugCostNon340b > f.pharmacy[ch].drugCost340b, `${ch}: non-340B drug cost must be higher than 340B drug cost`);
+  // debt: every derived figure must tie to its inputs
+  const dx = f.debt.existing, dp = f.debt.proposed;
+  chk(near(dx.bond.outstanding * dx.bond.rate, dx.bond.annualInterest), 'existing bond interest is not balance times rate');
+  chk(near(dx.lineOfCredit.drawn * dx.lineOfCredit.rate, dx.lineOfCredit.annualInterest), 'line of credit interest is not drawn balance times rate');
+  chk(dx.bond.annualInterest + dx.lineOfCredit.annualInterest === f.expenses.interest, 'interest expense is not the sum of interest on existing debt');
+  chk(dx.bond.annualInterest + dx.bond.annualPrincipal + dx.lineOfCredit.annualInterest === dx.annualDebtService, 'existing debt service does not add up');
+  chk(sum(dp.uses) === dp.par, 'uses of proceeds do not sum to the amount borrowed');
+  chk(dp.uses.refinanceBond === dx.bond.outstanding && dp.uses.repayLineOfCredit === dx.lineOfCredit.drawn, 'refinancing amounts do not match the existing debt');
+  chk(near(dp.par * dp.rate, dp.firstYearInterest), 'first-year interest is not amount borrowed times rate');
+  chk(dp.firstYearInterest + dp.firstYearPrincipal === dp.annualDebtService, 'first-year interest plus principal is not the annual debt service');
+  chk(Math.abs(dp.par * dp.rate / (1 - Math.pow(1 + dp.rate, -dp.termYears)) - dp.annualDebtService) < 1, 'annual debt service is not the level payment for this amount, rate and term');
+  chk(dp.uses.buildingPurchase - dp.building.land + dp.uses.renovation === dp.building.depreciableCost, 'depreciable cost is not purchase less land plus renovation');
+  chk(near(dp.building.depreciableCost / dp.building.usefulLifeYears, dp.building.annualDepreciation), 'new depreciation is not cost divided by useful life');
   for (const [k, v] of Object.entries(profile.vars)) { if (!v.label) err('profile.json', `var ${k} has no label`); if (!WA.FORMATS.includes(v.unit)) err('profile.json', `var ${k} has unknown unit ${v.unit}`); }
 }
 
@@ -103,6 +116,12 @@ for (const dir of fs.readdirSync(C('modules')).sort()) {
     if (a.status === 'verified' ? !DATE.test(a.lastVerified || '') : a.lastVerified !== null) err(aw, 'lastVerified must be a date when status is verified, and null otherwise');
     if (a.status === 'checked' && !DATE.test(a.checkedOn || '')) err(aw, 'status checked needs a checkedOn date');
     for (const w of a.watch || []) if (!watchIds.has(w)) err(aw, `unknown watch item ${w}`);
+    // Contract terms are not law. A module can require every activity to say which kind of claim it makes,
+    // and any activity that states market practice must label it on screen.
+    if (m.requireBasis || a.basis) {
+      if (!['rule', 'market-practice', 'mixed'].includes(a.basis)) err(aw, 'basis must be "rule", "market-practice" or "mixed"');
+      if (a.basis !== 'rule' && !JSON.stringify(b).includes('((practice))')) err(aw, 'states market practice but never shows the ((practice)) label');
+    }
 
     let env = { ...caseEnv };
     try { env = WA.activityEnv(profile, a); } catch (e) { err(aw, e.message); }

@@ -86,6 +86,28 @@ eq('340B savings', savings, 7500000);
 eq('savings are lower than the margin', savings < margin, true);
 eq('loses money without the pharmacy', env.operatingMargin - margin < 0, true);
 
+// the debt profile: headroom is real but tight, and a $3,000,000 pharmacy decline breaks coverage
+{
+  const marginY1 = WA.evalExpr('operatingMargin - (newBondInterest - interestExpense) - newDepreciation - (rampCost - rampRevenue)', env);
+  const incomeY1 = marginY1 + env.depreciation + env.newDepreciation + env.newBondInterest;
+  eq('first-year operating margin', marginY1, 350000);
+  eq('first-year coverage', WA.fmt(incomeY1 / env.newDebtService, 'x2'), '2.86x');
+  eq('coverage headroom', incomeY1 - env.dscrMinimum * env.newDebtService, 2933200);
+  eq('a 3,000,000 pharmacy decline breaks the coverage covenant', (incomeY1 - 3000000) / env.newDebtService < env.dscrMinimum, true);
+  eq('a 2,500,000 decline does not', (incomeY1 - 2500000) / env.newDebtService >= env.dscrMinimum, true);
+  const daily = (env.operatingExpenses - env.depreciation - env.interestExpense + env.newBondInterest + env.rampCost) / 365;
+  eq('first-year days cash', WA.fmt(env.unrestrictedCash / daily, 'dec1'), '59.6');
+  eq('days cash is above its minimum', env.unrestrictedCash / daily > env.daysCashMinimum, true);
+  eq('ratio format', WA.fmt(1.2133, 'x2'), '1.21x');
+  eq('ratio answer typed with an x', WA.parseAnswer('2.86x', 'x2'), 2.86);
+  eq('practice label renders', WA.md('((practice)) A term.').includes('Typical market practice'), true);
+}
+// every Covenant activity declares its basis, and market practice is always labeled
+for (const f of fs.readdirSync(C('modules/capital-debt/activities'))) {
+  const act = JSON.parse(fs.readFileSync(C('modules/capital-debt/activities/' + f), 'utf8'));
+  eq(f + ': declares a basis', ['rule', 'market-practice', 'mixed'].includes(act.basis), true);
+  if (act.basis !== 'rule') eq(f + ': shows the market-practice label', JSON.stringify(act.body).includes('((practice))'), true);
+}
 // no activity may call the margin "340B margin" or mark itself verified
 for (const f of fs.readdirSync(C('modules/340b/activities'))) {
   const t = fs.readFileSync(C('modules/340b/activities/' + f), 'utf8');

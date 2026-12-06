@@ -136,6 +136,86 @@
       "citation": "Congressional Research Service, Report R48696 (Sept. 2025)",
       "publisher": "Congressional Research Service",
       "url": "https://www.congress.gov/crs-product/R48696"
+    },
+    {
+      "id": "irc-103",
+      "kind": "statute",
+      "title": "Internal Revenue Code: Interest on State and local bonds",
+      "citation": "26 U.S.C. § 103",
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partIII-sec103.htm"
+    },
+    {
+      "id": "irc-141",
+      "kind": "statute",
+      "title": "Internal Revenue Code: Private activity bond; qualified bond",
+      "citation": "26 U.S.C. § 141",
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partIV-subpartA-sec141.htm"
+    },
+    {
+      "id": "irc-145",
+      "kind": "statute",
+      "title": "Internal Revenue Code: Qualified 501(c)(3) bond",
+      "citation": "26 U.S.C. § 145",
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partIV-subpartA-sec145.htm"
+    },
+    {
+      "id": "irc-147",
+      "kind": "statute",
+      "title": "Internal Revenue Code: Other requirements applicable to certain private activity bonds",
+      "citation": "26 U.S.C. § 147",
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partIV-subpartA-sec147.htm"
+    },
+    {
+      "id": "sec-15c2-12",
+      "kind": "regulation",
+      "title": "Securities and Exchange Commission: Municipal securities disclosure",
+      "citation": "17 CFR § 240.15c2-12",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-17/section-240.15c2-12"
+    },
+    {
+      "id": "cfr2-200-311",
+      "kind": "regulation",
+      "title": "Uniform Guidance: Real property",
+      "citation": "2 CFR § 200.311",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.311"
+    },
+    {
+      "id": "cfr2-200-316",
+      "kind": "regulation",
+      "title": "Uniform Guidance: Property trust relationship",
+      "citation": "2 CFR § 200.316",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.316"
+    },
+    {
+      "id": "cfr2-300-106",
+      "kind": "regulation",
+      "title": "Department of Health and Human Services: Adoption of 2 CFR part 200",
+      "citation": "2 CFR § 300.106",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-2/section-300.106"
+    },
+    {
+      "id": "msrb-glossary",
+      "kind": "agency-guidance",
+      "title": "Glossary of Municipal Securities Terms, Third Edition (educational; not official definitions)",
+      "citation": "Municipal Securities Rulemaking Board, August 2013",
+      "publisher": "Municipal Securities Rulemaking Board",
+      "url": "https://www.msrb.org/Glossary"
+    },
+    {
+      "id": "msrb-continuing-disclosure",
+      "kind": "agency-guidance",
+      "title": "Continuing Disclosure (web page)",
+      "citation": "Municipal Securities Rulemaking Board, read December 2026",
+      "publisher": "Municipal Securities Rulemaking Board",
+      "url": "https://www.msrb.org/Continuing-Disclosure"
     }
   ]
 }

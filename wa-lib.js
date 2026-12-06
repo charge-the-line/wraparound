@@ -15,13 +15,14 @@
       case 'usd0k': s = a >= 1e6 ? '$' + (a / 1e6).toFixed(1) + ' million' : '$' + commas(Math.round(a)); break;
       case 'int': s = commas(Math.round(a)); break;
       case 'dec1': s = commas(a.toFixed(1).split('.')[0]) + '.' + a.toFixed(1).split('.')[1]; break;
+      case 'x2': s = a.toFixed(2) + 'x'; break;
       case 'pct0': s = (a * 100).toFixed(0) + '%'; break;
       case 'pct1': s = (a * 100).toFixed(1) + '%'; break;
       default: throw new Error('Unknown format: ' + f);
     }
     return (neg ? MINUS : '') + s;
   }
-  var FORMATS = ['usd', 'usd0k', 'int', 'dec1', 'pct0', 'pct1'];
+  var FORMATS = ['usd', 'usd0k', 'int', 'dec1', 'x2', 'pct0', 'pct1'];
 
   /* ---------- formulas: + - * / and parentheses over named values. No eval. ---------- */
   function evalExpr(expr, env) {
@@ -91,6 +92,7 @@
   function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function inline(t) {
     return esc(t)
+      .replace(/\(\(practice\)\)/g, '<span class="chip dim practice">Typical market practice</span>')
       .replace(/\[\[([^\]]+)\]\]/g, '<button type="button" class="term" data-term="$1">$1</button>')
       .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
       .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
@@ -124,6 +126,7 @@
     var tol = step.tolerance || 0;
     if (step.format === 'usd' || step.format === 'int' || step.format === 'usd0k') tol = Math.max(tol, 0.5);
     if (step.format === 'dec1') tol = Math.max(tol, 0.05);
+    if (step.format === 'x2') tol = Math.max(tol, 0.005);
     return Math.abs(v - step.expected) <= tol + 1e-9;
   }
 

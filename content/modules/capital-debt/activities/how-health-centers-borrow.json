@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "how-health-centers-borrow",
+  "type": "concept",
+  "title": "How health centers borrow",
+  "summary": "Why a government body's name is on a health center's bonds, and the three ways the money usually arrives.",
+  "minutes": 9,
+  "difficulty": 1,
+  "objectives": ["o1"],
+  "jurisdiction": ["federal"],
+  "basis": "mixed",
+  "sources": [
+    { "ref": "irc-103", "locator": "26 U.S.C. § 103(a), (b)(1)" },
+    { "ref": "irc-141", "locator": "26 U.S.C. § 141(e)(1)(G)" },
+    { "ref": "irc-145", "locator": "26 U.S.C. § 145(a)" },
+    { "ref": "irc-147", "locator": "26 U.S.C. § 147(f)(1)-(2)" },
+    { "ref": "msrb-glossary", "locator": "Entries for \"Conduit Financing\" and \"Private Placement\"" }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "idea": "A health center cannot issue tax-exempt bonds itself. A state or local government body issues them and lends the money on. The government lends its tax status, not its credit: the health center alone owes the debt.",
+    "explain": "**What the tax law says.** Interest on a state or local bond is not taxed as income to the investor, which is why such bonds carry lower rates. A bond whose proceeds go to a private borrower loses that treatment unless it is a \"qualified bond,\" and one kind of qualified bond is the qualified 501(c)(3) bond. To qualify, the property being financed must be owned by a 501(c)(3) organization or a governmental unit. The bonds must also be approved by the governmental unit that issues them and by one with jurisdiction where the facility is located, after a public hearing following reasonable public notice, or by a voter referendum.\n\nThe market calls this a conduit financing. The Municipal Securities Rulemaking Board's glossary describes it as a governmental unit issuing securities to finance a project used by a third party, and says the borrower \"is liable for making debt service payments on the bonds.\"\n\n**How the money usually arrives.** ((practice)) None of the following is set by law. It is how these deals are commonly arranged.\n\n- **Public offering.** An underwriter buys the bonds and resells them to many investors. This usually means an offering document, often a credit rating, and ongoing public reporting.\n- **Direct placement with a bank.** One bank buys the whole issue and holds it. There is one counterparty to negotiate with and to call when something changes, and the terms are private.\n- **Line of credit.** A separate bank loan for short-term needs, drawn and repaid as cash rises and falls, and commonly renewed each year. It is not a bond.",
+    "everyday": "An adult child shops at a warehouse club on a parent's membership. The low prices come with the membership. The bill is still the child's, and if the child does not pay, the store has no claim on the parent. The parent lent a status, not a wallet.",
+    "inPractice": "Kestrel Bay has one tax-exempt bond with {{bondOutstanding|usd}} outstanding at {{bondRate|pct1}}, and a bank line of credit with {{locDrawn|usd}} drawn of {{locCommitment|usd}} available, at {{locRate|pct1}}. Interest on the two came to {{interestExpense|usd}} last year.\n\nIt is considering a new bond of {{newBondPar|usd}} at {{newBondRate|pct1}} over {{newBondTerm|int}} years, costing {{newDebtService|usd}} a year. The money would pay off the old bond ({{useRefinanceBond|usd}}) and the line ({{useRepayLoc|usd}}), buy a building ({{useBuilding|usd}}), renovate it ({{useRenovation|usd}}), fund a reserve ({{reserveFund|usd}}) and cover the costs of issuing ({{useIssuance|usd}}).",
+    "checks": [
+      {
+        "q": "Whose name is on Kestrel Bay's tax-exempt bonds as issuer?",
+        "options": [
+          { "text": "Kestrel Bay's", "correct": false },
+          { "text": "A state or local government body's", "correct": true },
+          { "text": "The bank's", "correct": false }
+        ],
+        "why": "The tax exemption belongs to state and local bonds. A 501(c)(3) borrows through a governmental issuer, and the bond must be a qualified 501(c)(3) bond."
+      },
+      {
+        "q": "If Kestrel Bay cannot pay, who owes the bondholders?",
+        "options": [
+          { "text": "The government body that issued the bonds", "correct": false },
+          { "text": "Kestrel Bay", "correct": true },
+          { "text": "The federal government, because the bonds are tax-exempt", "correct": false }
+        ],
+        "why": "In a conduit financing the borrower is liable for the debt service. Tax-exempt describes how investors are taxed. It is not a guarantee by anyone."
+      },
+      {
+        "q": "Before qualified 501(c)(3) bonds are issued for Kestrel Bay's new building, what does the tax law require of the public?",
+        "options": [
+          { "text": "Nothing; it is a private loan", "correct": false },
+          { "text": "Approval by governmental units after a public hearing with reasonable notice, or by referendum", "correct": true },
+          { "text": "A vote of Kestrel Bay's patients", "correct": false }
+        ],
+        "why": "The Internal Revenue Code makes public approval a condition of the bond being a qualified bond. A plan to borrow this way becomes public before the money arrives."
+      }
+    ]
+  }
+}

@@ -42,7 +42,7 @@
       "id": "capital-debt",
       "subject": "Capital and Debt",
       "title": "Covenant",
-      "built": false
+      "built": true
     },
     {
       "id": "governance",
@@ -316,6 +316,219 @@
         "draft": 0,
         "checked": 0,
         "verified": 10,
+        "needsRecheck": 0
+      }
+    },
+    "capital-debt": {
+      "id": "capital-debt",
+      "title": "Covenant",
+      "subject": "Capital and Debt",
+      "summary": "How a health center borrows, the promises it makes when it does, how much room Kestrel Bay has under them, and what to do before that room runs out.",
+      "version": "0.1.0",
+      "jurisdiction": [
+        "federal"
+      ],
+      "bestAfter": [
+        "340b"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "text": "Describe how a health center borrows and who has a say in it: tax law, the securities rules, lenders and the federal grant rules."
+        },
+        {
+          "id": "o2",
+          "text": "Calculate debt service coverage and days cash on hand exactly as an agreement defines them, and show the headroom in dollars."
+        },
+        {
+          "id": "o3",
+          "text": "Recognize what puts a covenant at risk and what follows a miss, and act before the test date."
+        },
+        {
+          "id": "o4",
+          "text": "Explain covenants and headroom to a board in plain language, without presenting contract terms as law."
+        }
+      ],
+      "units": [
+        {
+          "id": "u1",
+          "title": "How borrowing works",
+          "activities": [
+            {
+              "id": "how-health-centers-borrow",
+              "type": "concept",
+              "title": "How health centers borrow",
+              "summary": "Why a government body's name is on a health center's bonds, and the three ways the money usually arrives.",
+              "minutes": 9,
+              "difficulty": 1,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "who-gets-told",
+              "type": "concept",
+              "title": "Who gets told",
+              "summary": "Public bonds come with a promise to report to the whole market. A bank placement comes with a promise to report to the bank.",
+              "minutes": 9,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "the-federal-interest",
+              "type": "scenario",
+              "title": "The federal interest",
+              "summary": "The lender wants a mortgage on everything Kestrel Bay owns. One of those buildings was renovated with a federal award.",
+              "minutes": 10,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "draft",
+              "lastVerified": null,
+              "watch": [
+                "hrsa-federal-interest"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "u2",
+          "title": "The promises",
+          "activities": [
+            {
+              "id": "two-ratios",
+              "type": "calc",
+              "title": "Two ratios, by the book",
+              "summary": "Calculate Kestrel Bay's debt service coverage ratio and days cash on hand exactly as its loan documents define them.",
+              "minutes": 12,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "one-word",
+              "type": "calc",
+              "title": "One word in the definition",
+              "summary": "See how much a single definition choice moves days cash on hand, and what the difference is worth in dollars.",
+              "minutes": 12,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "explain-the-covenant",
+              "type": "teach-back",
+              "title": "Explain the covenant",
+              "summary": "A board member asks why Kestrel Bay cannot simply spend the cash it has. Answer in plain words.",
+              "minutes": 15,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "id": "u3",
+          "title": "Headroom",
+          "activities": [
+            {
+              "id": "ramp-and-compression",
+              "type": "calc",
+              "title": "Ramp-up and compression",
+              "summary": "Stress-test coverage in the first year of the new bond: a new site still filling up, and a pharmacy margin that shrinks.",
+              "minutes": 15,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "after-a-miss",
+              "type": "gap-check",
+              "title": "After a miss",
+              "summary": "Five beliefs about what happens when a covenant is missed. Each wrong answer points at a specific gap.",
+              "minutes": 8,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "tell-the-lender-early",
+              "type": "scenario",
+              "title": "Tell the lender early",
+              "summary": "Seven months into the year, the forecast shows a covenant miss at year end. Decide what to do with the five months you have.",
+              "minutes": 12,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "headroom-brief",
+              "type": "capstone",
+              "title": "The covenant headroom brief",
+              "summary": "Write a one-page brief for Kestrel Bay's board on how much room it has under each covenant in the first year of the new bond.",
+              "minutes": 45,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        }
+      ],
+      "regulatoryWatch": [
+        {
+          "id": "hrsa-federal-interest",
+          "topic": "HRSA's own guidance on the Notice of Federal Interest",
+          "lastChecked": null,
+          "note": "The federal rules in this module were read directly. HRSA's own documents on when a notice must be recorded, how long the federal interest lasts and how HRSA treats lenders have not been read; HRSA publishes them as files this course could not open. The activity \"The federal interest\" stays in draft until they are.",
+          "affects": [
+            "the-federal-interest"
+          ]
+        }
+      ],
+      "lastVerified": null,
+      "counts": {
+        "activities": 10,
+        "minutes": 147,
+        "draft": 1,
+        "checked": 9,
+        "verified": 0,
         "needsRecheck": 0
       }
     }
