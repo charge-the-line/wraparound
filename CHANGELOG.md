@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 (Phase 2d, awaiting review)
+
+- Step-Down (Cost Reports): first 10 activities, federal only. Nine checked, one in draft.
+- Kestrel Bay's cost profile: visits and direct costs by service line, three overhead centers with their statistics, and Medicare coinsurance from billed to reimbursed.
+
 ## 0.3.0 (Phase 2c, released December 6, 2026)
 
 - Encounter (Reimbursement): first 10 activities, federal only, verified by the owner on December 6, 2026.

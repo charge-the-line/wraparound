@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "id": "average-or-incremental",
+  "type": "scenario",
+  "title": "Average or incremental",
+  "summary": "Kestrel Bay could add behavioral health visits. Two cost figures give opposite answers. Decide which to use, and when.",
+  "minutes": 12,
+  "difficulty": 3,
+  "objectives": [
+    "o3",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "market-practice",
+  "sources": [
+    {
+      "ref": "cfr-413-24",
+      "locator": "42 CFR § 413.24(b)(1)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "situation": "Behavioral health has a waiting list. Two more clinicians could add {{addedVisits|int}} visits a year, in space Kestrel Bay already has. The new visits would be paid about {{medicaidPpsRate|usd}} each.\n\nThe finance committee has three cost figures in front of it:\n\n- {{simplePerVisit|usd2}}: all operating expenses divided by all visits, the figure this course started with.\n- {{bhPerVisit|usd2}}: the fully loaded cost of a behavioral health visit from the step-down.\n- {{incPerVisit|usd}}: what the added visits would actually add in cost, per visit.\n\n((practice)) Everything in this scenario is management accounting, not a rule. Cost reports use fully loaded cost. Decisions at the margin usually should not.",
+    "values": {
+      "addedVisits": 6000,
+      "addedOverhead": 60000,
+      "sqftTotal": "sqftIt + sqftAdmin + sqftMedical + sqftDental + sqftBh + sqftPharmacy + sqftEnabling + sqftNonReimb",
+      "facRate": "facilityCost / sqftTotal",
+      "usersTotal": "usersAdmin + usersMedical + usersDental + usersBh + usersPharmacy + usersEnabling + usersNonReimb",
+      "itRate": "(itCost + facRate * sqftIt) / usersTotal",
+      "adminPool": "adminCost + facRate * sqftAdmin + itRate * usersAdmin",
+      "bhLoaded": "(directBh + facRate * sqftBh + itRate * usersBh) * (1 + adminPool / (operatingExpenses - adminPool))",
+      "bhPerVisit": "bhLoaded / bhVisits",
+      "simplePerVisit": "operatingExpenses / totalVisits",
+      "bhDirectPerVisit": "directBh / bhVisits",
+      "incCost": "addedVisits * bhDirectPerVisit + addedOverhead",
+      "incPerVisit": "incCost / addedVisits",
+      "incRevenue": "addedVisits * medicaidPpsRate",
+      "incResult": "incRevenue - incCost",
+      "loadedLoss": "addedVisits * (bhPerVisit - medicaidPpsRate)"
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "A committee member says: \"Each visit costs {{bhPerVisit|usd2}} and pays {{medicaidPpsRate|usd}}. Six thousand more of them loses us {{loadedLoss|usd}}.\" Is that right?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Yes. Fully loaded cost is the true cost.",
+            "guide": "Fully loaded cost includes a share of the building, the IT department and the executive office. Which of those gets bigger if two clinicians are added?"
+          },
+          {
+            "id": "b",
+            "text": "No. Most of that cost is overhead that is already being paid and will not grow. The added visits add about {{incPerVisit|usd}} each.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "It is worse than that. Use {{simplePerVisit|usd2}}.",
+            "guide": "That figure includes the pharmacy's drug bill. Will two behavioral health clinicians buy more drugs?"
+          }
+        ],
+        "reveal": "The decision is about what changes. Adding the visits adds clinicians, supplies and a little overhead: {{incCost|usd}} in all, or {{incPerVisit|usd}} a visit. It adds {{incRevenue|usd}} in revenue. On those figures the expansion comes out {{incResult|usd}} ahead, not {{loadedLoss|usd}} behind. The building, the network and the executive office cost the same either way."
+      },
+      "n2": {
+        "prompt": "So should Kestrel Bay stop using fully loaded cost?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Yes. Incremental cost is the real number.",
+            "guide": "If every service is judged only on what it adds, who pays for the building?"
+          },
+          {
+            "id": "b",
+            "text": "No. Each answers a different question. Fully loaded cost says what a service line costs to sustain. Incremental cost says what a change will do.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "text": "Use the average of the two.",
+            "guide": "What question would the average of the two answer?"
+          }
+        ],
+        "reveal": "Fully loaded cost is the right figure for a cost report, for a rate request, and for asking whether a service line carries its share over time. Overhead is real and someone has to cover it. Incremental cost is the right figure for a decision at the margin, where the overhead will be there either way. Trouble comes from using one where the other belongs: turning down a service that would have helped, or adding ten that each look fine and together do not cover the building."
+      },
+      "n3": {
+        "prompt": "What would change your answer on the expansion?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Nothing. It contributes, so approve it.",
+            "guide": "The estimate assumes the clinicians fit in space Kestrel Bay already has. What if the next two do not?"
+          },
+          {
+            "id": "b",
+            "text": "A step in cost: needing new space, another manager or a new system. And a lower payment than assumed.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "c",
+            "text": "A change in the allocation statistics.",
+            "guide": "Would a different statistic change what the two clinicians cost, or only where existing cost is counted?"
+          }
+        ],
+        "reveal": "Incremental cost is low only while there is room. Overhead grows in steps: a lease, a supervisor, a system upgrade. An expansion that crosses a step brings a block of new cost with it, and the estimate has to include that. The other risk is on the revenue side. The margin here is {{marginPerVisit|usd}} a visit, so a modest shortfall in payment or volume erases it.",
+        "values": {
+          "marginPerVisit": "medicaidPpsRate - incPerVisit"
+        }
+      }
+    },
+    "debrief": "Three honest cost-per-visit figures describe the same organization: {{simplePerVisit|usd2}}, {{bhPerVisit|usd2}} and {{incPerVisit|usd}}. None is wrong. The first answers no useful question, the second answers \"what does this service cost to sustain,\" and the third answers \"what happens if we add these visits.\" The discipline is to say which question is being asked before quoting a number."
+  }
+}

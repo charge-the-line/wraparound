@@ -52,6 +52,15 @@ try { caseEnv = WA.caseEnv(profile); } catch (e) { err('profile.json', e.message
   chk(rb.selfPay.charges === vp.byPayer.selfPay * rb.selfPay.chargePerVisit, 'self-pay charges are not visits times the full charge');
   chk(rb.selfPay.charges - rb.selfPay.slidingFeeDiscounts - rb.selfPay.uncollected === rb.selfPay.collections, 'self-pay charges less discounts and uncollected is not collections');
   chk(rb.medicare.revenue + rb.medicaid.revenue + rb.commercial.revenue + rb.selfPay.collections === f.revenue.patientServicesNet, 'revenue by payer does not sum to patient services revenue');
+  // costs: cost centers and service lines must tie to totals already in the profile
+  const cs = f.costs, mc = f.medicareCoinsurance, ph = f.pharmacy;
+  chk(sum(cs.direct) + sum(cs.overhead) === f.expenses.operating, 'direct and overhead cost centers do not sum to operating expenses');
+  chk(cs.direct.pharmacy === ph.inHouse.drugCost340b + ph.contract.drugCost340b + ph.inHouse.operatingCost + ph.contract.dispensingAndAdminFees + ph.contract.tpaFees, 'pharmacy cost center does not equal the pharmacy costs already in the profile');
+  chk(sum(vp.byServiceLine) === vp.total, 'visits by service line do not sum to total visits');
+  for (const k of Object.keys(cs.direct)) chk(cs.statistics.squareFeet[k] > 0 && cs.statistics.itUsers[k] > 0, `cost center ${k} is missing an allocation statistic`);
+  chk(mc.maximum === vp.byPayer.medicare * rb.medicare.ppsRate * 0.2, 'Medicare coinsurance is not 20 percent of visits times the rate');
+  chk(mc.paidBySecondPayers + mc.slidingFeeDiscounts + mc.collectedFromPatients + mc.uncollected === mc.maximum, 'the four pieces of Medicare coinsurance do not sum to the total');
+  chk(mc.uncollectedWithDocumentation <= mc.uncollected, 'documented bad debt exceeds uncollected coinsurance');
   // debt: every derived figure must tie to its inputs
   const dx = f.debt.existing, dp = f.debt.proposed;
   chk(near(dx.bond.outstanding * dx.bond.rate, dx.bond.annualInterest), 'existing bond interest is not balance times rate');

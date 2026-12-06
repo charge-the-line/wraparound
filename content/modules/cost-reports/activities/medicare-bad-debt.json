@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "id": "medicare-bad-debt",
+  "type": "calc",
+  "title": "Medicare bad debt",
+  "summary": "Follow Kestrel Bay's Medicare coinsurance from billed to collected, and work out what the cost report can recover.",
+  "minutes": 14,
+  "difficulty": 3,
+  "objectives": [
+    "o2",
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr-413-89",
+      "locator": "42 CFR § 413.89(a), (b)(2), (e), (g), (h)(4)(iii)"
+    },
+    {
+      "ref": "cfr-405-2410",
+      "locator": "42 CFR § 405.2410(b)(2)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "setup": "The Encounter module counted all of Kestrel Bay's Medicare coinsurance, {{coinsuranceMax|usd}}, as collected, and said that was a simplification. This exercise looks at what the simplification hides. **The revenue figures elsewhere in the course keep the simplification.**\n\n**The rule.** Bad debts, charity allowances and courtesy allowances are deductions from revenue, not allowable costs. But \"bad debts attributable to the deductibles and coinsurance amounts are reimbursable under the program,\" within limits. To be allowable, a bad debt must meet four criteria:\n\n1. It is \"related to covered services and derived from deductible and coinsurance amounts.\"\n2. The provider can \"establish that reasonable collection efforts were made.\"\n3. It \"was actually uncollectible when claimed as worthless.\"\n4. \"Sound business judgment established that there was no likelihood of recovery at any time in the future.\"\n\nFor a patient who is not indigent, a reasonable collection effort must be similar to the effort made for non-Medicare patients, include a bill within 120 days of the remittance advice, include follow-up such as further bills, letters or calls, and last at least 120 days before the write-off. The provider must keep its collection policy and each patient's account history and be able to produce them. For a patient who also has Medicaid, the provider must bill the state and submit the state's remittance advice.\n\nFor providers like a health center, allowable bad debt is then reduced by 35 percent.\n\nA charity allowance is a reduction in charges because of the patient's indigence. It is not a bad debt.",
+    "inputs": [
+      "coinsuranceMax",
+      "coinsSecondPayers",
+      "coinsSlidingFee",
+      "coinsCollected",
+      "coinsUncollected",
+      "coinsDocumented",
+      "badDebtShare"
+    ],
+    "steps": [
+      {
+        "id": "toPatients",
+        "prompt": "Second insurers and Medicaid paid {{coinsSecondPayers|usd}} of the coinsurance. How much was left as the patients' responsibility?",
+        "expr": "coinsuranceMax - coinsSecondPayers",
+        "expected": 816480,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{coinsuranceMax|usd}} − {{coinsSecondPayers|usd}} = {{toPatients|usd}}."
+      },
+      {
+        "id": "billed",
+        "prompt": "The sliding fee took {{coinsSlidingFee|usd}} off those balances. How much was actually billed to patients?",
+        "expr": "toPatients - coinsSlidingFee",
+        "expected": 612360,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{toPatients|usd}} − {{coinsSlidingFee|usd}} = {{billed|usd}}. The discount is a reduction in the charge. It is not written off as bad debt."
+      },
+      {
+        "id": "uncollectedShare",
+        "prompt": "Patients paid {{coinsCollected|usd}}, leaving {{coinsUncollected|usd}} uncollected. What share of the amount billed to patients is that? Answer as a percentage to one decimal place.",
+        "expr": "coinsUncollected / billed",
+        "expected": 0.392,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{coinsUncollected|usd}} ÷ {{billed|usd}} = {{uncollectedShare|pct1}}."
+      },
+      {
+        "id": "reimbursed",
+        "prompt": "Of the uncollected amount, {{coinsDocumented|usd}} has a documented collection effort that meets the criteria. Medicare reimburses {{badDebtShare|pct0}} of allowable bad debt. How much can the cost report recover?",
+        "expr": "coinsDocumented * badDebtShare",
+        "expected": 130000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{coinsDocumented|usd}} × {{badDebtShare|pct0}} = {{reimbursed|usd}}."
+      },
+      {
+        "id": "lost",
+        "prompt": "The other {{undocumented|usd}} was written off without the documentation. How much reimbursement did that cost Kestrel Bay?",
+        "expr": "(coinsUncollected - coinsDocumented) * badDebtShare",
+        "expected": 26000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{undocumented|usd}} × {{badDebtShare|pct0}} = {{lost|usd}}.",
+        "values": {
+          "undocumented": "coinsUncollected - coinsDocumented"
+        }
+      },
+      {
+        "id": "netGap",
+        "prompt": "Put it together. Against the {{coinsuranceMax|usd}} the Encounter module assumed, how far short is Kestrel Bay after the sliding fee, the uncollected amount and the bad debt reimbursement?",
+        "expr": "coinsSlidingFee + coinsUncollected - reimbursed",
+        "expected": 314120,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{coinsSlidingFee|usd}} + {{coinsUncollected|usd}} − {{reimbursed|usd}} = {{netGap|usd}}."
+      }
+    ],
+    "values": {
+      "undocumented": "coinsUncollected - coinsDocumented"
+    },
+    "takeaway": "The simplification was worth {{netGap|usd}}. Of the coinsurance Kestrel Bay could have collected, that much never arrived, even after the cost report recovered {{reimbursed|usd}}.\n\nThe part a finance leader controls is documentation. Medicare does not reimburse a bad debt because it is uncollected. It reimburses one that can be shown to meet the criteria: the bill, the dates, the follow-up, the policy. At Kestrel Bay, missing paperwork cost {{lost|usd}}.\n\n((typical)) How a sliding fee discount and a finding that a patient is indigent interact for a particular Medicare patient is a question for whoever prepares the cost report and for the Medicare contractor. The regulation lets a provider treat a patient it has found indigent, under a documented policy, as uncollectible without a collection effort. It also says a charity allowance is not a bad debt. Which one a given write-off is depends on how it was determined and recorded."
+  }
+}

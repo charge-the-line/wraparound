@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "id": "closing-a-center",
+  "type": "calc",
+  "title": "Closing a center",
+  "summary": "See how step-down allocation works by spreading Kestrel Bay's first two overhead centers, one at a time.",
+  "minutes": 14,
+  "difficulty": 2,
+  "objectives": [
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr-413-24",
+      "locator": "42 CFR § 413.24(b)(1), (d)(1)"
+    },
+    {
+      "ref": "cms-prm2-ch44",
+      "locator": "§ 4412.1 (Worksheet B, Part I: one unit cost multiplier for overhead)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "setup": "**The rule.** Medicare's cost finding regulation defines the step-down method. It \"recognizes that services furnished by certain nonrevenue-producing departments or centers are utilized by certain other nonrevenue-producing centers as well as by the revenue-producing centers.\" The center \"serving the greatest number of other centers, while receiving benefits from the least number of centers, is apportioned first.\" Once a center's cost has been spread, it \"will be considered 'closed' and no further costs are apportioned to that center.\"\n\n((typical)) Each overhead center is spread using a statistic that measures use: square feet for the building, users or devices for information technology, and accumulated cost for administration. The choice of statistic is the health center's to make and defend, within the rules of whoever receives the report.\n\n**Where it is used.** Medicare's own cost report form for health centers does not use a step-down. It spreads overhead with a single ratio. The step-down is the regulation's method for departmental cost finding, and it shows what a single ratio hides: which service lines use the building, the systems and the administration. Kestrel Bay uses it for its internal cost accounting.\n\nKestrel Bay has three overhead centers and closes them in this order: facility, then information technology, then administration and general. This exercise does the first two.",
+    "inputs": [
+      "facilityCost",
+      "itCost",
+      "sqftIt",
+      "sqftAdmin",
+      "sqftMedical",
+      "sqftDental",
+      "sqftBh",
+      "sqftPharmacy",
+      "sqftEnabling",
+      "sqftNonReimb",
+      "usersAdmin",
+      "usersMedical",
+      "usersDental",
+      "usersBh",
+      "usersPharmacy",
+      "usersEnabling",
+      "usersNonReimb"
+    ],
+    "steps": [
+      {
+        "id": "sqftTotal",
+        "prompt": "Facility goes first. Add up the square feet used by every other center. What is the total?",
+        "expr": "sqftIt + sqftAdmin + sqftMedical + sqftDental + sqftBh + sqftPharmacy + sqftEnabling + sqftNonReimb",
+        "expected": 200000,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "The eight centers total {{sqftTotal|int}} square feet. The facility center's own space is left out: a center does not allocate to itself."
+      },
+      {
+        "id": "facRate",
+        "prompt": "What is the facility cost per square foot? Answer to the cent.",
+        "expr": "facilityCost / sqftTotal",
+        "expected": 32.5,
+        "format": "usd2",
+        "tolerance": 0.005,
+        "worked": "{{facilityCost|usd}} ÷ {{sqftTotal|int}} = {{facRate|usd2}}."
+      },
+      {
+        "id": "facToMedical",
+        "prompt": "How much facility cost goes to medical?",
+        "expr": "facRate * sqftMedical",
+        "expected": 3575000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{facRate|usd2}} × {{sqftMedical|int}} = {{facToMedical|usd}}. Facility is now closed."
+      },
+      {
+        "id": "itPool",
+        "prompt": "Information technology is next. It received {{facToIt|usd}} of facility cost. What is the total to spread now?",
+        "expr": "itCost + facRate * sqftIt",
+        "expected": 3130000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{itCost|usd}} + {{facToIt|usd}} = {{itPool|usd}}. An overhead center spreads its own cost plus whatever earlier centers gave it.",
+        "values": {
+          "facToIt": "facRate * sqftIt"
+        }
+      },
+      {
+        "id": "itRate",
+        "prompt": "The remaining centers have {{usersTotal|int}} IT users between them. What is the cost per user?",
+        "expr": "itPool / usersTotal",
+        "expected": 5000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{itPool|usd}} ÷ {{usersTotal|int}} = {{itRate|usd}}.",
+        "values": {
+          "usersTotal": "usersAdmin + usersMedical + usersDental + usersBh + usersPharmacy + usersEnabling + usersNonReimb"
+        }
+      },
+      {
+        "id": "itToMedical",
+        "prompt": "How much information technology cost goes to medical?",
+        "expr": "itRate * usersMedical",
+        "expected": 1650000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{itRate|usd}} × {{usersMedical|int}} = {{itToMedical|usd}}. Information technology is now closed."
+      }
+    ],
+    "values": {
+      "usersTotal": "usersAdmin + usersMedical + usersDental + usersBh + usersPharmacy + usersEnabling + usersNonReimb",
+      "facToIt": "(facilityCost / (sqftIt + sqftAdmin + sqftMedical + sqftDental + sqftBh + sqftPharmacy + sqftEnabling + sqftNonReimb)) * sqftIt"
+    },
+    "takeaway": "Two things to notice.\n\nCost only flows downhill. Information technology received a share of the building, but the building received nothing from information technology, though the building's staff use computers too. That is what \"closed\" means, and it is why the method is called a step-down.\n\nThe order is a choice with consequences. Whichever center goes first hands some of its cost to the overhead centers below it, and they pass it on by their own statistics. Change the order and the same {{operatingExpenses|usd}} lands in different places. The next exercise finishes the job, and a later scenario changes a statistic to show the effect."
+  }
+}

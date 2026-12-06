@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "id": "five-cost-beliefs",
+  "type": "gap-check",
+  "title": "Five cost beliefs",
+  "summary": "Five things people believe about cost reports and cost per visit. Each wrong answer points at a specific gap.",
+  "minutes": 8,
+  "difficulty": 1,
+  "objectives": [
+    "o1",
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr-413-24",
+      "locator": "42 CFR § 413.24(d)(1), (f)"
+    },
+    {
+      "ref": "cfr-413-89",
+      "locator": "42 CFR § 413.89(e), (h)(4)(iii)"
+    },
+    {
+      "ref": "cms-prm2-ch44",
+      "locator": "§ 4400; § 4412.1; § 4414, line 11"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "intro": "Answer quickly, from what you already believe. The feedback is about your thinking, not your score.\n\n((practice)) Two of these are about management accounting, where there is no rule, only better and worse reasoning. They say so.",
+    "questions": [
+      {
+        "q": "A health center paid a set Medicare rate no longer files a Medicare cost report.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are assuming the report existed only to set the rate. Every freestanding health center still files one each year. It settles bad debts, vaccines and teaching costs, and a late or inadequate report can put the year's Medicare payments at risk."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know the report outlived cost-based payment and why."
+          }
+        ]
+      },
+      {
+        "q": "Medicare's cost report form for health centers spreads overhead with a step-down.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are carrying over the hospital method. The health center form computes a single ratio of overhead to other cost and applies it to each practitioner line. Step-down is the method Medicare's cost finding regulation defines, and it is used elsewhere and in internal cost accounting, but it is not what this form does."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know the form's method is simpler than a step-down, which is one reason its cost per visit will not match an internal one."
+          }
+        ]
+      },
+      {
+        "q": "Any Medicare coinsurance a patient does not pay can be claimed as bad debt.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are treating unpaid as the same thing as allowable. A bad debt must come from coinsurance on covered services, follow a reasonable and documented collection effort, be uncollectible when claimed, and have no likelihood of recovery. Even then Medicare reimburses 65 percent of it."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know the claim depends on the collection effort and the paperwork, not just on the balance."
+          }
+        ]
+      },
+      {
+        "q": "The order in which overhead centers are closed does not change anyone's cost.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are thinking of the total, which does not change. The shares do. ((practice)) A center closed early hands part of its cost to the overhead centers below it, and they pass it on by their own statistics. Close administration first at Kestrel Bay and cost moves out of the pharmacy and into the visit lines."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know the total is fixed and the shares are not, which is why the regulation says which center goes first."
+          }
+        ]
+      },
+      {
+        "q": "Fully loaded cost per visit is what one more visit costs.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are reading an average as a marginal cost. ((practice)) Fully loaded cost includes a share of the building and the administration, which do not grow when one visit is added. It is the right figure for a cost report or a rate request, and the wrong one for deciding whether to add visits."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You keep the cost of sustaining a service apart from the cost of adding to it."
+          }
+        ]
+      }
+    ]
+  }
+}

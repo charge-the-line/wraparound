@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "id": "cost-per-visit-brief",
+  "type": "capstone",
+  "title": "The cost-per-visit brief",
+  "summary": "Write a one-page brief for Kestrel Bay's finance committee on cost per visit by service line and what it means for decisions.",
+  "minutes": 45,
+  "difficulty": 3,
+  "objectives": [
+    "o2",
+    "o3",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr-413-24",
+      "locator": "42 CFR § 413.24(b)(1), (d)(1)"
+    },
+    {
+      "ref": "cfr-413-89",
+      "locator": "42 CFR § 413.89(e), (h)(4)(iii)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "brief": "The finance committee chair has asked for one page: \"What does a visit cost us in each service line, how do we know, and what should we do differently because of it?\" Build it in six parts.\n\n((practice)) Describe the allocation method as Kestrel Bay's accounting policy. State only the cost report rules as rules.\n\nFully loaded costs from the step-down: medical {{medicalLoaded|usd}}, dental {{dentalLoaded|usd}}, behavioral health {{bhLoaded|usd}}.",
+    "uses": [
+      "closing-a-center",
+      "fully-loaded",
+      "medicare-bad-debt",
+      "average-or-incremental"
+    ],
+    "parts": [
+      {
+        "id": "p1",
+        "kind": "calc",
+        "title": "Overhead's share",
+        "prompt": "Facility, information technology and administration together are what share of operating expenses? Answer as a percentage to one decimal place.",
+        "expr": "(facilityCost + itCost + adminCost) / operatingExpenses",
+        "expected": 0.218,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "({{facilityCost|usd}} + {{itCost|usd}} + {{adminCost|usd}}) ÷ {{operatingExpenses|usd}} = {{p1|pct1}}."
+      },
+      {
+        "id": "p2",
+        "kind": "calc",
+        "title": "The highest cost per visit",
+        "prompt": "Dental has the highest fully loaded cost per visit. What is it? Answer to the cent.",
+        "expr": "dentalLoaded / dentalVisits",
+        "expected": 268.09,
+        "format": "usd2",
+        "tolerance": 0.01,
+        "worked": "{{dentalLoaded|usd}} ÷ {{dentalVisits|int}} = {{p2|usd2}}. Medical is {{medicalPerVisit|usd2}} and behavioral health {{bhPerVisit|usd2}}."
+      },
+      {
+        "id": "p3",
+        "kind": "calc",
+        "title": "What documentation is worth",
+        "prompt": "Kestrel Bay wrote off {{coinsUncollected|usd}} of Medicare coinsurance but could document only {{coinsDocumented|usd}}. At {{badDebtShare|pct0}} reimbursement, how much did the missing documentation cost?",
+        "expr": "(coinsUncollected - coinsDocumented) * badDebtShare",
+        "expected": 26000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "({{coinsUncollected|usd}} − {{coinsDocumented|usd}}) × {{badDebtShare|pct0}} = {{p3|usd}}."
+      },
+      {
+        "id": "p4",
+        "kind": "write",
+        "title": "What the numbers mean",
+        "prompt": "In plain words: what does cost per visit by service line tell the committee, and what does it not tell them?",
+        "guidance": [
+          "Say how overhead was spread, in one sentence",
+          "Say why dental is highest",
+          "Say which figure to use for a decision about adding visits, and why it is a different one"
+        ],
+        "maxWords": 150
+      },
+      {
+        "id": "p5",
+        "kind": "write",
+        "title": "What to do differently",
+        "prompt": "Recommend what the committee should receive regularly, and one decision it should make now.",
+        "guidance": [
+          "Cost per visit by service line on the same method each year",
+          "One measure for Medicare bad debt documentation",
+          "A decision, not a topic for discussion"
+        ],
+        "maxWords": 120
+      },
+      {
+        "id": "p6",
+        "kind": "checklist",
+        "title": "Before you send it",
+        "items": [
+          "The service lines and the other cost centers add up to total operating expenses",
+          "The allocation method is described as policy, and the cost report rules as rules",
+          "Fully loaded cost and incremental cost are not used interchangeably",
+          "A committee member with no finance background could read it in three minutes"
+        ]
+      }
+    ],
+    "rubric": [
+      {
+        "criterion": "Shows fully loaded cost per visit for each service line, with the method stated",
+        "weight": 2
+      },
+      {
+        "criterion": "Explains why the figures differ, in terms of what each line uses",
+        "weight": 2
+      },
+      {
+        "criterion": "Separates the figure for sustaining a service from the figure for a decision at the margin",
+        "weight": 2
+      },
+      {
+        "criterion": "Keeps rules apart from accounting policy and typical practice",
+        "weight": 2
+      },
+      {
+        "criterion": "Ends with a specific decision for the committee",
+        "weight": 2
+      }
+    ],
+    "tutor": "You are reviewing a one-page finance committee brief written as a training exercise by a health center finance leader. The health center is fictional (Kestrel Bay Community Health Centers). Operating expenses are {{operatingExpenses|usd}}; overhead is {{p1|pct1}} of that. Fully loaded cost per visit, from a three-step step-down (facility by square feet, information technology by users, administration by accumulated cost): medical {{medicalPerVisit|usd2}}, dental {{p2|usd2}}, behavioral health {{bhPerVisit|usd2}}. Medicare coinsurance written off: {{coinsUncollected|usd}}, of which {{coinsDocumented|usd}} is documented; Medicare reimburses {{badDebtShare|pct0}} of allowable bad debt. The allocation method is the health center's accounting policy, not a legal formula.\n\nScore the brief against each rubric line from 0 to 2 and give one sentence of reason per line:\n{{rubric}}\nThen name the single change that would most improve it. Flag any place where an accounting choice is presented as a legal requirement, and any number that does not match the figures above.\n\nThe brief:\n{{response}}",
+    "values": {
+      "sqftTotal": "sqftIt + sqftAdmin + sqftMedical + sqftDental + sqftBh + sqftPharmacy + sqftEnabling + sqftNonReimb",
+      "facRate": "facilityCost / sqftTotal",
+      "usersTotal": "usersAdmin + usersMedical + usersDental + usersBh + usersPharmacy + usersEnabling + usersNonReimb",
+      "itRate": "(itCost + facRate * sqftIt) / usersTotal",
+      "adminPool": "adminCost + facRate * sqftAdmin + itRate * usersAdmin",
+      "loadFactor": "1 + adminPool / (operatingExpenses - adminPool)",
+      "medicalLoaded": "(directMedical + facRate * sqftMedical + itRate * usersMedical) * loadFactor",
+      "dentalLoaded": "(directDental + facRate * sqftDental + itRate * usersDental) * loadFactor",
+      "bhLoaded": "(directBh + facRate * sqftBh + itRate * usersBh) * loadFactor",
+      "medicalPerVisit": "medicalLoaded / medicalVisits",
+      "bhPerVisit": "bhLoaded / bhVisits"
+    }
+  }
+}

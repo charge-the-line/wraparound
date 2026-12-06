@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "id": "fully-loaded",
+  "type": "calc",
+  "title": "Fully loaded",
+  "summary": "Finish Kestrel Bay's step-down and find the full cost of a medical, dental and behavioral health visit.",
+  "minutes": 17,
+  "difficulty": 3,
+  "objectives": [
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr-413-24",
+      "locator": "42 CFR § 413.24(b)(1), (d)(1)"
+    },
+    {
+      "ref": "cms-prm2-ch44",
+      "locator": "§ 4412.1 (Worksheet B, Part I, columns 3-4)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "setup": "Facility and information technology are closed. Administration and general is the last overhead center. It has received {{facToAdmin|usd}} of facility cost and {{itToAdmin|usd}} of information technology cost.\n\n((typical)) Administration is commonly spread on accumulated cost: each remaining center's direct cost plus the overhead it has already received. A center that has more cost is assumed to take more managing.\n\n**Simplification:** this is a three-step step-down for teaching. A filed cost report has more cost centers, reclassifications and adjustments, and follows the form's own instructions.",
+    "inputs": [
+      "adminCost",
+      "directMedical",
+      "directDental",
+      "directBh",
+      "medicalVisits",
+      "dentalVisits",
+      "bhVisits",
+      "operatingExpenses",
+      "facilityCost",
+      "itCost"
+    ],
+    "steps": [
+      {
+        "id": "adminPool",
+        "prompt": "What is the total administration cost to spread?",
+        "expr": "adminCost + facToAdmin + itToAdmin",
+        "expected": 9920000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{adminCost|usd}} + {{facToAdmin|usd}} + {{itToAdmin|usd}} = {{adminPool|usd}}."
+      },
+      {
+        "id": "medicalAccum",
+        "prompt": "Medical has received {{facToMedical|usd}} of facility and {{itToMedical|usd}} of information technology. What is its accumulated cost?",
+        "expr": "directMedical + facToMedical + itToMedical",
+        "expected": 35225000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{directMedical|usd}} + {{facToMedical|usd}} + {{itToMedical|usd}} = {{medicalAccum|usd}}."
+      },
+      {
+        "id": "adminRate",
+        "prompt": "All the centers still open have {{accumTotal|usd}} of accumulated cost between them. Administration adds what percentage to each? Answer to one decimal place.",
+        "expr": "adminPool / accumTotal",
+        "expected": 0.132,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{adminPool|usd}} ÷ {{accumTotal|usd}} = {{adminRate|pct1}}."
+      },
+      {
+        "id": "medicalPerVisit",
+        "prompt": "Medical's fully loaded cost is {{medicalLoaded|usd}}. What is that per medical visit? Answer to the cent.",
+        "expr": "medicalLoaded / medicalVisits",
+        "expected": 265.86,
+        "format": "usd2",
+        "tolerance": 0.01,
+        "worked": "{{medicalLoaded|usd}} ÷ {{medicalVisits|int}} = {{medicalPerVisit|usd2}}."
+      },
+      {
+        "id": "dentalPerVisit",
+        "prompt": "Dental's fully loaded cost is {{dentalLoaded|usd}}. What is that per dental visit? Answer to the cent.",
+        "expr": "dentalLoaded / dentalVisits",
+        "expected": 268.09,
+        "format": "usd2",
+        "tolerance": 0.01,
+        "worked": "{{dentalLoaded|usd}} ÷ {{dentalVisits|int}} = {{dentalPerVisit|usd2}}."
+      },
+      {
+        "id": "bhPerVisit",
+        "prompt": "Behavioral health's fully loaded cost is {{bhLoaded|usd}}. What is that per visit? Answer to the cent.",
+        "expr": "bhLoaded / bhVisits",
+        "expected": 234.44,
+        "format": "usd2",
+        "tolerance": 0.01,
+        "worked": "{{bhLoaded|usd}} ÷ {{bhVisits|int}} = {{bhPerVisit|usd2}}."
+      },
+      {
+        "id": "ratio",
+        "prompt": "Now the simpler way. Divide all overhead ({{overhead|usd}}) by all other cost. What single ratio does that give? Answer as a percentage to one decimal place.",
+        "expr": "overhead / (operatingExpenses - overhead)",
+        "expected": 0.278,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{overhead|usd}} ÷ {{nonOverhead|usd}} = {{ratio|pct1}}."
+      },
+      {
+        "id": "dentalRatioPerVisit",
+        "prompt": "Apply that one ratio to dental's direct cost. What is dental's cost per visit this way? Answer to the cent.",
+        "expr": "directDental * (1 + ratio) / dentalVisits",
+        "expected": 255.64,
+        "format": "usd2",
+        "tolerance": 0.01,
+        "worked": "{{directDental|usd}} × (1 + {{ratio|pct1}}) ÷ {{dentalVisits|int}} = {{dentalRatioPerVisit|usd2}}. Medical comes out the same, because the two have the same direct cost per visit."
+      }
+    ],
+    "values": {
+      "sqftTotal": "sqftIt + sqftAdmin + sqftMedical + sqftDental + sqftBh + sqftPharmacy + sqftEnabling + sqftNonReimb",
+      "facRate": "facilityCost / sqftTotal",
+      "usersTotal": "usersAdmin + usersMedical + usersDental + usersBh + usersPharmacy + usersEnabling + usersNonReimb",
+      "itRate": "(itCost + facRate * sqftIt) / usersTotal",
+      "facToAdmin": "facRate * sqftAdmin",
+      "itToAdmin": "itRate * usersAdmin",
+      "facToMedical": "facRate * sqftMedical",
+      "itToMedical": "itRate * usersMedical",
+      "accumTotal": "operatingExpenses - (adminCost + facToAdmin + itToAdmin)",
+      "loadFactor": "1 + (adminCost + facToAdmin + itToAdmin) / accumTotal",
+      "medicalLoaded": "(directMedical + facToMedical + itToMedical) * loadFactor",
+      "dentalLoaded": "(directDental + facRate * sqftDental + itRate * usersDental) * loadFactor",
+      "bhLoaded": "(directBh + facRate * sqftBh + itRate * usersBh) * loadFactor",
+      "medicalDirectPerVisit": "directMedical / medicalVisits",
+      "dentalDirectPerVisit": "directDental / dentalVisits",
+      "bhDirectPerVisit": "directBh / bhVisits",
+      "simplePerVisit": "operatingExpenses / totalVisits",
+      "overhead": "facilityCost + itCost + adminCost",
+      "nonOverhead": "operatingExpenses - (facilityCost + itCost + adminCost)"
+    },
+    "takeaway": "Fully loaded cost per visit: medical {{medicalPerVisit|usd2}}, dental {{dentalPerVisit|usd2}}, behavioral health {{bhPerVisit|usd2}}.\n\nCompare the direct cost per visit: {{medicalDirectPerVisit|usd}} for medical, {{dentalDirectPerVisit|usd}} for dental, {{bhDirectPerVisit|usd}} for behavioral health. Medical and dental start level. Dental ends higher because operatories take space, and space is what the building is charged on.\n\nNone of these is the {{simplePerVisit|usd2}} you get by dividing all operating expenses by all visits. That figure spreads the pharmacy, enabling services and everything else over visits that did not cause them. The step-down keeps those costs in their own centers, with their own share of overhead, and every dollar of the {{operatingExpenses|usd}} still ends up somewhere.\n\n**One ratio or three steps.** A single ratio puts dental at {{dentalRatioPerVisit|usd2}}, the same as medical. The step-down puts it at {{dentalPerVisit|usd2}}, because it sees the space. Medicare's health center form uses a single ratio. **Simplification:** the form's ratio is computed from its own cost center lines and treats pharmacy and a few other costs in its own way, so this is the idea, not the form."
+  }
+}

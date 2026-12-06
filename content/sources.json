@@ -336,6 +336,62 @@
       "citation": "CMS Transmittal R14057CP",
       "publisher": "Centers for Medicare & Medicaid Services",
       "url": "https://www.cms.gov/files/document/r14057cp.pdf"
+    },
+    {
+      "id": "cfr-413-24",
+      "kind": "regulation",
+      "title": "Medicare: Adequate cost data and cost finding",
+      "citation": "42 CFR § 413.24",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-413.24"
+    },
+    {
+      "id": "cfr-413-89",
+      "kind": "regulation",
+      "title": "Medicare: Bad debts, charity, and courtesy allowances",
+      "citation": "42 CFR § 413.89",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-413.89"
+    },
+    {
+      "id": "cfr-405-2466",
+      "kind": "regulation",
+      "title": "Medicare: Annual reconciliation (RHC and FQHC)",
+      "citation": "42 CFR § 405.2466",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-405.2466"
+    },
+    {
+      "id": "cfr-405-2470",
+      "kind": "regulation",
+      "title": "Medicare: Reports and maintenance of records (RHC and FQHC)",
+      "citation": "42 CFR § 405.2470",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-405.2470"
+    },
+    {
+      "id": "cms-prm2-ch44",
+      "kind": "agency-manual",
+      "title": "Provider Reimbursement Manual, Part 2, Chapter 44: Form CMS-224-14, Federally Qualified Health Center Cost Report (instructions)",
+      "citation": "CMS Pub. 15-2, Chapter 44, Transmittal 9 (May 28, 2026)",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "url": "https://www.cms.gov/files/document/r9p244i.pdf"
+    },
+    {
+      "id": "hrsa-uds-financials",
+      "kind": "agency-guidance",
+      "title": "UDS Financials (web page)",
+      "citation": "HRSA Bureau of Primary Health Care, page last reviewed November 2026",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/data-reporting/uds-training-and-technical-assistance/financials"
+    },
+    {
+      "id": "hrsa-uds-manual-2026",
+      "kind": "agency-manual",
+      "title": "2026 Uniform Data System (UDS) Manual",
+      "citation": "HRSA Bureau of Primary Health Care, calendar year 2026 reporting",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/sites/default/files/bphc/compliance/2026-uds-manual.pdf"
     }
   ]
 }

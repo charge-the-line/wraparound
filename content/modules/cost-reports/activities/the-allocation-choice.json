@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "id": "the-allocation-choice",
+  "type": "scenario",
+  "title": "The allocation choice",
+  "summary": "The dental director wants the building allocated a different way. Decide what the choice does, and what it means for a rate request.",
+  "minutes": 12,
+  "difficulty": 3,
+  "objectives": [
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr-413-24",
+      "locator": "42 CFR § 413.24(a), (b)(1), (d)(1)"
+    },
+    {
+      "ref": "ssa-1902",
+      "locator": "42 U.S.C. § 1396a(bb)(3)(B)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "situation": "Kestrel Bay plans to expand dental and to ask the state to adjust its Medicaid rate for the change in scope. The request will rest on cost per visit. Today the building is allocated by square feet, and dental's fully loaded cost is {{dentalPerVisit|usd2}} a visit.\n\nThe dental director objects. \"Operatories are big. We're being charged for space, not for anything we did. Allocate the building in proportion to each center's cost and dental comes out at {{altDentalPerVisit|usd2}}.\"\n\n((typical)) Which statistics a state Medicaid program accepts, and what it requires before one is changed, is set by the state. This scenario covers the federal frame and the reasoning.",
+    "values": {
+      "sqftTotal": "sqftIt + sqftAdmin + sqftMedical + sqftDental + sqftBh + sqftPharmacy + sqftEnabling + sqftNonReimb",
+      "facRate": "facilityCost / sqftTotal",
+      "usersTotal": "usersAdmin + usersMedical + usersDental + usersBh + usersPharmacy + usersEnabling + usersNonReimb",
+      "itRate": "(itCost + facRate * sqftIt) / usersTotal",
+      "adminPool": "adminCost + facRate * sqftAdmin + itRate * usersAdmin",
+      "dentalLoaded": "(directDental + facRate * sqftDental + itRate * usersDental) * (1 + adminPool / (operatingExpenses - adminPool))",
+      "dentalPerVisit": "dentalLoaded / dentalVisits",
+      "altBase": "operatingExpenses - facilityCost",
+      "altItRate": "(itCost + facilityCost * itCost / altBase) / usersTotal",
+      "altAdminPool": "adminCost + facilityCost * adminCost / altBase + altItRate * usersAdmin",
+      "altDentalLoaded": "(directDental + facilityCost * directDental / altBase + altItRate * usersDental) * (1 + altAdminPool / (operatingExpenses - altAdminPool))",
+      "altDentalPerVisit": "altDentalLoaded / dentalVisits",
+      "perVisitDiff": "dentalPerVisit - altDentalPerVisit",
+      "yearDiff": "dentalLoaded - altDentalLoaded"
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "Did the dental director just save Kestrel Bay {{yearDiff|usd}} a year?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Yes. Dental's cost falls by {{perVisitDiff|usd2}} a visit.",
+            "guide": "Add up every center under both methods. What is the total each time?"
+          },
+          {
+            "id": "b",
+            "text": "No. Nothing was saved. The same cost was assigned to other centers.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "It depends on whether the state accepts the method.",
+            "guide": "Leave the state out for a moment. Does changing a statistic change the rent, the utilities or the depreciation?"
+          }
+        ],
+        "reveal": "Cost finding, in the regulation's words, is \"the allocation of direct costs and proration of indirect costs.\" It decides where cost is counted, not how much there is. Under either statistic the centers add up to {{operatingExpenses|usd}}. The {{yearDiff|usd}} that leaves dental lands on medical, the pharmacy and the rest."
+      },
+      "n2": {
+        "prompt": "Which statistic should Kestrel Bay use for the building?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Whichever gives the best number for the rate request.",
+            "guide": "For this request, would a lower dental cost per visit help or hurt? And what happens next year, when a different request would be helped by the opposite choice?"
+          },
+          {
+            "id": "b",
+            "text": "The one that measures what drives the cost. A building's cost follows space, so square feet, unless there is a reason that holds whatever the result.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "text": "Direct cost, because it is simpler to calculate.",
+            "guide": "Simpler for whom? If an auditor asks why the building is charged by cost and not by space, what is the answer?"
+          }
+        ],
+        "reveal": "The regulation requires cost data that are \"capable of verification by qualified auditors\" and \"based on an approved method of cost finding.\" ((typical)) The usual test for a statistic is whether it reflects use of the thing being allocated. Dental operatories do take more space, and that is a fact about dentistry, not a distortion. Notice also which way the incentive runs here: for a rate request, a lower dental cost per visit would weaken Kestrel Bay's case. A method chosen for the answer it gives cuts both ways."
+      },
+      "n3": {
+        "prompt": "What do you put in the change-in-scope request?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A new allocation method, introduced with the request.",
+            "guide": "If the method changes in the same filing that asks for more money, what will the reviewer want to know first?"
+          },
+          {
+            "id": "b",
+            "text": "Cost per visit on the same method Kestrel Bay has used and reported before, with the statistics shown, after checking what the state's rules require.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "c",
+            "text": "Direct cost per visit only, to avoid the question.",
+            "guide": "Does the rate Kestrel Bay is asking to adjust cover only clinicians and supplies, or the cost of furnishing the service?"
+          }
+        ],
+        "reveal": "The Medicaid statute requires the rate to be \"adjusted to take into account any increase or decrease in the scope of such services.\" It does not say how cost is to be measured for that purpose. ((typical)) States do, in their plans and cost report instructions, and they commonly expect consistency from year to year and notice before a method changes. A request built on the method already on file, with its statistics visible, can be checked. One built on a new method raises the question of what the old years would have looked like."
+      }
+    },
+    "debrief": "An allocation statistic is an accounting policy. It should be chosen for what it measures, written down, and applied the same way each year. Then cost per visit means the same thing in the cost report, the rate request and the board packet, and nobody has to explain why it moved when nothing in the clinic did."
+  }
+}

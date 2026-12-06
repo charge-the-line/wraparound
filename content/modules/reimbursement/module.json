@@ -85,8 +85,8 @@
     {
       "id": "medicare-bad-debt",
       "topic": "Medicare bad debt: uncollected coinsurance and the cost report",
-      "lastChecked": null,
-      "note": "Not covered here. This module counts all Medicare coinsurance as collected, which is a simplification. How uncollected coinsurance is claimed on the Medicare cost report belongs in Step-Down, the cost report module, and has not been researched.",
+      "lastChecked": "2026-12-06",
+      "note": "This module counts all Medicare coinsurance as collected, which is a simplification. What is really collected, and what the cost report recovers as bad debt, is now covered in Step-Down, in the activity \"Medicare bad debt.\"",
       "affects": [
         "medicare-per-encounter"
       ]

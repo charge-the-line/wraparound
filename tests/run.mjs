@@ -122,6 +122,35 @@ for (const f of fs.readdirSync(C('modules/reimbursement/activities'))) {
   if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical)\)\)/.test(JSON.stringify(act.body)), true);
   eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
 }
+// cost profile: the step-down must give back every dollar, and the figures the activities quote must hold
+{
+  const C6 = ['Medical', 'Dental', 'Bh', 'Pharmacy', 'Enabling', 'NonReimb'];
+  const sqft = k => env['sqft' + k], users = k => env['users' + k], direct = k => env['direct' + k];
+  eq('cost centers sum to operating expenses', C6.reduce((s, k) => s + direct(k), 0) + env.facilityCost + env.itCost + env.adminCost, env.operatingExpenses);
+  eq('visits by service line sum to total visits', env.medicalVisits + env.dentalVisits + env.bhVisits, env.totalVisits);
+  const sqftTotal = C6.reduce((s, k) => s + sqft(k), 0) + env.sqftIt + env.sqftAdmin;
+  const facRate = env.facilityCost / sqftTotal;
+  const usersTotal = C6.reduce((s, k) => s + users(k), 0) + env.usersAdmin;
+  const itRate = (env.itCost + facRate * env.sqftIt) / usersTotal;
+  const adminPool = env.adminCost + facRate * env.sqftAdmin + itRate * env.usersAdmin;
+  const load = 1 + adminPool / (env.operatingExpenses - adminPool);
+  const loaded = k => (direct(k) + facRate * sqft(k) + itRate * users(k)) * load;
+  eq('facility rate', facRate, 32.5);
+  eq('IT rate', itRate, 5000);
+  eq('administration pool', adminPool, 9920000);
+  eq('step-down returns every dollar', Math.round(C6.reduce((s, k) => s + loaded(k), 0)), env.operatingExpenses);
+  eq('medical per visit', WA.fmt(loaded('Medical') / env.medicalVisits, 'usd2'), '$265.86');
+  eq('dental per visit', WA.fmt(loaded('Dental') / env.dentalVisits, 'usd2'), '$268.09');
+  eq('behavioral health per visit', WA.fmt(loaded('Bh') / env.bhVisits, 'usd2'), '$234.44');
+  eq('Medicare coinsurance pieces sum to the Encounter figure', env.coinsSecondPayers + env.coinsSlidingFee + env.coinsCollected + env.coinsUncollected, env.medicareVisits * env.medicarePpsRate * 0.2);
+  eq('bad debt reimbursement', env.coinsDocumented * env.badDebtShare, 130000);
+}
+for (const f of fs.readdirSync(C('modules/cost-reports/activities'))) {
+  const act = JSON.parse(fs.readFileSync(C('modules/cost-reports/activities/' + f), 'utf8'));
+  eq(f + ': declares a basis', ['rule', 'market-practice', 'mixed'].includes(act.basis), true);
+  if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical)\)\)/.test(JSON.stringify(act.body)), true);
+  eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
+}
 // every Covenant activity declares its basis, and market practice is always labeled
 for (const f of fs.readdirSync(C('modules/capital-debt/activities'))) {
   const act = JSON.parse(fs.readFileSync(C('modules/capital-debt/activities/' + f), 'utf8'));

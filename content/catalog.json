@@ -30,7 +30,7 @@
       "id": "cost-reports",
       "subject": "Cost Reports",
       "title": "Step-Down",
-      "built": false
+      "built": true
     },
     {
       "id": "compliance",
@@ -545,6 +545,233 @@
         "needsRecheck": 0
       }
     },
+    "cost-reports": {
+      "id": "cost-reports",
+      "title": "Step-Down",
+      "subject": "Cost Reports",
+      "summary": "Why a health center on a set rate still files a cost report, how overhead is spread across service lines, what Medicare bad debt recovers, and which cost per visit answers which question.",
+      "version": "0.1.0",
+      "jurisdiction": [
+        "federal"
+      ],
+      "bestAfter": [
+        "reimbursement"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "text": "Explain why a health center still files a Medicare cost report and how it differs from a state Medicaid cost report and UDS Table 8A."
+        },
+        {
+          "id": "o2",
+          "text": "Spread overhead across cost centers, calculate fully loaded cost per visit by service line, and calculate reimbursable Medicare bad debt."
+        },
+        {
+          "id": "o3",
+          "text": "Recognize how an allocation choice moves cost per visit, and choose the right cost figure for the decision at hand."
+        },
+        {
+          "id": "o4",
+          "text": "Explain cost per visit to a board in plain language, keeping accounting choices apart from rules."
+        }
+      ],
+      "units": [
+        {
+          "id": "u1",
+          "title": "Why a cost report",
+          "activities": [
+            {
+              "id": "why-file",
+              "type": "concept",
+              "title": "Why file at all",
+              "summary": "A health center paid a set Medicare rate still files a cost report every year. Here is what it is for.",
+              "minutes": 9,
+              "difficulty": 1,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06",
+              "watch": [
+                "cost-report-form"
+              ]
+            },
+            {
+              "id": "three-reports",
+              "type": "concept",
+              "title": "Three reports",
+              "summary": "The same year of costs goes into the Medicare cost report, a state Medicaid cost report and UDS Table 8A. They do not ask the same question.",
+              "minutes": 9,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "draft",
+              "lastVerified": null,
+              "watch": [
+                "uds-table-8a"
+              ]
+            },
+            {
+              "id": "five-cost-beliefs",
+              "type": "gap-check",
+              "title": "Five cost beliefs",
+              "summary": "Five things people believe about cost reports and cost per visit. Each wrong answer points at a specific gap.",
+              "minutes": 8,
+              "difficulty": 1,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "id": "u2",
+          "title": "Spreading the overhead",
+          "activities": [
+            {
+              "id": "closing-a-center",
+              "type": "calc",
+              "title": "Closing a center",
+              "summary": "See how step-down allocation works by spreading Kestrel Bay's first two overhead centers, one at a time.",
+              "minutes": 14,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "fully-loaded",
+              "type": "calc",
+              "title": "Fully loaded",
+              "summary": "Finish Kestrel Bay's step-down and find the full cost of a medical, dental and behavioral health visit.",
+              "minutes": 17,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "medicare-bad-debt",
+              "type": "calc",
+              "title": "Medicare bad debt",
+              "summary": "Follow Kestrel Bay's Medicare coinsurance from billed to collected, and work out what the cost report can recover.",
+              "minutes": 14,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "id": "u3",
+          "title": "Using the numbers",
+          "activities": [
+            {
+              "id": "the-allocation-choice",
+              "type": "scenario",
+              "title": "The allocation choice",
+              "summary": "The dental director wants the building allocated a different way. Decide what the choice does, and what it means for a rate request.",
+              "minutes": 12,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "average-or-incremental",
+              "type": "scenario",
+              "title": "Average or incremental",
+              "summary": "Kestrel Bay could add behavioral health visits. Two cost figures give opposite answers. Decide which to use, and when.",
+              "minutes": 12,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "explain-fully-loaded",
+              "type": "teach-back",
+              "title": "Explain fully loaded",
+              "summary": "A board member thinks the dental cost per visit has been padded. Explain where the extra comes from.",
+              "minutes": 15,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "cost-per-visit-brief",
+              "type": "capstone",
+              "title": "The cost-per-visit brief",
+              "summary": "Write a one-page brief for Kestrel Bay's finance committee on cost per visit by service line and what it means for decisions.",
+              "minutes": 45,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        }
+      ],
+      "regulatoryWatch": [
+        {
+          "id": "cost-report-form",
+          "topic": "The Medicare cost report form and its instructions",
+          "lastChecked": "2026-12-06",
+          "nextCheck": "2027-06-30",
+          "note": "The instructions for Form CMS-224-14 were read as revised by Transmittal 9, dated May 28, 2026, effective for cost reporting periods ending on or after June 30, 2026. That revision added a bad debt write-off date column and an instruction on the settlement worksheet. CMS revises the instructions from time to time.",
+          "affects": [
+            "why-file",
+            "medicare-bad-debt"
+          ]
+        },
+        {
+          "id": "uds-table-8a",
+          "topic": "UDS Table 8A: overhead allocation removed for 2026 reporting",
+          "lastChecked": null,
+          "note": "A research pass reported that HRSA's 2026 UDS Manual removes the column that allocated facility and non-clinical support costs on Table 8A, and that the 2025 manual was the last to require the two-step allocation. The manuals are files this course could not open, so this has not been confirmed first-hand. The activity \"Three reports\" stays in draft until it is.",
+          "affects": [
+            "three-reports"
+          ]
+        }
+      ],
+      "lastVerified": null,
+      "counts": {
+        "activities": 10,
+        "minutes": 155,
+        "draft": 1,
+        "checked": 9,
+        "verified": 0,
+        "needsRecheck": 0
+      }
+    },
     "reimbursement": {
       "id": "reimbursement",
       "title": "Encounter",
@@ -768,8 +995,8 @@
         {
           "id": "medicare-bad-debt",
           "topic": "Medicare bad debt: uncollected coinsurance and the cost report",
-          "lastChecked": null,
-          "note": "Not covered here. This module counts all Medicare coinsurance as collected, which is a simplification. How uncollected coinsurance is claimed on the Medicare cost report belongs in Step-Down, the cost report module, and has not been researched.",
+          "lastChecked": "2026-12-06",
+          "note": "This module counts all Medicare coinsurance as collected, which is a simplification. What is really collected, and what the cost report recovers as bad debt, is now covered in Step-Down, in the activity \"Medicare bad debt.\"",
           "affects": [
             "medicare-per-encounter"
           ]
