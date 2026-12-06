@@ -30,9 +30,9 @@
       "locator": "\"Medicare and Medicaid enrollment for new FQHC sites\"; \"340B Drug Pricing Program\""
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "brief": "The board votes next month on opening the new site at the start of the fiscal year. The chair has asked for one page: \"Tell us whether to open it, what it costs us, when it pays for itself, and what would make you change your mind.\" Build it in six parts.\n\n((practice)) The projection is Kestrel Bay's own. State its assumptions as assumptions, and state only HRSA's requirements as requirements.\n\nThe site by year, operating result: {{opY1|usd}}, {{opY2|usd}}, {{opY3|usd}}, {{opY4|usd}}, {{opY4|usd}}.",
     "uses": [

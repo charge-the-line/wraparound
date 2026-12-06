@@ -23,9 +23,9 @@
       "locator": "91 Fed. Reg. 48895 (cash flow), 48902 B.1 (45 calendar days to submit), 48902-03 C.4 (payment within 10 calendar days), as read for The Spread's \"Discount or rebate\""
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "setup": "((practice)) A projection is a set of assumptions, not a rule. Every assumption here is Kestrel Bay's and is listed.\n\nThe Covenant module gave the new site two years: a first year of {{rampRevenue|usd}} in revenue against {{rampCost|usd}} in cost, and an established year of {{matureRevenue|usd}} against {{matureCost|usd}}. This exercise fills in the years between and asks when the site breaks even.\n\n**Assumptions.**\n\n- Visits build over three years: {{siteVisitsY1|int}}, {{siteVisitsY2|int}}, {{siteVisitsY3|int}}, then {{siteVisits|int}} a year.\n- The payer mix is the same every year, so revenue follows visits.\n- Operating cost rises in steps as staff are added: {{rampCost|usd}}, {{siteCostY2|usd}}, {{siteCostY3|usd}}, then {{matureCost|usd}}.\n- No new grant. HRSA requires a health center to show that a change in scope \"will be accomplished without additional Health Center Program federal award funding.\"\n- Rates and costs are held at today's level. Nothing is inflated.\n\n- The site is charged for its own building: depreciation, and interest on the part of the bond that paid for the building. The rest of the bond refinanced debt Kestrel Bay already had, and that interest is shown separately.\n\n\"Break-even\" has three meanings here, and the answers differ: covering the site's own operating cost; covering the building as well; and covering both once the pharmacy is counted. The last one is then tested at lower pharmacy margins.",
     "inputs": [

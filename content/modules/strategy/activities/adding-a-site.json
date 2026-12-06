@@ -43,9 +43,9 @@
       "locator": "note under \"Requirements\""
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "watch": [
     "scope-manual"
   ],

@@ -20,9 +20,9 @@
       "locator": "\"Requirements\" (the board approves sites and the annual budget)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "audience": "Tomás, who runs a bakery and joined the board as a patient member last year. He opened a second location once and remembers what the first year was like.",
     "prompt": "Tomás says: \"In the spring you told us the new site would make {{contribution|usd}} a year. Tonight's packet says it loses {{rampLoss|usd}} this year and that it never covers the building. Which is it?\" Answer him.\n\n((practice)) The projection is Kestrel Bay's own set of assumptions. Say so; do not present any of it as certain.",

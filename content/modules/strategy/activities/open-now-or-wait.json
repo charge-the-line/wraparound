@@ -20,9 +20,9 @@
       "locator": "Chapter 10.A (a site is in scope only after it is approved and verified as operational)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "situation": "The new bond has closed and the renovation is finished. Debt service is now {{newDebtService|usd}} a year. The site is due to open at the start of the fiscal year.\n\nAt the finance committee, a board member raises the 340B rebate pilot and the first-year loss. \"We know the site loses {{rampLoss|usd}} in year one. We don't know what happens to the pharmacy. Why not wait a year and see?\"\n\nThe loan agreement's coverage covenant calls in a consultant below {{dscrCallIn|x2}} and is in default below {{dscrDefault|x2}}.\n\n((practice)) The covenant terms are Kestrel Bay's, from the Covenant module. Everything else here is management reasoning, not a rule.",
     "values": {

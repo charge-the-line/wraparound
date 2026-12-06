@@ -20,9 +20,9 @@
       "locator": "42 CFR § 51c.303(f) (a schedule of discounts adjusted on the basis of the patient's ability to pay)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "setup": "((practice)) This is arithmetic on Kestrel Bay's own rates. The rates are invented and are not any state's.\n\nA visit costs about the same to deliver whoever pays for it. What it brings in depends on the payer. Kestrel Bay's rates from the Encounter module: Medicaid {{medicaidPpsRate|usd}} a visit, Medicare {{medicarePpsRate|usd}}, commercial {{commercialPayment|usd}} on average. Self-pay patients are charged on the sliding fee, and Kestrel Bay collects {{selfPayCollections|usd}} on {{selfPayVisits|int}} self-pay visits.\n\nThe new site is in a neighborhood with more Medicaid coverage and more people without insurance than Kestrel Bay's average. Once established, it expects {{siteMedicaidVisits|int}} Medicaid visits, {{siteMedicareVisits|int}} Medicare, {{siteCommercialVisits|int}} commercial and {{siteSelfPayVisits|int}} self-pay, at a cost of {{matureCost|usd}} a year.",
     "inputs": [
