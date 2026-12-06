@@ -122,6 +122,45 @@ for (const f of fs.readdirSync(C('modules/reimbursement/activities'))) {
   if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical)\)\)/.test(JSON.stringify(act.body)), true);
   eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
 }
+// cost profile: the step-down must give back every dollar, and the figures the activities quote must hold
+{
+  const C6 = ['Medical', 'Dental', 'Bh', 'Pharmacy', 'Enabling', 'NonReimb'];
+  const sqft = k => env['sqft' + k], users = k => env['users' + k], direct = k => env['direct' + k];
+  eq('cost centers sum to operating expenses', C6.reduce((s, k) => s + direct(k), 0) + env.facilityCost + env.itCost + env.adminCost, env.operatingExpenses);
+  eq('visits by service line sum to total visits', env.medicalVisits + env.dentalVisits + env.bhVisits, env.totalVisits);
+  const sqftTotal = C6.reduce((s, k) => s + sqft(k), 0) + env.sqftIt + env.sqftAdmin;
+  const facRate = env.facilityCost / sqftTotal;
+  const usersTotal = C6.reduce((s, k) => s + users(k), 0) + env.usersAdmin;
+  const itRate = (env.itCost + facRate * env.sqftIt) / usersTotal;
+  const adminPool = env.adminCost + facRate * env.sqftAdmin + itRate * env.usersAdmin;
+  const load = 1 + adminPool / (env.operatingExpenses - adminPool);
+  const loaded = k => (direct(k) + facRate * sqft(k) + itRate * users(k)) * load;
+  eq('facility rate', facRate, 32.5);
+  eq('IT rate', itRate, 5000);
+  eq('administration pool', adminPool, 9920000);
+  eq('step-down returns every dollar', Math.round(C6.reduce((s, k) => s + loaded(k), 0)), env.operatingExpenses);
+  eq('medical per visit', WA.fmt(loaded('Medical') / env.medicalVisits, 'usd2'), '$265.86');
+  eq('dental per visit', WA.fmt(loaded('Dental') / env.dentalVisits, 'usd2'), '$268.09');
+  eq('behavioral health per visit', WA.fmt(loaded('Bh') / env.bhVisits, 'usd2'), '$234.44');
+  eq('Medicare coinsurance pieces sum to the Encounter figure', env.coinsSecondPayers + env.coinsSlidingFee + env.coinsCollected + env.coinsUncollected, env.medicareVisits * env.medicarePpsRate * 0.2);
+  eq('bad debt reimbursement', (env.coinsDocumented + env.coinsIndigent) * env.badDebtShare, 208000);
+  eq('indigence determinations fit inside the sliding fee discounts', env.coinsIndigent <= env.coinsSlidingFee, true);
+  const drug = env.inHouseDrugCost + env.contractDrugCost, acc = k => direct(k) + facRate * sqft(k) + itRate * users(k);
+  const rate = adminPool / (env.operatingExpenses - adminPool), rateEx = adminPool / (env.operatingExpenses - adminPool - drug);
+  eq('administration on pharmacy, drug costs in the base', Math.round(acc('Pharmacy') * rate), 2819563);
+  eq('administration on pharmacy, drug costs out', Math.round((acc('Pharmacy') - drug) * rateEx), 1262956);
+  eq('drug costs out: every dollar still lands', Math.round(C6.reduce((s, k) => s + acc(k) + (acc(k) - (k === 'Pharmacy' ? drug : 0)) * rateEx, 0)), env.operatingExpenses);
+  eq('medical per visit, drug costs out', WA.fmt(acc('Medical') * (1 + rateEx) / env.medicalVisits, 'usd2'), '$272.66');
+  eq('dental per visit, drug costs out', WA.fmt(acc('Dental') * (1 + rateEx) / env.dentalVisits, 'usd2'), '$274.95');
+  eq('behavioral health per visit, drug costs out', WA.fmt(acc('Bh') * (1 + rateEx) / env.bhVisits, 'usd2'), '$240.44');
+  eq('judgment label renders', WA.md('((judgment)) x').includes('Accounting judgment'), true);
+}
+for (const f of fs.readdirSync(C('modules/cost-reports/activities'))) {
+  const act = JSON.parse(fs.readFileSync(C('modules/cost-reports/activities/' + f), 'utf8'));
+  eq(f + ': declares a basis', ['rule', 'market-practice', 'mixed'].includes(act.basis), true);
+  if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical|judgment)\)\)/.test(JSON.stringify(act.body)), true);
+  eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
+}
 // every Covenant activity declares its basis, and market practice is always labeled
 for (const f of fs.readdirSync(C('modules/capital-debt/activities'))) {
   const act = JSON.parse(fs.readFileSync(C('modules/capital-debt/activities/' + f), 'utf8'));

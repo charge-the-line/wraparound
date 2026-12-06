@@ -250,6 +250,52 @@
           "locator": "Chapter 9"
         }
       ]
+    },
+    {
+      "term": "cost report",
+      "definition": "An annual report of a provider's costs and statistics. A freestanding health center files Medicare's Form CMS-224-14 each year, even though Medicare pays it a set rate.",
+      "sources": [
+        {
+          "ref": "cms-prm2-ch44",
+          "locator": "§ 4400"
+        }
+      ]
+    },
+    {
+      "term": "cost center",
+      "definition": "A grouping of costs: a service line such as medical or dental, a support function such as the pharmacy, or an overhead function such as the building or administration."
+    },
+    {
+      "term": "step-down",
+      "definition": "A way of spreading overhead: each overhead center is spread in turn across every center it serves, then closed, so cost only flows one way. The order and the statistics are choices that change each center's share.",
+      "sources": [
+        {
+          "ref": "cfr-413-24",
+          "locator": "42 CFR § 413.24(d)(1)"
+        }
+      ]
+    },
+    {
+      "term": "fully loaded cost",
+      "definition": "A service line's direct cost plus its share of overhead. The figure for a cost report or a rate request. Not what one more visit costs."
+    },
+    {
+      "term": "incremental cost",
+      "definition": "What a change actually adds to cost. The figure for a decision at the margin, where most overhead will be there either way."
+    },
+    {
+      "term": "Medicare bad debt",
+      "definition": "Medicare coinsurance that could not be collected after a reasonable, documented collection effort. Allowable bad debt is claimed on the cost report and reimbursed at 65 percent for a health center.",
+      "sources": [
+        {
+          "ref": "cfr-413-89",
+          "locator": "42 CFR § 413.89(e), (h)(4)(iii)"
+        },
+        {
+          "ref": "cms-prm2-ch44",
+          "locator": "§ 4414, lines 10-11"
+        }
+      ]
     }
   ]
 }

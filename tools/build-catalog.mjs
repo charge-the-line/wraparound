@@ -31,7 +31,7 @@ export function buildCatalog() {
     const allVerified = acts.length > 0 && acts.every(a => a.status === 'verified' && a.lastVerified);
     modules[m.id] = {
       id: m.id, title: m.title, subject: m.subject, summary: m.summary, version: m.version, jurisdiction: m.jurisdiction,
-      bestAfter: m.bestAfter || [], objectives: m.objectives, units, regulatoryWatch: m.regulatoryWatch || [],
+      bestAfter: m.bestAfter || [], objectives: m.objectives, units, regulatoryWatch: m.regulatoryWatch || [], basisNotes: m.basisNotes || null,
       // A module's date is the OLDEST date among its activities, and only exists when every activity is verified.
       lastVerified: allVerified ? acts.map(a => a.lastVerified).sort()[0] : null,
       counts: { activities: acts.length, minutes: acts.reduce((s, a) => s + a.minutes, 0),

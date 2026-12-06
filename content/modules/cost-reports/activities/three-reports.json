@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "id": "three-reports",
+  "type": "concept",
+  "title": "Three reports",
+  "summary": "The same year of costs goes into the Medicare cost report, a state Medicaid cost report and UDS Table 8A. They do not ask the same question.",
+  "minutes": 9,
+  "difficulty": 2,
+  "objectives": [
+    "o1"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cms-prm2-ch44",
+      "locator": "§ 4400; § 4408 (Worksheet A cost center groups); § 4412.1 (Worksheet B, overhead)"
+    },
+    {
+      "ref": "ssa-1902",
+      "locator": "42 U.S.C. § 1396a(bb)(2)-(3)"
+    },
+    {
+      "ref": "hrsa-uds-financials",
+      "locator": "\"Table descriptions\""
+    },
+    {
+      "ref": "hrsa-uds-manual-2026",
+      "locator": "Instructions for Table 8A: Financial Costs, pp. 148-150"
+    },
+    {
+      "ref": "hrsa-uds-8a-fact-sheet",
+      "locator": "\"Changes\" and \"How data is used\""
+    }
+  ],
+  "status": "verified",
+  "lastVerified": "2026-12-06",
+  "watch": [
+    "uds-table-8a"
+  ],
+  "body": {
+    "idea": "One year of costs feeds three reports, sent to three audiences, each cutting the costs its own way. The cost per visit that comes out of each is different, and none of them is wrong.",
+    "explain": "**The Medicare cost report** goes to the Medicare contractor. It sorts expenses into general service cost centers, direct patient care, reimbursable pass-through costs, other health center services, and non-reimbursable cost centers, then spreads overhead with a single ratio. It covers the health center's own fiscal year. Its purpose is settlement: bad debts, vaccines and teaching costs.\n\n**A state Medicaid cost report** goes to the state. The Medicaid statute bases the per-visit rate on cost and requires it to be adjusted for a change in the scope of services. It does not prescribe a form. ((typical)) Each state has its own report, its own instructions on what cost counts and how overhead is spread, and its own uses for it: setting a first rate, reviewing a change in scope, reconciling payments. This module does not cover any state's version.\n\n**UDS Table 8A** goes to HRSA. HRSA describes the UDS financial tables as providing \"information on expenses and receipts by service categories.\" Table 8A \"reports the total accrued costs for all activities attributable to the calendar year that are within the health center's approved scope of project, regardless of source of funding.\" It has four sections: medical care; other clinical services, which include dental and pharmacy; patient support services and other programs; and facility and support services. It follows the calendar year, whatever the health center's fiscal year.\n\nOn overhead, the table changed for the 2026 reporting year. HRSA's manual says: \"The allocation of facility and non-clinical support services, Column B, has been removed.\" The table now \"has three columns\": personnel costs, other costs, and total accrued costs. Each line carries the direct cost of its cost center, and facility, information technology and other support costs stay on their own lines. HRSA's fact sheet says the data is used to calculate, among other things, \"medical cost per medical visit\" and the \"percentage of facility and other support costs.\"\n\n**Why they differ.** Different periods, different cost categories, different treatment of overhead, different rules about what is allowable. A cost that Medicare's form sets aside as non-reimbursable is still a cost of the project on the UDS.",
+    "everyday": "The same household spending shows up on a tax return, a mortgage application and a family budget. Each sorts it differently and covers a different stretch of time. A lender who asked why the three do not match would be asking the wrong question. The right one is whether each was prepared by its own rules from the same set of books.",
+    "inPractice": "Kestrel Bay's fiscal year runs October through September. Its UDS report covers January through December. So even before any difference in method, the two reports describe different twelve months.\n\nThis module already has three costs per visit for Kestrel Bay: {{simplePerVisit|usd2}} from dividing everything by all visits, {{dentalPerVisit|usd2}} for a dental visit from the step-down, and {{dentalRatioPerVisit|usd2}} for the same dental visit using a single overhead ratio. A finance leader should be able to say which report each figure came from and why they differ.",
+    "values": {
+      "simplePerVisit": "operatingExpenses / totalVisits",
+      "sqftTotal": "sqftIt + sqftAdmin + sqftMedical + sqftDental + sqftBh + sqftPharmacy + sqftEnabling + sqftNonReimb",
+      "facRate": "facilityCost / sqftTotal",
+      "usersTotal": "usersAdmin + usersMedical + usersDental + usersBh + usersPharmacy + usersEnabling + usersNonReimb",
+      "itRate": "(itCost + facRate * sqftIt) / usersTotal",
+      "adminPool": "adminCost + facRate * sqftAdmin + itRate * usersAdmin",
+      "dentalPerVisit": "(directDental + facRate * sqftDental + itRate * usersDental) * (1 + adminPool / (operatingExpenses - adminPool)) / dentalVisits",
+      "overhead": "facilityCost + itCost + adminCost",
+      "dentalRatioPerVisit": "directDental * (1 + overhead / (operatingExpenses - overhead)) / dentalVisits"
+    },
+    "checks": [
+      {
+        "q": "Which report settles Kestrel Bay's Medicare bad debts?",
+        "options": [
+          {
+            "text": "UDS Table 8A",
+            "correct": false
+          },
+          {
+            "text": "The Medicare cost report",
+            "correct": true
+          },
+          {
+            "text": "The state Medicaid cost report",
+            "correct": false
+          }
+        ],
+        "why": "Medicare allowable bad debts are entered on the Medicare cost report's settlement worksheet and reimbursed at 65 percent."
+      },
+      {
+        "q": "Who decides what a state Medicaid cost report looks like and how it spreads overhead?",
+        "options": [
+          {
+            "text": "CMS, in the Medicare form's instructions",
+            "correct": false
+          },
+          {
+            "text": "The state",
+            "correct": true
+          },
+          {
+            "text": "HRSA, in the UDS manual",
+            "correct": false
+          }
+        ],
+        "why": "The Medicaid statute bases the rate on cost and requires an adjustment for a change in scope. It prescribes no form. Each state writes its own."
+      },
+      {
+        "q": "The three reports give Kestrel Bay three different costs per visit. What does that mean?",
+        "options": [
+          {
+            "text": "At least two of them are wrong",
+            "correct": false
+          },
+          {
+            "text": "They cover different periods and follow different rules, so they should be reconciled, not matched",
+            "correct": true
+          },
+          {
+            "text": "The lowest one is the true cost",
+            "correct": false
+          }
+        ],
+        "why": "Each report has its own period, cost categories and treatment of overhead. The test is whether each can be traced back to the same books."
+      }
+    ]
+  },
+  "checkedOn": "2026-12-06"
+}

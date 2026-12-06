@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 (Phase 2d, released December 6, 2026)
+
+- Step-Down (Cost Reports): first 10 activities, federal only. All ten verified by the owner on December 6, 2026.
+- Second pass: the allocation scenario compares administration bases with and without drug costs and ties it to The Spread; the bad debt activity covers indigent patients and the sliding fee; Three reports confirmed against HRSA's 2026 UDS Manual.
+- New "Accounting judgment" label, and a module can word its own note under "Sources and status".
+- Kestrel Bay's cost profile: visits and direct costs by service line, three overhead centers with their statistics, and Medicare coinsurance from billed to reimbursed.
+
 ## 0.3.0 (Phase 2c, released December 6, 2026)
 
 - Encounter (Reimbursement): first 10 activities, federal only, verified by the owner on December 6, 2026.

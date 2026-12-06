@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "explain-fully-loaded",
+  "type": "teach-back",
+  "title": "Explain fully loaded",
+  "summary": "A board member thinks the dental cost per visit has been padded. Explain where the extra comes from.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": [
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "market-practice",
+  "sources": [
+    {
+      "ref": "cfr-413-24",
+      "locator": "42 CFR § 413.24(b)(1), (d)(1)"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "audience": "Lena, a retired dental hygienist in her second year on the board. She knows exactly what happens in an operatory and is suspicious of any number that does not match what she saw there.",
+    "prompt": "Lena says: \"I know what a dental visit takes. Dentist, assistant, supplies: you told us {{dentalDirectPerVisit|usd}}. Now this report says {{dentalPerVisit|usd2}}. Where did the rest come from? Is someone padding dental to make medical look good?\" Answer her.\n\n((practice)) How overhead is spread is an accounting choice Kestrel Bay makes and applies consistently. Say so; do not present it as a legal formula.",
+    "limits": {
+      "maxWords": 200,
+      "avoid": [
+        "step-down",
+        "allocation statistic",
+        "accumulated cost",
+        "cost center",
+        "fully loaded"
+      ]
+    },
+    "mustCover": [
+      "The {{dentalDirectPerVisit|usd}} is real: it is what dental spends directly",
+      "The rest is dental's share of costs every service needs: the building, computers and administration",
+      "Shares follow use: space for the building, people for computers, size for administration",
+      "Dental takes more space per visit than medical, so it carries more of the building",
+      "Nothing was added: every service's share comes out of the same total"
+    ],
+    "values": {
+      "sqftTotal": "sqftIt + sqftAdmin + sqftMedical + sqftDental + sqftBh + sqftPharmacy + sqftEnabling + sqftNonReimb",
+      "facRate": "facilityCost / sqftTotal",
+      "usersTotal": "usersAdmin + usersMedical + usersDental + usersBh + usersPharmacy + usersEnabling + usersNonReimb",
+      "itRate": "(itCost + facRate * sqftIt) / usersTotal",
+      "adminPool": "adminCost + facRate * sqftAdmin + itRate * usersAdmin",
+      "loadFactor": "1 + adminPool / (operatingExpenses - adminPool)",
+      "dentalPerVisit": "(directDental + facRate * sqftDental + itRate * usersDental) * loadFactor / dentalVisits",
+      "medicalPerVisit": "(directMedical + facRate * sqftMedical + itRate * usersMedical) * loadFactor / medicalVisits",
+      "dentalDirectPerVisit": "directDental / dentalVisits",
+      "dentalOverheadPerVisit": "dentalPerVisit - dentalDirectPerVisit",
+      "dentalSqftPerVisit": "sqftDental / dentalVisits",
+      "medicalSqftPerVisit": "sqftMedical / medicalVisits",
+      "overheadTotal": "facilityCost + itCost + adminCost"
+    },
+    "modelAnswer": "Nobody padded it, and your {{dentalDirectPerVisit|usd}} is right. That is what dental spends on its own people and supplies.\n\nThe other {{dentalOverheadPerVisit|usd}} is dental's share of things no visit can happen without: the building, the computers, payroll, billing, the front office. Those cost us {{overheadTotal|usd0k}} a year, and every service carries part of it.\n\nWe split it by use. The building is split by floor space. Computers are split by how many people use them. Administration is split by how big each service is. We use the same method every year.\n\nDental's share of the building is larger per visit because operatories take room. Medical visits carry the same kinds of cost. Theirs come to {{medicalPerVisit|usd2}}, a little under dental's, mostly because of space.\n\nNothing was added to the total. If dental's share went down, medical's and the pharmacy's would go up by the same amount.",
+    "tutor": "You are a patient tutor helping a health center finance leader practice explaining overhead allocation to a board member who is a retired dental hygienist with no finance background.\n\nContext: the health center is fictional (Kestrel Bay Community Health Centers). Dental's direct cost is {{dentalDirectPerVisit|usd}} a visit and its cost after overhead is {{dentalPerVisit|usd2}}. Medical's cost after overhead is {{medicalPerVisit|usd2}}. Overhead (facility, information technology, administration) totals {{overheadTotal|usd}} and is spread by square feet, IT users and accumulated cost. Total operating expenses are {{operatingExpenses|usd}}. The method is an accounting choice applied consistently, not a legal formula.\n\nMy explanation is below. Please:\n1. Tell me which of these points I covered and which I missed:\n{{mustCover}}\n2. Point out any jargon a non-finance person would not follow.\n3. Point out anything I presented as a legal requirement that is really an accounting choice, and any number that does not match the context above.\n4. Ask me one follow-up question Lena might ask.\nDo not rewrite it for me.\n\nMy explanation:\n{{response}}"
+  }
+}

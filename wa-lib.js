@@ -96,6 +96,7 @@
     return esc(t)
       .replace(/\(\(practice\)\)/g, '<span class="chip dim practice">Typical market practice</span>')
       .replace(/\(\(typical\)\)/g, '<span class="chip dim practice">Typical practice</span>')
+      .replace(/\(\(judgment\)\)/g, '<span class="chip dim practice">Accounting judgment</span>')
       .replace(/\[\[([^\]]+)\]\]/g, '<button type="button" class="term" data-term="$1">$1</button>')
       .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
       .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')

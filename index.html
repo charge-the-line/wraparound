@@ -101,7 +101,7 @@ html[data-contrast="day"] .card{border-left-color:var(--acc)}
 
 <script>
 'use strict';
-const APP_VERSION = '0.3.0';
+const APP_VERSION = '0.4.0';
 const KEY = 'wraparound';
 const $ = id => document.getElementById(id);
 const esc = WA.esc;
@@ -252,7 +252,7 @@ function sourcesBlock(act, m) {
   else if (act.status === 'needs-recheck') st = 'Flagged for recheck. Treat with care until it is rechecked.';
   else st = 'Draft. Not yet checked against its sources.';
   const watch = (act.watch || []).map(w => m.regulatoryWatch.find(r => r.id === w)).filter(Boolean);
-  const basis = act.basis === 'market-practice' ? 'The covenant terms in this activity are typical market practice. They come from loan agreements, not from law, and differ from one agreement to the next.'
+  const basis = (m.basisNotes && m.basisNotes[act.basis]) ? m.basisNotes[act.basis] : act.basis === 'market-practice' ? 'The covenant terms in this activity are typical market practice. They come from loan agreements, not from law, and differ from one agreement to the next.'
     : act.basis === 'mixed' ? 'This activity mixes rules with typical market practice. Anything marked “Typical market practice” comes from loan agreements, not from law.' : '';
   return '<details style="margin-top:22px"><summary>Sources and status</summary><p>' + esc(st) + '</p>' + (basis ? '<p>' + esc(basis) + '</p>' : '') +
     (watch.length ? '<p class="warnline" style="margin-bottom:12px">This activity touches an area under change: ' + watch.map(w => esc(w.topic)).join('; ') + '.</p>' : '') +
@@ -582,7 +582,7 @@ function importFile(e) {
 }
 function viewCase() {
   const groups = {}; Object.keys(PROFILE.vars).forEach(k => { const top = PROFILE.vars[k].path.split('.')[0]; (groups[top] = groups[top] || []).push(k); });
-  const names = { visits: 'People served', patients: 'People served', revenue: 'Revenue', expenses: 'Expenses and result', operatingMargin: 'Expenses and result', cash: 'Expenses and result', pharmacy: 'Pharmacy', reimbursement: 'Payment by payer' };
+  const names = { visits: 'People served', patients: 'People served', revenue: 'Revenue', expenses: 'Expenses and result', operatingMargin: 'Expenses and result', cash: 'Expenses and result', pharmacy: 'Pharmacy', reimbursement: 'Payment by payer', costs: 'Cost centers and allocation statistics', medicareCoinsurance: 'Medicare coinsurance' };
   const merged = {}; Object.keys(PROFILE.vars).forEach(k => { const path = PROFILE.vars[k].path, g = path.split('.')[0];
     const n = g !== 'debt' ? (names[g] || g) : path.indexOf('debt.existing') === 0 ? 'Debt today' : path.indexOf('covenants') > 0 ? 'Proposed bond: covenants' : path.indexOf('building') > 0 ? 'Proposed bond: the new site' : 'Proposed bond';
     (merged[n] = merged[n] || []).push(k); });

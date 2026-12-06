@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "kbchc",
-  "version": "1.3.0",
+  "version": "1.5.0",
   "fictional": true,
   "name": "Kestrel Bay Community Health Centers",
   "shortName": "Kestrel Bay",
@@ -34,6 +34,11 @@
         "medicare": 4.5,
         "commercial": 2.8,
         "selfPay": 2.75
+      },
+      "byServiceLine": {
+        "medical": 150000,
+        "dental": 36000,
+        "behavioralHealth": 24000
       }
     },
     "patients": {
@@ -167,6 +172,52 @@
         "uncollected": 438000,
         "collections": 1058000
       }
+    },
+    "costs": {
+      "direct": {
+        "medical": 30000000,
+        "dental": 7200000,
+        "behavioralHealth": 4200000,
+        "pharmacy": 20700000,
+        "enabling": 3400000,
+        "nonReimbursable": 1000000
+      },
+      "overhead": {
+        "facility": 6500000,
+        "informationTechnology": 3000000,
+        "administration": 9000000
+      },
+      "statistics": {
+        "squareFeet": {
+          "informationTechnology": 4000,
+          "administration": 16000,
+          "medical": 110000,
+          "dental": 30000,
+          "behavioralHealth": 16000,
+          "pharmacy": 12000,
+          "enabling": 8000,
+          "nonReimbursable": 4000
+        },
+        "itUsers": {
+          "administration": 80,
+          "medical": 330,
+          "dental": 70,
+          "behavioralHealth": 50,
+          "pharmacy": 50,
+          "enabling": 40,
+          "nonReimbursable": 6
+        }
+      }
+    },
+    "medicareCoinsurance": {
+      "maximum": 2041200,
+      "paidBySecondPayers": 1224720,
+      "slidingFeeDiscounts": 204120,
+      "collectedFromPatients": 372360,
+      "uncollected": 240000,
+      "uncollectedWithDocumentation": 200000,
+      "reimbursableShare": 0.65,
+      "slidingFeeWithIndigenceDetermination": 120000
     }
   },
   "vars": {
@@ -588,6 +639,181 @@
     "selfPayCollections": {
       "path": "reimbursement.selfPay.collections",
       "label": "Self-pay: collections",
+      "unit": "usd"
+    },
+    "medicalVisits": {
+      "path": "visits.byServiceLine.medical",
+      "label": "Medical visits",
+      "unit": "int"
+    },
+    "dentalVisits": {
+      "path": "visits.byServiceLine.dental",
+      "label": "Dental visits",
+      "unit": "int"
+    },
+    "bhVisits": {
+      "path": "visits.byServiceLine.behavioralHealth",
+      "label": "Behavioral health visits",
+      "unit": "int"
+    },
+    "directMedical": {
+      "path": "costs.direct.medical",
+      "label": "Direct cost: medical",
+      "unit": "usd"
+    },
+    "directDental": {
+      "path": "costs.direct.dental",
+      "label": "Direct cost: dental",
+      "unit": "usd"
+    },
+    "directBh": {
+      "path": "costs.direct.behavioralHealth",
+      "label": "Direct cost: behavioral health",
+      "unit": "usd"
+    },
+    "directPharmacy": {
+      "path": "costs.direct.pharmacy",
+      "label": "Direct cost: pharmacy (drugs, operations and fees)",
+      "unit": "usd"
+    },
+    "directEnabling": {
+      "path": "costs.direct.enabling",
+      "label": "Direct cost: enabling services",
+      "unit": "usd"
+    },
+    "directNonReimb": {
+      "path": "costs.direct.nonReimbursable",
+      "label": "Direct cost: non-reimbursable cost centers",
+      "unit": "usd"
+    },
+    "facilityCost": {
+      "path": "costs.overhead.facility",
+      "label": "Overhead: facility (rent, depreciation, interest, utilities, upkeep)",
+      "unit": "usd"
+    },
+    "itCost": {
+      "path": "costs.overhead.informationTechnology",
+      "label": "Overhead: information technology",
+      "unit": "usd"
+    },
+    "adminCost": {
+      "path": "costs.overhead.administration",
+      "label": "Overhead: administration and general",
+      "unit": "usd"
+    },
+    "sqftIt": {
+      "path": "costs.statistics.squareFeet.informationTechnology",
+      "label": "Square feet: information technology",
+      "unit": "int"
+    },
+    "sqftAdmin": {
+      "path": "costs.statistics.squareFeet.administration",
+      "label": "Square feet: administration and general",
+      "unit": "int"
+    },
+    "usersAdmin": {
+      "path": "costs.statistics.itUsers.administration",
+      "label": "IT users: administration and general",
+      "unit": "int"
+    },
+    "sqftMedical": {
+      "path": "costs.statistics.squareFeet.medical",
+      "label": "Square feet: medical",
+      "unit": "int"
+    },
+    "usersMedical": {
+      "path": "costs.statistics.itUsers.medical",
+      "label": "IT users: medical",
+      "unit": "int"
+    },
+    "sqftDental": {
+      "path": "costs.statistics.squareFeet.dental",
+      "label": "Square feet: dental",
+      "unit": "int"
+    },
+    "usersDental": {
+      "path": "costs.statistics.itUsers.dental",
+      "label": "IT users: dental",
+      "unit": "int"
+    },
+    "sqftBh": {
+      "path": "costs.statistics.squareFeet.behavioralHealth",
+      "label": "Square feet: behavioral health",
+      "unit": "int"
+    },
+    "usersBh": {
+      "path": "costs.statistics.itUsers.behavioralHealth",
+      "label": "IT users: behavioral health",
+      "unit": "int"
+    },
+    "sqftPharmacy": {
+      "path": "costs.statistics.squareFeet.pharmacy",
+      "label": "Square feet: pharmacy",
+      "unit": "int"
+    },
+    "usersPharmacy": {
+      "path": "costs.statistics.itUsers.pharmacy",
+      "label": "IT users: pharmacy",
+      "unit": "int"
+    },
+    "sqftEnabling": {
+      "path": "costs.statistics.squareFeet.enabling",
+      "label": "Square feet: enabling services",
+      "unit": "int"
+    },
+    "usersEnabling": {
+      "path": "costs.statistics.itUsers.enabling",
+      "label": "IT users: enabling services",
+      "unit": "int"
+    },
+    "sqftNonReimb": {
+      "path": "costs.statistics.squareFeet.nonReimbursable",
+      "label": "Square feet: non-reimbursable",
+      "unit": "int"
+    },
+    "usersNonReimb": {
+      "path": "costs.statistics.itUsers.nonReimbursable",
+      "label": "IT users: non-reimbursable",
+      "unit": "int"
+    },
+    "coinsuranceMax": {
+      "path": "medicareCoinsurance.maximum",
+      "label": "Medicare coinsurance billed (the most that could be collected)",
+      "unit": "usd"
+    },
+    "coinsSecondPayers": {
+      "path": "medicareCoinsurance.paidBySecondPayers",
+      "label": "Coinsurance paid by second insurers and Medicaid",
+      "unit": "usd"
+    },
+    "coinsSlidingFee": {
+      "path": "medicareCoinsurance.slidingFeeDiscounts",
+      "label": "Coinsurance discounted through the sliding fee",
+      "unit": "usd"
+    },
+    "coinsCollected": {
+      "path": "medicareCoinsurance.collectedFromPatients",
+      "label": "Coinsurance collected from patients",
+      "unit": "usd"
+    },
+    "coinsUncollected": {
+      "path": "medicareCoinsurance.uncollected",
+      "label": "Coinsurance billed to patients and not collected",
+      "unit": "usd"
+    },
+    "coinsDocumented": {
+      "path": "medicareCoinsurance.uncollectedWithDocumentation",
+      "label": "Of that, with a documented collection effort",
+      "unit": "usd"
+    },
+    "badDebtShare": {
+      "path": "medicareCoinsurance.reimbursableShare",
+      "label": "Share of allowable bad debt Medicare reimburses",
+      "unit": "pct0"
+    },
+    "coinsIndigent": {
+      "path": "medicareCoinsurance.slidingFeeWithIndigenceDetermination",
+      "label": "Of the sliding fee discounts, for patients with a documented Medicare indigence determination",
       "unit": "usd"
     }
   }

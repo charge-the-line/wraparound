@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "id": "cost-reports",
+  "title": "Step-Down",
+  "subject": "Cost Reports",
+  "summary": "Why a health center on a set rate still files a cost report, how overhead is spread across service lines, what Medicare bad debt recovers, and which cost per visit answers which question.",
+  "version": "0.1.0",
+  "jurisdiction": [
+    "federal"
+  ],
+  "requireBasis": true,
+  "bestAfter": [
+    "reimbursement"
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Explain why a health center still files a Medicare cost report and how it differs from a state Medicaid cost report and UDS Table 8A."
+    },
+    {
+      "id": "o2",
+      "text": "Spread overhead across cost centers, calculate fully loaded cost per visit by service line, and calculate reimbursable Medicare bad debt."
+    },
+    {
+      "id": "o3",
+      "text": "Recognize how an allocation choice moves cost per visit, and choose the right cost figure for the decision at hand."
+    },
+    {
+      "id": "o4",
+      "text": "Explain cost per visit to a board in plain language, keeping accounting choices apart from rules."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Why a cost report",
+      "activities": [
+        "why-file",
+        "three-reports",
+        "five-cost-beliefs"
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Spreading the overhead",
+      "activities": [
+        "closing-a-center",
+        "fully-loaded",
+        "medicare-bad-debt"
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Using the numbers",
+      "activities": [
+        "the-allocation-choice",
+        "average-or-incremental",
+        "explain-fully-loaded",
+        "cost-per-visit-brief"
+      ]
+    }
+  ],
+  "regulatoryWatch": [
+    {
+      "id": "cost-report-form",
+      "topic": "The Medicare cost report form and its instructions",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-06-30",
+      "note": "The instructions for Form CMS-224-14 were read as revised by Transmittal 9, dated May 28, 2026, effective for cost reporting periods ending on or after June 30, 2026. That revision added a bad debt write-off date column and an instruction on the settlement worksheet. CMS revises the instructions from time to time.",
+      "affects": [
+        "why-file",
+        "medicare-bad-debt"
+      ]
+    },
+    {
+      "id": "uds-table-8a",
+      "topic": "UDS Table 8A: overhead allocation removed for 2026 reporting",
+      "lastChecked": "2026-12-06",
+      "note": "Confirmed in HRSA's 2026 UDS Manual (Instructions for Table 8A, page 148) and its Table 8A fact sheet (updated August 2026): Column B, the allocation of facility and non-clinical support services, has been removed, and the table now has three columns of direct accrued cost. HRSA revises the manual each reporting year; check the next one when it is published.",
+      "affects": [
+        "three-reports"
+      ],
+      "nextCheck": "2027-09-30"
+    },
+    {
+      "id": "dual-eligible-bad-debt",
+      "topic": "Medicare bad debt for dual eligibles: crossover claims, the must-bill policy and Medicaid remittance advice",
+      "lastChecked": null,
+      "note": "Not covered yet beyond one paragraph. For a patient who has both Medicare and Medicaid, the health center must bill the state and submit the state's remittance advice before claiming the unpaid coinsurance, and the regulation allows other documentation only in limited cases. Planned for the expansion of this module to 20 activities. Nothing in the current activities should be read as covering it in full.",
+      "affects": [
+        "medicare-bad-debt"
+      ]
+    }
+  ],
+  "basisNotes": {
+    "mixed": "This activity mixes rules with typical practice and accounting choices. Anything marked “Typical practice” or “Accounting judgment” is not law.",
+    "market-practice": "This activity describes typical practice and accounting choices, not law."
+  }
+}
