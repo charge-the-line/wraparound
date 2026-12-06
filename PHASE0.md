@@ -1,13 +1,13 @@
 # Wraparound: Phase 0 proposal
 
-Date: December 6, 2026. Status: proposal for the owner's review. No app code has been written.
+Date: December 6, 2026. Status: proposal, updated the same day with the owner's decisions (Section 4.1). No app code has been written.
 
 What I read: the brief (`CLAUDE.md`), the live site at preconnect.org, and four Preconnect repos (`charge-the-line.github.io`, `charge-the-line`, `upwind`, `purchase-point`), including the hub's briefing, service worker, manifest and `preconnect-core.js`.
 
 **Two things to know before reading the rest:**
 
 1. **Every 340B statement in the example activities is a draft and has not been checked against the primary sources.** The examples carry `"status": "draft"` and `"lastVerified": null` for that reason. They show the shape of the data; they are not finished content. Citations I am least sure of are marked "verify" in Section 2.9.
-2. **The starter profile for Kestrel Bay is too thin to compute anything**, so I added synthetic figures (revenue, pharmacy costs, cash). Every added figure is listed in Section 2.4 and needs your approval, because every later module will build on them.
+2. **The starter profile for Kestrel Bay was too thin to compute anything**, so I added synthetic figures (revenue, pharmacy costs, cash). They are listed in Section 2.4 and were approved with changes on December 6, 2026. Two figures added after that approval still need a yes: total patients (60,000) and the non-340B drug cost ($21,000,000).
 
 ---
 
@@ -53,9 +53,9 @@ GitHub Pages cannot answer "which modules exist?" The app needs one index file. 
 
 **L. Typed answers are the one place real health center data can enter.** Teach-back and capstone responses are free text. If you type real figures there, they sit in localStorage and in every exported backup. Proposal: a standing line under every text box ("Use Kestrel Bay's numbers only. Do not type real health center data."), typed text never sent to statistics, and export asks whether to include written responses.
 
-**M. Payer mix basis.** "Medicaid 50%, Medicare 18%, commercial 20%, self-pay 12%" does not say whether it is share of visits, patients, or revenue. These differ a lot at an FQHC. I assumed visits and labeled it; a revenue mix should be added in the Reimbursement module.
+**M. Payer mix basis.** "Medicaid 50%, Medicare 18%, commercial 20%, self-pay 12%" does not say whether it is share of visits, patients, or revenue. These differ a lot at an FQHC. **Decided:** patients by primary insurance, matching UDS Table 4. A visit-based or revenue-based mix is added later if a module needs it.
 
-**N. Site count.** "8 medical, 3 dental, 4 school-based" could mean 15 sites or fewer with dental co-located. I assumed 15 separate sites.
+**N. Site count.** "8 medical, 3 dental, 4 school-based" could mean 15 sites or fewer with dental co-located. **Decided:** 15 separate locations.
 
 **O. The title "The Spread" is used twice**: as the 340B module's display name and as the first activity's file name. I kept it for the module and named the first activity "Where the money comes from."
 
@@ -92,7 +92,7 @@ GitHub Pages cannot answer "which modules exist?" The app needs one index file. 
       module.json
       /activities
         where-the-money-comes-from.json
-        what-340b-carries.json
+        what-the-pharmacy-carries.json
         ...
   /tracks
     cfo.json
@@ -100,7 +100,7 @@ GitHub Pages cannot answer "which modules exist?" The app needs one index file. 
 /schemas                    JSON Schema files, one per content type (written in Phase 1)
 /tools                      dev-only Node scripts: validate.mjs, build-catalog.mjs
 /tests                      test suites, same style as Preconnect
-/docs                       CONTENT-GUIDE.md (how to write an activity), VERIFY.md (accuracy log)
+/docs                       CONTENT-GUIDE.md (how to write an activity), VERIFY.md (accuracy log: claim, source, section, date)
 CLAUDE.md  PHASE0.md  CHANGELOG.md  README.md
 ```
 
@@ -118,7 +118,7 @@ What `tools/validate.mjs` checks before every commit: every file matches its sch
 
 ### 2.2 Shared conventions
 
-- **IDs** are lowercase with hyphens, unique within their folder, and permanent once published. An activity's full ID is `module/activity`, for example `340b/what-340b-carries`.
+- **IDs** are lowercase with hyphens, unique within their folder, and permanent once published. An activity's full ID is `module/activity`, for example `340b/what-the-pharmacy-carries`.
 - **Dates** are `YYYY-MM-DD`.
 - **Numbers** are stored raw (`30000000`), never as formatted strings.
 - **Tokens in text:** `{{name|format}}`. `name` is a variable from the case profile (2.4) or a value defined in the activity. Formats: `usd` ($30,000,000), `usd0k` ($30.0 million), `int` (210,000), `pct0` (50%), `pct1` (10.9%).
@@ -141,7 +141,7 @@ Activity envelope:
 | `objectives` | string[] | yes | IDs of objectives in `module.json` |
 | `jurisdiction` | string[] | yes | `federal`, `MI` |
 | `sources` | citation[] | yes | At least one |
-| `status` | string | yes | `draft`, `verified`, `needs-recheck` |
+| `status` | string | yes | `draft`, `checked` (logged in `docs/VERIFY.md`, awaiting the owner), `verified` (owner approved), `needs-recheck` |
 | `lastVerified` | date or null | yes | Null unless `status` is `verified` |
 | `watch` | string[] | no | IDs of `regulatoryWatch` items this activity touches |
 | `body` | object | yes | Type-specific; see 2.6 to 2.11 |
@@ -194,9 +194,20 @@ Activity envelope:
 
 The profile has two parts: `facts` (nested, readable) and `vars` (the flat list of names that activities may use in tokens and formulas). Activities can only reach numbers through `vars`, so the profile's internal layout can change without touching any activity.
 
-**Figures I added** (everything not in your starter list): fiscal year label, total revenue and its five lines, depreciation, unrestricted cash, visits by payer, the in-house and contract split of pharmacy revenue, and all pharmacy costs and fees. They were chosen so that the totals add up and so that 340B net margin ($9,300,000) is larger than the operating margin ($2,500,000), which is the central teaching point of the pilot module.
+**Figures I added** (everything not in your starter list): fiscal year label, total revenue and its five lines, depreciation, unrestricted cash, total patients and patients by primary insurance, the in-house and contract split of pharmacy revenue, all pharmacy costs and fees, and what the same drugs would have cost without 340B pricing.
 
-**Simplification to confirm:** all $30,000,000 of pharmacy revenue is treated as coming from 340B-eligible prescriptions, and contract pharmacy revenue is shown gross with fees as a separate expense.
+**Two different numbers, kept apart on purpose:**
+
+| Figure | What it is | Math | Amount |
+|---|---|---|---|
+| Net pharmacy margin | What the pharmacy program leaves after its own costs | $30,000,000 revenue − $13,500,000 drugs − $4,200,000 in-house operations − $2,400,000 contract pharmacy fees − $600,000 administrator fees | $9,300,000 |
+| 340B savings | What 340B pricing took off the drug bill | $21,000,000 at non-340B prices − $13,500,000 at 340B prices | $7,500,000 |
+
+Net pharmacy margin is a result on the income statement. 340B savings is a price difference. The pharmacy margin is larger because part of it would exist at any purchase price. Both are larger than the operating margin ($2,500,000).
+
+**Days cash on hand:** $14,000,000 ÷ (($85,000,000 − $3,000,000) ÷ 365) = 62 days.
+
+**Simplification (approved):** all $30,000,000 of pharmacy revenue is treated as coming from 340B-eligible prescriptions, and contract pharmacy revenue is shown gross with fees as a separate expense.
 
 ```json
 {
@@ -213,12 +224,13 @@ The profile has two parts: `facts` (nested, readable) and `vars` (the flat list 
   "fiscalYear": { "label": "FY2026", "start": "2025-10-01", "end": "2026-09-30" },
   "facts": {
     "sites": { "medical": 8, "dental": 3, "schoolBased": 4, "total": 15 },
-    "visits": {
-      "total": 210000,
-      "byPayer": { "medicaid": 105000, "medicare": 37800, "commercial": 42000, "selfPay": 25200 }
+    "visits": { "total": 210000 },
+    "patients": {
+      "total": 60000,
+      "byPrimaryInsurance": { "medicaid": 30000, "medicare": 10800, "commercial": 12000, "selfPay": 7200 }
     },
     "payerMix": {
-      "basis": "visits",
+      "basis": "patients by primary insurance (UDS Table 4)",
       "medicaid": 0.5, "medicare": 0.18, "commercial": 0.2, "selfPay": 0.12
     },
     "revenue": {
@@ -233,8 +245,8 @@ The profile has two parts: `facts` (nested, readable) and `vars` (the flat list 
     "operatingMargin": 2500000,
     "cash": { "unrestricted": 14000000 },
     "pharmacy": {
-      "inHouse": { "locations": 1, "revenue": 18000000, "drugCost340b": 8100000, "operatingCost": 4200000 },
-      "contract": { "pharmacies": 3, "revenue": 12000000, "drugCost340b": 5400000, "dispensingAndAdminFees": 2400000, "tpaFees": 600000 }
+      "inHouse": { "locations": 1, "revenue": 18000000, "drugCost340b": 8100000, "drugCostNon340b": 12600000, "operatingCost": 4200000 },
+      "contract": { "pharmacies": 3, "revenue": 12000000, "drugCost340b": 5400000, "drugCostNon340b": 8400000, "dispensingAndAdminFees": 2400000, "tpaFees": 600000 }
     },
     "debt": {
       "instruments": [
@@ -246,24 +258,27 @@ The profile has two parts: `facts` (nested, readable) and `vars` (the flat list 
   },
   "vars": {
     "totalVisits": { "path": "visits.total", "label": "Annual visits", "unit": "count" },
-    "medicaidVisits": { "path": "visits.byPayer.medicaid", "label": "Medicaid visits", "unit": "count" },
+    "totalPatients": { "path": "patients.total", "label": "Patients", "unit": "count" },
+    "medicaidPatients": { "path": "patients.byPrimaryInsurance.medicaid", "label": "Patients with Medicaid as primary insurance", "unit": "count" },
     "totalRevenue": { "path": "revenue.total", "label": "Total revenue", "unit": "usd" },
     "operatingExpenses": { "path": "expenses.operating", "label": "Operating expenses", "unit": "usd" },
     "operatingMargin": { "path": "operatingMargin", "label": "Operating margin", "unit": "usd" },
     "pharmacyRevenue": { "path": "revenue.pharmacy", "label": "Pharmacy revenue", "unit": "usd" },
     "inHouseRevenue": { "path": "pharmacy.inHouse.revenue", "label": "In-house pharmacy revenue", "unit": "usd" },
     "inHouseDrugCost": { "path": "pharmacy.inHouse.drugCost340b", "label": "In-house 340B drug cost", "unit": "usd" },
+    "inHouseDrugCostNon340b": { "path": "pharmacy.inHouse.drugCostNon340b", "label": "In-house drug cost at non-340B prices", "unit": "usd" },
     "inHouseOperatingCost": { "path": "pharmacy.inHouse.operatingCost", "label": "In-house pharmacy operating cost", "unit": "usd" },
     "contractPharmacies": { "path": "pharmacy.contract.pharmacies", "label": "Contract pharmacies", "unit": "count" },
     "contractRevenue": { "path": "pharmacy.contract.revenue", "label": "Contract pharmacy revenue", "unit": "usd" },
     "contractDrugCost": { "path": "pharmacy.contract.drugCost340b", "label": "Contract pharmacy 340B drug cost", "unit": "usd" },
+    "contractDrugCostNon340b": { "path": "pharmacy.contract.drugCostNon340b", "label": "Contract pharmacy drug cost at non-340B prices", "unit": "usd" },
     "contractFees": { "path": "pharmacy.contract.dispensingAndAdminFees", "label": "Contract pharmacy dispensing and administrative fees", "unit": "usd" },
     "tpaFees": { "path": "pharmacy.contract.tpaFees", "label": "Third-party administrator fees", "unit": "usd" }
   }
 }
 ```
 
-Checks the validator runs on the profile: payer mix sums to 100%; visits by payer sum to total visits; revenue lines sum to total revenue; revenue minus operating expenses equals operating margin; in-house plus contract pharmacy revenue equals pharmacy revenue; site counts sum to the total.
+Checks the validator runs on the profile: payer mix sums to 100%; patients by primary insurance sum to total patients and match the payer mix; non-340B drug cost is higher than 340B drug cost at each pharmacy type; revenue lines sum to total revenue; revenue minus operating expenses equals operating margin; in-house plus contract pharmacy revenue equals pharmacy revenue; site counts sum to the total.
 
 As modules are added, their figures (bond terms, covenant ratios, cost report statistics, grant awards) are added to this one file under `facts`, with new `vars`. If the file grows unwieldy it can be split by section later without touching activities, because activities only see `vars`.
 
@@ -275,13 +290,13 @@ As modules are added, their figures (bond terms, covenant ratios, cost report st
   "id": "340b",
   "title": "The Spread",
   "subject": "340B Drug Pricing Program",
-  "summary": "What 340B is, where the money comes from, what it carries at Kestrel Bay, and what can take it away.",
+  "summary": "What 340B is, where the money comes from, what the pharmacy carries at Kestrel Bay, and what can take it away.",
   "version": "0.1.0",
-  "jurisdiction": ["federal", "MI"],
+  "jurisdiction": ["federal"],
   "bestAfter": ["fqhc-foundations"],
   "objectives": [
     { "id": "o1", "text": "Explain how a 340B discount becomes revenue for a health center." },
-    { "id": "o2", "text": "Calculate net 340B margin and how much of the operating budget depends on it." },
+    { "id": "o2", "text": "Tell 340B savings apart from net pharmacy margin, calculate both, and show how much of the operating budget depends on the pharmacy." },
     { "id": "o3", "text": "Recognize diversion and duplicate discount risk in day-to-day decisions." },
     { "id": "o4", "text": "Explain 340B dependency and risk to a board finance committee in plain language." }
   ],
@@ -294,7 +309,7 @@ As modules are added, their figures (bond terms, covenant ratios, cost report st
     {
       "id": "u2",
       "title": "What it carries",
-      "activities": ["what-340b-carries", "explain-it-to-the-board"]
+      "activities": ["what-the-pharmacy-carries", "explain-it-to-the-board"]
     },
     {
       "id": "u3",
@@ -308,7 +323,7 @@ As modules are added, their figures (bond terms, covenant ratios, cost report st
       "topic": "Manufacturer restrictions on contract pharmacy distribution, and related litigation and state laws",
       "lastChecked": null,
       "note": "",
-      "affects": ["what-340b-carries", "dependency-memo"]
+      "affects": ["what-the-pharmacy-carries", "dependency-memo"]
     },
     {
       "id": "rebate-models",
@@ -428,11 +443,11 @@ Body: `setup`, `inputs` (case variables shown to the learner), ordered `steps`, 
 ```json
 {
   "schema": 1,
-  "id": "what-340b-carries",
+  "id": "what-the-pharmacy-carries",
   "type": "calc",
-  "title": "What 340B carries",
-  "summary": "Work out Kestrel Bay's net 340B margin and what the budget looks like without it.",
-  "minutes": 12,
+  "title": "What the pharmacy carries",
+  "summary": "Work out Kestrel Bay's net pharmacy margin and its 340B savings, and see why they are not the same number.",
+  "minutes": 14,
   "difficulty": 2,
   "objectives": ["o2"],
   "jurisdiction": ["federal"],
@@ -443,8 +458,8 @@ Body: `setup`, `inputs` (case variables shown to the learner), ordered `steps`, 
   "lastVerified": null,
   "watch": ["contract-pharmacy-restrictions"],
   "body": {
-    "setup": "The board chair asks: \"How much of this organization does the pharmacy program hold up?\" Use Kestrel Bay's figures for last year to answer.",
-    "inputs": ["pharmacyRevenue", "inHouseDrugCost", "contractDrugCost", "inHouseOperatingCost", "contractFees", "tpaFees", "operatingExpenses", "operatingMargin"],
+    "setup": "The board chair asks two questions that sound like one: \"How much does the pharmacy make us?\" and \"How much is 340B worth to us?\" Use Kestrel Bay's figures for last year to answer each.",
+    "inputs": ["pharmacyRevenue", "inHouseDrugCost", "contractDrugCost", "inHouseDrugCostNon340b", "contractDrugCostNon340b", "inHouseOperatingCost", "contractFees", "tpaFees", "operatingExpenses", "operatingMargin"],
     "steps": [
       {
         "id": "grossSpread",
@@ -456,39 +471,59 @@ Body: `setup`, `inputs` (case variables shown to the learner), ordered `steps`, 
         "worked": "{{pharmacyRevenue|usd}} − ({{inHouseDrugCost|usd}} + {{contractDrugCost|usd}}) = {{grossSpread|usd}}."
       },
       {
-        "id": "netMargin",
-        "prompt": "Now take out what it costs to run the program: in-house pharmacy operations, contract pharmacy fees, and administrator fees. What is the net 340B margin?",
+        "id": "netPharmacyMargin",
+        "prompt": "Now take out what it costs to run the program: in-house pharmacy operations, contract pharmacy fees, and administrator fees. What is the net pharmacy margin?",
         "expr": "grossSpread - inHouseOperatingCost - contractFees - tpaFees",
         "expected": 9300000,
         "format": "usd",
         "tolerance": 0,
-        "worked": "{{grossSpread|usd}} − {{inHouseOperatingCost|usd}} − {{contractFees|usd}} − {{tpaFees|usd}} = {{netMargin|usd}}."
+        "worked": "{{grossSpread|usd}} − {{inHouseOperatingCost|usd}} − {{contractFees|usd}} − {{tpaFees|usd}} = {{netPharmacyMargin|usd}}. This answers \"how much does the pharmacy make us?\""
+      },
+      {
+        "id": "savings340b",
+        "prompt": "Different question. The same drugs would have cost {{inHouseDrugCostNon340b|usd}} in-house and {{contractDrugCostNon340b|usd}} at the contract pharmacies without 340B pricing. What are Kestrel Bay's 340B savings?",
+        "expr": "(inHouseDrugCostNon340b + contractDrugCostNon340b) - (inHouseDrugCost + contractDrugCost)",
+        "expected": 7500000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "({{inHouseDrugCostNon340b|usd}} + {{contractDrugCostNon340b|usd}}) − ({{inHouseDrugCost|usd}} + {{contractDrugCost|usd}}) = {{savings340b|usd}}. This answers \"how much is 340B worth to us?\" It is a price difference, not a line on the income statement."
+      },
+      {
+        "id": "marginAtFullPrice",
+        "prompt": "If Kestrel Bay had paid non-340B prices and nothing else changed, what would the net pharmacy margin have been?",
+        "expr": "netPharmacyMargin - savings340b",
+        "expected": 1800000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{netPharmacyMargin|usd}} − {{savings340b|usd}} = {{marginAtFullPrice|usd}}. Part of the pharmacy margin has nothing to do with 340B."
       },
       {
         "id": "shareOfBudget",
-        "prompt": "What share of Kestrel Bay's operating expenses does that net margin pay for? Answer to one decimal place.",
-        "expr": "netMargin / operatingExpenses",
+        "prompt": "What share of Kestrel Bay's operating expenses does the net pharmacy margin pay for? Answer to one decimal place.",
+        "expr": "netPharmacyMargin / operatingExpenses",
         "expected": 0.109,
         "format": "pct1",
         "tolerance": 0.0005,
-        "worked": "{{netMargin|usd}} ÷ {{operatingExpenses|usd}} = {{shareOfBudget|pct1}}."
+        "worked": "{{netPharmacyMargin|usd}} ÷ {{operatingExpenses|usd}} = {{shareOfBudget|pct1}}."
       },
       {
-        "id": "withoutIt",
-        "prompt": "Kestrel Bay finished the year with an operating margin of {{operatingMargin|usd}}. What would the result have been with no net 340B margin and nothing else changed?",
-        "expr": "operatingMargin - netMargin",
+        "id": "withoutPharmacy",
+        "prompt": "Kestrel Bay finished the year with an operating margin of {{operatingMargin|usd}}. What would the result have been with no net pharmacy margin and nothing else changed?",
+        "expr": "operatingMargin - netPharmacyMargin",
         "expected": -6800000,
         "format": "usd",
         "tolerance": 0,
-        "worked": "{{operatingMargin|usd}} − {{netMargin|usd}} = {{withoutIt|usd}}. A surplus becomes a loss."
+        "worked": "{{operatingMargin|usd}} − {{netPharmacyMargin|usd}} = {{withoutPharmacy|usd}}. A surplus becomes a loss."
       }
     ],
-    "takeaway": "The gross spread overstates the program. The number a CFO should carry is the net margin, {{netMargin|usd}}, and the fact that it is larger than the entire operating margin. Kestrel Bay does not have a pharmacy program that adds to a healthy budget. It has a budget that balances because of the pharmacy program."
+    "takeaway": "Two numbers, two questions. Net pharmacy margin, {{netPharmacyMargin|usd}}, is what the pharmacy leaves after its own costs, and it is larger than the entire operating margin. 340B savings, {{savings340b|usd}}, is what 340B pricing took off the drug bill. People use the two as if they were one. A CFO who reports the pharmacy margin as \"our 340B savings\" overstates what the program provides, and one who reports only the savings understates how much of the organization the pharmacy holds up."
   }
 }
 ```
 
-Arithmetic, recomputed by script from the profile in 2.4: 30,000,000 − 13,500,000 = 16,500,000. 16,500,000 − 4,200,000 − 2,400,000 − 600,000 = 9,300,000. 9,300,000 ÷ 85,000,000 = 0.1094, shown as 10.9%. 2,500,000 − 9,300,000 = −6,800,000.
+Arithmetic, recomputed by script from the profile in 2.4: 30,000,000 − 13,500,000 = 16,500,000. 16,500,000 − 4,200,000 − 2,400,000 − 600,000 = 9,300,000. 21,000,000 − 13,500,000 = 7,500,000. 9,300,000 − 7,500,000 = 1,800,000. 9,300,000 ÷ 85,000,000 = 0.1094, shown as 10.9%. 2,500,000 − 9,300,000 = −6,800,000.
+
+The fourth step is a deliberately simple view. Contract pharmacy revenue exists only because of 340B, so losing the program would cost more than the price difference alone. That is taken up in the capstone (2.11).
 
 ### 2.8 `scenario`
 
@@ -561,7 +596,7 @@ Body: `situation`, `start`, and a map of `nodes`. Each node has a `prompt` and `
         "reveal": "HRSA's contract pharmacy guidance expects Medicaid prescriptions to stay out of 340B at a contract pharmacy unless the covered entity, the pharmacy and the state Medicaid agency have an arrangement that prevents duplicate discounts. Responsibility stays with the covered entity; it cannot be signed over to a vendor."
       }
     },
-    "debrief": "A CFO's job here is not to know every billing rule. It is to refuse to book revenue until someone can show, on paper, how the rule is met and who would catch a failure. Michigan's own rules for 340B claims in Medicaid are covered in a separate activity."
+    "debrief": "A CFO's job here is not to know every billing rule. It is to refuse to book revenue until someone can show, on paper, how the rule is met and who would catch a failure. How states handle 340B drugs in Medicaid, known as carve-in and carve-out, is covered in a separate activity."
   }
 }
 ```
@@ -660,15 +695,15 @@ Body: `audience` (who you are explaining to), `prompt`, `limits`, `mustCover` (t
     "mustCover": [
       "340B is a lower purchase price from drug makers, not a grant",
       "The money is the gap between that price and what insurance pays",
-      "What is left after costs is about {{netMargin|usd0k}}, more than Kestrel Bay's whole surplus",
+      "What is left after costs is about {{netPharmacyMargin|usd0k}}, more than Kestrel Bay's whole surplus",
       "It pays for care that does not pay for itself",
       "It depends on rules and on other parties' decisions, so it can shrink"
     ],
     "values": {
-      "netMargin": "pharmacyRevenue - (inHouseDrugCost + contractDrugCost) - inHouseOperatingCost - contractFees - tpaFees"
+      "netPharmacyMargin": "pharmacyRevenue - (inHouseDrugCost + contractDrugCost) - inHouseOperatingCost - contractFees - tpaFees"
     },
-    "modelAnswer": "We are a health center that owns a pharmacy program, and the pharmacy is how we afford a lot of the health center. Drug makers are required to sell to places like us at a lower price. When your insurance pays us the normal amount for a prescription, we keep the difference. After paying the pharmacists and the outside pharmacies, that came to about {{netMargin|usd0k}} last year. Our whole surplus was {{operatingMargin|usd0k}}. So without it we would have lost money, and that difference pays for things like dental and the school clinics. The committee worries because we do not control it. Drug makers and insurers can each change their side of it, and the rules for which prescriptions count are strict. If we get them wrong, we pay money back.",
-    "tutor": "You are a patient tutor helping a health center finance leader practice explaining 340B to a board member with no finance background.\n\nContext: the health center is fictional (Kestrel Bay Community Health Centers). Its figures: pharmacy revenue {{pharmacyRevenue|usd}}; net 340B margin {{netMargin|usd}}; operating expenses {{operatingExpenses|usd}}; operating margin {{operatingMargin|usd}}.\n\nMy explanation is below. Please:\n1. Tell me which of these points I covered and which I missed: {{mustCover}}.\n2. Point out any jargon a non-finance person would not follow.\n3. Point out anything that is factually wrong about 340B, and say which part of 42 U.S.C. § 256b it conflicts with. If you are not sure, say so.\n4. Ask me one follow-up question Dolores might ask.\nDo not rewrite it for me.\n\nMy explanation:\n{{response}}"
+    "modelAnswer": "We are a health center that owns a pharmacy program, and the pharmacy is how we afford a lot of the health center. Drug makers are required to sell to places like us at a lower price. When your insurance pays us the normal amount for a prescription, we keep the difference. After paying the pharmacists and the outside pharmacies, that came to about {{netPharmacyMargin|usd0k}} last year. Our whole surplus was {{operatingMargin|usd0k}}. So without it we would have lost money, and that difference pays for things like dental and the school clinics. The committee worries because we do not control it. Drug makers and insurers can each change their side of it, and the rules for which prescriptions count are strict. If we get them wrong, we pay money back.",
+    "tutor": "You are a patient tutor helping a health center finance leader practice explaining 340B to a board member with no finance background.\n\nContext: the health center is fictional (Kestrel Bay Community Health Centers). Its figures: pharmacy revenue {{pharmacyRevenue|usd}}; net pharmacy margin {{netPharmacyMargin|usd}} (this is not the same as 340B savings); operating expenses {{operatingExpenses|usd}}; operating margin {{operatingMargin|usd}}.\n\nMy explanation is below. Please:\n1. Tell me which of these points I covered and which I missed: {{mustCover}}.\n2. Point out any jargon a non-finance person would not follow.\n3. Point out anything that is factually wrong about 340B, and say which part of 42 U.S.C. § 256b it conflicts with. If you are not sure, say so.\n4. Ask me one follow-up question Dolores might ask.\nDo not rewrite it for me.\n\nMy explanation:\n{{response}}"
   }
 }
 ```
@@ -697,13 +732,13 @@ Body: `brief` (the deliverable), `uses` (earlier activities whose work feeds thi
   "watch": ["contract-pharmacy-restrictions", "rebate-models"],
   "body": {
     "brief": "The finance committee chair has asked for a one-page memo for next month's board packet: \"How dependent are we on 340B, what could go wrong, and what should the board ask for?\" Build it in five parts.",
-    "uses": ["what-340b-carries", "explain-it-to-the-board"],
+    "uses": ["what-the-pharmacy-carries", "explain-it-to-the-board"],
     "parts": [
       {
         "id": "p1",
         "kind": "calc",
         "title": "Size the contract pharmacy piece",
-        "prompt": "How much of the net 340B margin comes through the {{contractPharmacies|int}} contract pharmacies?",
+        "prompt": "How much of the net pharmacy margin comes through the {{contractPharmacies|int}} contract pharmacies?",
         "expr": "contractRevenue - contractDrugCost - contractFees - tpaFees",
         "expected": 3600000,
         "format": "usd",
@@ -750,21 +785,21 @@ Body: `brief` (the deliverable), `uses` (earlier activities whose work feeds thi
       }
     ],
     "rubric": [
-      { "criterion": "States net 340B margin and its size against the operating margin", "weight": 2 },
+      { "criterion": "States net pharmacy margin and 340B savings as separate figures, and sizes the margin against the operating margin", "weight": 2 },
       { "criterion": "Separates in-house from contract pharmacy exposure", "weight": 2 },
       { "criterion": "Shows one stress test with the arithmetic visible", "weight": 2 },
       { "criterion": "Distinguishes risks the organization controls from ones it does not", "weight": 2 },
       { "criterion": "Ends with a specific request of the board", "weight": 2 }
     ],
-    "tutor": "You are reviewing a one-page board memo written as a training exercise by a health center finance leader. The health center is fictional (Kestrel Bay Community Health Centers). Net 340B margin is {{netMargin|usd}}, of which {{p1|usd}} comes through contract pharmacies; operating margin is {{operatingMargin|usd}}.\n\nScore the memo against each rubric line from 0 to 2 and give one sentence of reason per line: {{rubric}}.\nThen name the single change that would most improve it. Flag any statement about 340B law you believe is wrong or cannot confirm.\n\nThe memo:\n{{response}}",
+    "tutor": "You are reviewing a one-page board memo written as a training exercise by a health center finance leader. The health center is fictional (Kestrel Bay Community Health Centers). Net pharmacy margin is {{netPharmacyMargin|usd}}, of which {{p1|usd}} comes through contract pharmacies; operating margin is {{operatingMargin|usd}}.\n\nScore the memo against each rubric line from 0 to 2 and give one sentence of reason per line: {{rubric}}.\nThen name the single change that would most improve it. Flag any statement about 340B law you believe is wrong or cannot confirm.\n\nThe memo:\n{{response}}",
     "values": {
-      "netMargin": "pharmacyRevenue - (inHouseDrugCost + contractDrugCost) - inHouseOperatingCost - contractFees - tpaFees"
+      "netPharmacyMargin": "pharmacyRevenue - (inHouseDrugCost + contractDrugCost) - inHouseOperatingCost - contractFees - tpaFees"
     }
   }
 }
 ```
 
-Arithmetic, recomputed by script from the profile in 2.4: 12,000,000 − 5,400,000 − 2,400,000 − 600,000 = 3,600,000. Half is 1,800,000. 2,500,000 − 1,800,000 = 700,000. In-house net is 18,000,000 − 8,100,000 − 4,200,000 = 5,700,000, and 5,700,000 + 3,600,000 = 9,300,000, matching Section 2.7.
+Arithmetic, recomputed by script from the profile in 2.4: 12,000,000 − 5,400,000 − 2,400,000 − 600,000 = 3,600,000. Half is 1,800,000. 2,500,000 − 1,800,000 = 700,000. In-house net is 18,000,000 − 8,100,000 − 4,200,000 = 5,700,000, and 5,700,000 + 3,600,000 = 9,300,000, the net pharmacy margin in Section 2.7.
 
 ### 2.12 Progress (for reference; built in Phase 1)
 
@@ -783,16 +818,16 @@ Reasons:
 - A separate look means maintaining two design systems alone.
 - Atkinson Hyperlegible is a good face for long reading, which this course has more of than any Preconnect module.
 
-**Accent.** Six accents are taken (yellow, orange, red, blue, green, cyan) and purple is reserved for Drill Night. I suggest a rose, around `#ff6fae`, with the exact value picked in Phase 1 after a contrast check against `--bg` and `--deck`.
+**Accent.** Six accents are taken (yellow, orange, red, blue, green, cyan) and purple is reserved for Drill Night. **Decided:** rose, around `#ff6fae`, with the exact value picked in Phase 1 after a contrast check against `--bg` and `--deck`.
 
 **The shared core.** `preconnect-core.js` is copied byte-for-byte into every Preconnect repo and carries the settings sheet, the shared look CSS, due-again spacing (review after 1, 3, 7, 14 and 30 days), lesson and quiz engines, the new-version notice, sounds, and Drill Night. I recommend copying it unchanged and using only the settings sheet, look CSS, spacing and version notice. The six activity players would be Wraparound's own code, because they are driven by the JSON in Section 2 and the core's engines expect a different shape.
 
 Costs of that choice, so you can weigh it:
 - Wraparound becomes the eighth copy to update whenever the core changes.
-- The core contains fire-service features (Drill Night, the metronome) that Wraparound would carry and not use. I have not yet traced whether any of them show themselves without being called; that is the first check in Phase 1. If they do, the fallback is to copy only the tokens, fonts and CSS and skip the core.
+- The core contains fire-service features (Drill Night, the metronome) that Wraparound would carry and not use. I have not yet traced whether any of them show themselves without being called; that is the first check in Phase 1. If they do, the fallback is to copy only the tokens, fonts and CSS and skip the core. **Decided:** copy the core unchanged if that check confirms Drill Night stays hidden; otherwise take the fallback.
 - Sharing the `preconnect-settings` key means text size and contrast set in Preconnect carry over. I think that is a benefit on one phone; say so if not.
 
-**One gap.** Every Preconnect contrast mode is light text on a dark background, built for a phone in a truck. A finance course is often read at a desk for 30 minutes. A light reading theme may be worth adding for Wraparound; see question 5.
+**One gap.** Every Preconnect contrast mode is light text on a dark background, built for a phone in a truck. A finance course is often read at a desk for 30 minutes. **Decided:** a light reading theme is added in Phase 2, not Phase 1.
 
 ### 3.2 How it should sit at preconnect.org/wraparound/
 
@@ -805,7 +840,7 @@ Costs of that choice, so you can weigh it:
 
 **Recommendation: same address, separate identity, unlisted.**
 
-- **Unlisted on the Preconnect home page** (open question 2 in the brief). Preconnect tells visitors it is "free practice for fire and EMS skills." A finance course tile would confuse that audience. There is also plumbing behind a tile: the hub's module list, its "0 of 120 activities" total, the training record CSV, the backup key list and Drill Night would all need to learn about Wraparound. None of that is needed for a course with one learner.
+- **Unlisted on the Preconnect home page**. Preconnect tells visitors it is "free practice for fire and EMS skills." A finance course tile would confuse that audience. There is also plumbing behind a tile: the hub's module list, its "0 of 120 activities" total, the training record CSV, the backup key list and Drill Night would all need to learn about Wraparound. None of that is needed for a course with one learner.
 - **Not in the hub's backup.** The hub backs up a fixed list of keys, so Wraparound is excluded unless added. Wraparound has its own export and import, as the brief says.
 - **Its own wordmark and footer.** "WRAPAROUND" in the same condensed type, no "◂ PRECONNECT" back link while unlisted, and the footer from 1.2 S instead of Preconnect's fire-service notices.
 - **Its own home-screen icon.** Because its manifest is scoped to its folder, it installs as a separate app from Preconnect.
@@ -816,22 +851,24 @@ One consequence of sharing the address to be aware of: anything on preconnect.or
 
 ---
 
-## 4. Questions before Phase 1
+## 4. Decisions and open questions
 
-**Needed to start Phase 1**
+### 4.1 Decided by the owner on December 6, 2026
 
-1. **Kestrel Bay's added figures (2.4).** Approve, or change: total revenue $87,500,000; operating margin $2,500,000; pharmacy split $18,000,000 in-house and $12,000,000 contract; 340B drug cost $13,500,000; net 340B margin $9,300,000; unrestricted cash $14,000,000; fiscal year October to September.
-2. **Payer mix** is by visits, and **sites** total 15 (1.2 M and N). Correct?
-3. **No build step**, one `index.html`, plain JavaScript, as Preconnect does (1.2 H). Agreed? The alternative is a framework with a build, which the brief's `/src` hints at.
-4. **The shared core**: copy `preconnect-core.js` unchanged and join the copy-to-every-repo routine, or take only the tokens, fonts and CSS (3.1)?
-5. **Accent and theme**: is rose acceptable, and do you want a light reading theme in Phase 1 or later?
-6. **Unlisted, `noindex`, statistics off** until Phase 4 (3.2). Agreed?
-7. **Who verifies?** The workflow says each claim is verified against the primary source. Do you want me to open each source and record the check in `docs/VERIFY.md` for your review, or do you verify personally before an activity is marked `verified`?
-8. **Michigan content in the pilot.** Should the first 10 activities of 340B include Michigan Medicaid's 340B billing rules, or stay federal with Michigan added in Phase 2?
+1. **Kestrel Bay figures: approved, with one change.** "Net 340B margin" is renamed **net pharmacy margin** ($9,300,000). A separate figure, **340B savings** (non-340B price minus 340B price, $7,500,000), is added and kept lower than the pharmacy margin. The course must teach the difference (2.4, 2.7).
+2. **Payer mix** is patients by primary insurance, matching UDS Table 4. A visit-based mix is added later if a module needs it. **Sites:** 15 separate locations.
+3. **No build step.** One `index.html` and plain JavaScript, as Preconnect does. `/src` is removed from `CLAUDE.md`.
+4. **Shared core:** copy `preconnect-core.js` unchanged if the first Phase 1 check confirms Drill Night stays hidden. If not, take only the tokens, fonts and CSS.
+5. **Rose accent.** Light reading theme in Phase 2.
+6. **Unlisted, `noindex`, statistics off** until Phase 4.
+7. **Verification.** Claude opens each primary source and logs the check in `docs/VERIFY.md` (claim, source, section, date), then sets the activity to `checked`. The owner reviews the log and marks activities `verified`. Nothing is verified until the owner approves it.
+8. **Pilot scope.** The first 10 activities of 340B are federal. One of them covers state Medicaid carve-in versus carve-out in general terms. Michigan-specific rules come in Phase 2, after verification.
 
-**Can wait, but will be asked**
+Two figures were added to carry out decisions 1 and 2 and have not themselves been approved: **total patients, 60,000** (3.5 visits per patient), and **drug cost at non-340B prices, $21,000,000** ($12,600,000 in-house, $8,400,000 contract).
 
-9. **Module display names** (open question 3 in the brief). "The Spread," "Covenant" and "Step-Down" work. Do all 10 modules get one, and should the plain subject ("340B Drug Pricing Program") always show beside it? I assumed yes.
+### 4.2 Still open
+
+9. **Module display names** (the one question still open in the brief). "The Spread," "Covenant" and "Step-Down" work. Do all 10 modules get one, and should the plain subject ("340B Drug Pricing Program") always show beside it? I assumed yes.
 10. **Activity mix** per module: 4 concept, 5 calc, 5 scenario, 2 gap-check, 3 teach-back, 1 capstone (1.2 Q). Adjust?
 11. **Copy-to-Claude**: copy the prompt to the clipboard only, or also offer a button that opens claude.ai? Clipboard-only keeps your written text out of any web address.
 12. **Does a done activity come back for review?** Preconnect's spacing (1, 3, 7, 14, 30 days) could apply to `calc`, `scenario` and `gap-check`. Wanted?

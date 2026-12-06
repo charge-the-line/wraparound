@@ -43,7 +43,7 @@ Same pattern as Preconnect: static site on GitHub Pages, no backend in v1.
     finance-manager.json # later
   /case-fqhc
     profile.json         # fictional health center financials
-/src                     # app shell (reads /content at runtime or build time)
+index.html               # app shell: one file, plain JavaScript, no build step (reads /content at runtime)
 CLAUDE.md                # handoff briefing for future sessions
 ```
 
@@ -104,8 +104,8 @@ Target: 20 activities per module, matching Preconnect.
 ## 5. Content accuracy workflow
 
 1. Draft activity with sources attached
-2. Verify each claim against the cited primary source
-3. Set `lastVerified`; flag anything Michigan-specific with `jurisdiction: MI`
+2. Claude checks each claim against the cited primary source and logs it in `docs/VERIFY.md` (claim, source, section, date)
+3. The owner reviews the log and marks the activity verified. Nothing is verified until the owner approves it. Then set `lastVerified`; flag anything Michigan-specific with `jurisdiction: MI`
 4. Items on a module's `regulatoryWatch` list get rechecked at least quarterly
 5. The app shows "Last verified: [date]" on every module
 
@@ -115,7 +115,7 @@ Target: 20 activities per module, matching Preconnect.
 
 - Annual operating expenses: $85,000,000
 - Annual visits: 210,000
-- Payer mix: Medicaid 50%, Medicare 18%, commercial 20%, self-pay 12%
+- Payer mix (patients by primary insurance, matching UDS Table 4): Medicaid 50%, Medicare 18%, commercial 20%, self-pay 12%
 - Pharmacy revenue: $30,000,000, in-house pharmacy plus 3 contract pharmacies
 - Debt: one tax-exempt bond, one line of credit, considering new building financing
 - Sites: 8 medical, 3 dental, 4 school-based
@@ -144,8 +144,15 @@ Target: 20 activities per module, matching Preconnect.
 - **Pilot module:** 340B (module title in the app: "The Spread")
 - **Case FQHC:** Kestrel Bay Community Health Centers (fictional)
 
+**Settled December 6, 2026 (details in PHASE0.md, Section 4.1)**
+
+- **No build step:** one `index.html` and plain JavaScript, like Preconnect
+- **Visual identity:** Preconnect's design system with a rose accent; light reading theme in Phase 2
+- **Shared core:** copy `preconnect-core.js` unchanged if the first Phase 1 check confirms Drill Night stays hidden; otherwise take only the tokens, fonts and CSS
+- **Visibility:** unlisted on the Preconnect home page, `noindex`, statistics off until Phase 4
+- **Terms:** "net pharmacy margin" and "340B savings" are different figures and are never used interchangeably
+- **Pilot scope:** the first 10 activities of 340B are federal, with one on state Medicaid carve-in versus carve-out in general terms; Michigan-specific rules come in Phase 2
+
 **Still open**
 
-1. Visual identity: its own look, or Preconnect's design system with a different accent color?
-2. Whether to list Wraparound on the Preconnect home page or keep it unlisted
-3. Module display names (proposed: The Spread for 340B, Covenant for Capital and Debt, Step-Down for Cost Reports)
+1. Module display names (proposed: The Spread for 340B, Covenant for Capital and Debt, Step-Down for Cost Reports)
