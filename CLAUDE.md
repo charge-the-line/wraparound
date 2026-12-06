@@ -107,7 +107,7 @@ localStorage, one key (`wraparound`), with export and import to a JSON file. Acc
 
 ## Design system and placement
 
-- **Look:** Preconnect's design system ("Station": tokens `--bg --deck --deck2 --line --ink --soft --acc`, Atkinson Hyperlegible and Saira Condensed, 4 px accent bar on cards, 48 px buttons, 15 px text floor) with a **rose accent, `#ff7ab4`** (proposed in Phase 1, awaiting the owner's yes). Contrast: 8.11 to 1 on `--bg`, 7.44 on `--deck`, 6.77 on `--deck2`. Text on a rose button is dark (`#0a0c0f`, 8.11 to 1); white on rose fails at 2.42.
+- **Look:** Preconnect's design system ("Station": tokens `--bg --deck --deck2 --line --ink --soft --acc`, Atkinson Hyperlegible and Saira Condensed, 4 px accent bar on cards, 48 px buttons, 15 px text floor) with a **rose accent, `#ff7ab4`** (approved by the owner on December 6, 2026). Contrast: 8.11 to 1 on `--bg`, 7.44 on `--deck`, 6.77 on `--deck2`. Text on a rose button is dark (`#0a0c0f`, 8.11 to 1); white on rose fails at 2.42.
 - **Light reading theme:** Phase 2, not Phase 1.
 - **Shared core: copied unchanged (checked December 6, 2026).** With a Drill Night session active and sound on, Wraparound showed no Drill Night bar, no fire-service text and no extra controls; the core only adds its styles and one hidden settings button. Wraparound uses its settings sheet, look CSS, sound and vibration cues, score count-up and new-version notice. Review spacing is Wraparound's own code in `wa-lib.js` with Preconnect's intervals (1, 3, 7, 14, 30 days; pass mark 70). The file must stay byte-for-byte identical to Preconnect's (`.gitattributes` stops Git changing its line endings; a test checks its hash). When Preconnect's core changes, copy the new file here too.
 - **Identity:** its own "WRAPAROUND" wordmark, footer, icon and manifest. No "◂ PRECONNECT" back link while unlisted.
@@ -189,9 +189,8 @@ The examples in `PHASE0.md` were written from memory and one of their citations 
 ## Open items
 
 1. Display names for the seven modules marked "to be proposed." Propose each when its module is built.
-2. Owner's approval of the rose value `#ff7ab4`.
-3. Owner's review of `docs/VERIFY.md`, including its "Not verified" list, before any activity is marked `verified`.
-4. Research for the two `regulatoryWatch` items (contract pharmacy restrictions, rebate models). Nothing was read for either in Phase 1.
+2. Owner's review of `docs/VERIFY.md`, including its "Not verified" list, before any activity is marked `verified`.
+3. Research for the two `regulatoryWatch` items (contract pharmacy restrictions, rebate models). Nothing was read for either in Phase 1.
 
 ## Recommended models
 
