@@ -23,9 +23,9 @@
       "locator": "§ 4412.1 (Worksheet B, Part I: one unit cost multiplier for overhead)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "setup": "**The rule.** Medicare's cost finding regulation defines the step-down method. It \"recognizes that services furnished by certain nonrevenue-producing departments or centers are utilized by certain other nonrevenue-producing centers as well as by the revenue-producing centers.\" The center \"serving the greatest number of other centers, while receiving benefits from the least number of centers, is apportioned first.\" Once a center's cost has been spread, it \"will be considered 'closed' and no further costs are apportioned to that center.\"\n\n((typical)) Each overhead center is spread using a statistic that measures use: square feet for the building, users or devices for information technology, and accumulated cost for administration. The choice of statistic is the health center's to make and defend, within the rules of whoever receives the report.\n\n**Where it is used.** Medicare's own cost report form for health centers does not use a step-down. It spreads overhead with a single ratio. The step-down is the regulation's method for departmental cost finding, and it shows what a single ratio hides: which service lines use the building, the systems and the administration. Kestrel Bay uses it for its internal cost accounting.\n\nKestrel Bay has three overhead centers and closes them in this order: facility, then information technology, then administration and general. This exercise does the first two.",
     "inputs": [

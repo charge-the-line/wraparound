@@ -20,9 +20,9 @@
       "locator": "42 CFR § 413.24(b)(1)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "situation": "Behavioral health has a waiting list. Two more clinicians could add {{addedVisits|int}} visits a year, in space Kestrel Bay already has. The new visits would be paid about {{medicaidPpsRate|usd}} each.\n\nThe finance committee has three cost figures in front of it:\n\n- {{simplePerVisit|usd2}}: all operating expenses divided by all visits, the figure this course started with.\n- {{bhPerVisit|usd2}}: the fully loaded cost of a behavioral health visit from the step-down.\n- {{incPerVisit|usd}}: what the added visits would actually add in cost, per visit.\n\n((practice)) Everything in this scenario is management accounting, not a rule. Cost reports use fully loaded cost. Decisions at the margin usually should not.",
     "values": {

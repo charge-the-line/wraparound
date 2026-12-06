@@ -31,9 +31,9 @@
       "locator": "§ 4400 (who files, due date); § 4412 (Worksheet B); § 4413 (Worksheet B-1, vaccines); § 4414 (Worksheet E, lines 10-11, bad debts)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "watch": [
     "cost-report-form"
   ],

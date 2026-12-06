@@ -592,8 +592,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06",
               "watch": [
                 "cost-report-form"
@@ -609,8 +609,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06",
               "watch": [
                 "uds-table-8a"
@@ -626,8 +626,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             }
           ]
@@ -646,8 +646,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -660,8 +660,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -674,8 +674,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             }
           ]
@@ -694,8 +694,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -708,8 +708,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -722,8 +722,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -736,8 +736,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             }
           ]
@@ -764,19 +764,28 @@
             "three-reports"
           ],
           "nextCheck": "2027-09-30"
+        },
+        {
+          "id": "dual-eligible-bad-debt",
+          "topic": "Medicare bad debt for dual eligibles: crossover claims, the must-bill policy and Medicaid remittance advice",
+          "lastChecked": null,
+          "note": "Not covered yet beyond one paragraph. For a patient who has both Medicare and Medicaid, the health center must bill the state and submit the state's remittance advice before claiming the unpaid coinsurance, and the regulation allows other documentation only in limited cases. Planned for the expansion of this module to 20 activities. Nothing in the current activities should be read as covering it in full.",
+          "affects": [
+            "medicare-bad-debt"
+          ]
         }
       ],
       "basisNotes": {
         "mixed": "This activity mixes rules with typical practice and accounting choices. Anything marked “Typical practice” or “Accounting judgment” is not law.",
         "market-practice": "This activity describes typical practice and accounting choices, not law."
       },
-      "lastVerified": null,
+      "lastVerified": "2026-12-06",
       "counts": {
         "activities": 10,
         "minutes": 165,
         "draft": 0,
-        "checked": 10,
-        "verified": 0,
+        "checked": 0,
+        "verified": 10,
         "needsRecheck": 0
       }
     },

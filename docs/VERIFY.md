@@ -410,7 +410,9 @@ Kept out of the module. Nothing here appears in any activity.
 
 # Step-Down (Cost Reports): verification log
 
-Phase 2d. Nine activities are `checked` and one is `draft` (`three-reports`). **None is verified.** All rows were read on 2026-12-06.
+Phase 2d. **All ten Step-Down activities were marked `verified` by the owner on 2026-12-06**, after the owner's review of this log, a second pass the owner directed (see "Step-Down: second pass" below), and the owner's approval of every Kestrel Bay cost figure, including the two added on the second pass. The "Still not confirmed" lists below were in front of the owner at the time and still stand. What follows in this section is the log as first written, when nine activities were `checked` and `three-reports` was `draft`; the second-pass section records what changed. All rows were read on 2026-12-06.
+
+Added to the watch list at the owner's direction, for the expansion to 20 activities: Medicare bad debt for dual eligibles (crossover claims, the must-bill policy and Medicaid remittance advice). Not yet covered beyond one paragraph of `medicare-bad-debt`.
 
 ## Three things that differ from the brief for this module
 
@@ -472,7 +474,7 @@ Short names: **why** = why-file, **three** = three-reports, **five** = five-cost
 
 ## Kestrel Bay cost profile: the math
 
-All figures are synthetic and **await the owner's approval**. Existing figures are unchanged: $85,000,000 operating expenses, $20,700,000 of pharmacy costs, 210,000 visits, and Medicare coinsurance of $2,041,200.
+All figures are synthetic and were **approved by the owner on December 6, 2026**. Existing figures are unchanged: $85,000,000 operating expenses, $20,700,000 of pharmacy costs, 210,000 visits, and Medicare coinsurance of $2,041,200.
 
 **Visits by service line.** The same 210,000 visits that Encounter cut by payer, cut by who delivered them. The two cuts are independent; no cross-tabulation is modeled.
 
@@ -618,7 +620,7 @@ The owner's question: can sliding-fee-discounted Medicare coinsurance be claimed
 - Whether asking sliding fee patients about assets, for Medicare purposes only, raises any issue under HRSA's rule. CMS's answer to the parallel question was that the two are "separate and apart"; HRSA's view was not found.
 - Pub. 15-1 § 312 still requires the provider to conclude there has been "no improvement in the beneficiary's financial condition." CMS did not carry that into the regulation (85 Fed. Reg. at 58998-58999), and the activity follows the regulation.
 
-### Figures added on the second pass (await the owner's approval)
+### Figures added on the second pass (approved by the owner on December 6, 2026)
 
 | Item | How | Amount |
 |---|---|---|

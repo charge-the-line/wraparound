@@ -28,9 +28,9 @@
       "locator": "§ 4400; § 4412.1; § 4414, line 11"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "intro": "Answer quickly, from what you already believe. The feedback is about your thinking, not your score.\n\n((practice)) Two of these are about management accounting, where there is no rule, only better and worse reasoning. They say so.",
     "questions": [

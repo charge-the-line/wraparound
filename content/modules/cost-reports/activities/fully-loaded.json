@@ -23,9 +23,9 @@
       "locator": "§ 4412.1 (Worksheet B, Part I, columns 3-4)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "setup": "Facility and information technology are closed. Administration and general is the last overhead center. It has received {{facToAdmin|usd}} of facility cost and {{itToAdmin|usd}} of information technology cost.\n\n((typical)) Administration is commonly spread on accumulated cost: each remaining center's direct cost plus the overhead it has already received. A center that has more cost is assumed to take more managing.\n\n**Simplification:** this is a three-step step-down for teaching. A filed cost report has more cost centers, reclassifications and adjustments, and follows the form's own instructions.",
     "inputs": [

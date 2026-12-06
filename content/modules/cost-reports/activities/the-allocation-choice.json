@@ -31,9 +31,9 @@
       "locator": "§ 4412.1 (the health center form uses a single overhead ratio)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "situation": "Kestrel Bay plans to expand dental and to ask the state to adjust its Medicaid rate for the change in scope. The request will rest on cost per visit. Today the building is allocated by square feet, and dental's fully loaded cost is {{dentalPerVisit|usd2}} a visit.\n\nThe dental director objects. \"Operatories are big. We're being charged for space, not for anything we did. Allocate the building in proportion to each center's cost and dental comes out at {{altDentalPerVisit|usd2}}.\"\n\n((typical)) Which statistics a state Medicaid program accepts, and what it requires before one is changed, is set by the state. This scenario covers the federal frame and the reasoning.",
     "values": {

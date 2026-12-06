@@ -19,9 +19,9 @@
       "locator": "42 CFR § 413.24(b)(1), (d)(1)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "audience": "Lena, a retired dental hygienist in her second year on the board. She knows exactly what happens in an operatory and is suspicious of any number that does not match what she saw there.",
     "prompt": "Lena says: \"I know what a dental visit takes. Dentist, assistant, supplies: you told us {{dentalDirectPerVisit|usd}}. Now this report says {{dentalPerVisit|usd2}}. Where did the rest come from? Is someone padding dental to make medical look good?\" Answer her.\n\n((practice)) How overhead is spread is an accounting choice Kestrel Bay makes and applies consistently. Say so; do not present it as a legal formula.",

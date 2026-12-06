@@ -25,9 +25,9 @@
       "locator": "42 CFR § 413.89(e), (h)(4)(iii)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "brief": "The finance committee chair has asked for one page: \"What does a visit cost us in each service line, how do we know, and what should we do differently because of it?\" Build it in six parts.\n\n((practice)) Describe the allocation method as Kestrel Bay's accounting policy. State only the cost report rules as rules.\n\nFully loaded costs from the step-down: medical {{medicalLoaded|usd}}, dental {{dentalLoaded|usd}}, behavioral health {{bhLoaded|usd}}.",
     "uses": [

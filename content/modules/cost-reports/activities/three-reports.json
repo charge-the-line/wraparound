@@ -35,8 +35,8 @@
       "locator": "\"Changes\" and \"How data is used\""
     }
   ],
-  "status": "checked",
-  "lastVerified": null,
+  "status": "verified",
+  "lastVerified": "2026-12-06",
   "watch": [
     "uds-table-8a"
   ],
