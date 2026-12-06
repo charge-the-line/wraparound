@@ -2,7 +2,7 @@
 
 ## 0.2.0 (Phase 2a, awaiting review)
 
-- Covenant (Capital and Debt): first 10 activities, federal only. Nine checked, one in draft.
+- Covenant (Capital and Debt): first 10 activities, federal only, all checked.
 - Kestrel Bay's debt profile: existing bond and line of credit, a proposed $28,000,000 bond, and two covenants.
 - "Typical market practice" label for contract terms, enforced by the validator.
 - Ratio format (2.86x) for answers and figures.

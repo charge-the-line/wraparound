@@ -216,6 +216,30 @@
       "citation": "Municipal Securities Rulemaking Board, read December 2026",
       "publisher": "Municipal Securities Rulemaking Board",
       "url": "https://www.msrb.org/Continuing-Disclosure"
+    },
+    {
+      "id": "hrsa-nfi-sample",
+      "kind": "agency-guidance",
+      "title": "Sample Notice of Federal Interest",
+      "citation": "HRSA, undated template citing the Consolidated Appropriations Act, 2026",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.hrsa.gov/sites/default/files/hrsa/grants/manage/sample-nfi.pdf"
+    },
+    {
+      "id": "hrsa-cpf-webinar-2026",
+      "kind": "agency-guidance",
+      "title": "Post-Award Technical Assistance Webinar, Community Project Funding/Congressionally Directed Spending: Construction and Non-Construction Projects",
+      "citation": "HRSA, October 15, 2026",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.hrsa.gov/sites/default/files/hrsa/grants/manage/2026-hrsa-post-award-cds-webinar-october-2026.pdf"
+    },
+    {
+      "id": "hrsa-property-prior-approval-guide",
+      "kind": "agency-guidance",
+      "title": "HRSA EHB User Guide: Property Actions Prior Approval",
+      "citation": "HRSA, last updated January 23, 2014",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.hrsa.gov/sites/default/files/hrsa/grants/manage/property-actions-prior-approval-user-guide.pdf"
     }
   ]
 }

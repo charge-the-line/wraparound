@@ -5,27 +5,70 @@
   "subject": "Capital and Debt",
   "summary": "How a health center borrows, the promises it makes when it does, how much room Kestrel Bay has under them, and what to do before that room runs out.",
   "version": "0.1.0",
-  "jurisdiction": ["federal"],
+  "jurisdiction": [
+    "federal"
+  ],
   "requireBasis": true,
-  "bestAfter": ["340b"],
+  "bestAfter": [
+    "340b"
+  ],
   "objectives": [
-    { "id": "o1", "text": "Describe how a health center borrows and who has a say in it: tax law, the securities rules, lenders and the federal grant rules." },
-    { "id": "o2", "text": "Calculate debt service coverage and days cash on hand exactly as an agreement defines them, and show the headroom in dollars." },
-    { "id": "o3", "text": "Recognize what puts a covenant at risk and what follows a miss, and act before the test date." },
-    { "id": "o4", "text": "Explain covenants and headroom to a board in plain language, without presenting contract terms as law." }
+    {
+      "id": "o1",
+      "text": "Describe how a health center borrows and who has a say in it: tax law, the securities rules, lenders and the federal grant rules."
+    },
+    {
+      "id": "o2",
+      "text": "Calculate debt service coverage and days cash on hand exactly as an agreement defines them, and show the headroom in dollars."
+    },
+    {
+      "id": "o3",
+      "text": "Recognize what puts a covenant at risk and what follows a miss, and act before the test date."
+    },
+    {
+      "id": "o4",
+      "text": "Explain covenants and headroom to a board in plain language, without presenting contract terms as law."
+    }
   ],
   "units": [
-    { "id": "u1", "title": "How borrowing works", "activities": ["how-health-centers-borrow", "who-gets-told", "the-federal-interest"] },
-    { "id": "u2", "title": "The promises", "activities": ["two-ratios", "one-word", "explain-the-covenant"] },
-    { "id": "u3", "title": "Headroom", "activities": ["ramp-and-compression", "after-a-miss", "tell-the-lender-early", "headroom-brief"] }
+    {
+      "id": "u1",
+      "title": "How borrowing works",
+      "activities": [
+        "how-health-centers-borrow",
+        "who-gets-told",
+        "the-federal-interest"
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "The promises",
+      "activities": [
+        "two-ratios",
+        "one-word",
+        "explain-the-covenant"
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Headroom",
+      "activities": [
+        "ramp-and-compression",
+        "after-a-miss",
+        "tell-the-lender-early",
+        "headroom-brief"
+      ]
+    }
   ],
   "regulatoryWatch": [
     {
       "id": "hrsa-federal-interest",
       "topic": "HRSA's own guidance on the Notice of Federal Interest",
-      "lastChecked": null,
-      "note": "The federal rules in this module were read directly. HRSA's own documents on when a notice must be recorded, how long the federal interest lasts and how HRSA treats lenders have not been read; HRSA publishes them as files this course could not open. The activity \"The federal interest\" stays in draft until they are.",
-      "affects": ["the-federal-interest"]
+      "lastChecked": "2026-12-06",
+      "note": "Three HRSA documents were read: its sample notice, an October 2026 webinar for one capital program, and its 2014 instructions for requesting approval of a mortgage. They do not say how long the federal interest lasts or whether HRSA will agree to stand behind a lender, and thresholds are set program by program. The older filing guide for health center capital awards is no longer at its address.",
+      "affects": [
+        "the-federal-interest"
+      ]
     }
   ]
 }

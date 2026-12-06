@@ -6,20 +6,52 @@
   "summary": "The lender wants a mortgage on everything Kestrel Bay owns. One of those buildings was renovated with a federal award.",
   "minutes": 10,
   "difficulty": 3,
-  "objectives": ["o1", "o3"],
-  "jurisdiction": ["federal"],
+  "objectives": [
+    "o1",
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
   "basis": "mixed",
   "sources": [
-    { "ref": "cfr2-200-311", "locator": "2 CFR § 200.311(a), (b), (d)" },
-    { "ref": "cfr2-200-316", "locator": "2 CFR § 200.316" },
-    { "ref": "cfr2-300-106", "locator": "2 CFR § 300.106" }
+    {
+      "ref": "cfr2-200-311",
+      "locator": "2 CFR § 200.311(a), (b), (d)"
+    },
+    {
+      "ref": "cfr2-200-316",
+      "locator": "2 CFR § 200.316"
+    },
+    {
+      "ref": "cfr2-300-106",
+      "locator": "2 CFR § 300.106"
+    },
+    {
+      "ref": "hrsa-nfi-sample",
+      "locator": "Second paragraph, conditions (1) to (3), and the sentence on transfer of ownership"
+    },
+    {
+      "ref": "hrsa-cpf-webinar-2026",
+      "locator": "Slide 16, \"Condition (CE1): Notice of Federal Interest (NFI)\""
+    },
+    {
+      "ref": "hrsa-property-prior-approval-guide",
+      "locator": "Section 2.1.5, \"Encumbrance - Real Property - Financing and/or mortgage\""
+    }
   ],
-  "status": "draft",
+  "status": "checked",
   "lastVerified": null,
-  "watch": ["hrsa-federal-interest"],
+  "watch": [
+    "hrsa-federal-interest"
+  ],
   "body": {
     "situation": "Three years ago Kestrel Bay renovated its Harbor Street dental clinic. A federal capital award paid {{awardShare|usd}} of the {{projectCost|usd}} project. Now the term sheet for the new bond asks for a mortgage on all of Kestrel Bay's real property, Harbor Street included.\n\n((practice)) A mortgage on the borrower's buildings is a common form of security for this kind of debt. It is a negotiated term.",
-    "values": { "awardShare": 900000, "projectCost": 1500000 },
+    "values": {
+      "awardShare": 900000,
+      "projectCost": 1500000,
+      "nfiThreshold": 500000
+    },
     "start": "n1",
     "nodes": {
       "n1": {
@@ -42,7 +74,7 @@
             "guide": "The rule ties the condition to how long the property is used for its original purpose. Is Harbor Street still a clinic?"
           }
         ],
-        "reveal": "Under the federal grant rules that the Department of Health and Human Services has adopted, title to real property acquired or improved under a federal award vests in the recipient. But while the property is being used for its originally authorized purpose, the recipient \"must not dispose of or encumber its title or other interests except as provided by the Federal agency.\" A mortgage is an encumbrance. The condition follows the property's use, not the award's closing date."
+        "reveal": "Under the federal grant rules that the Department of Health and Human Services has adopted, title to real property acquired or improved under a federal award vests in the recipient. But while the property is being used for its originally authorized purpose, the recipient \"must not dispose of or encumber its title or other interests except as provided by the Federal agency.\"\n\nHRSA's sample Notice of Federal Interest says the same thing in plain terms: the property may not be \"mortgaged or otherwise used as collateral without the written permission\" of HRSA. The condition follows the property's use, not the award's closing date."
       },
       "n2": {
         "prompt": "The lender's lawyer searches the county records and finds nothing recorded against Harbor Street. \"No notice on title, no federal interest. We're fine.\" Is that right?",
@@ -54,7 +86,7 @@
           },
           {
             "id": "b",
-            "text": "No. The rule's conditions come from the property having been improved with the award. Recording a notice is something the agency may require on top of that.",
+            "text": "No. The conditions come from the property having been improved with the award. A recorded notice announces them, and here one should probably have been recorded.",
             "best": true,
             "next": "n3"
           },
@@ -64,7 +96,7 @@
             "guide": "A title insurer tells the lender what is recorded. Whose rules decide what Kestrel Bay promised when it took the award?"
           }
         ],
-        "reveal": "The rule says real property acquired or improved with a federal award \"must be held in trust by the recipient or subrecipient as trustee for the beneficiaries of the project or program.\" It then says the federal agency \"may require\" the recipient to record liens or other notices of record showing that the property was improved with a federal award and that use and disposition conditions apply. Read together, the recorded notice announces the conditions. It does not create them. HRSA calls its notice a Notice of Federal Interest.\n\nThis course has not yet read HRSA's own guidance on when that notice must be recorded, how long the federal interest lasts, or how HRSA treats a lender's request to come ahead of it. Kestrel Bay's award terms and HRSA are the authority on those points."
+        "reveal": "The rule says real property acquired or improved with a federal award \"must be held in trust by the recipient or subrecipient as trustee for the beneficiaries of the project or program,\" and that the federal agency \"may require\" the recipient to record liens or other notices of record. HRSA's version of that record is the Notice of Federal Interest, which it describes as \"a legally binding document that protects the federal government's interest in real property constructed, renovated, or improved with federal funds.\"\n\nHRSA's guidance for one of its capital programs, from October 2026, says a notice is not required for alteration and renovation projects with total federal and non-federal costs under {{nfiThreshold|usd}}, and then adds: \"Federal interest still exists.\" So the notice does not create the interest. It also says the federal interest \"can continue after the active award period.\"\n\nHarbor Street was a {{projectCost|usd}} project. Under that guidance a notice would have been expected, so an empty title record more likely means Kestrel Bay never filed one than that nothing applies. That is something to fix with HRSA, not something to rely on. Check the award's own terms: thresholds and conditions are set program by program."
       },
       "n3": {
         "prompt": "What do you do before the term sheet is signed?",
@@ -86,9 +118,10 @@
             "guide": "What happens at closing when the lender's lawyer finds a building that Kestrel Bay owns and did not mention?"
           }
         ],
-        "reveal": "The rule turns on what \"the Federal agency\" provides, so the question goes to the agency, in writing, early. ((practice)) Lenders deal with this regularly. Common outcomes are leaving the affected property out of the mortgage, or an agreement among the lender, the borrower and the agency about whose claim comes first. Which is available is the agency's decision and the lender's, not the borrower's, and it takes time. A property list prepared at the start of a financing is far cheaper than a surprise at the end."
+        "reveal": "The rule turns on what \"the Federal agency\" provides, so the question goes to HRSA, in writing, early. HRSA treats a mortgage on such property as a request for prior approval. Its instructions for that request, last updated in 2014, list what to send: the lender's commitment letter with the loan terms, recent audited and interim financial statements, the sources and uses of the project's funds, a recent appraisal, and a \"subordination agreement if required by financing entity.\" HRSA's sample notice adds that these conditions \"cannot be nullified or voided through a transfer of ownership.\"\n\nWhat those documents do not say is whether HRSA will agree to stand behind a lender, or how long the federal interest lasts. Those depend on the award and on HRSA's answer.\n\n((practice)) Lenders deal with this regularly. Common outcomes are leaving the affected property out of the mortgage, or an agreement among the lender, the borrower and the agency about whose claim comes first. Either takes time, which is why a property list prepared at the start of a financing is far cheaper than a surprise at the end."
       }
     },
     "debrief": "Federal award money leaves a condition on the buildings it touches, and that condition can outlast the award. A CFO planning to borrow against real estate should know, before the first lender meeting, which buildings carry one."
-  }
+  },
+  "checkedOn": "2026-12-06"
 }

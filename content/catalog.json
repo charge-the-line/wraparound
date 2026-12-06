@@ -392,8 +392,9 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "draft",
+              "status": "checked",
               "lastVerified": null,
+              "checkedOn": "2026-12-06",
               "watch": [
                 "hrsa-federal-interest"
               ]
@@ -515,8 +516,8 @@
         {
           "id": "hrsa-federal-interest",
           "topic": "HRSA's own guidance on the Notice of Federal Interest",
-          "lastChecked": null,
-          "note": "The federal rules in this module were read directly. HRSA's own documents on when a notice must be recorded, how long the federal interest lasts and how HRSA treats lenders have not been read; HRSA publishes them as files this course could not open. The activity \"The federal interest\" stays in draft until they are.",
+          "lastChecked": "2026-12-06",
+          "note": "Three HRSA documents were read: its sample notice, an October 2026 webinar for one capital program, and its 2014 instructions for requesting approval of a mortgage. They do not say how long the federal interest lasts or whether HRSA will agree to stand behind a lender, and thresholds are set program by program. The older filing guide for health center capital awards is no longer at its address.",
           "affects": [
             "the-federal-interest"
           ]
@@ -526,8 +527,8 @@
       "counts": {
         "activities": 10,
         "minutes": 147,
-        "draft": 1,
-        "checked": 9,
+        "draft": 0,
+        "checked": 10,
         "verified": 0,
         "needsRecheck": 0
       }

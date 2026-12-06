@@ -8,7 +8,7 @@ Read this file first in every session. The full schemas and one worked example o
 
 - **Phase 0: approved by the owner on December 6, 2026.**
 - **Phase 1: approved and merged to `main` on December 6, 2026.** App version 0.1.0.
-- **Phase 2a (Covenant, the Capital and Debt module): built on the `phase-2a` branch on December 6, 2026, awaiting the owner's review. Not merged.** App version 0.2.0. Nine activities are `checked`; `the-federal-interest` is `draft` because HRSA's own Notice of Federal Interest guidance has not been read.
+- **Phase 2a (Covenant, the Capital and Debt module): built on the `phase-2a` branch on December 6, 2026, awaiting the owner's review. Not merged.** App version 0.2.0. All ten activities are `checked`.
 - **The rest of Phase 2 (finishing 340B to 20, Michigan rules, Reimbursement, the light theme): not started. Do not start it until the owner says so.**
 - What exists: the app shell (version 0.1.0), the 340B module with 10 activities, the validator, the tests, and `docs/VERIFY.md`.
 - All 10 activities were marked `verified` by the owner on December 6, 2026, after a spot-check. `docs/VERIFY.md` lists every claim and, at the end, what is still not confirmed.
@@ -199,7 +199,7 @@ The examples in `PHASE0.md` were written from memory and one of their citations 
 
 1. Display names for the seven modules marked "to be proposed." Propose each when its module is built.
 2. Recheck the three `regulatoryWatch` items (rebate models, patient definition, contract pharmacy restrictions) at least quarterly. The rebate pilot starts January 1, 2027 and is in litigation; its watch item has `nextCheck: 2027-01-02`, and from that date the app shows "Recheck overdue" until `lastChecked`, `nextCheck` and the activity's `body.status` are updated.
-3. HRSA's Notice of Federal Interest guidance is published as PDF files that could not be opened. Until they are read, `the-federal-interest` stays `draft`; the file list is in `docs/VERIFY.md`.
+3. HRSA's guidance does not say how long the federal interest lasts or whether HRSA will subordinate to a lender, and the $500,000 notice threshold was read only for one capital program. HRSA and court PDFs cannot be fetched automatically; opening one in the browser pane gives the owner a save dialog, and the file can then be read from Downloads.
 4. Phase 2 Michigan work starts from the research log in `docs/VERIFY.md`: no manufacturer-facing contract pharmacy law had been enacted as of December 6, 2026.
 
 ## Recommended models
