@@ -143,12 +143,22 @@ for (const f of fs.readdirSync(C('modules/reimbursement/activities'))) {
   eq('dental per visit', WA.fmt(loaded('Dental') / env.dentalVisits, 'usd2'), '$268.09');
   eq('behavioral health per visit', WA.fmt(loaded('Bh') / env.bhVisits, 'usd2'), '$234.44');
   eq('Medicare coinsurance pieces sum to the Encounter figure', env.coinsSecondPayers + env.coinsSlidingFee + env.coinsCollected + env.coinsUncollected, env.medicareVisits * env.medicarePpsRate * 0.2);
-  eq('bad debt reimbursement', env.coinsDocumented * env.badDebtShare, 130000);
+  eq('bad debt reimbursement', (env.coinsDocumented + env.coinsIndigent) * env.badDebtShare, 208000);
+  eq('indigence determinations fit inside the sliding fee discounts', env.coinsIndigent <= env.coinsSlidingFee, true);
+  const drug = env.inHouseDrugCost + env.contractDrugCost, acc = k => direct(k) + facRate * sqft(k) + itRate * users(k);
+  const rate = adminPool / (env.operatingExpenses - adminPool), rateEx = adminPool / (env.operatingExpenses - adminPool - drug);
+  eq('administration on pharmacy, drug costs in the base', Math.round(acc('Pharmacy') * rate), 2819563);
+  eq('administration on pharmacy, drug costs out', Math.round((acc('Pharmacy') - drug) * rateEx), 1262956);
+  eq('drug costs out: every dollar still lands', Math.round(C6.reduce((s, k) => s + acc(k) + (acc(k) - (k === 'Pharmacy' ? drug : 0)) * rateEx, 0)), env.operatingExpenses);
+  eq('medical per visit, drug costs out', WA.fmt(acc('Medical') * (1 + rateEx) / env.medicalVisits, 'usd2'), '$272.66');
+  eq('dental per visit, drug costs out', WA.fmt(acc('Dental') * (1 + rateEx) / env.dentalVisits, 'usd2'), '$274.95');
+  eq('behavioral health per visit, drug costs out', WA.fmt(acc('Bh') * (1 + rateEx) / env.bhVisits, 'usd2'), '$240.44');
+  eq('judgment label renders', WA.md('((judgment)) x').includes('Accounting judgment'), true);
 }
 for (const f of fs.readdirSync(C('modules/cost-reports/activities'))) {
   const act = JSON.parse(fs.readFileSync(C('modules/cost-reports/activities/' + f), 'utf8'));
   eq(f + ': declares a basis', ['rule', 'market-practice', 'mixed'].includes(act.basis), true);
-  if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical)\)\)/.test(JSON.stringify(act.body)), true);
+  if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical|judgment)\)\)/.test(JSON.stringify(act.body)), true);
   eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
 }
 // every Covenant activity declares its basis, and market practice is always labeled

@@ -252,7 +252,7 @@ function sourcesBlock(act, m) {
   else if (act.status === 'needs-recheck') st = 'Flagged for recheck. Treat with care until it is rechecked.';
   else st = 'Draft. Not yet checked against its sources.';
   const watch = (act.watch || []).map(w => m.regulatoryWatch.find(r => r.id === w)).filter(Boolean);
-  const basis = act.basis === 'market-practice' ? 'The covenant terms in this activity are typical market practice. They come from loan agreements, not from law, and differ from one agreement to the next.'
+  const basis = (m.basisNotes && m.basisNotes[act.basis]) ? m.basisNotes[act.basis] : act.basis === 'market-practice' ? 'The covenant terms in this activity are typical market practice. They come from loan agreements, not from law, and differ from one agreement to the next.'
     : act.basis === 'mixed' ? 'This activity mixes rules with typical market practice. Anything marked “Typical market practice” comes from loan agreements, not from law.' : '';
   return '<details style="margin-top:22px"><summary>Sources and status</summary><p>' + esc(st) + '</p>' + (basis ? '<p>' + esc(basis) + '</p>' : '') +
     (watch.length ? '<p class="warnline" style="margin-bottom:12px">This activity touches an area under change: ' + watch.map(w => esc(w.topic)).join('; ') + '.</p>' : '') +

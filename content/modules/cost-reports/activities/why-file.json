@@ -41,9 +41,10 @@
     "idea": "Being paid a set rate did not end the cost report. A freestanding health center files one every year. It no longer sets the payment for a visit. It settles the things Medicare still pays at cost, and it is the record of what care costs.",
     "explain": "**Who files, and when.** Medicare \"requires each provider of services to submit periodic reports of its operations that generally cover a consecutive 12-month period.\" CMS's instructions say the health center form, CMS-224-14, \"must be used by all freestanding FQHCs.\" The report is due \"on or before the last day of the fifth month following the close of the period covered by the report.\"\n\nA health center must also keep financial and statistical records adequate for Medicare to determine payment. If it does not file an adequate report on time, Medicare \"may reduce or suspend payments,\" and CMS \"may deem all payments for the reporting period to be overpayments.\"\n\n**What the report still does.**\n\n- **Bad debts.** The settlement worksheet takes Medicare allowable bad debts and multiplies them by 65 percent. That is the only way a health center recovers uncollected Medicare coinsurance.\n- **Vaccines.** Pneumococcal, influenza, hepatitis B and COVID-19 vaccines and their administration are paid at 100 percent of reasonable cost, outside the visit rate. The report is where that cost is computed.\n- **Graduate medical education.** A health center with allowable direct teaching costs claims Medicare's share here.\n- **Cost per visit.** The form calculates one. The instructions say it \"is not used to determine payment under the FQHC PPS, but may be used in future payment analyses.\"\n\n**How the form spreads overhead.** Not by a step-down. The form computes a single ratio of overhead to other cost and applies it to each practitioner line. The step-down this module teaches is the cost finding method defined in Medicare's regulations, and a sharper tool for seeing what each service line costs.",
     "everyday": "Moving from an hourly wage to a salary does not end the tax return. The salary is fixed in advance. The return settles what is not: what was withheld, what can be deducted, what is owed back. It is also the only record anyone outside the household has of what was earned and spent.",
-    "inPractice": "Kestrel Bay's fiscal year ends September 30, so its Medicare cost report is due by the last day of February.\n\nThis year the report is worth {{reimbursed|usd}} to Kestrel Bay in bad debt reimbursement alone: {{coinsDocumented|usd}} of documented, allowable bad debt at {{badDebtShare|pct0}}. A report filed late or badly puts more than that at risk, because it is also what supports every Medicare payment made during the year.",
+    "inPractice": "Kestrel Bay's fiscal year ends September 30, so its Medicare cost report is due by the last day of February.\n\nThis year the report is worth {{reimbursed|usd}} to Kestrel Bay in bad debt reimbursement alone: {{allowable|usd}} of documented, allowable bad debt at {{badDebtShare|pct0}}. A report filed late or badly puts more than that at risk, because it is also what supports every Medicare payment made during the year.",
     "values": {
-      "reimbursed": "coinsDocumented * badDebtShare"
+      "allowable": "coinsDocumented + coinsIndigent",
+      "reimbursed": "allowable * badDebtShare"
     },
     "checks": [
       {
@@ -94,7 +95,7 @@
             "correct": true
           },
           {
-            "text": "The sliding fee discounts",
+            "text": "What commercial insurers owe",
             "correct": false
           }
         ],

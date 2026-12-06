@@ -3,8 +3,8 @@
   "id": "the-allocation-choice",
   "type": "scenario",
   "title": "The allocation choice",
-  "summary": "The dental director wants the building allocated a different way. Decide what the choice does, and what it means for a rate request.",
-  "minutes": 12,
+  "summary": "The dental director wants the building allocated a different way, and the pharmacy director wants drug costs out of the administration base. Decide what each choice does, and what it means for a rate request.",
+  "minutes": 18,
   "difficulty": 3,
   "objectives": [
     "o3"
@@ -21,6 +21,14 @@
     {
       "ref": "ssa-1902",
       "locator": "42 U.S.C. § 1396a(bb)(3)(B)"
+    },
+    {
+      "ref": "cms-prm1-ch23",
+      "locator": "§ 2306.2 (accumulated cost as the recommended basis for administrative and general); § 2313 (changing a basis)"
+    },
+    {
+      "ref": "cms-prm2-ch44",
+      "locator": "§ 4412.1 (the health center form uses a single overhead ratio)"
     }
   ],
   "status": "checked",
@@ -42,7 +50,26 @@
       "altDentalLoaded": "(directDental + facilityCost * directDental / altBase + altItRate * usersDental) * (1 + altAdminPool / (operatingExpenses - altAdminPool))",
       "altDentalPerVisit": "altDentalLoaded / dentalVisits",
       "perVisitDiff": "dentalPerVisit - altDentalPerVisit",
-      "yearDiff": "dentalLoaded - altDentalLoaded"
+      "yearDiff": "dentalLoaded - altDentalLoaded",
+      "adminRate": "adminPool / (operatingExpenses - adminPool)",
+      "drugCost": "inHouseDrugCost + contractDrugCost",
+      "pharmAccum": "directPharmacy + facRate * sqftPharmacy + itRate * usersPharmacy",
+      "pharmAdmin": "pharmAccum * adminRate",
+      "adminRateEx": "adminPool / (operatingExpenses - adminPool - drugCost)",
+      "pharmAdminEx": "(pharmAccum - drugCost) * adminRateEx",
+      "pharmShift": "pharmAdmin - pharmAdminEx",
+      "medAccum": "directMedical + facRate * sqftMedical + itRate * usersMedical",
+      "dentalAccum": "directDental + facRate * sqftDental + itRate * usersDental",
+      "bhAccum": "directBh + facRate * sqftBh + itRate * usersBh",
+      "medPv": "medAccum * (1 + adminRate) / medicalVisits",
+      "medPvEx": "medAccum * (1 + adminRateEx) / medicalVisits",
+      "dentalPvEx": "dentalAccum * (1 + adminRateEx) / dentalVisits",
+      "bhPv": "bhAccum * (1 + adminRate) / bhVisits",
+      "bhPvEx": "bhAccum * (1 + adminRateEx) / bhVisits",
+      "netMargin": "pharmacyRevenue - directPharmacy",
+      "pharmAfter": "pharmacyRevenue - pharmAccum - pharmAdmin",
+      "pharmAfterEx": "pharmacyRevenue - pharmAccum - pharmAdminEx",
+      "withoutPharmacy": "operatingMargin - netMargin"
     },
     "start": "n1",
     "nodes": {
@@ -102,7 +129,7 @@
             "id": "b",
             "text": "Cost per visit on the same method Kestrel Bay has used and reported before, with the statistics shown, after checking what the state's rules require.",
             "best": true,
-            "next": "end"
+            "next": "n4"
           },
           {
             "id": "c",
@@ -111,8 +138,52 @@
           }
         ],
         "reveal": "The Medicaid statute requires the rate to be \"adjusted to take into account any increase or decrease in the scope of such services.\" It does not say how cost is to be measured for that purpose. ((typical)) States do, in their plans and cost report instructions, and they commonly expect consistency from year to year and notice before a method changes. A request built on the method already on file, with its statistics visible, can be checked. One built on a new method raises the question of what the old years would have looked like."
+      },
+      "n4": {
+        "prompt": "The pharmacy director has read the same report. Administration is spread by accumulated cost, and {{drugCost|usd}} of the pharmacy's {{pharmAccum|usd}} is the price of drugs. That base sends {{pharmAdmin|usd}} of administration to the pharmacy.\n\n\"Buying a drug doesn't use the finance office the way employing a dentist does. Take drug costs out of the base and our share is {{pharmAdminEx|usd}}.\"\n\nIf Kestrel Bay did that, what would happen to cost per visit?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Nothing. The change is between administration and the pharmacy.",
+            "guide": "Administration costs the same either way. If the pharmacy carries {{pharmShift|usd}} less, where does that amount go?"
+          },
+          {
+            "id": "b",
+            "text": "It rises in every service line. The administration the pharmacy stops carrying lands on the other centers.",
+            "best": true,
+            "next": "n5"
+          },
+          {
+            "id": "c",
+            "text": "It falls, because the rate is applied to a smaller base.",
+            "guide": "The pool is unchanged and the base is smaller. Does the rate go up or down?"
+          }
+        ],
+        "reveal": "The pool is the same {{adminPool|usd}}. Spread over a base without drug costs, the rate rises from {{adminRate|pct1}} to {{adminRateEx|pct1}}, and {{pharmShift|usd}} moves off the pharmacy onto every other center:\n\n- Medical: {{medPv|usd2}} to {{medPvEx|usd2}} a visit\n- Dental: {{dentalPerVisit|usd2}} to {{dentalPvEx|usd2}} a visit\n- Behavioral health: {{bhPv|usd2}} to {{bhPvEx|usd2}} a visit\n\nNothing in any clinic changed. The centers still add up to {{operatingExpenses|usd}}."
+      },
+      "n5": {
+        "prompt": "Which base should Kestrel Bay use for administration?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Accumulated cost with drug costs in. It is the standard base, so it needs no explanation.",
+            "guide": "A standard is a place to start. If a board member asked why a dollar spent on drugs should draw the same administration as a dollar spent on salaries, what would you say?"
+          },
+          {
+            "id": "b",
+            "text": "Neither is correct by arithmetic. Decide what administration actually supports, write the reason down, use the same base every year, and show the committee what the other one would have done.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "c",
+            "text": "Drug costs out, because the pharmacy's result looks stronger that way.",
+            "guide": "That is choosing a method for the answer it gives. What did the dental director's proposal show about that?"
+          }
+        ],
+        "reveal": "((judgment)) For Kestrel Bay's own reports, the choice of base is an accounting judgment. The sources read for this course contain no rule that settles it.\n\nFor Medicare cost reports that do allocate overhead by cost finding, CMS's manual, in describing one of its methods, calls accumulated cost \"the recommended basis for allocating the cost of the administrative and general cost center.\" A provider that wants to change a basis there \"must make a written request\" to its contractor \"ninety (90) days prior to the end of that cost reporting period,\" with documentation \"that the new method is more accurate,\" and \"the change should not result in inappropriately shifting costs.\" The health center form does not use a step-down, so none of that decides Kestrel Bay's internal method. ((typical)) A state Medicaid program may set the base in its own instructions.\n\n**Why it matters: The Spread.** That module's net pharmacy margin, {{netMargin|usd}}, is counted before any overhead. After the pharmacy's share of facility, information technology and administration, what it contributes is {{pharmAfter|usd}} with drug costs in the base and {{pharmAfterEx|usd}} with them out.\n\nNeither figure changes the dependency The Spread measured. Operating margin without the net pharmacy margin is still {{withoutPharmacy|usd}}. What the base changes is where a service line report shows it. With drug costs in, the clinics look cheaper and the pharmacy looks less profitable. With drug costs out, it is the other way round. A reader shown only one version cannot tell how much of the picture comes from the base."
       }
     },
-    "debrief": "An allocation statistic is an accounting policy. It should be chosen for what it measures, written down, and applied the same way each year. Then cost per visit means the same thing in the cost report, the rate request and the board packet, and nobody has to explain why it moved when nothing in the clinic did."
+    "debrief": "An allocation statistic is an accounting policy. It should be chosen for what it measures, written down, and applied the same way each year. Then cost per visit means the same thing in the cost report, the rate request and the board packet, and nobody has to explain why it moved when nothing in the clinic did.\n\nThe administration base is the largest such choice at Kestrel Bay, because of the pharmacy. It decides how much of the cost of running the organization a service line report shows the clinics carrying, and how much it shows the pharmacy carrying. The Spread asked how much Kestrel Bay depends on its pharmacy. This choice decides how visible that is."
   }
 }

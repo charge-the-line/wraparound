@@ -61,6 +61,7 @@ try { caseEnv = WA.caseEnv(profile); } catch (e) { err('profile.json', e.message
   chk(mc.maximum === vp.byPayer.medicare * rb.medicare.ppsRate * 0.2, 'Medicare coinsurance is not 20 percent of visits times the rate');
   chk(mc.paidBySecondPayers + mc.slidingFeeDiscounts + mc.collectedFromPatients + mc.uncollected === mc.maximum, 'the four pieces of Medicare coinsurance do not sum to the total');
   chk(mc.uncollectedWithDocumentation <= mc.uncollected, 'documented bad debt exceeds uncollected coinsurance');
+  chk(mc.slidingFeeWithIndigenceDetermination <= mc.slidingFeeDiscounts, 'indigence determinations exceed the sliding fee discounts on Medicare coinsurance');
   // debt: every derived figure must tie to its inputs
   const dx = f.debt.existing, dp = f.debt.proposed;
   chk(near(dx.bond.outstanding * dx.bond.rate, dx.bond.annualInterest), 'existing bond interest is not balance times rate');

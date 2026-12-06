@@ -75,11 +75,16 @@
     {
       "id": "uds-table-8a",
       "topic": "UDS Table 8A: overhead allocation removed for 2026 reporting",
-      "lastChecked": null,
-      "note": "A research pass reported that HRSA's 2026 UDS Manual removes the column that allocated facility and non-clinical support costs on Table 8A, and that the 2025 manual was the last to require the two-step allocation. The manuals are files this course could not open, so this has not been confirmed first-hand. The activity \"Three reports\" stays in draft until it is.",
+      "lastChecked": "2026-12-06",
+      "note": "Confirmed in HRSA's 2026 UDS Manual (Instructions for Table 8A, page 148) and its Table 8A fact sheet (updated August 2026): Column B, the allocation of facility and non-clinical support services, has been removed, and the table now has three columns of direct accrued cost. HRSA revises the manual each reporting year; check the next one when it is published.",
       "affects": [
         "three-reports"
-      ]
+      ],
+      "nextCheck": "2027-09-30"
     }
-  ]
+  ],
+  "basisNotes": {
+    "mixed": "This activity mixes rules with typical practice and accounting choices. Anything marked “Typical practice” or “Accounting judgment” is not law.",
+    "market-practice": "This activity describes typical practice and accounting choices, not law."
+  }
 }

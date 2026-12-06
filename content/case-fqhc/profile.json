@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "kbchc",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "fictional": true,
   "name": "Kestrel Bay Community Health Centers",
   "shortName": "Kestrel Bay",
@@ -216,7 +216,8 @@
       "collectedFromPatients": 372360,
       "uncollected": 240000,
       "uncollectedWithDocumentation": 200000,
-      "reimbursableShare": 0.65
+      "reimbursableShare": 0.65,
+      "slidingFeeWithIndigenceDetermination": 120000
     }
   },
   "vars": {
@@ -809,6 +810,11 @@
       "path": "medicareCoinsurance.reimbursableShare",
       "label": "Share of allowable bad debt Medicare reimburses",
       "unit": "pct0"
+    },
+    "coinsIndigent": {
+      "path": "medicareCoinsurance.slidingFeeWithIndigenceDetermination",
+      "label": "Of the sliding fee discounts, for patients with a documented Medicare indigence determination",
+      "unit": "usd"
     }
   }
 }

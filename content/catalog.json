@@ -309,6 +309,7 @@
           ]
         }
       ],
+      "basisNotes": null,
       "lastVerified": "2026-12-06",
       "counts": {
         "activities": 10,
@@ -535,6 +536,7 @@
           ]
         }
       ],
+      "basisNotes": null,
       "lastVerified": "2026-12-06",
       "counts": {
         "activities": 10,
@@ -607,8 +609,9 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "draft",
+              "status": "checked",
               "lastVerified": null,
+              "checkedOn": "2026-12-06",
               "watch": [
                 "uds-table-8a"
               ]
@@ -665,8 +668,8 @@
               "id": "medicare-bad-debt",
               "type": "calc",
               "title": "Medicare bad debt",
-              "summary": "Follow Kestrel Bay's Medicare coinsurance from billed to collected, and work out what the cost report can recover.",
-              "minutes": 14,
+              "summary": "Follow Kestrel Bay's Medicare coinsurance from billed to collected, sort out what the sliding fee does to it, and work out what the cost report can recover.",
+              "minutes": 18,
               "difficulty": 3,
               "jurisdiction": [
                 "federal"
@@ -685,8 +688,8 @@
               "id": "the-allocation-choice",
               "type": "scenario",
               "title": "The allocation choice",
-              "summary": "The dental director wants the building allocated a different way. Decide what the choice does, and what it means for a rate request.",
-              "minutes": 12,
+              "summary": "The dental director wants the building allocated a different way, and the pharmacy director wants drug costs out of the administration base. Decide what each choice does, and what it means for a rate request.",
+              "minutes": 18,
               "difficulty": 3,
               "jurisdiction": [
                 "federal"
@@ -755,19 +758,24 @@
         {
           "id": "uds-table-8a",
           "topic": "UDS Table 8A: overhead allocation removed for 2026 reporting",
-          "lastChecked": null,
-          "note": "A research pass reported that HRSA's 2026 UDS Manual removes the column that allocated facility and non-clinical support costs on Table 8A, and that the 2025 manual was the last to require the two-step allocation. The manuals are files this course could not open, so this has not been confirmed first-hand. The activity \"Three reports\" stays in draft until it is.",
+          "lastChecked": "2026-12-06",
+          "note": "Confirmed in HRSA's 2026 UDS Manual (Instructions for Table 8A, page 148) and its Table 8A fact sheet (updated August 2026): Column B, the allocation of facility and non-clinical support services, has been removed, and the table now has three columns of direct accrued cost. HRSA revises the manual each reporting year; check the next one when it is published.",
           "affects": [
             "three-reports"
-          ]
+          ],
+          "nextCheck": "2027-09-30"
         }
       ],
+      "basisNotes": {
+        "mixed": "This activity mixes rules with typical practice and accounting choices. Anything marked “Typical practice” or “Accounting judgment” is not law.",
+        "market-practice": "This activity describes typical practice and accounting choices, not law."
+      },
       "lastVerified": null,
       "counts": {
         "activities": 10,
-        "minutes": 155,
-        "draft": 1,
-        "checked": 9,
+        "minutes": 165,
+        "draft": 0,
+        "checked": 10,
         "verified": 0,
         "needsRecheck": 0
       }
@@ -1002,6 +1010,10 @@
           ]
         }
       ],
+      "basisNotes": {
+        "mixed": "This activity mixes rules with typical practice. Anything marked “Typical practice” describes what payers and states usually do, not law.",
+        "market-practice": "This activity describes what payers and states usually do, not law."
+      },
       "lastVerified": "2026-12-06",
       "counts": {
         "activities": 10,

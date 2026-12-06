@@ -70,12 +70,12 @@
           {
             "text": "True",
             "correct": false,
-            "shows": "You are treating unpaid as the same thing as allowable. A bad debt must come from coinsurance on covered services, follow a reasonable and documented collection effort, be uncollectible when claimed, and have no likelihood of recovery. Even then Medicare reimburses 65 percent of it."
+            "shows": "You are treating unpaid as the same thing as allowable. A bad debt must come from coinsurance on covered services, be uncollectible when claimed, and have no likelihood of recovery. It must also follow a reasonable and documented collection effort, unless the health center has determined the patient indigent under Medicare's test and documented that. Even then Medicare reimburses 65 percent of it."
           },
           {
             "text": "False",
             "correct": true,
-            "shows": "You know the claim depends on the collection effort and the paperwork, not just on the balance."
+            "shows": "You know the claim depends on the collection effort or the indigence determination, and on the paperwork for either, not just on the balance."
           }
         ]
       },

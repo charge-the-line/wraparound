@@ -431,7 +431,7 @@ Phase 2d. Nine activities are `checked` and one is `draft` (`three-reports`). **
 | `cfr-413-24`, `cfr-413-89`, `cfr-405-2466`, `cfr-405-2470` | 42 CFR §§ 413.24, 413.89, 405.2466, 405.2470 | ecfr.gov | "Up to date as of 12/03/2026. Title 42 was last amended 11/30/2026." |
 | `cms-prm2-ch44` | CMS Provider Reimbursement Manual, Part 2, Chapter 44 (instructions for Form CMS-224-14) | Extracted text of the PDF on cms.gov, saved by a research pass and searched by me | Transmittal 9, May 28, 2026, effective for cost reporting periods ending on or after June 30, 2026 |
 | `hrsa-uds-financials` | HRSA, UDS Financials web page | bphc.hrsa.gov | Page last reviewed November 2026 |
-| `hrsa-uds-manual-2026` | HRSA 2026 UDS Manual | **Not read by me.** Reported by a research pass. | Calendar year 2026 reporting |
+| `hrsa-uds-manual-2026` | HRSA 2026 UDS Manual | bphc.hrsa.gov, opened in the browser pane on the second pass; text extracted from the PDF there (word spacing is lost in extraction, so quotations were re-spaced by hand) | Calendar year 2026 reporting |
 | `ssa-1902` | 42 U.S.C. § 1396a(bb) | govinfo.gov, 2024 Edition (read for Encounter) | 2024 Edition |
 
 ## Claims stated as rules
@@ -466,9 +466,9 @@ Short names: **why** = why-file, **three** = three-reports, **five** = five-cost
 2. Kestrel Bay's order of allocation (facility, information technology, administration) and its statistics. Invented for the case.
 3. A statistic should reflect use of the thing allocated; a method should be applied consistently (choice).
 4. States write their own Medicaid cost reports and instructions, and commonly expect consistency and notice before a method changes (three, choice).
-5. The UDS reporting year is the calendar year (three). Reported by the research pass from the UDS manual; labeled "Typical practice" because I did not read it.
+5. *(Withdrawn on the second pass: the UDS calendar year is now claim S27, read first-hand.)*
 6. Everything about fully loaded versus incremental cost, and step costs (average-or-incremental, five, explain-fully-loaded). Management accounting, not a rule.
-7. How a sliding fee discount and an indigence finding interact for a particular patient is a question for the cost report preparer and the Medicare contractor (debt).
+7. *(Replaced on the second pass by claims S20 to S26 and the course's stated reading.)* Health centers keep the sliding fee application, the indigence determination and the account history for each Medicare write-off together (debt). No source.
 
 ## Kestrel Bay cost profile: the math
 
@@ -537,25 +537,120 @@ Pharmacy ends at $24,159,563, enabling services at $4,370,005 and non-reimbursab
 | Billed to patients | $612,360 |
 | Collected from patients | $372,360 |
 | Uncollected | $240,000 |
-| of which documented and allowable | $200,000 |
-| Reimbursed on the cost report at 65% | $130,000 |
-| Reimbursement lost for lack of documentation ($40,000 × 65%) | $26,000 |
-| Shortfall against the $2,041,200 assumed in Encounter | $204,120 + $240,000 − $130,000 = $314,120 |
+| of which documented collection effort, allowable | $200,000 |
+| Sliding fee discounts with a documented Medicare indigence determination, allowable | $120,000 |
+| Total allowable bad debt | $320,000 |
+| Reimbursed on the cost report at 65% | $208,000 |
+| Reimbursement lost for lack of collection documentation ($40,000 × 65%) | $26,000 |
+| Ceiling on reimbursement lost for lack of an indigence determination ($84,120 × 65%) | $54,678 |
+| Shortfall against the $2,041,200 assumed in Encounter | $204,120 + $240,000 − $208,000 = $236,120 |
 
 The revenue figures elsewhere in the course keep the Encounter simplification (all coinsurance collected). The bad debt activity says so on screen.
 
 ## Still not confirmed (Step-Down)
 
-1. **UDS Table 8A.** That the 2026 UDS Manual removes the allocation of facility and non-clinical support costs, that the 2025 manual was the last to require a two-step allocation, the line groupings, and that UDS reporting follows the calendar year: all reported by a research pass, none read by me. Opening the manual produced a save dialog and no readable copy. `three-reports` stays `draft`. Files to open: `bphc.hrsa.gov/sites/default/files/bphc/compliance/2026-uds-manual.pdf` (Table 8A instructions) and the 2025 edition.
+1. **UDS Table 8A: resolved on the second pass.** See claims S27 to S30. Not read: whether the 2025 manual was the last to require a two-step allocation (the activity no longer says so).
 2. **CMS's form instructions were read as extracted text**, not on screen. A research pass saved the PDF text; I searched it and confirmed each quotation in claims S3, S5 and S7 to S10. The form itself (the worksheets) was not read.
 3. **Report due date.** 42 CFR § 405.2470(c)(2) says a health center's annual report is due "within 90 days after the end of its reporting period." 42 CFR § 413.24(f)(2)(i) and CMS's current form instructions both say the last day of the fifth month. The activity uses five months. I did not find a statement reconciling the two.
 4. **Vaccines for health centers on the prospective payment system.** The 100 percent sentence sits in a regulation paragraph headed for centers on the older cost system (§ 405.2466(b)), though the sentence itself says "For RHCs and FQHCs." The form instructions confirm it for the current form.
 5. **Graduate medical education** on the cost report is from the research pass's reading of the instructions; I did not search the text for it.
 6. **"The only way a health center recovers uncollected Medicare coinsurance"** (why) is my statement, not a quotation.
 7. **The single-ratio comparison is a simplification.** The form's ratio is computed from its own cost center lines and treats pharmacy and some other costs specially. Kestrel Bay's 27.8% and $255.64 show the idea, not the form's result.
-8. **Sliding fee discounts and bad debt.** The activity treats a sliding fee discount as a charity allowance, not a bad debt, and separately notes the indigence provision. How CMS and Medicare contractors treat sliding-fee patients' coinsurance in practice was not researched.
-9. **Changing an allocation method.** The research pass reported that CMS's manual requires a written request 90 days before the end of the cost reporting period to change an allocation basis or order (Pub. 15-1, § 2313). I confirmed the 90-day sentence in the extracted text but not its context, and that chapter is written for hospital-type forms, so the activity does not state it.
+8. **Sliding fee discounts and bad debt: revised on the second pass.** See "Second pass" below for what the rules say and what remains open.
+9. **Changing an allocation method: read on the second pass.** Pub. 15-1, § 2313 was read in full in the extracted text and is now quoted in the-allocation-choice (claim S32), limited to Medicare cost reports that allocate overhead by cost finding.
 10. **The seven practice statements have no source.**
+
+## Step-Down: second pass (December 6, 2026)
+
+Done at the owner's direction after the cost figures were approved. Four things: a second comparison in the allocation scenario, the bad debt rules for indigent patients and the sliding fee, the UDS manual, and a rerun of the phone test.
+
+### Sources added or re-read
+
+| Source | Read where | Current through |
+|---|---|---|
+| 42 CFR § 413.89 (re-read in full) | ecfr.gov | Up to date as of December 3, 2026; title last amended November 30, 2026 |
+| `cms-bad-debt-rule-2020`: 85 Fed. Reg. 58432, at 58996-58999 | federalregister.gov, FR Doc. 2020-19637 | Published September 18, 2020; the indigence provisions apply to cost reporting periods beginning on or after October 1, 2020 |
+| `cms-prm1-ch3`: Pub. 15-1, Chapter 3, §§ 308, 310, 312, 322, 328 | Extracted text of CMS's file, saved by a research pass and read by me | Pages carry Rev. 278 (01-83) and Rev. 435 (03-08). **The chapter predates the 2020 rule; where they differ, the regulation governs.** |
+| `cms-prm1-ch23`: Pub. 15-1, Chapter 23, §§ 2306.2, 2313 | Extracted text of CMS's PDF, saved by a research pass and read by me | Pages carry Rev. 336 (08-86) and Rev. 399 (04-97) |
+| `cms-prm2-ch44`: § 4406, line 8 and Exhibit 1 | Extracted text, as before | Transmittal 9, May 28, 2026 |
+| `hrsa-uds-manual-2026`: Instructions for Table 8A, pp. 148-150 | bphc.hrsa.gov, text extracted in the browser pane | Calendar year 2026 reporting |
+| `hrsa-uds-8a-fact-sheet` | bphc.hrsa.gov, text extracted in the browser pane | Updated August 2026 |
+
+The CMS manual chapters are linked to CMS's page for Pub. 15-1. I did not open that page on this pass; the address is the one CMS has used for the paper-based manual and should be checked by clicking it.
+
+### Claims stated as rules
+
+| # | Claim as the course states it | Used in | Source | Section | What the source says | Read |
+|---|---|---|---|---|---|---|
+| S20 | Once a provider has determined a patient indigent, the bad debt may be deemed uncollectible without a collection effort. | debt, five | `cfr-413-89` | § 413.89(e)(2)(ii)(B) | "Once indigence is determined the bad debt may be deemed uncollectible without applying a collection effort under paragraph (e)(2)(i)(A) or (B) of this section." | Direct |
+| S21 | The determination cannot rest on the patient's declaration alone; must analyze assets and income; may consider liabilities and expenses; must find no one else legally responsible; must be supported by a policy and patient-specific documentation. | debt | `cfr-413-89` | § 413.89(e)(2)(ii)(A)(1)-(5) | Quoted in the activity word for word. | Direct |
+| S22 | For a patient with Medicaid, whatever the state is obligated to pay comes off the bad debt whether or not the state pays. | debt | `cfr-413-89` | § 413.89(e)(2)(iii)(A)(4) | "Must reduce allowable Medicare bad debt by any amount that the State is obligated to pay … regardless of whether the State actually pays its obligated amount to the provider." | Direct |
+| S23 | A charity allowance is a reduction in charges because of indigence and is not an allowable cost. | debt | `cfr-413-89`; `cms-prm1-ch3` | § 413.89(b)(2), (g); §§ 302.3, 328 | "Charity allowances are reductions in charges made by the provider of services because of the indigence or medical indigence of the patient." "Charity allowances … are not allowable costs." The manual: "Charity, courtesy, and third-party payer allowances are not reimbursable Medicare costs." | Direct; extracted text |
+| S24 | CMS: Medicare does not pay for charity care, but bad debt may be allowable without a collection effort if the beneficiary qualifies for indigence. | debt | `cms-bad-debt-rule-2020` | 85 Fed. Reg. at 58998 | "Medicare does not pay providers directly for charity care, whereas Medicare bad debt amounts may be allowable, and directly paid to various provider types, without the providers performing a reasonable collection effort if the beneficiary qualifies for indigence." | Direct |
+| S25 | CMS declined an income-only test and called Medicare's test separate from other programs' criteria. | debt | `cms-bad-debt-rule-2020` | 85 Fed. Reg. at 58997-58998 | "we do not agree, as some commenters suggest, that only a beneficiary's income, but not assets, should be evaluated for indigence for Medicare bad debt purposes." Compliance with Medicare's test "is separate and apart from a provider participating in, or qualifying patients for, other indigence programs that may have different indigence program criteria." The commenters' example was the National Health Service Corps, which they said does "not permit providers to inquire about a patient's assets." | Direct |
+| S26 | Medicare bad debts must not be written off to a contractual allowance account. | debt | `cfr-413-89` | § 413.89(c)(2)(ii) | "Medicare bad debts must not be written off to a contractual allowance account but must be recorded as an implicit price concession that results in a reduction in revenue." | Direct |
+| S27 | UDS Table 8A reports total accrued costs attributable to the calendar year within the approved scope of project, regardless of funding source. | three | `hrsa-uds-manual-2026` | Instructions for Table 8A, p. 148 | "Table 8A reports the total accrued costs for all activities attributable to the calendar year that are within the health center's approved scope of project, regardless of source of funding." | Extracted in the browser; re-spaced |
+| S28 | For 2026 reporting, Column B (the allocation of facility and non-clinical support services) has been removed. | three | `hrsa-uds-manual-2026`; `hrsa-uds-8a-fact-sheet` | p. 148; "Changes" | Manual: "The allocation of facility and non-clinical support services, Column B, has been removed." Fact sheet: "The allocation of facility and non-clinical support services (Column B) has been removed." | Extracted in the browser; re-spaced |
+| S29 | The table now has three columns (personnel costs, other costs, total accrued costs) and four cost center sections. | three | `hrsa-uds-manual-2026` | pp. 148, 150 | "This table has three columns: Personnel Costs (Column A1), Other Costs (Column A2), and the Total Accrued Costs (Column A)." "There are four cost center sections: Medical Care (Lines 1–4), Other Clinical Services (Lines 5–10), Patient Support Services and Other Programs (Lines 11–13), and Facility and Support Services (Lines 14–16). Report the direct accrued cost for each of the cost centers." Dental is Line 5 and pharmacy Lines 8a and 8b per the fact sheet. | Extracted in the browser; re-spaced |
+| S30 | HRSA uses the data to calculate cost per visit by service and the percentage of facility and other support costs. | three | `hrsa-uds-8a-fact-sheet` | "How data is used" | "Medical cost per medical visit, etc." "Percentage of facility and other support costs." | Extracted in the browser; re-spaced |
+| S31 | CMS's manual calls accumulated cost the recommended basis for administration. | choice | `cms-prm1-ch23` | § 2306.2.A | "accumulated cost which is used as the recommended basis for allocating the cost of the administrative and general cost center." The sentence sits in the description of the double-apportionment method, and the activity says "in describing one of its methods." | Extracted text |
+| S32 | To change a basis, a provider must ask its contractor in writing 90 days before the period ends and show the new method is more accurate; the change should not inappropriately shift costs. | choice | `cms-prm1-ch23` | § 2313 | "the provider must make a written request to its intermediary for approval of the change ninety (90) days prior to the end of that cost reporting period." "The provider must include with the request all supporting documentation to establish that the new method is more accurate." "The change should not result in inappropriately shifting costs." The activity writes "contractor" where the manual says "intermediary." | Extracted text |
+| S33 | The cost report's bad debt listing names each patient and has a column for indigence. | debt | `cms-prm2-ch44` | § 4406, Exhibit 1, columns 1 and 5 | "If the patient included in column 1 has been deemed indigent, place a check in column 5." The exhibit's footnote: amounts "must not be claimed unless the FQHC bills for these services with the intention of receiving payment. See instructions for columns 5 and 6 - Indigency/Medicaid Beneficiary, for possible exception." | Extracted text |
+
+HRSA's "based only on income and family size" was read for Encounter (claim E16) and is reused here.
+
+### What the rules say about sliding fee discounts on Medicare coinsurance
+
+The owner's question: can sliding-fee-discounted Medicare coinsurance be claimed as bad debt when indigence is properly determined, and what documentation does that require?
+
+1. **No source names sliding fee discounts.** Not the regulation, not Pub. 15-1 Chapter 3, not the form instructions, not the 2020 preamble.
+2. **The regulation allows unpaid coinsurance of a patient the provider has determined indigent to be claimed with no collection effort** (S20), and the form has a column for it and an exception to its bill-with-intent-to-collect footnote (S33).
+3. **The determination has five requirements** (S21). The one a sliding fee application does not meet is the analysis of assets: HRSA has sliding fee eligibility "based only on income and family size" (E16), and CMS expressly refused an income-only test (S25).
+4. **Without that determination, a reduction in charges for indigence is a charity allowance** and is not allowable (S23, S24).
+
+**The course's reading, stated in the activity as a reading:** a sliding fee application alone is not Medicare's indigence determination. The discounted coinsurance can be claimed only where the health center has also determined the patient indigent under § 413.89(e)(2)(ii), assets included, and can document it: the indigence policy, the patient-specific file, and the finding that no one else is responsible. The activity tells the learner to confirm this with the Medicare contractor.
+
+**Not confirmed:**
+
+- CMS has not said this about health center sliding fees by name. The closest statement is S25, about another HRSA program.
+- Whether a Medicare contractor would treat a nominal charge or a partial discount differently.
+- Whether it matters that the health center's books record the amount as a sliding fee adjustment and not as an implicit price concession (S26). The activity quotes the rule and draws no conclusion.
+- Whether asking sliding fee patients about assets, for Medicare purposes only, raises any issue under HRSA's rule. CMS's answer to the parallel question was that the two are "separate and apart"; HRSA's view was not found.
+- Pub. 15-1 § 312 still requires the provider to conclude there has been "no improvement in the beneficiary's financial condition." CMS did not carry that into the regulation (85 Fed. Reg. at 58998-58999), and the activity follows the regulation.
+
+### Figures added on the second pass (await the owner's approval)
+
+| Item | How | Amount |
+|---|---|---|
+| Sliding fee discounts with a documented Medicare indigence determination | invented | $120,000 of the $204,120 |
+| Pharmacy's accumulated cost before administration | $20,700,000 + 12,000 × $32.50 + 50 × $5,000 | $21,340,000 |
+| Administration rate, drug costs in the base | $9,920,000 ÷ $75,080,000 | 13.2% |
+| Administration on the pharmacy, drug costs in | $21,340,000 × 13.21257% | $2,819,563 |
+| Drug costs at 340B prices (already in the profile) | $8,100,000 + $5,400,000 | $13,500,000 |
+| Administration rate, drug costs out | $9,920,000 ÷ $61,580,000 | 16.1% |
+| Administration on the pharmacy, drug costs out | $7,840,000 × 16.10913% | $1,262,956 |
+| Moved from the pharmacy to the other centers | | $1,556,608 |
+| Medical per visit | $35,225,000 × 1.1610913 ÷ 150,000 | $272.66 (was $265.86) |
+| Dental per visit | $8,525,000 × 1.1610913 ÷ 36,000 | $274.95 (was $268.09) |
+| Behavioral health per visit | $4,970,000 × 1.1610913 ÷ 24,000 | $240.44 (was $234.44) |
+| Pharmacy after its share of overhead, drug costs in | $30,000,000 − $21,340,000 − $2,819,563 | $5,840,437 |
+| Pharmacy after its share of overhead, drug costs out | $30,000,000 − $21,340,000 − $1,262,956 | $7,397,044 |
+| Operating margin without the net pharmacy margin (unchanged, from The Spread) | $2,500,000 − $9,300,000 | −$6,800,000 |
+
+"Pharmacy after its share of overhead" is a new figure and is not the net pharmacy margin ($9,300,000), which stays as defined. The activity says so.
+
+### Statements labeled on the second pass
+
+1. **Accounting judgment** (choice): for Kestrel Bay's own reports, the choice of administration base is a judgment; no source read for the course settles it.
+2. **Typical practice** (choice): a state Medicaid program may set the base in its own instructions. No source.
+3. **Typical practice** (debt): health centers keep the sliding fee application, the indigence determination and the account history together. No source.
+
+### Other changes on the second pass
+
+- `why-file`: the bad debt figure is now $208,000 on $320,000 of allowable bad debt, and a wrong-answer option that read "The sliding fee discounts" was changed, because some of those can now be recovered.
+- `five-cost-beliefs`: the bad debt explanation now includes the indigence route.
+- The note under "Sources and status" said practice statements "come from loan agreements" in every module. That was wrong outside Covenant. Encounter and Step-Down now carry their own wording (`basisNotes` in `module.json`). No Encounter activity changed.
+
 
 ## Phase 3 – Michigan (added in Phase 2d)
 

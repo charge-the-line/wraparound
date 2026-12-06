@@ -91,5 +91,9 @@
         "medicare-per-encounter"
       ]
     }
-  ]
+  ],
+  "basisNotes": {
+    "mixed": "This activity mixes rules with typical practice. Anything marked “Typical practice” describes what payers and states usually do, not law.",
+    "market-practice": "This activity describes what payers and states usually do, not law."
+  }
 }

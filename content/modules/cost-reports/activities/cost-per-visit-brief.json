@@ -89,7 +89,7 @@
         "prompt": "Recommend what the committee should receive regularly, and one decision it should make now.",
         "guidance": [
           "Cost per visit by service line on the same method each year",
-          "One measure for Medicare bad debt documentation",
+          "One measure for Medicare bad debt documentation: collection files and indigence determinations",
           "A decision, not a topic for discussion"
         ],
         "maxWords": 120
@@ -128,7 +128,7 @@
         "weight": 2
       }
     ],
-    "tutor": "You are reviewing a one-page finance committee brief written as a training exercise by a health center finance leader. The health center is fictional (Kestrel Bay Community Health Centers). Operating expenses are {{operatingExpenses|usd}}; overhead is {{p1|pct1}} of that. Fully loaded cost per visit, from a three-step step-down (facility by square feet, information technology by users, administration by accumulated cost): medical {{medicalPerVisit|usd2}}, dental {{p2|usd2}}, behavioral health {{bhPerVisit|usd2}}. Medicare coinsurance written off: {{coinsUncollected|usd}}, of which {{coinsDocumented|usd}} is documented; Medicare reimburses {{badDebtShare|pct0}} of allowable bad debt. The allocation method is the health center's accounting policy, not a legal formula.\n\nScore the brief against each rubric line from 0 to 2 and give one sentence of reason per line:\n{{rubric}}\nThen name the single change that would most improve it. Flag any place where an accounting choice is presented as a legal requirement, and any number that does not match the figures above.\n\nThe brief:\n{{response}}",
+    "tutor": "You are reviewing a one-page finance committee brief written as a training exercise by a health center finance leader. The health center is fictional (Kestrel Bay Community Health Centers). Operating expenses are {{operatingExpenses|usd}}; overhead is {{p1|pct1}} of that. Fully loaded cost per visit, from a three-step step-down (facility by square feet, information technology by users, administration by accumulated cost): medical {{medicalPerVisit|usd2}}, dental {{p2|usd2}}, behavioral health {{bhPerVisit|usd2}}. Medicare coinsurance written off: {{coinsUncollected|usd}}, of which {{coinsDocumented|usd}} is documented; Sliding fee discounts on Medicare coinsurance: {{coinsSlidingFee|usd}}, of which {{coinsIndigent|usd}} went to patients with a documented Medicare indigence determination and is also allowable. Medicare reimburses {{badDebtShare|pct0}} of allowable bad debt. The allocation method is the health center's accounting policy, not a legal formula.\n\nScore the brief against each rubric line from 0 to 2 and give one sentence of reason per line:\n{{rubric}}\nThen name the single change that would most improve it. Flag any place where an accounting choice is presented as a legal requirement, and any number that does not match the figures above.\n\nThe brief:\n{{response}}",
     "values": {
       "sqftTotal": "sqftIt + sqftAdmin + sqftMedical + sqftDental + sqftBh + sqftPharmacy + sqftEnabling + sqftNonReimb",
       "facRate": "facilityCost / sqftTotal",
