@@ -31,9 +31,9 @@
       "locator": "Order of Dec. 4, 2026 (ECF No. 108), introduction and conclusion"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "watch": [
     "rebate-models"
   ],

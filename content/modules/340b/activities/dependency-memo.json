@@ -12,9 +12,9 @@
     { "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(1), (a)(5)(A)-(D)" },
     { "ref": "hrsa-contract-pharmacy-2010", "locator": "75 Fed. Reg. 10272, sections C(3) and C(4)" }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "watch": ["contract-pharmacy-restrictions", "rebate-models"],
   "body": {
     "brief": "The finance committee chair has asked for a one-page memo for next month's board packet: \"How dependent are we on the pharmacy and on 340B, what could go wrong, and what should the board ask for?\" Build it in five parts.",

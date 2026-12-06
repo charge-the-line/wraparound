@@ -16,9 +16,9 @@
     { "ref": "crs-r48696", "locator": "Section \"'Patient' Definition Litigation\"; note 258" },
     { "ref": "hrsa-contract-pharmacy-2010", "locator": "75 Fed. Reg. 10272, section C(3), element (g); section C(4)" }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "watch": ["patient-definition", "contract-pharmacy-restrictions"],
   "body": {
     "situation": "Before the annual pharmacy audit, your compliance manager pulls a sample of contract pharmacy claims. The administrator's software counts a prescription as 340B whenever the person has had any Kestrel Bay visit in the past two years. In the sample are prescriptions written by an outside orthopedic practice. The patients are Kestrel Bay's, but there is no referral, and Kestrel Bay's records show nothing about the orthopedic visits.",

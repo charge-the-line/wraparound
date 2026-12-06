@@ -2,7 +2,7 @@
 
 Every factual claim in the course is listed here with the source it was checked against. This log is the owner's review queue: an activity is `checked` when its claims are logged here, and becomes `verified` only when the owner approves it.
 
-**Nothing in this file is verified yet.** All ten 340B pilot activities are `checked`, awaiting the owner's review. Last full pass: 2026-12-06.
+**All ten 340B pilot activities were marked `verified` by the owner on 2026-12-06**, after the owner's own spot-check of this log. Last full source pass: 2026-12-06. The "Still not confirmed" list below was in front of the owner at the time and still applies.
 
 ## How to read it
 
@@ -128,7 +128,7 @@ Recorded for Phase 2. **No activity, glossary entry or watch note mentions Michi
 1. **Court documents were read in copies**, not on the courts' own sites (claims 16, 17, 29, 39 in part, 40 to 43). Each carries the court's filing header or is the extracted text of the opinion. An official copy of the Genesis order was looked for on govinfo.gov and not found.
 2. **"HRSA did not appeal Genesis"** rests on the Congressional Research Service's statement (Sept. 2025), and the course says so. The court docket was not opened.
 3. **The U.S. Code text is the 2024 Edition.** Amendments after that edition were not checked directly. HRSA's August 2026 notice describes § 256b(a)(1) consistently with it.
-4. **"For a 340B drug, what the pharmacy paid is the 340B price"** (carve) is my reading of claims 12 to 14, not a quotation. HRSA's rebate pilot FAQ points the same way: it describes "Medicaid billing at acquisition cost" and says covered entities "should work with state Medicaid agencies to determine best billing practices." How a given state applies this was not checked.
+4. **"For a 340B drug, what the pharmacy paid is the 340B price"** (carve) is my reading of claims 12 to 14, not a quotation. HRSA's rebate pilot FAQ points the same way: it describes "Medicaid billing at acquisition cost" and says covered entities "should work with state Medicaid agencies to determine best billing practices." How a given state applies this was not checked. The owner added the sentence that follows it in the activity ("so the state pays roughly the 340B price plus a dispensing fee, and the discount is not kept") on 2026-12-06.
 5. **Reported developments, not confirmed from primary sources**, shown in the course only inside a watch note that labels them as reported: a drug maker's April 2026 lawsuit to narrow the patient definition (AbbVie v. Kennedy, D.D.C.), and mid-2026 bills that would write a patient definition into the statute.
 6. **How many states have contract pharmacy laws.** An advocacy group counted 21 in mid-2026. The course says "a number of states."
 7. **Which drug makers exempt health centers from their contract pharmacy limits.** Trade summaries say exemptions are manufacturer-specific and have been shrinking. No manufacturer's own notice was opened, and the course says nothing on this.

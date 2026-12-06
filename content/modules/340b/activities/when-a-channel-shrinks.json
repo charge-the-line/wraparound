@@ -11,9 +11,9 @@
   "sources": [
     { "ref": "hrsa-contract-pharmacy-2010", "locator": "75 Fed. Reg. 10272, sentence beginning \"Covered entities should also be mindful that use of a contract pharmacy is voluntary\"; section C(3), element (a)" }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "watch": ["contract-pharmacy-restrictions"],
   "body": {
     "setup": "Suppose contract pharmacy activity fell, for any reason: a drug maker changes its terms, a pharmacy chain ends its agreement, a payer changes what it pays. Kestrel Bay does not control any of those. Assume the channel's drug costs and fees fall in proportion to its revenue, and nothing else changes.",

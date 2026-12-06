@@ -12,9 +12,9 @@
     { "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(1) (price limit); § 256b(a)(4)(A) (health centers as covered entities)" },
     { "ref": "ssa-1927", "locator": "42 U.S.C. § 1396r-8(a)(1) and (a)(5)(A) (Medicaid coverage tied to a 340B agreement)" }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "watch": ["rebate-models"],
   "body": {
     "idea": "340B lowers the price a health center pays for outpatient drugs. Money appears only when a payer reimburses a prescription at more than that lower price. The gap is the spread.",

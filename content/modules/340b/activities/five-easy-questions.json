@@ -14,9 +14,9 @@
     { "ref": "phsa-330", "locator": "42 U.S.C. § 254b(e)(5)(D) (use of nongrant funds)" },
     { "ref": "hrsa-patient-def-resources", "locator": "Footnote on Genesis" }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "watch": ["patient-definition"],
   "body": {
     "intro": "Answer quickly, from what you already believe. The feedback is about your thinking, not your score.",

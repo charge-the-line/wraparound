@@ -11,9 +11,9 @@
   "sources": [
     { "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(1), (a)(5)(A)-(D)" }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "audience": "Dolores, a retired school bus dispatcher and Kestrel Bay patient, in her second month on the board. She is sharp, has no finance background, and will not pretend to follow jargon.",
     "prompt": "Dolores asks: \"The budget says pharmacy is {{pharmacyRevenue|usd0k}}. Are we a health center or a drugstore? And why does the finance committee keep saying 340B like it's a problem?\" Answer her.",

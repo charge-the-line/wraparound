@@ -7,10 +7,10 @@ Read this file first in every session. The full schemas and one worked example o
 ## Status
 
 - **Phase 0: approved by the owner on December 6, 2026.**
-- **Phase 1: built on the `phase-1` branch, awaiting the owner's review (December 6, 2026). Not merged.**
+- **Phase 1: approved and merged to `main` on December 6, 2026.** App version 0.1.0.
 - **Phase 2: not started. Do not start it until the owner says so.**
 - What exists: the app shell (version 0.1.0), the 340B module with 10 activities, the validator, the tests, and `docs/VERIFY.md`.
-- All 10 activities are `checked`. None is `verified`. `docs/VERIFY.md` lists every claim and, at the end, what is still not confirmed.
+- All 10 activities were marked `verified` by the owner on December 6, 2026, after a spot-check. `docs/VERIFY.md` lists every claim and, at the end, what is still not confirmed.
 - A second source pass on December 6, 2026 re-read every claim in official sources, added the rebate pilot activity and the Genesis ruling, and logged Michigan research for Phase 2.
 
 Update this section at the end of every phase.
@@ -192,9 +192,8 @@ The examples in `PHASE0.md` were written from memory and one of their citations 
 ## Open items
 
 1. Display names for the seven modules marked "to be proposed." Propose each when its module is built.
-2. Owner's review of `docs/VERIFY.md`, including its "Not verified" list, before any activity is marked `verified`.
-3. Recheck the three `regulatoryWatch` items (rebate models, patient definition, contract pharmacy restrictions) at least quarterly. The rebate pilot starts January 1, 2027 and is in litigation; its watch item has `nextCheck: 2027-01-02`, and from that date the app shows "Recheck overdue" until `lastChecked`, `nextCheck` and the activity's `body.status` are updated.
-4. Phase 2 Michigan work starts from the research log in `docs/VERIFY.md`: no manufacturer-facing contract pharmacy law had been enacted as of December 6, 2026.
+2. Recheck the three `regulatoryWatch` items (rebate models, patient definition, contract pharmacy restrictions) at least quarterly. The rebate pilot starts January 1, 2027 and is in litigation; its watch item has `nextCheck: 2027-01-02`, and from that date the app shows "Recheck overdue" until `lastChecked`, `nextCheck` and the activity's `body.status` are updated.
+3. Phase 2 Michigan work starts from the research log in `docs/VERIFY.md`: no manufacturer-facing contract pharmacy law had been enacted as of December 6, 2026.
 
 ## Recommended models
 

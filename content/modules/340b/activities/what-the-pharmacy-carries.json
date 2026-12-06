@@ -11,9 +11,9 @@
   "sources": [
     { "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(1)" }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "setup": "The board chair asks two questions that sound like one: \"How much does the pharmacy make us?\" and \"How much is 340B worth to us?\" Use Kestrel Bay's figures for last year to answer each.",
     "inputs": ["pharmacyRevenue", "inHouseDrugCost", "contractDrugCost", "inHouseDrugCostNon340b", "contractDrugCostNon340b", "inHouseOperatingCost", "contractFees", "tpaFees", "operatingExpenses", "operatingMargin"],

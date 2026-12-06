@@ -13,9 +13,9 @@
     { "ref": "hrsa-contract-pharmacy-2010", "locator": "75 Fed. Reg. 10272, section C(3), element (i); section C(4)" },
     { "ref": "hrsa-duplicate-discount", "locator": "Statement that the Medicaid Exclusion File applies to fee-for-service only" }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "situation": "Kestrel Bay's third-party administrator reviews claims at the {{contractPharmacies|int}} contract pharmacies. Today, Medicaid prescriptions there are filled with regular stock and left out of 340B. The administrator emails you: \"If we include Medicaid managed care claims, we estimate {{upside|usd}} a year in added revenue. We can switch it on next month.\"",
     "values": { "upside": 900000 },

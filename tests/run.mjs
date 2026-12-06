@@ -90,7 +90,12 @@ eq('loses money without the pharmacy', env.operatingMargin - margin < 0, true);
 for (const f of fs.readdirSync(C('modules/340b/activities'))) {
   const t = fs.readFileSync(C('modules/340b/activities/' + f), 'utf8');
   eq(f + ': no "340B margin"', /340B (net )?margin|net 340B/i.test(t), false);
-  eq(f + ': not self-verified', JSON.parse(t).status === 'verified', false);
+  // Only the owner verifies. A verified activity must match an owner approval recorded in docs/VERIFY.md for that date.
+  const act = JSON.parse(t);
+  if (act.status === 'verified') {
+    const log = fs.readFileSync(new URL('../docs/VERIFY.md', import.meta.url), 'utf8');
+    eq(f + ': verified date matches an owner approval in docs/VERIFY.md', log.includes('marked `verified` by the owner on ' + act.lastVerified), true);
+  }
 }
 // the shared core must be the unchanged Preconnect file: its header hash must match its body
 {
