@@ -1,158 +1,196 @@
-# Phase 0 Brief: Wraparound
+# Wraparound: project briefing for Claude
 
-**Wraparound** is a scenario-based FQHC finance course. Repo: `charge-the-line/wraparound`, served alongside Preconnect at `preconnect.org/wraparound/`.
+**Wraparound** is a scenario-based course on FQHC finance and operations. Repo: `charge-the-line/wraparound`, served alongside Preconnect at `preconnect.org/wraparound/`.
 
-## Recommended models
+Read this file first in every session. The full schemas and one worked example of every activity type are in `PHASE0.md`, Section 2. Where this file and `PHASE0.md` disagree, this file wins.
 
-| Phase | Model | Why |
-|---|---|---|
-| Phase 0 review and architecture | **Opus 5.5** | Schema and structure decisions are hard to change later |
-| Module content drafting | **Fable 5.2** | Regulatory accuracy matters most here |
-| UI build and polish | **Sonnet 5.5** | Fast iteration on well-defined front-end work |
+## Status
 
-## 1. Purpose
+- **Phase 0: approved by the owner on December 6, 2026.**
+- **Phase 1: not started. Do not start it until the owner says so.**
+- The repo holds documents only. No app code exists yet.
 
-A college-level, scenario-based course on FQHC finance and operations, built on the Preconnect model: modules, activities and practice that build judgment, not just recall.
+Update this section at the end of every phase.
+
+## How to work in this repo
+
+- Each phase ends with a stop for the owner's review. Do not begin the next phase without a go-ahead.
+- Work on a branch. Merge to `main` only after the owner approves; `main` is what GitHub Pages will publish.
+- Refer to the person this is built for as "the owner." Never write the owner's name, job title, employer or career plans in any file or commit message. The repo is public.
+- Run the validation script before every commit once it exists (Phase 1).
+- Small commits with clear messages.
+
+## Non-negotiables
+
+1. **No real health center data.** No data, names or figures from any real health center, and no PHI, anywhere. All numbers come from the fictional case health center below.
+2. **Every factual claim has a source.** Each activity cites primary sources (statute, CFR, HRSA Compliance Manual, CMS manual, state Medicaid provider manual) with a pinpoint, and carries a `lastVerified` date.
+3. **Content is data, not code.** Modules, activities and tracks live in JSON files. Adding a module or a role track must never require changing app code.
+4. **Mobile-first.** Must work well on a phone, like Preconnect.
+5. **Formatting standard.** Commas in all numbers ($1,250,000, 210,000 visits), consistent dollar and percentage formats. Numbers are stored raw in JSON and formatted by the app.
+6. **Nothing is "verified" until the owner approves it** (see Content accuracy workflow).
+
+## Purpose and audience
+
+A college-level, scenario-based course built on the Preconnect model: modules, activities and practice that build judgment, not just recall.
 
 - **v1 audience:** the owner
 - **Later audiences:** role-based tracks (Finance Manager, Controller, Grants, Revenue Cycle, Board Finance Committee), shareable with other people and other health centers
 
-## 2. Non-negotiables
+## Architecture
 
-1. **No real health center data.** No data, names or figures from any real health center, and no PHI, anywhere. All numbers come from a fictional case health center (Section 6).
-2. **Every factual claim has a source.** Each lesson lists primary sources (statute, CFR, HRSA Compliance Manual, CMS manual, Michigan Medicaid Provider Manual) and a `lastVerified` date.
-3. **Content is data, not code.** Modules, activities and tracks live in JSON and Markdown files. Adding a module or a role track must never require changing app code.
-4. **Mobile-first.** Must work well on a phone, like Preconnect.
-5. **Formatting standard.** Commas in all numbers ($1,250,000, 270,000 visits), consistent dollar and percentage formats.
-
-## 3. Architecture
-
-Same pattern as Preconnect: static site on GitHub Pages, no backend in v1.
+Static site on GitHub Pages. No backend, no accounts, no build step, no framework: one `index.html` and plain JavaScript, as every Preconnect module does. Content is loaded from `/content` at runtime.
 
 ```
+/index.html                 app shell
+/preconnect-core.js         shared Preconnect core, copied unchanged (conditional; see Design system)
+/sw.js                      offline helper; cache prefix "wraparound-v"
+/manifest.json              start_url, scope and id all "./"
+/icon-192.png  /icon-512.png
+/fonts/                     Atkinson Hyperlegible, Saira Condensed (self-hosted)
+
 /content
+  catalog.json              GENERATED index of modules and tracks (never hand-edited)
+  sources.json              every primary source, shared by all modules
+  glossary.json             shared terms
+  /case-fqhc
+    profile.json            Kestrel Bay: the only place case numbers live
   /modules
     /340b
-      module.json        # metadata, objectives, sources, lastVerified
+      module.json
       /activities
-        01-the-spread.json
-        02-payer-effect.json
-        ...
+        <activity-id>.json
   /tracks
-    cfo.json             # ordered list of module IDs for this role
-    finance-manager.json # later
-  /case-fqhc
-    profile.json         # fictional health center financials
-index.html               # app shell: one file, plain JavaScript, no build step (reads /content at runtime)
-CLAUDE.md                # handoff briefing for future sessions
+    cfo.json
+
+/schemas                    JSON Schema files, one per content type
+/tools                      dev-only Node scripts: validate.mjs, build-catalog.mjs
+/tests
+/docs                       CONTENT-GUIDE.md, VERIFY.md
+CLAUDE.md  PHASE0.md  CHANGELOG.md  README.md
 ```
 
-### module.json (draft schema)
+### Content rules
 
-```json
-{
-  "id": "340b",
-  "title": "340B Drug Pricing Program",
-  "version": "1.0.0",
-  "lastVerified": "2026-12-06",
-  "jurisdiction": ["federal", "MI"],
-  "objectives": ["..."],
-  "prerequisites": ["fqhc-foundations"],
-  "sources": [
-    { "id": "phsa-340b", "title": "Public Health Service Act §340B", "url": "..." }
-  ],
-  "activities": ["01-the-spread", "02-payer-effect"],
-  "regulatoryWatch": ["Contract pharmacy restrictions", "Rebate model pilots"]
-}
-```
+- **IDs** are lowercase with hyphens and permanent once published. Activity file names carry no order number; order lives in `module.json`.
+- **Case numbers are never typed into an activity.** Text uses tokens (`{{pharmacyRevenue|usd}}`) that name a variable in the case profile. A `calc` step stores both its formula and its expected answer, and the validator recomputes every answer from the profile.
+- **Every activity** has the same envelope (`schema`, `id`, `type`, `title`, `summary`, `minutes`, `difficulty`, `objectives`, `jurisdiction`, `sources`, `status`, `lastVerified`, optional `watch`) and a type-specific `body`.
+- **A module's "Last verified" date** is the oldest date among its activities, computed, never typed.
+- **Tracks** list modules in order and, for each, `"all"`, `{ "only": [...] }` or `{ "except": [...] }`.
+- **Prerequisites are advisory** (`bestAfter`) and never lock a module.
+- **Text fields** accept a small Markdown subset (bold, italic, lists, links). No raw HTML.
 
 ### Activity types
 
-| Type | Based on | What it does |
+| Type | What it does | Per module |
 |---|---|---|
-| `concept` | Concept Clarifier | One central idea, everyday example, 3 check questions |
-| `calc` | Gap Finder | Calculation drill using case FQHC numbers, with worked answer |
-| `scenario` | Mistake Detector | Branching decision; wrong answers get a guiding question first, answer after 2 attempts |
-| `gap-check` | Knowledge Gap Finder | 5 deceptively simple questions with "what your answer shows" feedback |
-| `teach-back` | Feynman Teach Back | Board-member explanation prompt; copy-to-Claude button with a pre-written tutor prompt |
-| `capstone` | Learning Path Designer | Multi-step deliverable (e.g., a 340B dependency memo for the case FQHC's board) |
+| `concept` | One central idea, an everyday example, the same idea with Kestrel Bay's numbers, 3 check questions | 4 |
+| `calc` | Calculation drill from the case profile, with a worked answer for each step | 5 |
+| `scenario` | Decision nodes; a wrong choice gets a guiding question first, the answer is revealed after 2 wrong attempts; choices can branch | 5 |
+| `gap-check` | 5 deceptively simple questions; every option says what choosing it shows about the learner's thinking | 2 |
+| `teach-back` | Explain it to a named board member; self-check list, model answer, tutor prompt | 3 |
+| `capstone` | Multi-part deliverable (calc, written and checklist parts) with a rubric | 1 |
 
-Every activity carries `sources` (IDs from module.json) and `difficulty`.
+Target: 20 activities per module, in 3 or 4 units.
+
+- **Review spacing:** finished `calc`, `scenario` and `gap-check` activities come back for review after 1, 3, 7, 14 and 30 days, using Preconnect's spacing.
+- **Teach-back and capstone hand off to Claude by clipboard only.** The copy button puts the tutor prompt and the learner's text on the clipboard. Next to it is a plain link to claude.ai with no prompt text in the address. The app itself makes no AI calls.
+- **Typed answers** carry a standing line: use Kestrel Bay's numbers only, never real health center data. Typed text is never sent to statistics, and export asks before including it.
 
 ### Progress
 
-- v1: localStorage, with export/import to a JSON file
-- Later: optional accounts, only if sharing requires it (keep account complexity minimal)
+localStorage, one key (`wraparound`), with export and import to a JSON file. Accounts only later, and only if sharing requires them.
 
-## 4. Curriculum map
+## Design system and placement
 
-| # | Module | ID |
-|---|---|---|
-| 1 | FQHC Foundations (Section 330, scope, UDS, Compliance Manual) | `fqhc-foundations` |
-| 2 | Reimbursement (Medicare and Medicaid PPS, MI wraparound, managed care, sliding fee) | `reimbursement` |
-| 3 | 340B | `340b` |
-| 4 | Grants (Uniform Guidance, Single Audit, Ryan White, school-based, braided funding) | `grants` |
-| 5 | Cost Reports | `cost-reports` |
-| 6 | Compliance (HIPAA, FTCA, Anti-Kickback/Stark, program integrity) | `compliance` |
-| 7 | Capital and Debt (bonds, covenants, days cash, capital planning) | `capital-debt` |
-| 8 | Governance (consumer-majority board, finance committee, delegation of authority) | `governance` |
-| 9 | Strategy (site economics, value-based contracts, forecasting) | `strategy` |
-| 10 | CFO Leadership (org design, external relationships, team development) | `cfo-leadership` |
+- **Look:** Preconnect's design system ("Station": tokens `--bg --deck --deck2 --line --ink --soft --acc`, Atkinson Hyperlegible and Saira Condensed, 4 px accent bar on cards, 48 px buttons, 15 px text floor) with a **rose accent**, around `#ff6fae`. Pick the exact value in Phase 1 after a contrast check.
+- **Light reading theme:** Phase 2, not Phase 1.
+- **Shared core:** the first Phase 1 task is to check whether `preconnect-core.js`, loaded unchanged, keeps Drill Night and its other fire-service features hidden when they are not called. If yes, copy the core unchanged and use its settings sheet, look CSS, review spacing and new-version notice. If no, take only the tokens, fonts and CSS. The six activity players are Wraparound's own code either way.
+- **Identity:** its own "WRAPAROUND" wordmark, footer, icon and manifest. No "◂ PRECONNECT" back link while unlisted.
+- **Visibility until Phase 4:** not listed on the Preconnect home page, `<meta name="robots" content="noindex">`, statistics off.
+- **Shared-domain rules (from Preconnect):** no `CNAME` file in this repo; all links relative; never write the host; the service worker deletes only caches starting `wraparound-v`; not added to the hub's backup key list.
+- **Footer:** Kestrel Bay is fictional; this is education, not legal, accounting or compliance advice; not affiliated with HRSA, CMS or any health center.
 
-Target: 20 activities per module, matching Preconnect.
+## Case FQHC: Kestrel Bay Community Health Centers (fictional)
 
-## 5. Content accuracy workflow
+**Kestrel Bay Community Health Centers (KBCHC)** is a fictional mid-size health center headquartered in the fictional city of Port Ellis, Michigan. Every calculation and scenario uses it. The app labels it fictional on first use and in the footer. It must never be described with details that match a real health center. All figures are synthetic and were approved by the owner on December 6, 2026.
 
-1. Draft activity with sources attached
-2. Claude checks each claim against the cited primary source and logs it in `docs/VERIFY.md` (claim, source, section, date)
-3. The owner reviews the log and marks the activity verified. Nothing is verified until the owner approves it. Then set `lastVerified`; flag anything Michigan-specific with `jurisdiction: MI`
-4. Items on a module's `regulatoryWatch` list get rechecked at least quarterly
-5. The app shows "Last verified: [date]" on every module
+| Figure | Amount |
+|---|---|
+| Fiscal year | October to September |
+| Total revenue | $87,500,000 |
+| Operating expenses | $85,000,000 (including $3,000,000 depreciation) |
+| Operating margin | $2,500,000 |
+| Unrestricted cash | $14,000,000 (62 days cash on hand) |
+| Annual visits | 210,000 |
+| Patients | 60,000 |
+| Payer mix (patients by primary insurance, UDS Table 4) | Medicaid 50%, Medicare 18%, commercial 20%, self-pay 12% |
+| Sites | 15 separate locations: 8 medical, 3 dental, 4 school-based |
+| Pharmacy revenue | $30,000,000: $18,000,000 in-house, $12,000,000 through 3 contract pharmacies |
+| Drug cost at 340B prices | $13,500,000 ($8,100,000 in-house, $5,400,000 contract) |
+| Drug cost at non-340B prices | $21,000,000 ($12,600,000 in-house, $8,400,000 contract) |
+| Pharmacy operating costs and fees | $7,200,000 ($4,200,000 in-house operations, $2,400,000 contract pharmacy fees, $600,000 administrator fees) |
+| **Net pharmacy margin** | **$9,300,000** |
+| **340B savings** | **$7,500,000** |
+| Debt | One tax-exempt bond, one line of credit, considering new building financing (terms set in the Capital and Debt module) |
 
-## 6. Case FQHC: Kestrel Bay Community Health Centers (fictional)
+**Net pharmacy margin and 340B savings are different figures and are never used interchangeably.** Net pharmacy margin is pharmacy revenue minus drug cost, operations and fees. 340B savings is the non-340B price minus the 340B price of the same drugs. The course teaches the difference. Two setups the owner wants kept: about 60 days cash, and an organization that loses money without its pharmacy ($2,500,000 − $9,300,000 = −$6,800,000).
 
-**Kestrel Bay Community Health Centers (KBCHC)** is a fictional mid-size health center headquartered in the fictional city of Port Ellis, Michigan. Every calculation and scenario uses it. The app labels it fictional on first use and in the footer. It must never be described with details that match a real health center. Starter profile (all synthetic):
+Simplification: all pharmacy revenue is treated as coming from 340B-eligible prescriptions, and contract pharmacy revenue is shown gross with fees as a separate expense.
 
-- Annual operating expenses: $85,000,000
-- Annual visits: 210,000
-- Payer mix (patients by primary insurance, matching UDS Table 4): Medicaid 50%, Medicare 18%, commercial 20%, self-pay 12%
-- Pharmacy revenue: $30,000,000, in-house pharmacy plus 3 contract pharmacies
-- Debt: one tax-exempt bond, one line of credit, considering new building financing
-- Sites: 8 medical, 3 dental, 4 school-based
+New figures for later modules are added to `profile.json` and need the owner's approval before use.
 
-## 7. Phases
+## Curriculum map
 
-- **Phase 0:** Review this brief, confirm schema and folder structure, list open questions. No code.
-- **Phase 1:** App shell (home, module list, module page, activity player for all 6 types, progress, export/import) plus the 340B module as the pilot, about 10 activities.
-- **Phase 2:** Finish 340B to 20 activities; add Capital and Debt (time-sensitive) and Reimbursement.
-- **Phase 3:** Remaining modules; first role track beyond CFO.
-- **Phase 4:** Sharing: invite testers, feedback page, decide on accounts.
+Every module gets a display name, and the plain subject always shows beside it.
 
-## 8. Out of scope for v1
+| # | Subject | ID | Display name |
+|---|---|---|---|
+| 1 | FQHC Foundations (Section 330, scope, UDS, Compliance Manual) | `fqhc-foundations` | to be proposed |
+| 2 | Reimbursement (Medicare and Medicaid PPS, MI wraparound, managed care, sliding fee) | `reimbursement` | to be proposed |
+| 3 | 340B Drug Pricing Program | `340b` | The Spread |
+| 4 | Grants (Uniform Guidance, Single Audit, Ryan White, school-based, braided funding) | `grants` | to be proposed |
+| 5 | Cost Reports | `cost-reports` | Step-Down (proposed) |
+| 6 | Compliance (HIPAA, FTCA, Anti-Kickback/Stark, program integrity) | `compliance` | to be proposed |
+| 7 | Capital and Debt (bonds, covenants, days cash, capital planning) | `capital-debt` | Covenant (proposed) |
+| 8 | Governance (consumer-majority board, finance committee, delegation of authority) | `governance` | to be proposed |
+| 9 | Strategy (site economics, value-based contracts, forecasting) | `strategy` | to be proposed |
+| 10 | CFO Leadership (org design, external relationships, team development) | `cfo-leadership` | to be proposed |
+
+## Content accuracy workflow
+
+1. Draft the activity with sources attached. Status `draft`.
+2. Claude opens each cited primary source and logs every claim in `docs/VERIFY.md`: claim, source, section, date. Status `checked`.
+3. The owner reviews the log and marks the activity `verified`. Only then is `lastVerified` set.
+4. Flag anything Michigan-specific with `jurisdiction: MI`.
+5. Items on a module's `regulatoryWatch` list are rechecked at least quarterly.
+6. The app shows "Last verified: [date]" on every module.
+
+The six example activities in `PHASE0.md` were written from memory and are `draft`. None has been checked against its sources.
+
+## Phases
+
+- **Phase 0 (done):** brief reviewed, schemas and folder structure confirmed, questions answered.
+- **Phase 1:** core check (see Design system); app shell (home, module list, module page, activity player for all 6 types, progress, export and import); validation tools; the 340B module as the pilot with about 10 activities. Pilot activities are federal only, with one on state Medicaid carve-in versus carve-out in general terms.
+- **Phase 2:** finish 340B to 20 activities, including Michigan-specific rules after verification; light reading theme; add Capital and Debt and Reimbursement. No fixed date.
+- **Phase 3:** remaining modules; first role track beyond CFO.
+- **Phase 4:** sharing: invite testers, feedback page, decide on listing, statistics and accounts.
+
+## Out of scope for v1
 
 - Any real health center data or PHI
-- AI calls inside the app (teach-backs hand off to Claude with a copy button)
+- AI calls inside the app
 - Accounts, payments, certificates
 
-## 9. Decisions
+## Open items
 
-**Settled**
+1. Display names for the seven modules marked "to be proposed," and confirmation of "Covenant" and "Step-Down." Propose each when its module is built.
+2. Exact rose accent value (Phase 1, after a contrast check).
+3. Result of the shared-core check (first Phase 1 task).
 
-- **Name:** Wraparound
-- **Hosting:** repo `wraparound` under the existing `charge-the-line` GitHub account (GitHub Pages, public). Content is public regulation plus a fictional case health center.
-- **Audience:** personal use, later shared within the owner's own organization by role track
-- **Pilot module:** 340B (module title in the app: "The Spread")
-- **Case FQHC:** Kestrel Bay Community Health Centers (fictional)
+## Recommended models
 
-**Settled December 6, 2026 (details in PHASE0.md, Section 4.1)**
-
-- **No build step:** one `index.html` and plain JavaScript, like Preconnect
-- **Visual identity:** Preconnect's design system with a rose accent; light reading theme in Phase 2
-- **Shared core:** copy `preconnect-core.js` unchanged if the first Phase 1 check confirms Drill Night stays hidden; otherwise take only the tokens, fonts and CSS
-- **Visibility:** unlisted on the Preconnect home page, `noindex`, statistics off until Phase 4
-- **Terms:** "net pharmacy margin" and "340B savings" are different figures and are never used interchangeably
-- **Pilot scope:** the first 10 activities of 340B are federal, with one on state Medicaid carve-in versus carve-out in general terms; Michigan-specific rules come in Phase 2
-
-**Still open**
-
-1. Module display names (proposed: The Spread for 340B, Covenant for Capital and Debt, Step-Down for Cost Reports)
+| Work | Model | Why |
+|---|---|---|
+| Architecture and schema changes | **Opus 5.5** | Structure decisions are hard to change later |
+| Module content drafting and source checks | **Fable 5.2** | Regulatory accuracy matters most here |
+| UI build and polish | **Sonnet 5.5** | Fast iteration on well-defined front-end work |

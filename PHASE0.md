@@ -1,13 +1,13 @@
 # Wraparound: Phase 0 proposal
 
-Date: December 6, 2026. Status: proposal, updated the same day with the owner's decisions (Section 4.1). No app code has been written.
+Date: December 6, 2026. Status: **approved by the owner on December 6, 2026**, with the decisions in Section 4. No app code has been written.
 
 What I read: the brief (`CLAUDE.md`), the live site at preconnect.org, and four Preconnect repos (`charge-the-line.github.io`, `charge-the-line`, `upwind`, `purchase-point`), including the hub's briefing, service worker, manifest and `preconnect-core.js`.
 
 **Two things to know before reading the rest:**
 
 1. **Every 340B statement in the example activities is a draft and has not been checked against the primary sources.** The examples carry `"status": "draft"` and `"lastVerified": null` for that reason. They show the shape of the data; they are not finished content. Citations I am least sure of are marked "verify" in Section 2.9.
-2. **The starter profile for Kestrel Bay was too thin to compute anything**, so I added synthetic figures (revenue, pharmacy costs, cash). They are listed in Section 2.4 and were approved with changes on December 6, 2026. Two figures added after that approval still need a yes: total patients (60,000) and the non-340B drug cost ($21,000,000).
+2. **The starter profile for Kestrel Bay was too thin to compute anything**, so I added synthetic figures (revenue, pharmacy costs, cash). They are listed in Section 2.4 and were approved with changes on December 6, 2026. Total patients (60,000) and the non-340B drug cost ($21,000,000) were added afterwards and approved the same day.
 
 ---
 
@@ -864,13 +864,15 @@ One consequence of sharing the address to be aware of: anything on preconnect.or
 7. **Verification.** Claude opens each primary source and logs the check in `docs/VERIFY.md` (claim, source, section, date), then sets the activity to `checked`. The owner reviews the log and marks activities `verified`. Nothing is verified until the owner approves it.
 8. **Pilot scope.** The first 10 activities of 340B are federal. One of them covers state Medicaid carve-in versus carve-out in general terms. Michigan-specific rules come in Phase 2, after verification.
 
-Two figures were added to carry out decisions 1 and 2 and have not themselves been approved: **total patients, 60,000** (3.5 visits per patient), and **drug cost at non-340B prices, $21,000,000** ($12,600,000 in-house, $8,400,000 contract).
+Two figures were added to carry out decisions 1 and 2 and were then approved: **total patients, 60,000** (3.5 visits per patient), and **drug cost at non-340B prices, $21,000,000** ($12,600,000 in-house, $8,400,000 contract).
+
+9. **Display names.** All 10 modules get a display name, and the plain subject always shows beside it. "The Spread" is settled for 340B; "Covenant" and "Step-Down" are proposed; the other seven are proposed as each module is built.
+10. **Activity mix approved:** 4 concept, 5 calc, 5 scenario, 2 gap-check, 3 teach-back, 1 capstone per module.
+11. **Copy-to-Claude is clipboard only.** Next to the copy button is a plain link to claude.ai with no prompt text in the address.
+12. **Review spacing:** Preconnect's 1, 3, 7, 14 and 30 days, for `calc`, `scenario` and `gap-check`.
+13. **Capital and Debt has no fixed date.** Phase 1 stays as planned.
+14. **`CLAUDE.md` is rewritten** as a standing project briefing now that Phase 0 is approved.
 
 ### 4.2 Still open
 
-9. **Module display names** (the one question still open in the brief). "The Spread," "Covenant" and "Step-Down" work. Do all 10 modules get one, and should the plain subject ("340B Drug Pricing Program") always show beside it? I assumed yes.
-10. **Activity mix** per module: 4 concept, 5 calc, 5 scenario, 2 gap-check, 3 teach-back, 1 capstone (1.2 Q). Adjust?
-11. **Copy-to-Claude**: copy the prompt to the clipboard only, or also offer a button that opens claude.ai? Clipboard-only keeps your written text out of any web address.
-12. **Does a done activity come back for review?** Preconnect's spacing (1, 3, 7, 14, 30 days) could apply to `calc`, `scenario` and `gap-check`. Wanted?
-13. **Capital and Debt is marked time-sensitive** for Phase 2. Is there a date it needs to be usable by? That affects whether Phase 1 should be trimmed.
-14. **After approval, should `CLAUDE.md` be rewritten** from a Phase 0 brief into a standing project briefing (decisions made, schemas, working rules), the way the Preconnect repos use theirs?
+Nothing blocks Phase 1. Carried forward in `CLAUDE.md`: display names for the remaining modules, the exact rose value, and the result of the shared-core check.
