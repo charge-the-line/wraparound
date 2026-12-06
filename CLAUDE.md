@@ -149,9 +149,9 @@ Every module gets a display name, and the plain subject always shows beside it.
 | 2 | Reimbursement (Medicare and Medicaid PPS, MI wraparound, managed care, sliding fee) | `reimbursement` | to be proposed |
 | 3 | 340B Drug Pricing Program | `340b` | The Spread |
 | 4 | Grants (Uniform Guidance, Single Audit, Ryan White, school-based, braided funding) | `grants` | to be proposed |
-| 5 | Cost Reports | `cost-reports` | Step-Down (proposed) |
+| 5 | Cost Reports | `cost-reports` | Step-Down |
 | 6 | Compliance (HIPAA, FTCA, Anti-Kickback/Stark, program integrity) | `compliance` | to be proposed |
-| 7 | Capital and Debt (bonds, covenants, days cash, capital planning) | `capital-debt` | Covenant (proposed) |
+| 7 | Capital and Debt (bonds, covenants, days cash, capital planning) | `capital-debt` | Covenant |
 | 8 | Governance (consumer-majority board, finance committee, delegation of authority) | `governance` | to be proposed |
 | 9 | Strategy (site economics, value-based contracts, forecasting) | `strategy` | to be proposed |
 | 10 | CFO Leadership (org design, external relationships, team development) | `cfo-leadership` | to be proposed |
@@ -183,7 +183,7 @@ The six example activities in `PHASE0.md` were written from memory and are `draf
 
 ## Open items
 
-1. Display names for the seven modules marked "to be proposed," and confirmation of "Covenant" and "Step-Down." Propose each when its module is built.
+1. Display names for the seven modules marked "to be proposed." Propose each when its module is built.
 2. Exact rose accent value (Phase 1, after a contrast check).
 3. Result of the shared-core check (first Phase 1 task).
 
