@@ -36,9 +36,9 @@
       "locator": "42 U.S.C. § 254b(k)(3)(G)(iii)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "intro": "Answer quickly, from what you already believe. The feedback is about your thinking, not your score.\n\n((typical)) Where an answer describes what states or plans usually do, it says so. Everything else here is a federal rule.",
     "questions": [

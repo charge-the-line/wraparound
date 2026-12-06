@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.3.0 (Phase 2c, awaiting review)
+## 0.3.0 (Phase 2c, released December 6, 2026)
 
-- Encounter (Reimbursement): first 10 activities, federal only, all checked.
+- Encounter (Reimbursement): first 10 activities, federal only, verified by the owner on December 6, 2026.
 - Kestrel Bay's reimbursement profile: visits and revenue by payer, Medicare and Medicaid rates, managed care and the supplemental payment, self-pay and the sliding fee.
 - "Typical practice" label for what payers and states usually do; dollar-and-cents format for per-visit figures.
 

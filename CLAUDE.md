@@ -9,10 +9,10 @@ Read this file first in every session. The full schemas and one worked example o
 - **Phase 0: approved by the owner on December 6, 2026.**
 - **Phase 1: approved and merged to `main` on December 6, 2026.** App version 0.1.0.
 - **Phase 2a (Covenant, the Capital and Debt module): approved and merged to `main` on December 6, 2026.** App version 0.2.0. All ten activities were marked `verified` by the owner that day.
-- **Phase 2c (Encounter, the Reimbursement module): built on the `phase-2c` branch on December 6, 2026, awaiting the owner's review. Not merged.** App version 0.3.0. All ten activities are `checked`. Its Kestrel Bay figures were approved by the owner that day.
+- **Phase 2c (Encounter, the Reimbursement module): approved and merged to `main` on December 6, 2026.** App version 0.3.0. All ten activities were marked `verified` by the owner that day, and its Kestrel Bay figures were approved.
 - **Phase 2b and the rest of Phase 2 (tax-exempt post-issuance compliance, finishing 340B and Covenant to 20, Michigan rules, Reimbursement, the light theme): not started. Do not start any of it until the owner says so.**
-- What exists: the app shell, two modules of 10 activities each (The Spread and Covenant), the validator, the tests, and `docs/VERIFY.md`.
-- All 20 activities were marked `verified` by the owner on December 6, 2026, after spot-checks. `docs/VERIFY.md` lists every claim and, at the end, what is still not confirmed.
+- What exists: the app shell, three modules of 10 activities each (Encounter, The Spread and Covenant), the validator, the tests, and `docs/VERIFY.md`.
+- All 30 activities were marked `verified` by the owner on December 6, 2026, after spot-checks. `docs/VERIFY.md` lists every claim and, at the end, what is still not confirmed.
 - A second source pass on December 6, 2026 re-read every claim in official sources, added the rebate pilot activity and the Genesis ruling, and logged Michigan research for Phase 2.
 
 Update this section at the end of every phase.
@@ -188,7 +188,7 @@ The examples in `PHASE0.md` were written from memory and one of their citations 
 - **Phase 0 (done):** brief reviewed, schemas and folder structure confirmed, questions answered.
 - **Phase 1:** core check (see Design system); app shell (home, module list, module page, activity player for all 6 types, progress, export and import); validation tools; the 340B module as the pilot with about 10 activities. Pilot activities are federal only, with one on state Medicaid carve-in versus carve-out in general terms.
 - **Phase 2a (done):** Capital and Debt ("Covenant"), first 10 activities, federal only.
-- **Phase 2c:** Reimbursement ("Encounter"), first 10 activities, federal only. Michigan's Medicaid payment rules are held for Phase 3; what to read is listed in `docs/VERIFY.md` under "Phase 3 – Michigan".
+- **Phase 2c (done):** Reimbursement ("Encounter"), first 10 activities, federal only. Michigan's Medicaid payment rules are held for Phase 3; what to read is listed in `docs/VERIFY.md` under "Phase 3 – Michigan".
 - **Phase 2b:** tax-exempt post-issuance compliance (private business use, arbitrage) for Covenant. It is on that module's watch list as not yet covered.
 - **Rest of Phase 2:** finish 340B and Covenant to 20 activities each, including Michigan-specific rules after verification; light reading theme; Reimbursement. No fixed date.
 - **Phase 3:** remaining modules; first role track beyond CFO.

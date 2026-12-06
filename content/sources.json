@@ -320,6 +320,22 @@
       "citation": "91 Fed. Reg. 70992 (Nov. 9, 2026), FR Doc. 2026-22743",
       "publisher": "Centers for Medicare & Medicaid Services",
       "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22743/medicare-and-medicaid-programs-cy-2027-payment-policies-under-the-physician-fee-schedule-and-other"
+    },
+    {
+      "id": "cms-r13506bp",
+      "kind": "agency-manual",
+      "title": "CY 2026 Payment Rate Update to the FQHC PPS",
+      "citation": "CMS Transmittal R13506BP",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "url": "https://www.cms.gov/files/document/r13506bp.pdf"
+    },
+    {
+      "id": "cms-r14057cp",
+      "kind": "agency-manual",
+      "title": "CY 2027 Payment Rate Update to the FQHC PPS",
+      "citation": "CMS Transmittal R14057CP",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "url": "https://www.cms.gov/files/document/r14057cp.pdf"
     }
   ]
 }

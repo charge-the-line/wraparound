@@ -24,11 +24,11 @@
       "locator": "42 U.S.C. § 1396b(m)(2)(A)(ix)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
-    "setup": "**The rule.** Medicaid pays a health center a set amount per visit. When the visit is covered by a managed care plan, the plan pays under its contract, and the state must pay the health center \"a supplemental payment equal to the amount (if any) by which\" the per-visit amount exceeds the plan's payments. The state must make that payment on a schedule agreed with the health center, \"but in no case less frequently than every 4 months.\" The plan, for its part, must pay no less than it would pay another provider for the same services.\n\nThis supplemental payment is what people call the wraparound.\n\n((typical)) How a state learns the number of visits and the plans' payments, and how it settles up afterwards, is set by each state. States commonly pay an estimate during the year and reconcile later against reported encounters and plan payments.\n\nKestrel Bay's Medicaid rate is {{medicaidPpsRate|usd}} per encounter. Of its {{medicaidVisits|int}} Medicaid visits, {{managedCareVisits|int}} were covered by managed care plans, which paid {{planPaymentPerVisit|usd}} a visit on average.",
+    "setup": "**The rule.** Medicaid pays a health center a set amount per visit. When the visit is covered by a managed care plan, the plan pays under its contract, and the state must pay the health center \"a supplemental payment equal to the amount (if any) by which\" the per-visit amount exceeds the plan's payments. The state must make that payment on a schedule agreed with the health center, \"but in no case less frequently than every 4 months.\" The plan, for its part, must pay no less than it would pay another provider for the same services.\n\nThis supplemental payment is what people call the wraparound.\n\n((typical)) How and when the state pays varies by state. Two models are common:\n\n- **Per-claim.** The state pays the difference on each managed care claim, close to the time of the visit.\n- **Periodic estimate with reconciliation.** The state pays an estimated amount on a schedule, then settles up later against the visits and plan payments that were reported.\n\nCheck your state's rules to see which applies, and what the health center has to report. The arithmetic below is the same under both.\n\nKestrel Bay's Medicaid rate is {{medicaidPpsRate|usd}} per encounter. Of its {{medicaidVisits|int}} Medicaid visits, {{managedCareVisits|int}} were covered by managed care plans, which paid {{planPaymentPerVisit|usd}} a visit on average.",
     "inputs": [
       "medicaidPpsRate",
       "medicaidVisits",
@@ -103,6 +103,6 @@
       "missShare": 0.02,
       "overReport": 5
     },
-    "takeaway": "About a quarter of Kestrel Bay's Medicaid revenue, {{wraparound|usd}}, is not paid by anyone at the time of the visit. It is the result of a subtraction done later, and the subtraction is only as good as two inputs: the count of visits and the amount the plans paid.\n\nBoth errors in this exercise are quiet. Nothing is denied and no one sends a letter. The money simply does not arrive. That is why a finance leader reconciles encounters and plan payments to the health center's own records before the state does."
+    "takeaway": "About a quarter of Kestrel Bay's Medicaid revenue, {{wraparound|usd}}, comes from the state, not from the plan that covered the visit. It is the result of a subtraction, and the subtraction is only as good as two inputs: the count of visits and the amount the plans paid.\n\n((typical)) Where the state pays per claim, an error shows up claim by claim and soon. Where the state pays an estimate and reconciles later, an error can sit unnoticed until the settlement, and by then it is a year's worth.\n\nBoth errors in this exercise are quiet. Nothing is denied and no one sends a letter. The money simply does not arrive. That is why a finance leader reconciles encounters and plan payments to the health center's own records before the state does."
   }
 }

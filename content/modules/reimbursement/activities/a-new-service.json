@@ -23,9 +23,9 @@
       "locator": "42 CFR § 405.2464(b)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "situation": "The medical director proposes putting behavioral health clinicians in every primary care site. The plan would add about {{addedCost|usd}} a year in cost. Some of the new work would be separate visits, but much of it would happen inside primary care visits that are already being paid for. Spread over all visits, it adds about {{addedPerVisit|usd2}} to the cost of each one.\n\n((typical)) How a state decides whether a rate should change, and when, is set out in its Medicaid plan. This scenario says where that matters.",
     "values": {

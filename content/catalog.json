@@ -590,8 +590,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06",
               "watch": [
                 "medicare-visit-rule-amendment"
@@ -607,8 +607,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -621,8 +621,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             }
           ]
@@ -641,8 +641,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06",
               "watch": [
                 "medicare-visit-rule-amendment",
@@ -660,8 +660,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -674,8 +674,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             }
           ]
@@ -694,8 +694,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -708,8 +708,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -722,8 +722,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -736,8 +736,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             }
           ]
@@ -759,7 +759,7 @@
           "id": "medicare-rate-figures",
           "topic": "Medicare's national rate and the size of its adjustments",
           "lastChecked": "2026-12-06",
-          "note": "From the same rule: the national base rate is $207.72 for 2026 and $213.12 for 2027 (a 2.6 percent update), raised by 34 percent for a new patient, an initial preventive exam or an annual wellness visit. CMS's own rate transmittals for 2026 and 2027 are files that could not be opened and were not compared. Kestrel Bay's $210 is invented.",
+          "note": "The national base rate is $207.72 for 2026 and $213.12 for 2027 (a 2.6 percent market basket update), raised by 34 percent for a new patient, an initial preventive exam or an annual wellness visit. Sources: the final rule of November 9, 2026, and CMS Transmittals R13506BP (2026) and R14057CP (2027). Kestrel Bay's $210 is invented.",
           "affects": [
             "medicare-per-encounter"
           ],
@@ -775,13 +775,13 @@
           ]
         }
       ],
-      "lastVerified": null,
+      "lastVerified": "2026-12-06",
       "counts": {
         "activities": 10,
         "minutes": 150,
         "draft": 0,
-        "checked": 10,
-        "verified": 0,
+        "checked": 0,
+        "verified": 10,
         "needsRecheck": 0
       }
     }

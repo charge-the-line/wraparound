@@ -29,9 +29,9 @@
       "locator": "Chapter 9, \"Requirements\""
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "brief": "The finance committee chair has asked for one page: \"Where does our {{patientServicesRevenue|usd0k}} of patient revenue come from, payer by payer, and which parts of it could move on us?\" Build it in six parts.\n\n((typical)) Describe what plans and the state usually do as practice, and what the statutes and regulations require as rules. Keep the two apart.",
     "uses": [

@@ -33,18 +33,30 @@
     {
       "ref": "cms-pfs-2027",
       "locator": "91 Fed. Reg. 70992, section III.B (RHCs and FQHCs) and III.B.4 (CY 2027 FQHC PPS market basket update); regulation text at 71685"
+    },
+    {
+      "ref": "cms-r13506bp",
+      "locator": "CY 2026 base payment rate"
+    },
+    {
+      "ref": "cms-r14057cp",
+      "locator": "CY 2027 market basket update and base payment rate"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch9",
+      "locator": "Chapter 9, \"Demonstrating Compliance,\" patients with third-party coverage"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "watch": [
     "medicare-visit-rule-amendment",
     "medicare-rate-figures",
     "medicare-bad-debt"
   ],
   "body": {
-    "setup": "**How the rate is set.** Medicare calculates one national rate by dividing health centers' total costs by their total daily encounters. It adjusts that rate for geographic differences in cost. It raises it by 34 percent when the patient is new to the health center, or the visit is an initial preventive exam or an annual wellness visit. Each year the base rate is increased by an index of health center costs.\n\nThe national base rate is {{base2026|usd2}} for 2026. For 2027 it is {{base2027|usd2}}, an increase of {{update2027|pct1}}.\n\n**How it is paid.** Medicare pays 80 percent of the lesser of the health center's actual charge or the rate. The patient owes coinsurance of 20 percent of the lesser of the two. The usual Part B deductible does not apply.\n\nKestrel Bay's rate after its geographic adjustment is {{medicarePpsRate|usd}} per encounter. That figure is invented for the case. Its full fee for a typical visit is {{selfPayCharge|usd}}.\n\n**Simplification:** these figures count all coinsurance as collected. In practice it is not. ((typical)) Some patients have a second insurer, or Medicaid, that pays it. Some qualify for the sliding fee, which discounts it. Some of the rest goes uncollected.",
+    "setup": "**How the rate is set.** Medicare calculates one national rate by dividing health centers' total costs by their total daily encounters. It adjusts that rate for geographic differences in cost. It raises it by 34 percent when the patient is new to the health center, or the visit is an initial preventive exam or an annual wellness visit. Each year the base rate is increased by an index of health center costs.\n\nThe national base rate is {{base2026|usd2}} for 2026. For 2027 it is {{base2027|usd2}}, an increase of {{update2027|pct1}}.\n\n**How it is paid.** Medicare pays 80 percent of the lesser of the health center's actual charge or the rate. The patient owes coinsurance of 20 percent of the lesser of the two. The usual Part B deductible does not apply.\n\nKestrel Bay's rate after its geographic adjustment is {{medicarePpsRate|usd}} per encounter. That figure is invented for the case. Its full fee for a typical visit is {{selfPayCharge|usd}}.\n\n**Simplification:** these figures count all coinsurance as collected. In practice it is not. ((typical)) Some patients have a second insurer, or Medicaid, that pays it. Some qualify for the sliding fee; HRSA's Compliance Manual says such patients are charged no more out of pocket than they would pay under their discount class, \"subject to potential legal and contractual restrictions.\" Some of the rest goes uncollected.",
     "inputs": [
       "medicarePpsRate",
       "selfPayCharge",
@@ -117,6 +129,6 @@
       "base2027": 213.12,
       "update2027": 0.026
     },
-    "takeaway": "Two things a finance leader controls here, though the rate is set in Washington.\n\nThe fee schedule. Medicare pays on the lesser of the charge and the rate, so a fee set below the rate gives money away on every visit: {{lostPerVisit|usd}} a visit in the example. The same applies to the higher rate for new patients and wellness visits: a fee below {{newPatientRate|usd2}} for those visits leaves money behind.\n\nCoinsurance. Up to {{yearCoinsurance|usd}} of Kestrel Bay's Medicare revenue does not come from Medicare at all. Counting all of it as collected is a simplification. Some is paid by a second insurer, some is discounted through the sliding fee, and some is never collected. How uncollected coinsurance is treated on the Medicare cost report is a separate subject, taken up in the cost report module."
+    "takeaway": "Two things a finance leader controls here, though the rate is set in Washington.\n\nThe fee schedule. Medicare pays on the lesser of the charge and the rate, so a fee set below the rate gives money away on every visit: {{lostPerVisit|usd}} a visit in the example. The same applies to the higher rate for new patients and wellness visits: a fee below {{newPatientRate|usd2}} for those visits leaves money behind.\n\nCoinsurance. Up to {{yearCoinsurance|usd}} of Kestrel Bay's Medicare revenue does not come from Medicare at all. Counting all of it as collected is a simplification. Some is paid by a second insurer, some is discounted through the sliding fee, subject to potential legal and contractual restrictions, and some is never collected. How uncollected coinsurance is treated on the Medicare cost report is a separate subject, taken up in the cost report module."
   }
 }

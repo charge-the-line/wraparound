@@ -20,7 +20,7 @@
     },
     {
       "ref": "cfr-405-2463",
-      "locator": "42 CFR § 405.2463(a), (b), (c)(4)"
+      "locator": "42 CFR § 405.2463(a), (b), (c)(3), (c)(4)"
     },
     {
       "ref": "ssa-1902",
@@ -31,15 +31,15 @@
       "locator": "91 Fed. Reg. 71685, amendments to 42 CFR § 405.2463"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "watch": [
     "medicare-visit-rule-amendment"
   ],
   "body": {
     "idea": "A health center is paid per encounter: one qualifying visit between a patient and a practitioner, at one rate, whatever was done in it. The unit is the visit, not the service.",
-    "explain": "**Medicare.** A health center billing under Medicare's prospective payment system \"is paid a single, per diem rate based on the prospectively set rate for each beneficiary visit for covered services.\" The rules then say what a visit is: a face-to-face encounter between a patient and a physician, physician assistant, nurse practitioner, certified nurse midwife, visiting nurse, clinical psychologist, clinical social worker, marriage and family therapist or mental health counselor. For health centers it also includes an encounter with a qualified provider of medical nutrition therapy or diabetes self-management training. A mental health visit may take place by video, or by audio alone in some cases.\n\nA rule published in November 2026 and effective January 1, 2027 leaves this list unchanged for health centers. It pushes back, to no earlier than January 1, 2028, the requirement that a patient receiving mental health visits by video or audio also be seen in person at set intervals.\n\nA lab draw, an injection or an X-ray is not on that list. Done during a visit, it is part of the visit. Done on its own, it is not an encounter.\n\nTwo visits on the same day are paid as two only in the cases the rule names for health centers billing this way: the patient suffers an illness or injury after the first visit that needs more diagnosis or treatment that day, or the patient has a medical visit and a mental health visit on the same day.\n\n**Medicaid.** The Medicaid statute requires each state to pay health centers an amount \"calculated on a per visit basis.\" It does not define the visit. ((typical)) Each state's Medicaid plan does, and states commonly follow the same idea as Medicare with their own list of practitioners and same-day rules.\n\n**Commercial insurance.** ((typical)) Commercial plans usually pay by the service, from a fee schedule, so the same visit can be worth more or less depending on what was done.",
+    "explain": "**Medicare.** A health center billing under Medicare's prospective payment system \"is paid a single, per diem rate based on the prospectively set rate for each beneficiary visit for covered services.\" The rules then say what a visit is: a face-to-face encounter between a patient and a physician, physician assistant, nurse practitioner, certified nurse midwife, visiting nurse, clinical psychologist, clinical social worker, marriage and family therapist or mental health counselor. For health centers it also includes an encounter with a qualified provider of medical nutrition therapy or diabetes self-management training. A mental health visit may take place by video, or by audio alone in some cases.\n\nA rule published in November 2026 and effective January 1, 2027 leaves this list unchanged for health centers. It pushes back, to no earlier than January 1, 2028, the requirement that a patient receiving mental health visits by video or audio also be seen in person at set intervals.\n\nThe list names practitioners. It does not name a lab draw, an injection or an X-ray.\n\n**More than one visit in a day.** For health centers billing under the prospective payment system, the regulation's paragraph on multiple visits lists two circumstances, in these words: the patient \"suffers an illness or injury subsequent to the first visit that requires additional diagnosis or treatment on the same day,\" or \"has a medical visit and a mental health visit or intensive outpatient services on the same day.\"\n\nThe same regulation says Medicare pays for more than one visit a day \"when a DSMT or MNT visit is furnished on the same day\" as another visit, but it says so for health centers \"authorized to bill under the reasonable cost system,\" the older method. It does not say so for health centers on the prospective payment system. Diabetes self-management training and medical nutrition therapy are each a visit under the definition above.\n\n**Medicaid.** The Medicaid statute requires each state to pay health centers an amount \"calculated on a per visit basis.\" It does not define the visit. ((typical)) Each state's Medicaid plan does, and states commonly follow the same idea as Medicare with their own list of practitioners and same-day rules.\n\n**Commercial insurance.** ((typical)) Commercial plans usually pay by the service, from a fee schedule, so the same visit can be worth more or less depending on what was done.",
     "everyday": "A museum sells one admission ticket. You pay the same whether you walk through three rooms or thirty. A carnival sells ride tickets, and every ride costs one. Medicare and Medicaid pay a health center the museum's way. Most commercial plans pay the carnival's way.",
     "inPractice": "Kestrel Bay had {{totalVisits|int}} visits last year. They are not spread the way its patients are:\n\n- Medicaid: {{medicaidPatients|int}} patients × {{medicaidVisitsPerPatient|dec2}} visits each = {{medicaidVisits|int}} visits\n- Medicare: {{medicarePatients|int}} × {{medicareVisitsPerPatient|dec2}} = {{medicareVisits|int}}\n- Commercial: {{commercialPatients|int}} × {{commercialVisitsPerPatient|dec2}} = {{commercialVisits|int}}\n- Self-pay: {{selfPayPatients|int}} × {{selfPayVisitsPerPatient|dec2}} = {{selfPayVisits|int}}\n\nMedicare patients are {{medicarePatientShare|pct0}} of patients and {{medicareVisitShare|pct1}} of visits, because they come more often. Payer mix by patient and payer mix by visit are different numbers, and revenue follows visits.\n\n**Simplification:** every one of the {{totalVisits|int}} visits is treated as a billable encounter.",
     "values": {
@@ -63,7 +63,7 @@
             "correct": false
           }
         ],
-        "why": "The rate is paid for each visit for covered services. The visit is the face-to-face encounter with the practitioner. The blood draw and the vaccine are part of it."
+        "why": "Medicare pays \"a single, per diem rate … for each beneficiary visit for covered services.\" This was one visit with a listed practitioner, so it is paid one rate, whatever covered services were part of it."
       },
       {
         "q": "A Medicare patient sees a physician in the morning for diabetes and a clinical social worker that afternoon for depression. How many encounters?",
@@ -81,7 +81,7 @@
             "correct": false
           }
         ],
-        "why": "The rule names this case: a medical visit and a mental health visit on the same day are paid as separate visits."
+        "why": "This is one of the two circumstances the regulation lists for health centers on the prospective payment system: the patient \"has a medical visit and a mental health visit … on the same day.\""
       },
       {
         "q": "Medicare is 18 percent of Kestrel Bay's patients but about 23 percent of its visits. Why?",

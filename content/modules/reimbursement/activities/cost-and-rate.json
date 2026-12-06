@@ -25,9 +25,9 @@
       "locator": "42 CFR § 405.2467(a), (c)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "setup": "Divide Kestrel Bay's operating expenses by its visits and you get a cost per visit far above any payer's rate. This exercise takes that number apart.\n\n**Why the rate is not the cost.** Neither rate is this year's cost. Medicaid's began as the health center's average cost per visit in two base years, and since then has moved only with an inflation index and with changes in the scope of services. Medicare's is a national rate, adjusted for geography, that does not look at this health center's costs at all.\n\n((typical)) A simple cost per visit also mixes in costs no visit rate was ever meant to cover. At Kestrel Bay the largest is the pharmacy, which has its own revenue.",
     "inputs": [
