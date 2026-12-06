@@ -202,19 +202,19 @@ These are shown on screen with the label. None is presented as a requirement. No
 
 1. A covenant ratio means what the loan agreement says; lenders define the same words differently (two-ratios).
 2. Kestrel Bay's definitions of debt service coverage, income available for debt service and days cash on hand (two-ratios). These are invented for the case, in a common form.
-3. Whether a trustee-held reserve fund counts toward days cash is negotiated (one-word).
+3. Kestrel Bay's days cash definition excludes the trustee-held debt service reserve fund, and excluding trustee-held funds is common though negotiated (two-ratios, one-word, after-a-miss). Added at the owner's direction on 2026-12-06.
 4. A coverage minimum "between about 1.10 and 1.25, tested annually, is a common shape" (ramp-and-compression). The range is from general knowledge.
 5. Public offering, direct bank placement and line of credit as the usual routes, and how each typically works (borrow).
 6. A bank holding the whole issue typically requires statements, covenant certificates and notice of default (told).
 7. A consultant call-in is commonly the cure for a coverage miss (miss).
 8. Cross-default clauses are common (miss). The MSRB glossary has no entry for the term.
-9. Waivers commonly carry fees, more reporting or tighter terms (miss).
+9. Waivers commonly carry conditions such as fees, more reporting or a temporary lower minimum (early). The gap-check question on waivers was replaced by one on the reserve fund, to keep the gap-check at five questions.
 10. Lenders' choices are widest before a test date, and what a useful remediation package contains (early). This is judgment as much as practice.
 11. A mortgage on the borrower's buildings is common security; leaving a property out, or an agreement among lender, borrower and agency, are common outcomes when a federal interest exists (fedint).
 
 ## Kestrel Bay debt profile: the math
 
-All figures are synthetic. Existing figures (operating margin $2,500,000; depreciation $3,000,000; operating expenses $85,000,000; cash $14,000,000) are unchanged.
+All figures are synthetic and **were approved by the owner on 2026-12-06**. Existing figures (operating margin $2,500,000; depreciation $3,000,000; operating expenses $85,000,000; cash $14,000,000) are unchanged.
 
 **Debt today**
 

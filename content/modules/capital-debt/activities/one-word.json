@@ -6,18 +6,34 @@
   "summary": "See how much a single definition choice moves days cash on hand, and what the difference is worth in dollars.",
   "minutes": 12,
   "difficulty": 2,
-  "objectives": ["o2"],
-  "jurisdiction": ["federal"],
+  "objectives": [
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
   "basis": "market-practice",
   "sources": [
-    { "ref": "msrb-glossary", "locator": "Entries for \"Covenant\" and \"Debt Service Reserve Fund\"" }
+    {
+      "ref": "msrb-glossary",
+      "locator": "Entries for \"Covenant\" and \"Debt Service Reserve Fund\""
+    }
   ],
   "status": "checked",
   "checkedOn": "2026-12-06",
   "lastVerified": null,
   "body": {
-    "setup": "Kestrel Bay is negotiating the new bond. Part of the money borrowed, {{reserveFund|usd}}, will sit in a debt service reserve fund held by the trustee. The draft agreement sets a minimum of {{daysCashMinimum|int}} days cash on hand and counts only **unrestricted** cash.\n\n((practice)) Whether a trustee-held reserve counts toward days cash is a negotiated term. Some agreements count it and some do not.\n\nWork out the first year after the financing. Assume cash is unchanged, the old debt is gone, the new interest is being paid, and the new site is open and in its first year.",
-    "inputs": ["operatingExpenses", "depreciation", "interestExpense", "newBondInterest", "rampCost", "unrestrictedCash", "reserveFund", "daysCashMinimum"],
+    "setup": "Kestrel Bay is negotiating the new bond. Part of the money borrowed, {{reserveFund|usd}}, will sit in a debt service reserve fund held by the trustee. The draft agreement sets a minimum of {{daysCashMinimum|int}} days cash on hand, counts only **unrestricted** cash, and says in so many words that the trustee-held reserve fund is excluded.\n\n((practice)) Excluding a trustee-held reserve from days cash is common. It is still a negotiated term: some agreements count it.\n\nWork out the first year after the financing. Assume cash is unchanged, the old debt is gone, the new interest is being paid, and the new site is open and in its first year.",
+    "inputs": [
+      "operatingExpenses",
+      "depreciation",
+      "interestExpense",
+      "newBondInterest",
+      "rampCost",
+      "unrestrictedCash",
+      "reserveFund",
+      "daysCashMinimum"
+    ],
     "steps": [
       {
         "id": "cashExpenses",
@@ -63,7 +79,9 @@
         "format": "usd",
         "tolerance": 100,
         "worked": "{{daysCashMinimum|int}} days × {{daily|usd}} = {{floor|usd}}. {{unrestrictedCash|usd}} − {{floor|usd}} = {{cushion|usd}}.",
-        "values": { "floor": "daysCashMinimum * daily" }
+        "values": {
+          "floor": "daysCashMinimum * daily"
+        }
       }
     ],
     "takeaway": "The same organization, on the same day, has {{daysStrict|dec1}} days cash or {{daysLoose|dec1}}, depending on one word. The difference is the {{reserveFund|usd}} reserve.\n\nUnder the stricter definition the cushion above the minimum is {{cushion|usd}}. That is the most Kestrel Bay could spend from cash, on anything, before the covenant is in play. Notice also that the cushion shrinks without any spending: every dollar added to daily expenses raises the bar.\n\nThe time to argue about the word is before signing."

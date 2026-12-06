@@ -99,7 +99,7 @@
     },
     {
       "term": "days cash on hand",
-      "definition": "How many days the organization could pay its cash operating expenses from unrestricted cash: cash divided by one day of operating expenses, leaving out depreciation."
+      "definition": "How many days the organization could pay its cash operating expenses from unrestricted cash: cash divided by one day of operating expenses, leaving out depreciation. In Kestrel Bay's loan agreement, unrestricted cash excludes money held by the bond trustee, such as the debt service reserve fund. That exclusion is a contract term, not law."
     },
     {
       "term": "covenant",

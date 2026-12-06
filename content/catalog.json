@@ -471,7 +471,7 @@
               "id": "after-a-miss",
               "type": "gap-check",
               "title": "After a miss",
-              "summary": "Five beliefs about what happens when a covenant is missed. Each wrong answer points at a specific gap.",
+              "summary": "Five beliefs about covenants and what happens when one is missed. Each wrong answer points at a specific gap.",
               "minutes": 8,
               "difficulty": 2,
               "jurisdiction": [

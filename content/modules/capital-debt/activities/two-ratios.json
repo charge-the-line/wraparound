@@ -6,18 +6,34 @@
   "summary": "Calculate Kestrel Bay's debt service coverage ratio and days cash on hand exactly as its loan documents define them.",
   "minutes": 12,
   "difficulty": 2,
-  "objectives": ["o2"],
-  "jurisdiction": ["federal"],
+  "objectives": [
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
   "basis": "market-practice",
   "sources": [
-    { "ref": "msrb-glossary", "locator": "Entries for \"Debt Service Coverage\" and \"Covenant\"" }
+    {
+      "ref": "msrb-glossary",
+      "locator": "Entries for \"Debt Service Coverage\" and \"Covenant\""
+    }
   ],
   "status": "checked",
   "checkedOn": "2026-12-06",
   "lastVerified": null,
   "body": {
-    "setup": "((practice)) A covenant ratio means whatever the loan agreement says it means. There is no legal definition of either ratio, and two lenders can define the same words differently. Kestrel Bay's documents define them this way:\n\n- **Debt service coverage ratio** = income available for debt service ÷ debt service for the year.\n- **Income available for debt service** = operating margin + depreciation + interest expense.\n- **Debt service** = principal and interest due in the year.\n- **Days cash on hand** = unrestricted cash ÷ one day of cash operating expenses, where cash operating expenses are operating expenses minus depreciation, divided by 365.\n\nCalculate both for last year, with the debt Kestrel Bay has today.",
-    "inputs": ["operatingMargin", "depreciation", "interestExpense", "bondInterest", "bondPrincipal", "locInterest", "operatingExpenses", "unrestrictedCash"],
+    "setup": "((practice)) A covenant ratio means whatever the loan agreement says it means. There is no legal definition of either ratio, and two lenders can define the same words differently. Kestrel Bay's documents define them this way:\n\n- **Debt service coverage ratio** = income available for debt service ÷ debt service for the year.\n- **Income available for debt service** = operating margin + depreciation + interest expense.\n- **Debt service** = principal and interest due in the year.\n- **Days cash on hand** = unrestricted cash ÷ one day of cash operating expenses, where cash operating expenses are operating expenses minus depreciation, divided by 365.\n- **Unrestricted cash** excludes money held by the bond trustee, including the debt service reserve fund. ((practice)) Leaving trustee-held funds out of days cash is common, but it is a negotiated term like the rest.\n\nCalculate both for last year, with the debt Kestrel Bay has today.",
+    "inputs": [
+      "operatingMargin",
+      "depreciation",
+      "interestExpense",
+      "bondInterest",
+      "bondPrincipal",
+      "locInterest",
+      "operatingExpenses",
+      "unrestrictedCash"
+    ],
     "steps": [
       {
         "id": "incomeAvailable",

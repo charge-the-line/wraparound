@@ -3,15 +3,25 @@
   "id": "after-a-miss",
   "type": "gap-check",
   "title": "After a miss",
-  "summary": "Five beliefs about what happens when a covenant is missed. Each wrong answer points at a specific gap.",
+  "summary": "Five beliefs about covenants and what happens when one is missed. Each wrong answer points at a specific gap.",
   "minutes": 8,
   "difficulty": 2,
-  "objectives": ["o3"],
-  "jurisdiction": ["federal"],
+  "objectives": [
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
   "basis": "mixed",
   "sources": [
-    { "ref": "msrb-glossary", "locator": "Entries for \"Default\" and \"Covenant\"" },
-    { "ref": "sec-15c2-12", "locator": "17 CFR § 240.15c2-12(b)(5)(i)(C)(2), (7) and (16)" }
+    {
+      "ref": "msrb-glossary",
+      "locator": "Entries for \"Default\" and \"Covenant\""
+    },
+    {
+      "ref": "sec-15c2-12",
+      "locator": "17 CFR § 240.15c2-12(b)(5)(i)(C)(2)"
+    }
   ],
   "status": "checked",
   "checkedOn": "2026-12-06",
@@ -22,38 +32,83 @@
       {
         "q": "If Kestrel Bay has never missed a payment, it cannot be in default.",
         "options": [
-          { "text": "True", "correct": false, "shows": "You are treating default as a missed payment. A failure to comply with a covenant is also a default. The market's own glossary calls these technical or non-payment defaults, and the SEC's disclosure rule lists \"non-payment related defaults\" as a reportable event." },
-          { "text": "False", "correct": true, "shows": "You know a borrower can pay every bill on time and still break a promise in the agreement." }
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are treating default as a missed payment. A failure to comply with a covenant is also a default. The market's own glossary calls these technical or non-payment defaults, and the SEC's disclosure rule lists \"non-payment related defaults\" as a reportable event."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know a borrower can pay every bill on time and still break a promise in the agreement."
+          }
         ]
       },
       {
         "q": "Missing a financial covenant means the lender can demand the whole loan back the next day.",
         "options": [
-          { "text": "True", "correct": false, "shows": "You are skipping the steps in between. ((practice)) A covenant miss commonly starts a process: notice, a period in which to cure it, and required actions. The market's glossary puts it this way: a technical default that \"is not cured within a specified period (usually after notice)\" becomes an event of default, and only then may remedies be exercised." },
-          { "text": "False", "correct": true, "shows": "You know there is usually a process between a miss and a remedy, and that the agreement writes the process." }
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are skipping the steps in between. ((practice)) A covenant miss commonly starts a process: notice, a period in which to cure it, and required actions. The market's glossary puts it this way: a technical default that \"is not cured within a specified period (usually after notice)\" becomes an event of default, and only then may remedies be exercised."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know there is usually a process between a miss and a remedy, and that the agreement writes the process."
+          }
         ]
       },
       {
         "q": "A requirement to hire an outside consultant after a miss is a penalty.",
         "options": [
-          { "text": "True", "correct": false, "shows": "You are reading it as punishment. ((practice)) A consultant call-in is commonly the cure itself: hire an independent consultant, receive recommendations, and follow them. In many agreements, doing that keeps a coverage miss from becoming an event of default, at least above some lower floor." },
-          { "text": "False", "correct": true, "shows": "You see the call-in as a path the agreement offers, with a cost, not as a fine." }
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are reading it as punishment. ((practice)) A consultant call-in is commonly the cure itself: hire an independent consultant, receive recommendations, and follow them. In many agreements, doing that keeps a coverage miss from becoming an event of default, at least above some lower floor."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You see the call-in as a path the agreement offers, with a cost, not as a fine."
+          }
         ]
       },
       {
         "q": "A default under one loan has nothing to do with Kestrel Bay's other debt.",
         "options": [
-          { "text": "True", "correct": false, "shows": "You are treating each loan as its own island. ((practice)) Agreements commonly include a cross-default clause, which makes a default under one agreement a default under the others. A problem with a small loan can become a problem with the bond." },
-          { "text": "False", "correct": true, "shows": "You know to read every agreement for what it says about the others." }
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are treating each loan as its own island. ((practice)) Agreements commonly include a cross-default clause, which makes a default under one agreement a default under the others. A problem with a small loan can become a problem with the bond."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know to read every agreement for what it says about the others."
+          }
         ]
       },
       {
-        "q": "Once the lender signs a waiver, everything is back the way it was.",
+        "q": "The {{reserveFund|usd}} in the debt service reserve fund counts toward Kestrel Bay's days cash on hand.",
         "options": [
-          { "text": "True", "correct": false, "shows": "You are treating a waiver as free. ((practice)) Waivers commonly come with conditions: a fee, more frequent reporting, tighter terms. And for public bonds, a material change to bondholders' rights is itself on the SEC rule's list of events to report." },
-          { "text": "False", "correct": true, "shows": "You expect a waiver to be a new deal, and you know that for public bonds the change may itself have to be disclosed." }
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are counting every dollar with Kestrel Bay's name near it. ((practice)) Agreements commonly exclude money held by the trustee, and Kestrel Bay's says so explicitly. The reserve is there for bondholders, not for payroll. Counting it would show {{daysLoose|dec1}} days when the agreement's number is {{daysStrict|dec1}}, and a board told the higher figure believes it has about {{reserveFund|usd}} more room than it does."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You are reading the definition before the ratio. Under Kestrel Bay's agreement only unrestricted cash counts, which gives {{daysStrict|dec1}} days, not {{daysLoose|dec1}}."
+          }
         ]
       }
-    ]
+    ],
+    "values": {
+      "daily": "(operatingExpenses - depreciation - interestExpense + newBondInterest + rampCost) / 365",
+      "daysStrict": "unrestrictedCash / daily",
+      "daysLoose": "(unrestrictedCash + reserveFund) / daily"
+    }
   }
 }
