@@ -6,50 +6,94 @@
   "summary": "Public bonds come with a promise to report to the whole market. A bank placement comes with a promise to report to the bank.",
   "minutes": 9,
   "difficulty": 2,
-  "objectives": ["o1", "o4"],
-  "jurisdiction": ["federal"],
+  "objectives": [
+    "o1",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
   "basis": "mixed",
   "sources": [
-    { "ref": "sec-15c2-12", "locator": "17 CFR § 240.15c2-12(a); (b)(5)(i)(A)-(D); (d)(1); (f)(10)" },
-    { "ref": "msrb-continuing-disclosure", "locator": "First paragraph" },
-    { "ref": "msrb-glossary", "locator": "Entry for \"Default\"" }
+    {
+      "ref": "sec-15c2-12",
+      "locator": "17 CFR § 240.15c2-12(a); (b)(5)(i)(A)-(D); (d)(1)(i); (f)(10)"
+    },
+    {
+      "ref": "msrb-continuing-disclosure",
+      "locator": "First paragraph"
+    },
+    {
+      "ref": "msrb-glossary",
+      "locator": "Entry for \"Default\""
+    }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "idea": "When bonds are sold to the public, the borrower signs a promise to keep the market informed, on a public website, for as long as the bonds are outstanding. When one bank holds the debt, the reporting is just as real but it is private and set by the loan agreement.",
-    "explain": "**The rule.** A Securities and Exchange Commission rule governs underwriters of municipal bond offerings of {{ruleFloor|usd}} or more. An underwriter may not buy or sell the bonds unless it has reasonably determined that the issuer or an \"obligated person\" has agreed in writing, for the benefit of bondholders, to send certain information to the Municipal Securities Rulemaking Board. An obligated person is anyone committed to support payment of the bonds. For a health center's bonds, that is the health center.\n\nThe written agreement must cover:\n\n- annual financial information, and audited financial statements when available;\n- notice of listed events, \"in a timely manner not in excess of ten business days\" after they occur;\n- notice of any failure to file the annual information on time.\n\nThe listed events include payment delinquencies; non-payment related defaults, if material; unscheduled draws on debt service reserves reflecting financial difficulties; rating changes; taking on a new financial obligation, if material; and a default or similar event under another financial obligation that reflects financial difficulties.\n\nNotice the structure. The rule binds the underwriter. The health center's duty comes from the agreement it signs so that the underwriter can sell the bonds.\n\nThe filings are public. The Board says its EMMA website \"is the official source for continuing disclosure documents.\"\n\n**The exemption.** The rule does not apply to an offering in denominations of {{denomination|usd}} or more sold to no more than thirty-five buyers, each of whom the underwriter reasonably believes can evaluate the investment and is not buying to resell.\n\n**Bank placements.** ((practice)) A bank that holds the whole issue typically requires its own reporting in the loan agreement: financial statements, a certificate showing each covenant calculation, and prompt notice of any default. None of it is published.",
-    "values": { "ruleFloor": 1000000, "denomination": 100000 },
+    "explain": "**The rule.** A Securities and Exchange Commission rule governs underwriters of municipal bond offerings of {{ruleFloor|usd}} or more. An underwriter may not buy or sell the bonds unless it has reasonably determined that the issuer or an \"obligated person\" has agreed in writing, for the benefit of bondholders, to send certain information to the Municipal Securities Rulemaking Board. An obligated person is anyone committed to support payment of the bonds. For a health center's bonds, that is the health center.\n\nThe written agreement must cover:\n\n- annual financial information, and audited financial statements when available;\n- notice of listed events, \"in a timely manner not in excess of ten business days\" after they occur;\n- notice of any failure to file the annual information on time.\n\nThe listed events include payment delinquencies; non-payment related defaults, if material; unscheduled draws on debt service reserves reflecting financial difficulties; rating changes; taking on a new financial obligation, if material; and a default or similar event under another financial obligation that reflects financial difficulties.\n\nNotice the structure. The rule binds the underwriter. The health center's duty comes from the agreement it signs so that the underwriter can sell the bonds.\n\nThe filings are public. The Board says its EMMA website \"is the official source for continuing disclosure documents.\"\n\n**The exemption.** The rule does not apply to a primary offering in authorized denominations of {{denomination|usd}} or more, if the securities are sold to no more than 35 persons, each of whom the underwriter reasonably believes (A) has the knowledge and experience in financial and business matters to evaluate the merits and risks of the investment, and (B) is not purchasing for more than one account or with a view to distributing the securities. In short: {{denomination|usd}} minimum denominations, and no more than 35 sophisticated investors buying for investment. That is 17 CFR § 240.15c2-12(d)(1)(i).\n\n**Bank placements.** ((practice)) A bank that holds the whole issue typically requires its own reporting in the loan agreement: financial statements, a certificate showing each covenant calculation, and prompt notice of any default. None of it is published.",
+    "values": {
+      "ruleFloor": 1000000,
+      "denomination": 100000
+    },
     "everyday": "A restaurant with its inspection grade posted in the window, compared with one that has a private arrangement with its landlord to share the inspector's reports. Both are inspected. Only one has to let every passer-by read the result.",
     "inPractice": "If Kestrel Bay sells its {{newBondPar|usd}} bond to the public, a missed covenant could be a \"non-payment related default, if material,\" and an unplanned draw on the {{reserveFund|usd}} reserve fund is on the list by name. Either would call for a notice within ten business days, readable by any investor, rating analyst, reporter or vendor.\n\nIf one bank buys the whole bond and holds it, the same events go to the bank under the loan agreement and nowhere else.\n\nNeither route is better in general. Public bonds can cost less and last longer. A bank placement keeps bad news between two parties who can talk.",
     "checks": [
       {
         "q": "Whom does the SEC's municipal disclosure rule regulate directly?",
         "options": [
-          { "text": "The health center", "correct": false },
-          { "text": "The underwriter", "correct": true },
-          { "text": "The government body that issued the bonds", "correct": false }
+          {
+            "text": "The health center",
+            "correct": false
+          },
+          {
+            "text": "The underwriter",
+            "correct": true
+          },
+          {
+            "text": "The government body that issued the bonds",
+            "correct": false
+          }
         ],
         "why": "The rule makes it unlawful for an underwriter to proceed unless the issuer or obligated person has made the written undertaking. The health center is bound by the agreement it signs."
       },
       {
         "q": "Kestrel Bay's bonds are public. Cash runs short and the trustee draws on the reserve fund to make a payment. Is a notice required?",
         "options": [
-          { "text": "No. The payment was made on time", "correct": false },
-          { "text": "Yes, within ten business days", "correct": true },
-          { "text": "Only in the next annual report", "correct": false }
+          {
+            "text": "No. The payment was made on time",
+            "correct": false
+          },
+          {
+            "text": "Yes, within ten business days",
+            "correct": true
+          },
+          {
+            "text": "Only in the next annual report",
+            "correct": false
+          }
         ],
         "why": "An unscheduled draw on debt service reserves reflecting financial difficulties is a listed event, with notice due in a timely manner not in excess of ten business days."
       },
       {
-        "q": "A single bank buys all of Kestrel Bay's bonds in large denominations, to hold. Does the SEC rule apply to that sale?",
+        "q": "A single bank buys all of Kestrel Bay's bonds, in {{denomination|usd}} denominations, to hold as an investment. Does the SEC rule apply to that sale?",
         "options": [
-          { "text": "Yes, every municipal bond is covered", "correct": false },
-          { "text": "No, if the conditions of the exemption for sales to a few sophisticated buyers are met", "correct": true },
-          { "text": "Only if the bank asks for it", "correct": false }
+          {
+            "text": "Yes, every municipal bond is covered",
+            "correct": false
+          },
+          {
+            "text": "No. It meets the exemption: {{denomination|usd}} minimum denominations, and no more than 35 sophisticated investors buying for investment",
+            "correct": true
+          },
+          {
+            "text": "Only if the bank asks for it",
+            "correct": false
+          }
         ],
-        "why": "The rule exempts offerings in large denominations sold to no more than thirty-five buyers who can evaluate the investment and are not buying to resell."
+        "why": "Paragraph (d)(1)(i) of the rule exempts a primary offering in authorized denominations of {{denomination|usd}} or more sold to no more than 35 persons whom the underwriter reasonably believes can evaluate the merits and risks and are not purchasing for more than one account or with a view to distributing the securities."
       }
     ]
   }

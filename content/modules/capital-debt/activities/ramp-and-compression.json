@@ -4,20 +4,39 @@
   "type": "calc",
   "title": "Ramp-up and compression",
   "summary": "Stress-test coverage in the first year of the new bond: a new site still filling up, and a pharmacy margin that shrinks.",
-  "minutes": 15,
+  "minutes": 17,
   "difficulty": 3,
-  "objectives": ["o2", "o3"],
-  "jurisdiction": ["federal"],
+  "objectives": [
+    "o2",
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
   "basis": "market-practice",
   "sources": [
-    { "ref": "msrb-glossary", "locator": "Entry for \"Debt Service Coverage\"" }
+    {
+      "ref": "msrb-glossary",
+      "locator": "Entry for \"Debt Service Coverage\""
+    }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
-    "setup": "The new bond is issued and the new site is open. In its first year the site brings in {{rampRevenue|usd}} and costs {{rampCost|usd}} to run, because patients arrive more slowly than staff are hired. The agreement requires a debt service coverage ratio of at least {{dscrMinimum|x2}}, tested once a year.\n\n((practice)) A minimum between about 1.10 and 1.25, tested annually, is a common shape for this covenant, but the number and the test date are whatever the agreement says.\n\nUse Kestrel Bay's definitions: income available for debt service is operating margin plus depreciation plus interest expense.",
-    "inputs": ["operatingMargin", "interestExpense", "newBondInterest", "depreciation", "newDepreciation", "rampRevenue", "rampCost", "newDebtService", "dscrMinimum"],
+    "setup": "The new bond is issued and the new site is open. In its first year the site brings in {{rampRevenue|usd}} and costs {{rampCost|usd}} to run, because patients arrive more slowly than staff are hired.\n\nThe agreement tests the debt service coverage ratio once a year, against two thresholds. Below {{dscrCallIn|x2}}, Kestrel Bay must hire an independent consultant and follow the recommendations. Below {{dscrDefault|x2}}, it is an event of default.\n\n((practice)) A two-tier covenant like this is common: a higher threshold that triggers a consultant call-in, and a lower one that is an event of default. The numbers and the test dates are whatever the agreement says. Publicly sold bonds are often tested once a year. Bank placements often test every quarter on the trailing twelve months, which leaves less time for one bad quarter to be made up.\n\nUse Kestrel Bay's definitions: income available for debt service is operating margin plus depreciation plus interest expense.",
+    "inputs": [
+      "operatingMargin",
+      "interestExpense",
+      "newBondInterest",
+      "depreciation",
+      "newDepreciation",
+      "rampRevenue",
+      "rampCost",
+      "newDebtService",
+      "dscrCallIn",
+      "dscrDefault"
+    ],
     "steps": [
       {
         "id": "marginY1",
@@ -48,13 +67,27 @@
       },
       {
         "id": "cushion",
-        "prompt": "How many dollars can income available for debt service fall before the ratio reaches {{dscrMinimum|x2}}?",
-        "expr": "incomeY1 - dscrMinimum * newDebtService",
+        "prompt": "How many dollars can income available for debt service fall before the ratio reaches the consultant threshold of {{dscrCallIn|x2}}?",
+        "expr": "incomeY1 - dscrCallIn * newDebtService",
         "expected": 2933200,
         "format": "usd",
         "tolerance": 1,
-        "worked": "{{dscrMinimum|x2}} × {{newDebtService|usd}} = {{floor|usd}}. {{incomeY1|usd}} − {{floor|usd}} = {{cushion|usd}}.",
-        "values": { "floor": "dscrMinimum * newDebtService" }
+        "worked": "{{dscrCallIn|x2}} × {{newDebtService|usd}} = {{floor|usd}}. {{incomeY1|usd}} − {{floor|usd}} = {{cushion|usd}}.",
+        "values": {
+          "floor": "dscrCallIn * newDebtService"
+        }
+      },
+      {
+        "id": "cushionDefault",
+        "prompt": "And how far can it fall before the ratio reaches the default threshold of {{dscrDefault|x2}}?",
+        "expr": "incomeY1 - dscrDefault * newDebtService",
+        "expected": 3206416,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{dscrDefault|x2}} × {{newDebtService|usd}} = {{floorDefault|usd}}. {{incomeY1|usd}} − {{floorDefault|usd}} = {{cushionDefault|usd}}.",
+        "values": {
+          "floorDefault": "dscrDefault * newDebtService"
+        }
       },
       {
         "id": "dscrMild",
@@ -63,7 +96,7 @@
         "expected": 1.49,
         "format": "x2",
         "tolerance": 0.005,
-        "worked": "({{incomeY1|usd}} − {{rampShortfall|usd}} − {{compressionA|usd}}) ÷ {{newDebtService|usd}} = {{dscrMild|x2}}. Still above the minimum."
+        "worked": "({{incomeY1|usd}} − {{rampShortfall|usd}} − {{compressionA|usd}}) ÷ {{newDebtService|usd}} = {{dscrMild|x2}}. Above both thresholds."
       },
       {
         "id": "dscrSevere",
@@ -72,10 +105,15 @@
         "expected": 1.21,
         "format": "x2",
         "tolerance": 0.005,
-        "worked": "({{incomeY1|usd}} − {{compressionB|usd}}) ÷ {{newDebtService|usd}} = {{dscrSevere|x2}}. Below {{dscrMinimum|x2}}."
+        "worked": "({{incomeY1|usd}} − {{compressionB|usd}}) ÷ {{newDebtService|usd}} = {{dscrSevere|x2}}. Below {{dscrCallIn|x2}}, so the consultant requirement applies. Still above {{dscrDefault|x2}}, so it is not an event of default."
       }
     ],
-    "values": { "rampShortfall": 500000, "compressionA": 2000000, "compressionB": 3000000 },
-    "takeaway": "On plan, coverage is {{dscrY1|x2}}, which sounds like plenty. In dollars the cushion is {{cushion|usd}}. A fall of {{compressionB|usd}} in net pharmacy margin, about a third of what the pharmacy leaves today, takes the ratio to {{dscrSevere|x2}} and under the minimum.\n\nTwo things make the first year the tight one. The site is still losing money while it fills, and the debt service is already at its full amount. Once the site is established it is expected to earn {{matureRevenue|usd}} against {{matureCost|usd}} of cost, and the cushion widens.\n\nThis is why a lender, and a board, will ask about the pharmacy when the subject is a building."
+    "values": {
+      "rampShortfall": 500000,
+      "compressionA": 2000000,
+      "compressionB": 3000000,
+      "gap": "(dscrCallIn - dscrDefault) * newDebtService"
+    },
+    "takeaway": "On plan, coverage is {{dscrY1|x2}}, which sounds like plenty. In dollars there is {{cushion|usd}} of room before the consultant threshold and {{cushionDefault|usd}} before default.\n\nA fall of {{compressionB|usd}} in net pharmacy margin, about a third of what the pharmacy leaves today, takes the ratio to {{dscrSevere|x2}}. That crosses the first line and not the second. The two lines are only {{gap|usd}} apart, so a consultant call-in is a warning with very little time behind it.\n\nTwo things make the first year the tight one. The site is still losing money while it fills, and the debt service is already at its full amount. Once the site is established it is expected to earn {{matureRevenue|usd}} against {{matureCost|usd}} of cost, and the room widens.\n\nThis is why a lender, and a board, will ask about the pharmacy when the subject is a building."
   }
 }

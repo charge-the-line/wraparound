@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "kbchc",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "fictional": true,
   "name": "Kestrel Bay Community Health Centers",
   "shortName": "Kestrel Bay",
@@ -121,7 +121,8 @@
           }
         },
         "covenants": {
-          "dscrMinimum": 1.25,
+          "dscrCallIn": 1.25,
+          "dscrDefault": 1.1,
           "daysCashMinimum": 45
         }
       }
@@ -368,9 +369,14 @@
       "label": "New site, once established: operating cost before depreciation and interest",
       "unit": "usd"
     },
-    "dscrMinimum": {
-      "path": "debt.proposed.covenants.dscrMinimum",
-      "label": "Covenant: minimum debt service coverage ratio",
+    "dscrCallIn": {
+      "path": "debt.proposed.covenants.dscrCallIn",
+      "label": "Covenant: coverage below this requires an independent consultant",
+      "unit": "x2"
+    },
+    "dscrDefault": {
+      "path": "debt.proposed.covenants.dscrDefault",
+      "label": "Covenant: coverage below this is an event of default",
       "unit": "x2"
     },
     "daysCashMinimum": {

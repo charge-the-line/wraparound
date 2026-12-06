@@ -12,9 +12,9 @@
   "sources": [
     { "ref": "msrb-glossary", "locator": "Entries for \"Covenant\", \"Coverage\" and \"Default\"" }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "audience": "Marcus, a building contractor and the board's treasurer. He runs a business, reads a bank statement well, and distrusts anything that sounds like an excuse. ((practice)) Everything you tell him about the covenant comes from Kestrel Bay's loan agreement, not from law.",
     "prompt": "It is the first year after the new bond. Marcus says: \"We have {{unrestrictedCash|usd0k}} in the bank. The dental clinic needs a new roof and chairs, call it {{spend|usd0k}}. Why are you telling me we can't write that check?\" Answer him.",

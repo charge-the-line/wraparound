@@ -6,19 +6,34 @@
   "summary": "Seven months into the year, the forecast shows a covenant miss at year end. Decide what to do with the five months you have.",
   "minutes": 12,
   "difficulty": 3,
-  "objectives": ["o3", "o4"],
-  "jurisdiction": ["federal"],
+  "objectives": [
+    "o3",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
   "basis": "mixed",
   "sources": [
-    { "ref": "msrb-glossary", "locator": "Entries for \"Default\" and \"Covenant\"" },
-    { "ref": "sec-15c2-12", "locator": "17 CFR § 240.15c2-12(b)(5)(i)(C)(2), (7), (15) and (16)" }
+    {
+      "ref": "msrb-glossary",
+      "locator": "Entries for \"Default\" and \"Covenant\""
+    },
+    {
+      "ref": "sec-15c2-12",
+      "locator": "17 CFR § 240.15c2-12(b)(5)(i)(C)(2), (7), (15) and (16)"
+    }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
-    "situation": "It is month seven of the first year after the new bond. Net pharmacy margin is running well below budget, and the new site is filling slowly. Your forecast puts year-end income available for debt service at {{forecastIncome|usd}}, against debt service of {{newDebtService|usd}}. That is a coverage ratio of {{forecastDscr|x2}}. The agreement requires {{dscrMinimum|x2}}, tested at year end.\n\n((practice)) What a lender or bondholders may do, and what they commonly agree to, comes from the loan documents and from negotiation. Nothing in this scenario is a legal requirement unless it says so.",
-    "values": { "forecastIncome": 2150000, "forecastDscr": "forecastIncome / newDebtService" },
+    "situation": "It is month seven of the first year after the new bond. Net pharmacy margin is running well below budget, and the new site is filling slowly. Your forecast puts year-end income available for debt service at {{forecastIncome|usd}}, against debt service of {{newDebtService|usd}}. That is a coverage ratio of {{forecastDscr|x2}}.\n\nThe agreement tests coverage at year end. Below {{dscrCallIn|x2}} Kestrel Bay must hire an independent consultant; below {{dscrDefault|x2}} is an event of default. The forecast is under the first line and only {{toDefault|usd}} of income above the second.\n\n((practice)) What a lender or bondholders may do, and what they commonly agree to, comes from the loan documents and from negotiation. Nothing in this scenario is a legal requirement unless it says so.",
+    "values": {
+      "forecastIncome": 2150000,
+      "forecastDscr": "forecastIncome / newDebtService",
+      "toDefault": "forecastIncome - dscrDefault * newDebtService"
+    },
     "start": "n1",
     "nodes": {
       "n1": {
@@ -41,7 +56,7 @@
             "guide": "Would those entries survive the audit? And if they would not, what have you added to a covenant problem?"
           }
         ],
-        "reveal": "((practice)) A lender's choices are widest before a test date. A waiver or an amendment agreed in advance is a business decision. The same request after a miss, from a borrower who knew for months, is a credit problem and a trust problem. Checking the definitions first matters because the forecast is only as good as its match to the agreement's wording, and briefing the chair first means the board does not hear it from the bank."
+        "reveal": "((practice)) A lender's choices are widest before a test date. A consultant engagement agreed in advance, or a waiver or amendment, is a business decision. The same conversation after a miss, with a borrower who knew for months, is a credit problem and a trust problem.\n\nHere the forecast already sits in the consultant zone, and a further slip of {{toDefault|usd}} would make it an event of default. Checking the definitions first matters because the forecast is only as good as its match to the agreement's wording, and briefing the chair first means the board does not hear it from the bank."
       },
       "n2": {
         "prompt": "The lender agrees to a call next week. What do you bring?",
@@ -63,7 +78,7 @@
             "guide": "What does a lender assume about numbers it is not shown?"
           }
         ],
-        "reveal": "((practice)) Lenders respond to a borrower who has measured the problem and already begun fixing it. A useful package shows the calculation in the agreement's own terms, separates what is temporary (a site still filling) from what may last (pharmacy margin), lists actions with dates, and asks for something definite, such as a waiver for one test date or a temporary lower minimum. It should also say what Kestrel Bay will report, and how often, until the ratio recovers."
+        "reveal": "((practice)) Lenders respond to a borrower who has measured the problem and already begun fixing it. A useful package shows the calculation in the agreement's own terms, separates what is temporary (a site still filling) from what may last (pharmacy margin), lists actions with dates, and asks for something definite: for example, agreement now on the consultant and the scope of work, and a temporary lower default threshold while the site fills. It should also say what Kestrel Bay will report, and how often, until the ratio recovers."
       },
       "n3": {
         "prompt": "Now suppose the bonds had been sold to the public instead of placed with one bank. What else has to be considered?",

@@ -40,8 +40,8 @@
       "locator": "Section 2.1.5, \"Encumbrance - Real Property - Financing and/or mortgage\""
     }
   ],
-  "status": "checked",
-  "lastVerified": null,
+  "status": "verified",
+  "lastVerified": "2026-12-06",
   "watch": [
     "hrsa-federal-interest"
   ],
@@ -86,7 +86,7 @@
           },
           {
             "id": "b",
-            "text": "No. The conditions come from the property having been improved with the award. A recorded notice announces them, and here one should probably have been recorded.",
+            "text": "No. The conditions come from the property having been improved with the award, not from a recorded notice. Whether a notice was required and filed is something to verify.",
             "best": true,
             "next": "n3"
           },
@@ -96,7 +96,7 @@
             "guide": "A title insurer tells the lender what is recorded. Whose rules decide what Kestrel Bay promised when it took the award?"
           }
         ],
-        "reveal": "The rule says real property acquired or improved with a federal award \"must be held in trust by the recipient or subrecipient as trustee for the beneficiaries of the project or program,\" and that the federal agency \"may require\" the recipient to record liens or other notices of record. HRSA's version of that record is the Notice of Federal Interest, which it describes as \"a legally binding document that protects the federal government's interest in real property constructed, renovated, or improved with federal funds.\"\n\nHRSA's guidance for one of its capital programs, from October 2026, says a notice is not required for alteration and renovation projects with total federal and non-federal costs under {{nfiThreshold|usd}}, and then adds: \"Federal interest still exists.\" So the notice does not create the interest. It also says the federal interest \"can continue after the active award period.\"\n\nHarbor Street was a {{projectCost|usd}} project. Under that guidance a notice would have been expected, so an empty title record more likely means Kestrel Bay never filed one than that nothing applies. That is something to fix with HRSA, not something to rely on. Check the award's own terms: thresholds and conditions are set program by program."
+        "reveal": "The rule says real property acquired or improved with a federal award \"must be held in trust by the recipient or subrecipient as trustee for the beneficiaries of the project or program,\" and that the federal agency \"may require\" the recipient to record liens or other notices of record. HRSA's version of that record is the Notice of Federal Interest, which it describes as \"a legally binding document that protects the federal government's interest in real property constructed, renovated, or improved with federal funds.\"\n\nHRSA's guidance for one of its capital programs, from October 2026, says a notice is not required for alteration and renovation projects with total federal and non-federal costs under {{nfiThreshold|usd}}, and then adds: \"Federal interest still exists.\" So the notice does not create the interest. It also says the federal interest \"can continue after the active award period.\"\n\nHarbor Street was a {{projectCost|usd}} project, above that program's threshold. An empty title record does not say why it is empty. Verify with HRSA whether a notice was required under this award and whether one was filed, and ask the title company to confirm what is and is not of record. Do not rely on the search result in either direction. Check the award's own terms as well: thresholds and conditions are set program by program."
       },
       "n3": {
         "prompt": "What do you do before the term sheet is signed?",

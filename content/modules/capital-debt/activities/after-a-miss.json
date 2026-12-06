@@ -23,9 +23,9 @@
       "locator": "17 CFR § 240.15c2-12(b)(5)(i)(C)(2)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "intro": "((practice)) What follows a missed covenant is set by the loan documents, not by law. These five answers describe what agreements commonly provide. Kestrel Bay's own agreement is the only authority on Kestrel Bay.\n\nAnswer quickly, from what you already believe.",
     "questions": [
@@ -65,12 +65,12 @@
           {
             "text": "True",
             "correct": false,
-            "shows": "You are reading it as punishment. ((practice)) A consultant call-in is commonly the cure itself: hire an independent consultant, receive recommendations, and follow them. In many agreements, doing that keeps a coverage miss from becoming an event of default, at least above some lower floor."
+            "shows": "You are reading it as punishment. ((practice)) A consultant call-in is commonly the upper tier of a two-tier covenant. Kestrel Bay's agreement works that way: below {{dscrCallIn|x2}} it must hire an independent consultant and follow the recommendations, and only below {{dscrDefault|x2}} is there an event of default. Between the two lines, doing what the call-in requires is what keeps the miss from being a default."
           },
           {
             "text": "False",
             "correct": true,
-            "shows": "You see the call-in as a path the agreement offers, with a cost, not as a fine."
+            "shows": "You see the call-in as a path the agreement offers, with a cost, not as a fine. In Kestrel Bay's agreement it applies between {{dscrDefault|x2}} and {{dscrCallIn|x2}}."
           }
         ]
       },

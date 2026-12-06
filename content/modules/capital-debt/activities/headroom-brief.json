@@ -6,18 +6,32 @@
   "summary": "Write a one-page brief for Kestrel Bay's board on how much room it has under each covenant in the first year of the new bond.",
   "minutes": 45,
   "difficulty": 3,
-  "objectives": ["o2", "o3", "o4"],
-  "jurisdiction": ["federal"],
+  "objectives": [
+    "o2",
+    "o3",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
   "basis": "market-practice",
   "sources": [
-    { "ref": "msrb-glossary", "locator": "Entries for \"Covenant\", \"Coverage\" and \"Default\"" }
+    {
+      "ref": "msrb-glossary",
+      "locator": "Entries for \"Covenant\", \"Coverage\" and \"Default\""
+    }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
-    "brief": "The board will vote next month on the {{newBondPar|usd0k}} bond. The chair has asked for one page: \"How much room do we have under each promise we are about to make, what would use it up, and how will we know in time?\" Build it in six parts.\n\n((practice)) The two covenants, their minimums and their definitions are terms of Kestrel Bay's proposed agreement. State them as promises Kestrel Bay would be making, not as rules.",
-    "uses": ["two-ratios", "one-word", "ramp-and-compression", "tell-the-lender-early"],
+    "brief": "The board will vote next month on the {{newBondPar|usd0k}} bond. The chair has asked for one page: \"How much room do we have under each promise we are about to make, what would use it up, and how will we know in time?\" Build it in seven parts.\n\n((practice)) The covenants, their thresholds and their definitions are terms of Kestrel Bay's proposed agreement. Coverage has two thresholds: below {{dscrCallIn|x2}} a consultant must be hired, and below {{dscrDefault|x2}} is an event of default. State all of them as promises Kestrel Bay would be making, not as rules.\n\n**Simplification:** the cash figures assume no cash movement in year one.",
+    "uses": [
+      "two-ratios",
+      "one-word",
+      "ramp-and-compression",
+      "tell-the-lender-early"
+    ],
     "parts": [
       {
         "id": "p1",
@@ -28,18 +42,29 @@
         "expected": 2.86,
         "format": "x2",
         "tolerance": 0.005,
-        "worked": "{{incomeY1|usd}} ÷ {{newDebtService|usd}} = {{p1|x2}}, against a minimum of {{dscrMinimum|x2}}."
+        "worked": "{{incomeY1|usd}} ÷ {{newDebtService|usd}} = {{p1|x2}}, against a consultant threshold of {{dscrCallIn|x2}} and a default threshold of {{dscrDefault|x2}}."
       },
       {
         "id": "p2",
         "kind": "calc",
-        "title": "Coverage headroom in dollars",
-        "prompt": "How far can income available for debt service fall before the ratio reaches {{dscrMinimum|x2}}?",
-        "expr": "incomeY1 - dscrMinimum * newDebtService",
+        "title": "Room before the consultant threshold",
+        "prompt": "How far can income available for debt service fall before the ratio reaches {{dscrCallIn|x2}}?",
+        "expr": "incomeY1 - dscrCallIn * newDebtService",
         "expected": 2933200,
         "format": "usd",
         "tolerance": 1,
-        "worked": "{{dscrMinimum|x2}} × {{newDebtService|usd}} = {{dscrFloor|usd}}. {{incomeY1|usd}} − {{dscrFloor|usd}} = {{p2|usd}}."
+        "worked": "{{dscrCallIn|x2}} × {{newDebtService|usd}} = {{callInFloor|usd}}. {{incomeY1|usd}} − {{callInFloor|usd}} = {{p2|usd}}."
+      },
+      {
+        "id": "pd",
+        "kind": "calc",
+        "title": "Room before an event of default",
+        "prompt": "And how far can it fall before the ratio reaches {{dscrDefault|x2}}?",
+        "expr": "incomeY1 - dscrDefault * newDebtService",
+        "expected": 3206416,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{dscrDefault|x2}} × {{newDebtService|usd}} = {{defaultFloor|usd}}. {{incomeY1|usd}} − {{defaultFloor|usd}} = {{pd|usd}}."
       },
       {
         "id": "p3",
@@ -57,7 +82,11 @@
         "kind": "write",
         "title": "What would use it up",
         "prompt": "Name the two or three things most likely to use up each kind of headroom. Be specific to Kestrel Bay: the pharmacy, the new site, and spending from cash.",
-        "guidance": ["Say which covenant each one threatens", "Use a dollar figure for at least one", "No more than two sentences each"],
+        "guidance": [
+          "Say which covenant each one threatens",
+          "Use a dollar figure for at least one",
+          "No more than two sentences each"
+        ],
         "maxWords": 150
       },
       {
@@ -65,7 +94,11 @@
         "kind": "write",
         "title": "How we will know in time, and what we would do",
         "prompt": "Recommend what the board should see and how often, the point at which management calls the lender, and one decision the board should make now.",
-        "guidance": ["A forecast of each covenant, not just the budget", "A trigger well above the minimum", "A decision, not a topic for discussion"],
+        "guidance": [
+          "A forecast of each covenant, not just the budget",
+          "A trigger well above the minimum",
+          "A decision, not a topic for discussion"
+        ],
         "maxWords": 130
       },
       {
@@ -81,19 +114,35 @@
       }
     ],
     "rubric": [
-      { "criterion": "States both covenants with their definitions and minimums", "weight": 2 },
-      { "criterion": "Shows headroom under each in dollars, with the arithmetic visible", "weight": 2 },
-      { "criterion": "Connects coverage headroom to the pharmacy and the new site", "weight": 2 },
-      { "criterion": "Sets an early-warning trigger and says who calls the lender", "weight": 2 },
-      { "criterion": "Ends with a specific decision for the board", "weight": 2 }
+      {
+        "criterion": "States every covenant with its definition: both coverage thresholds and the days cash minimum",
+        "weight": 2
+      },
+      {
+        "criterion": "Shows headroom under each in dollars, with the arithmetic visible",
+        "weight": 2
+      },
+      {
+        "criterion": "Connects coverage headroom to the pharmacy and the new site",
+        "weight": 2
+      },
+      {
+        "criterion": "Sets an early-warning trigger and says who calls the lender",
+        "weight": 2
+      },
+      {
+        "criterion": "Ends with a specific decision for the board",
+        "weight": 2
+      }
     ],
-    "tutor": "You are reviewing a one-page board brief written as a training exercise by a health center finance leader. The health center is fictional (Kestrel Bay Community Health Centers). Its proposed loan agreement requires debt service coverage of at least {{dscrMinimum|x2}} and at least {{daysCashMinimum|int}} days cash on hand. First-year figures: coverage {{p1|x2}}, with {{p2|usd}} of headroom in income available for debt service; cash headroom {{p3|usd}}. Covenant terms are contract terms, not law.\n\nScore the brief against each rubric line from 0 to 2 and give one sentence of reason per line:\n{{rubric}}\nThen name the single change that would most improve it. Flag any place where a contract term is presented as a legal requirement, and any number that does not match the figures above.\n\nThe brief:\n{{response}}",
+    "tutor": "You are reviewing a one-page board brief written as a training exercise by a health center finance leader. The health center is fictional (Kestrel Bay Community Health Centers). Its proposed loan agreement has two debt service coverage thresholds: below {{dscrCallIn|x2}} it must hire an independent consultant, and below {{dscrDefault|x2}} is an event of default. It also requires at least {{daysCashMinimum|int}} days cash on hand. First-year figures: coverage {{p1|x2}}; {{p2|usd}} of room in income available for debt service before the consultant threshold and {{pd|usd}} before default; cash headroom {{p3|usd}}. Covenant terms are contract terms, not law.\n\nScore the brief against each rubric line from 0 to 2 and give one sentence of reason per line:\n{{rubric}}\nThen name the single change that would most improve it. Flag any place where a contract term is presented as a legal requirement, and any number that does not match the figures above.\n\nThe brief:\n{{response}}",
     "values": {
       "marginY1": "operatingMargin - (newBondInterest - interestExpense) - newDepreciation - (rampCost - rampRevenue)",
       "incomeY1": "marginY1 + depreciation + newDepreciation + newBondInterest",
-      "dscrFloor": "dscrMinimum * newDebtService",
       "daily": "(operatingExpenses - depreciation - interestExpense + newBondInterest + rampCost) / 365",
-      "cashFloor": "daysCashMinimum * daily"
+      "cashFloor": "daysCashMinimum * daily",
+      "callInFloor": "dscrCallIn * newDebtService",
+      "defaultFloor": "dscrDefault * newDebtService"
     }
   }
 }

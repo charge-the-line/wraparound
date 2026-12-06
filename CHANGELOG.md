@@ -1,8 +1,9 @@
 # Changelog
 
-## 0.2.0 (Phase 2a, awaiting review)
+## 0.2.0 (Phase 2a, released December 6, 2026)
 
-- Covenant (Capital and Debt): first 10 activities, federal only, all checked.
+- Covenant (Capital and Debt): first 10 activities, federal only, verified by the owner on December 6, 2026.
+- Coverage covenant taught as two tiers: consultant call-in below 1.25x, event of default below 1.10x.
 - Kestrel Bay's debt profile: existing bond and line of credit, a proposed $28,000,000 bond, and two covenants.
 - "Typical market practice" label for contract terms, enforced by the validator.
 - Ratio format (2.86x) for answers and figures.

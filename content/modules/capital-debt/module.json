@@ -69,6 +69,15 @@
       "affects": [
         "the-federal-interest"
       ]
+    },
+    {
+      "id": "post-issuance-compliance",
+      "topic": "Tax-exempt bonds after issuance: limits on private business use, and arbitrage",
+      "lastChecked": null,
+      "note": "Not covered yet. Keeping bonds tax-exempt takes continuing compliance for as long as they are outstanding, including limits on private business use of the financed building and rules on investing bond proceeds. Planned for Phase 2b. Nothing in the current activities should be read as covering it.",
+      "affects": [
+        "how-health-centers-borrow"
+      ]
     }
   ]
 }

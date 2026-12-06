@@ -364,9 +364,12 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
-              "checkedOn": "2026-12-06"
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06",
+              "watch": [
+                "post-issuance-compliance"
+              ]
             },
             {
               "id": "who-gets-told",
@@ -378,8 +381,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -392,8 +395,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06",
               "watch": [
                 "hrsa-federal-interest"
@@ -415,8 +418,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -429,8 +432,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -443,8 +446,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             }
           ]
@@ -458,13 +461,13 @@
               "type": "calc",
               "title": "Ramp-up and compression",
               "summary": "Stress-test coverage in the first year of the new bond: a new site still filling up, and a pharmacy margin that shrinks.",
-              "minutes": 15,
+              "minutes": 17,
               "difficulty": 3,
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -477,8 +480,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -491,8 +494,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -505,8 +508,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             }
           ]
@@ -521,15 +524,24 @@
           "affects": [
             "the-federal-interest"
           ]
+        },
+        {
+          "id": "post-issuance-compliance",
+          "topic": "Tax-exempt bonds after issuance: limits on private business use, and arbitrage",
+          "lastChecked": null,
+          "note": "Not covered yet. Keeping bonds tax-exempt takes continuing compliance for as long as they are outstanding, including limits on private business use of the financed building and rules on investing bond proceeds. Planned for Phase 2b. Nothing in the current activities should be read as covering it.",
+          "affects": [
+            "how-health-centers-borrow"
+          ]
         }
       ],
-      "lastVerified": null,
+      "lastVerified": "2026-12-06",
       "counts": {
         "activities": 10,
-        "minutes": 147,
+        "minutes": 149,
         "draft": 0,
-        "checked": 10,
-        "verified": 0,
+        "checked": 0,
+        "verified": 10,
         "needsRecheck": 0
       }
     }

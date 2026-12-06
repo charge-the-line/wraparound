@@ -8,10 +8,10 @@ Read this file first in every session. The full schemas and one worked example o
 
 - **Phase 0: approved by the owner on December 6, 2026.**
 - **Phase 1: approved and merged to `main` on December 6, 2026.** App version 0.1.0.
-- **Phase 2a (Covenant, the Capital and Debt module): built on the `phase-2a` branch on December 6, 2026, awaiting the owner's review. Not merged.** App version 0.2.0. All ten activities are `checked`.
-- **The rest of Phase 2 (finishing 340B to 20, Michigan rules, Reimbursement, the light theme): not started. Do not start it until the owner says so.**
-- What exists: the app shell (version 0.1.0), the 340B module with 10 activities, the validator, the tests, and `docs/VERIFY.md`.
-- All 10 activities were marked `verified` by the owner on December 6, 2026, after a spot-check. `docs/VERIFY.md` lists every claim and, at the end, what is still not confirmed.
+- **Phase 2a (Covenant, the Capital and Debt module): approved and merged to `main` on December 6, 2026.** App version 0.2.0. All ten activities were marked `verified` by the owner that day.
+- **Phase 2b and the rest of Phase 2 (tax-exempt post-issuance compliance, finishing 340B and Covenant to 20, Michigan rules, Reimbursement, the light theme): not started. Do not start any of it until the owner says so.**
+- What exists: the app shell, two modules of 10 activities each (The Spread and Covenant), the validator, the tests, and `docs/VERIFY.md`.
+- All 20 activities were marked `verified` by the owner on December 6, 2026, after spot-checks. `docs/VERIFY.md` lists every claim and, at the end, what is still not confirmed.
 - A second source pass on December 6, 2026 re-read every claim in official sources, added the rebate pilot activity and the Genesis ruling, and logged Michigan research for Phase 2.
 
 Update this section at the end of every phase.
@@ -140,7 +140,7 @@ localStorage, one key (`wraparound`), with export and import to a JSON file. Acc
 | **340B savings** | **$7,500,000** |
 | Debt today | Tax-exempt bond, $12,000,000 outstanding at 4.0% ($480,000 interest, $600,000 principal a year); line of credit, $2,000,000 drawn of $5,000,000 at 6.5% ($130,000 interest). Interest expense $610,000, inside operating expenses. Debt service $1,210,000; coverage 5.05x |
 | Proposed bond (approved December 6, 2026) | $28,000,000 at 5.0% over 30 years, $1,821,440 a year. Pays off the old bond and the line, buys ($6,500,000) and renovates ($6,000,000) a building, funds a $1,000,000 reserve and $500,000 of issuance costs. New depreciation $460,000. New site: first year $2,000,000 revenue against $2,900,000 cost; established, $4,500,000 against $4,000,000 |
-| Proposed covenants (approved December 6, 2026). Days cash counts unrestricted cash only and explicitly excludes the trustee-held reserve fund | Debt service coverage at least 1.25x; days cash on hand at least 45. First year: coverage 2.86x with $2,933,200 of headroom; 59.6 days cash with $3,435,479 of headroom. A $3,000,000 fall in net pharmacy margin takes coverage to 1.21x |
+| Proposed covenants (approved December 6, 2026). Days cash counts unrestricted cash only and explicitly excludes the trustee-held reserve fund | Coverage has two tiers: below 1.25x an independent consultant must be hired (consultant call-in); below 1.10x is an event of default. Days cash on hand at least 45. First year: coverage 2.86x, with $2,933,200 of room before the consultant threshold and $3,206,416 before default; 59.6 days cash with $3,435,479 of headroom. A $3,000,000 fall in net pharmacy margin takes coverage to 1.21x: a call-in, not a default. Income available for debt service is operating margin plus depreciation plus interest, leaving out unrealized investment gains and losses and one-time items |
 
 **Net pharmacy margin and 340B savings are different figures and are never used interchangeably.** Net pharmacy margin is pharmacy revenue minus drug cost, operations and fees. 340B savings is the non-340B price minus the 340B price of the same drugs. The course teaches the difference. Two setups the owner wants kept: about 60 days cash, and an organization that loses money without its pharmacy ($2,500,000 − $9,300,000 = −$6,800,000).
 
@@ -184,7 +184,8 @@ The examples in `PHASE0.md` were written from memory and one of their citations 
 
 - **Phase 0 (done):** brief reviewed, schemas and folder structure confirmed, questions answered.
 - **Phase 1:** core check (see Design system); app shell (home, module list, module page, activity player for all 6 types, progress, export and import); validation tools; the 340B module as the pilot with about 10 activities. Pilot activities are federal only, with one on state Medicaid carve-in versus carve-out in general terms.
-- **Phase 2a:** Capital and Debt ("Covenant"), first 10 activities, federal only.
+- **Phase 2a (done):** Capital and Debt ("Covenant"), first 10 activities, federal only.
+- **Phase 2b:** tax-exempt post-issuance compliance (private business use, arbitrage) for Covenant. It is on that module's watch list as not yet covered.
 - **Rest of Phase 2:** finish 340B and Covenant to 20 activities each, including Michigan-specific rules after verification; light reading theme; Reimbursement. No fixed date.
 - **Phase 3:** remaining modules; first role track beyond CFO.
 - **Phase 4:** sharing: invite testers, feedback page, decide on listing, statistics and accounts.
@@ -198,7 +199,7 @@ The examples in `PHASE0.md` were written from memory and one of their citations 
 ## Open items
 
 1. Display names for the seven modules marked "to be proposed." Propose each when its module is built.
-2. Recheck the three `regulatoryWatch` items (rebate models, patient definition, contract pharmacy restrictions) at least quarterly. The rebate pilot starts January 1, 2027 and is in litigation; its watch item has `nextCheck: 2027-01-02`, and from that date the app shows "Recheck overdue" until `lastChecked`, `nextCheck` and the activity's `body.status` are updated.
+2. Recheck the `regulatoryWatch` items (in The Spread: rebate models, patient definition, contract pharmacy restrictions; in Covenant: HRSA's federal interest guidance, and post-issuance compliance, which is not yet written) at least quarterly. The rebate pilot starts January 1, 2027 and is in litigation; its watch item has `nextCheck: 2027-01-02`, and from that date the app shows "Recheck overdue" until `lastChecked`, `nextCheck` and the activity's `body.status` are updated.
 3. HRSA's guidance does not say how long the federal interest lasts or whether HRSA will subordinate to a lender, and the $500,000 notice threshold was read only for one capital program. HRSA and court PDFs cannot be fetched automatically; opening one in the browser pane gives the owner a save dialog, and the file can then be read from Downloads.
 4. Phase 2 Michigan work starts from the research log in `docs/VERIFY.md`: no manufacturer-facing contract pharmacy law had been enacted as of December 6, 2026.
 

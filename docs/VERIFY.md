@@ -148,7 +148,7 @@ Recorded for Phase 2. **No activity, glossary entry or watch note mentions Michi
 
 # Covenant (Capital and Debt): verification log
 
-Phase 2a. All ten activities are `checked`. **None is verified.** All rows were read on 2026-12-06.
+Phase 2a. **All ten Covenant activities were marked `verified` by the owner on 2026-12-06**, after the owner's own spot-check and the five changes the owner directed (two-tier coverage covenant, title-record wording, the exemption's exact conditions, typical exclusions from income available, and a watch item for post-issuance compliance). All rows were read on 2026-12-06. The "Still not confirmed" list below was in front of the owner at the time and still applies.
 
 ## The module's accuracy rule
 
@@ -185,7 +185,7 @@ Short names: **borrow** = how-health-centers-borrow, **told** = who-gets-told, *
 | C9 | Listed events include payment delinquencies; non-payment related defaults, if material; unscheduled draws on debt service reserves reflecting financial difficulties; modifications to rights of security holders, if material; rating changes; a new financial obligation, if material; and a default or modification under another financial obligation reflecting financial difficulties. | told, early, miss | `sec-15c2-12` | (b)(5)(i)(C)(1), (2), (3), (7), (11), (15), (16) | Each event is listed in those words. (15): "Incurrence of a financial obligation of the obligated person, if material." (16): "Default, event of acceleration, termination event, modification of terms, or other similar events under the terms of a financial obligation … any of which reflect financial difficulties." | Direct |
 | C10 | Notice is also due for a failure to file annual information on time. | told | `sec-15c2-12` | (b)(5)(i)(D) | "notice of a failure … to provide required annual financial information, on or before the date specified." | Direct |
 | C11 | An obligated person is anyone committed to support payment of the bonds. | told, gloss | `sec-15c2-12` | (f)(10) | "any person, including an issuer of municipal securities, who is … committed by contract or other arrangement to support payment of all, or part of the obligations on the municipal securities." | Direct |
-| C12 | The rule does not apply to offerings in denominations of $100,000 or more sold to no more than thirty-five buyers who can evaluate the investment and are not buying to resell. | told | `sec-15c2-12` | (d)(1)(i) | "authorized denominations of $100,000 or more, if such securities: (i) Are sold to no more than thirty-five persons each of whom the Participating Underwriter reasonably believes" has the needed knowledge and experience and "Is not purchasing for more than one account or with a view to distributing the securities." | Direct |
+| C12 | The rule does not apply to a primary offering in authorized denominations of $100,000 or more sold to no more than 35 persons whom the underwriter reasonably believes can evaluate the merits and risks and are not purchasing for more than one account or with a view to distributing. The activity gives these conditions in the rule's words and cites (d)(1)(i). | told | `sec-15c2-12` | (d)(1)(i) | "authorized denominations of $100,000 or more, if such securities: (i) Are sold to no more than thirty-five persons each of whom the Participating Underwriter reasonably believes" has the needed knowledge and experience and "Is not purchasing for more than one account or with a view to distributing the securities." | Direct |
 | C13 | EMMA "is the official source for continuing disclosure documents." | told | `msrb-continuing-disclosure` | First paragraph | "EMMA® is the official source for continuing disclosure documents." | Direct |
 | C14 | A failure to comply with a covenant is a default (a "technical" or non-payment default); one not cured within a specified period, usually after notice, becomes an event of default. | miss | `msrb-glossary` | "Default" | "Other defaults, sometimes referred to as technical or non-payment defaults, result when specifically defined events occur, such as failure to comply with bond contract covenants." "if a technical default is not cured within a specified period (usually after notice) such default becomes an event of default." | Direct (PDF text). The glossary describes practice; it is not a rule. |
 | C15 | HHS has adopted the federal grant rules in 2 CFR part 200. | fedint | `cfr2-300-106` | § 300.106 | "The Department of Health and Human Services adopts the Office of Management and Budget (OMB) guidance in 2 CFR part 200." | Direct |
@@ -203,10 +203,11 @@ These are shown on screen with the label. None is presented as a requirement. No
 1. A covenant ratio means what the loan agreement says; lenders define the same words differently (two-ratios).
 2. Kestrel Bay's definitions of debt service coverage, income available for debt service and days cash on hand (two-ratios). These are invented for the case, in a common form.
 3. Kestrel Bay's days cash definition excludes the trustee-held debt service reserve fund, and excluding trustee-held funds is common though negotiated (two-ratios, one-word, after-a-miss). Added at the owner's direction on 2026-12-06.
-4. A coverage minimum "between about 1.10 and 1.25, tested annually, is a common shape" (ramp-and-compression). The range is from general knowledge.
+4. A two-tier coverage covenant is common: a higher threshold that triggers a consultant call-in and a lower one that is an event of default. Publicly sold bonds are often tested once a year; bank placements often test quarterly on the trailing twelve months (ramp-and-compression, after-a-miss, headroom-brief). Stated at the owner's direction on 2026-12-06.
+4a. Income available for debt service typically leaves out unrealized investment gains and losses and one-time or extraordinary items (two-ratios). Stated at the owner's direction on 2026-12-06.
 5. Public offering, direct bank placement and line of credit as the usual routes, and how each typically works (borrow).
 6. A bank holding the whole issue typically requires statements, covenant certificates and notice of default (told).
-7. A consultant call-in is commonly the cure for a coverage miss (miss).
+7. A consultant call-in is commonly the upper tier of a two-tier covenant, and complying with it keeps a miss between the two thresholds from being a default (miss).
 8. Cross-default clauses are common (miss). The MSRB glossary has no entry for the term.
 9. Waivers commonly carry conditions such as fees, more reporting or a temporary lower minimum (early). The gap-check question on waivers was replaced by one on the reserve fund, to keep the gap-check at five questions.
 10. Lenders' choices are widest before a test date, and what a useful remediation package contains (early). This is judgment as much as practice.
@@ -245,25 +246,28 @@ All figures are synthetic and **were approved by the owner on 2026-12-06**. Exis
 | Operating margin | $2,500,000 − ($1,400,000 − $610,000) − $460,000 − $900,000 | $350,000 |
 | Income available for debt service | $350,000 + $3,000,000 + $460,000 + $1,400,000 | $5,210,000 |
 | Debt service coverage | $5,210,000 ÷ $1,821,440 | 2.86x |
-| Coverage headroom at a 1.25x minimum | $5,210,000 − 1.25 × $1,821,440 | $2,933,200 |
-| Coverage after a $3,000,000 fall in net pharmacy margin | $2,210,000 ÷ $1,821,440 | 1.21x, below 1.25x |
+| Room before the consultant threshold (1.25x) | $5,210,000 − 1.25 × $1,821,440 | $2,933,200 |
+| Room before an event of default (1.10x) | $5,210,000 − 1.10 × $1,821,440 | $3,206,416 |
+| Distance between the two thresholds | (1.25 − 1.10) × $1,821,440 | $273,216 |
+| Coverage after a $3,000,000 fall in net pharmacy margin | $2,210,000 ÷ $1,821,440 | 1.21x: below 1.25x (consultant), above 1.10x (not a default) |
+| Scenario forecast in "Tell the lender early" | $2,150,000 ÷ $1,821,440; $2,150,000 − 1.10 × $1,821,440 | 1.18x; $146,416 above the default line |
 | Cash operating expenses | $85,000,000 − $3,000,000 − $610,000 + $1,400,000 + $2,900,000 | $85,690,000 |
 | Days cash on hand | $14,000,000 ÷ ($85,690,000 ÷ 365) | 59.6 days |
 | Cash headroom at a 45-day minimum | $14,000,000 − 45 × $234,767 | $3,435,479 |
 
-The validator recomputes every derived figure in the profile from its inputs, and the tests check the two headroom figures and the 1.21x result.
+The validator recomputes every derived figure in the profile from its inputs, and the tests check the headroom figures, both thresholds, and that a $3,000,000 decline lands between them.
 
-**Simplifications:** cash is held at $14,000,000 (no change from the financing, operations or capital spending); a fall in pharmacy margin reduces income available dollar for dollar; debt service is level, so no separate "maximum annual" figure is needed.
+**Simplifications, labeled as such on screen:** no cash movement in year one, so cash is held at $14,000,000 (no change from the financing, operations, capital spending or principal payments); a fall in pharmacy margin reduces income available dollar for dollar; debt service is level, so no separate "maximum annual" figure is needed.
 
 ## Still not confirmed (Covenant)
 
 1. **How long the federal interest lasts, and whether HRSA will agree to stand behind a lender.** Neither is stated in the three HRSA documents read. The October 2026 webinar says only that the interest "remains in effect for the applicable period of federal interest." The activity says these are unanswered.
 1a. **The $500,000 threshold comes from guidance for one program** (Community Project Funding/Congressionally Directed Spending construction awards). The activity says "one of its capital programs" and tells the learner to check the award's own terms. Whether the same threshold applies to Health Center Program capital awards was not confirmed: the older BPHC filing guide is no longer at its address (page not found).
 1b. **The prior-approval instructions are from 2014.** They may have been replaced. The activity gives their date.
-2. **"The notice does not create the interest"** (fedint) is now supported by HRSA's own words for projects under the threshold ("Federal interest still exists," claim C20). The further step, that an empty title record on a larger project "more likely means Kestrel Bay never filed one," is my inference.
+2. **"The notice does not create the interest"** (fedint) is now supported by HRSA's own words for projects under the threshold ("Federal interest still exists," claim C20). The earlier inference that an empty title record on a larger project "more likely means Kestrel Bay never filed one" was removed at the owner's direction. The activity now says an empty record does not say why it is empty, and that it should be verified with HRSA and the title company.
 3. **"A mortgage is an encumbrance"** (fedint) is my reading; the regulation does not define the word, though it says utility easements are not one.
 4. **The health center as the "obligated person"** (told) is my application of the definition in claim C11.
 5. **Whether a covenant miss is a "non-payment related default, if material"** for a particular bond depends on the documents and on materiality. The course says "could be" and sends the learner to bond counsel.
-6. **The tax-exempt rules were read only as far as claims C1 to C4.** Other conditions on qualified 501(c)(3) bonds (limits on private use, arbitrage, the hedge bond rules) are not covered. IRS Publication 4077 (Rev. 9-2019) was seen in extracted text and says of itself that it "isn't official guidance"; it is not cited.
+6. **The tax-exempt rules were read only as far as claims C1 to C4.** Post-issuance compliance (limits on private business use, arbitrage) is not covered. It is on the module's watch list for Phase 2b, and the app shows that note on the module page. IRS Publication 4077 (Rev. 9-2019) was seen in extracted text and says of itself that it "isn't official guidance"; it is not cited.
 7. **The MSRB glossary is dated 2013** and disclaims being official.
 8. **The eleven market-practice statements above have no source.**

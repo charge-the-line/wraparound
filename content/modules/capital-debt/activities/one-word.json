@@ -19,11 +19,11 @@
       "locator": "Entries for \"Covenant\" and \"Debt Service Reserve Fund\""
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
-    "setup": "Kestrel Bay is negotiating the new bond. Part of the money borrowed, {{reserveFund|usd}}, will sit in a debt service reserve fund held by the trustee. The draft agreement sets a minimum of {{daysCashMinimum|int}} days cash on hand, counts only **unrestricted** cash, and says in so many words that the trustee-held reserve fund is excluded.\n\n((practice)) Excluding a trustee-held reserve from days cash is common. It is still a negotiated term: some agreements count it.\n\nWork out the first year after the financing. Assume cash is unchanged, the old debt is gone, the new interest is being paid, and the new site is open and in its first year.",
+    "setup": "Kestrel Bay is negotiating the new bond. Part of the money borrowed, {{reserveFund|usd}}, will sit in a debt service reserve fund held by the trustee. The draft agreement sets a minimum of {{daysCashMinimum|int}} days cash on hand, counts only **unrestricted** cash, and says in so many words that the trustee-held reserve fund is excluded.\n\n((practice)) Excluding a trustee-held reserve from days cash is common. It is still a negotiated term: some agreements count it.\n\nWork out the first year after the financing: the old debt is gone, the new interest is being paid, and the new site is open and in its first year.\n\n**Simplification:** this assumes no cash movement in year one. Cash stays at {{unrestrictedCash|usd}}. In practice it would move with operations, capital spending and principal payments.",
     "inputs": [
       "operatingExpenses",
       "depreciation",

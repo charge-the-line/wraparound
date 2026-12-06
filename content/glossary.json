@@ -178,6 +178,10 @@
           "locator": "2 CFR § 200.316"
         }
       ]
+    },
+    {
+      "term": "consultant call-in",
+      "definition": "A covenant term requiring the borrower to hire an independent consultant and follow the recommendations when a ratio falls below a threshold. Often the upper tier of a two-tier covenant, with an event of default at a lower threshold. Set by the loan agreement, not by law."
     }
   ]
 }
