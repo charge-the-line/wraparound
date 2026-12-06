@@ -636,7 +636,7 @@
               "type": "calc",
               "title": "Medicare, per encounter",
               "summary": "Work out what Medicare pays for a Kestrel Bay visit, what the patient owes, and what the full fee has to do with it.",
-              "minutes": 12,
+              "minutes": 14,
               "difficulty": 2,
               "jurisdiction": [
                 "federal"
@@ -646,7 +646,8 @@
               "checkedOn": "2026-12-06",
               "watch": [
                 "medicare-visit-rule-amendment",
-                "medicare-rate-figures"
+                "medicare-rate-figures",
+                "medicare-bad-debt"
               ]
             },
             {
@@ -745,19 +746,30 @@
       "regulatoryWatch": [
         {
           "id": "medicare-visit-rule-amendment",
-          "topic": "A pending amendment to Medicare's rules on what counts as a visit and how the rate is paid",
+          "topic": "Medicare's annual rule on health center visits and payment",
           "lastChecked": "2026-12-06",
-          "note": "The official regulations site shows an amendment to 42 CFR 405.2463 and 405.2464 published November 9, 2026 (91 Fed. Reg. 71685) that is not yet reflected in the text. The amendment itself has not been read. The activities quote the text in force on December 3, 2026.",
+          "note": "The rule published November 9, 2026 (91 Fed. Reg. 70992, regulation text at 71685) was read. Effective January 1, 2027. For health centers it changes no rule this module teaches: it delays the in-person requirement for mental health visits by video or audio to no earlier than January 1, 2028, corrects cross-references in the rate rule, and rewords the rule on supplemental payments for Medicare Advantage visits. Most of its visit changes are for rural health clinics. The official regulations site had not yet folded the changes into the text on December 3, 2026. A new rule comes each November.",
           "affects": [
             "the-encounter",
             "medicare-per-encounter"
-          ]
+          ],
+          "nextCheck": "2027-11-30"
         },
         {
           "id": "medicare-rate-figures",
           "topic": "Medicare's national rate and the size of its adjustments",
+          "lastChecked": "2026-12-06",
+          "note": "From the same rule: the national base rate is $207.72 for 2026 and $213.12 for 2027 (a 2.6 percent update), raised by 34 percent for a new patient, an initial preventive exam or an annual wellness visit. CMS's own rate transmittals for 2026 and 2027 are files that could not be opened and were not compared. Kestrel Bay's $210 is invented.",
+          "affects": [
+            "medicare-per-encounter"
+          ],
+          "nextCheck": "2027-11-30"
+        },
+        {
+          "id": "medicare-bad-debt",
+          "topic": "Medicare bad debt: uncollected coinsurance and the cost report",
           "lastChecked": null,
-          "note": "The national Medicare rate for the year and the size of the adjustment for new patients and wellness visits are published by CMS in files this course has not opened. The activities say that the adjustments exist and use an invented rate for Kestrel Bay.",
+          "note": "Not covered here. This module counts all Medicare coinsurance as collected, which is a simplification. How uncollected coinsurance is claimed on the Medicare cost report belongs in Step-Down, the cost report module, and has not been researched.",
           "affects": [
             "medicare-per-encounter"
           ]
@@ -766,7 +778,7 @@
       "lastVerified": null,
       "counts": {
         "activities": 10,
-        "minutes": 148,
+        "minutes": 150,
         "draft": 0,
         "checked": 10,
         "verified": 0,

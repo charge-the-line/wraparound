@@ -507,7 +507,7 @@
     },
     "medicareRevenue": {
       "path": "reimbursement.medicare.revenue",
-      "label": "Medicare revenue (program payment plus coinsurance)",
+      "label": "Medicare revenue (program payment plus all coinsurance; a simplification)",
       "unit": "usd"
     },
     "medicaidPpsRate": {
