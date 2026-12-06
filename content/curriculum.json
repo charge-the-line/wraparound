@@ -1,15 +1,55 @@
 {
   "schema": 1,
   "modules": [
-    { "id": "fqhc-foundations", "subject": "FQHC Foundations", "title": null },
-    { "id": "reimbursement", "subject": "Reimbursement", "title": null },
-    { "id": "340b", "subject": "340B Drug Pricing Program", "title": "The Spread" },
-    { "id": "grants", "subject": "Grants", "title": null },
-    { "id": "cost-reports", "subject": "Cost Reports", "title": "Step-Down" },
-    { "id": "compliance", "subject": "Compliance", "title": null },
-    { "id": "capital-debt", "subject": "Capital and Debt", "title": "Covenant" },
-    { "id": "governance", "subject": "Governance", "title": null },
-    { "id": "strategy", "subject": "Strategy", "title": null },
-    { "id": "cfo-leadership", "subject": "CFO Leadership", "title": null }
+    {
+      "id": "fqhc-foundations",
+      "subject": "FQHC Foundations",
+      "title": null
+    },
+    {
+      "id": "reimbursement",
+      "subject": "Reimbursement",
+      "title": "Encounter"
+    },
+    {
+      "id": "340b",
+      "subject": "340B Drug Pricing Program",
+      "title": "The Spread"
+    },
+    {
+      "id": "grants",
+      "subject": "Grants",
+      "title": null
+    },
+    {
+      "id": "cost-reports",
+      "subject": "Cost Reports",
+      "title": "Step-Down"
+    },
+    {
+      "id": "compliance",
+      "subject": "Compliance",
+      "title": null
+    },
+    {
+      "id": "capital-debt",
+      "subject": "Capital and Debt",
+      "title": "Covenant"
+    },
+    {
+      "id": "governance",
+      "subject": "Governance",
+      "title": null
+    },
+    {
+      "id": "strategy",
+      "subject": "Strategy",
+      "title": null
+    },
+    {
+      "id": "cfo-leadership",
+      "subject": "CFO Leadership",
+      "title": null
+    }
   ]
 }

@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "id": "the-plan-changes-its-rate",
+  "type": "scenario",
+  "title": "The plan changes its rate",
+  "summary": "A Medicaid plan wants to pay Kestrel Bay less per visit. Decide what that really changes.",
+  "minutes": 11,
+  "difficulty": 3,
+  "objectives": [
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "ssa-1902",
+      "locator": "42 U.S.C. § 1396a(bb)(5)(A), (5)(B)"
+    },
+    {
+      "ref": "ssa-1903",
+      "locator": "42 U.S.C. § 1396b(m)(2)(A)(ix)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "situation": "The Medicaid managed care plans that cover Kestrel Bay's patients propose new contracts. They would pay {{newPlanRate|usd}} a visit, down from {{planPaymentPerVisit|usd}}, and add a year-end bonus tied to quality measures. Across {{managedCareVisits|int}} managed care visits, the cut is {{cut|usd}} a year. The chief executive asks how Kestrel Bay will absorb it.\n\n((typical)) How a state reconciles plan payments, and how it treats bonuses, differs from state to state. Where this scenario describes that, it says so.",
+    "values": {
+      "newPlanRate": 110,
+      "cut": "managedCareVisits * (planPaymentPerVisit - newPlanRate)",
+      "newWraparound": "managedCareVisits * (medicaidPpsRate - newPlanRate)"
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "What does the lower plan payment do to Kestrel Bay's total Medicaid revenue for those visits?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "It falls by {{cut|usd}}.",
+            "guide": "The plan's payment is one of two pieces. How does the statute define the other piece?"
+          },
+          {
+            "id": "b",
+            "text": "In principle, nothing. The state's supplemental payment rises by the same amount.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "It rises, because of the bonus.",
+            "guide": "Set the bonus aside for a moment. What is Kestrel Bay entitled to per visit, and who makes up the difference when the plan pays less?"
+          }
+        ],
+        "reveal": "The statute requires the state to pay a supplemental payment equal to the amount by which the per-visit rate exceeds the plan's payments. When the plan pays less, the difference grows by the same amount. Kestrel Bay is still entitled to {{medicaidPpsRate|usd}} a visit. The supplemental payment would go from {{wraparoundPayments|usd}} to {{newWraparound|usd}}."
+      },
+      "n2": {
+        "prompt": "So is there anything to worry about?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "No. The total is the same, so sign.",
+            "guide": "The total is the same on paper. When does each piece arrive, and what does each piece depend on being counted correctly?"
+          },
+          {
+            "id": "b",
+            "text": "Yes. More of the money arrives later, from the state, and more of it depends on the reconciliation being right.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "text": "Yes. The state may refuse to pay the larger amount.",
+            "guide": "Is the supplemental payment something the state chooses to pay, or something the statute requires its plan to provide for?"
+          }
+        ],
+        "reveal": "Two things change. Timing: the plan pays close to the visit, while the statute lets the state pay the supplemental amount on an agreed schedule as long as it is at least every four months. Moving {{cut|usd}} from the first kind of money to the second ties up cash. Exposure: a larger share of Medicaid revenue now depends on the count of visits and the reported plan payments being right. An error that was small becomes larger in proportion."
+      },
+      "n3": {
+        "prompt": "What do you check before Kestrel Bay signs?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Only that the bonus measures are achievable.",
+            "guide": "The bonus matters. But which part of this contract touches a federal requirement on the plan, and which part touches the state's subtraction?"
+          },
+          {
+            "id": "b",
+            "text": "That the new rate is no less than the plan pays other providers for the same services, how the state will count the bonus, and what the change does to cash.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "c",
+            "text": "Nothing. Plan contracts are standard.",
+            "guide": "If the plan is paying a health center less than it pays a private practice for the same visit, what does the statute say about that?"
+          }
+        ],
+        "reveal": "The statute requires a plan's contract to provide payment to a health center that is \"not less than the level and amount of payment which the entity would make for the services if the services were furnished by a provider which is not a Federally-qualified health center.\" A rate cut aimed only at health centers, on the theory that the state will make it up, is the thing that provision addresses.\n\n((typical)) Whether a quality bonus counts as a plan payment in the state's reconciliation, and so reduces the supplemental payment, is decided by each state. Ask before signing, in writing. A bonus that is subtracted from the supplemental payment is not a bonus."
+      }
+    },
+    "debrief": "A plan's rate and a health center's Medicaid revenue are not the same question. The plan's rate decides who pays and when. The per-visit rate decides how much. A finance leader's work in a contract change is to protect the timing, the reconciliation and the floor the statute puts under the plan's payment."
+  }
+}

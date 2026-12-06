@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "kbchc",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "fictional": true,
   "name": "Kestrel Bay Community Health Centers",
   "shortName": "Kestrel Bay",
@@ -22,7 +22,19 @@
       "total": 15
     },
     "visits": {
-      "total": 210000
+      "total": 210000,
+      "byPayer": {
+        "medicaid": 108000,
+        "medicare": 48600,
+        "commercial": 33600,
+        "selfPay": 19800
+      },
+      "perPatient": {
+        "medicaid": 3.6,
+        "medicare": 4.5,
+        "commercial": 2.8,
+        "selfPay": 2.75
+      }
     },
     "patients": {
       "total": 60000,
@@ -125,6 +137,35 @@
           "dscrDefault": 1.1,
           "daysCashMinimum": 45
         }
+      }
+    },
+    "reimbursement": {
+      "medicare": {
+        "ppsRate": 210,
+        "revenue": 10206000
+      },
+      "medicaid": {
+        "ppsRate": 190,
+        "managedCareShare": 0.8,
+        "managedCareVisits": 86400,
+        "feeForServiceVisits": 21600,
+        "planPaymentPerVisit": 130,
+        "planPayments": 11232000,
+        "wraparoundPerVisit": 60,
+        "wraparoundPayments": 5184000,
+        "feeForServicePayments": 4104000,
+        "revenue": 20520000
+      },
+      "commercial": {
+        "averagePayment": 185,
+        "revenue": 6216000
+      },
+      "selfPay": {
+        "chargePerVisit": 220,
+        "charges": 4356000,
+        "slidingFeeDiscounts": 2860000,
+        "uncollected": 438000,
+        "collections": 1058000
       }
     }
   },
@@ -383,6 +424,171 @@
       "path": "debt.proposed.covenants.daysCashMinimum",
       "label": "Covenant: minimum days cash on hand",
       "unit": "int"
+    },
+    "medicarePatients": {
+      "path": "patients.byPrimaryInsurance.medicare",
+      "label": "Patients with Medicare as primary insurance",
+      "unit": "int"
+    },
+    "commercialPatients": {
+      "path": "patients.byPrimaryInsurance.commercial",
+      "label": "Patients with commercial insurance",
+      "unit": "int"
+    },
+    "selfPayPatients": {
+      "path": "patients.byPrimaryInsurance.selfPay",
+      "label": "Self-pay patients",
+      "unit": "int"
+    },
+    "medicaidVisits": {
+      "path": "visits.byPayer.medicaid",
+      "label": "Medicaid visits",
+      "unit": "int"
+    },
+    "medicareVisits": {
+      "path": "visits.byPayer.medicare",
+      "label": "Medicare visits",
+      "unit": "int"
+    },
+    "commercialVisits": {
+      "path": "visits.byPayer.commercial",
+      "label": "Commercial visits",
+      "unit": "int"
+    },
+    "selfPayVisits": {
+      "path": "visits.byPayer.selfPay",
+      "label": "Self-pay visits",
+      "unit": "int"
+    },
+    "medicaidVisitsPerPatient": {
+      "path": "visits.perPatient.medicaid",
+      "label": "Visits per Medicaid patient",
+      "unit": "dec2"
+    },
+    "medicareVisitsPerPatient": {
+      "path": "visits.perPatient.medicare",
+      "label": "Visits per Medicare patient",
+      "unit": "dec2"
+    },
+    "commercialVisitsPerPatient": {
+      "path": "visits.perPatient.commercial",
+      "label": "Visits per commercial patient",
+      "unit": "dec2"
+    },
+    "selfPayVisitsPerPatient": {
+      "path": "visits.perPatient.selfPay",
+      "label": "Visits per self-pay patient",
+      "unit": "dec2"
+    },
+    "patientServicesRevenue": {
+      "path": "revenue.patientServicesNet",
+      "label": "Patient services revenue, net (not pharmacy)",
+      "unit": "usd"
+    },
+    "section330Grant": {
+      "path": "revenue.section330Grant",
+      "label": "Section 330 grant",
+      "unit": "usd"
+    },
+    "otherGrants": {
+      "path": "revenue.otherGrantsAndContracts",
+      "label": "Other grants and contracts",
+      "unit": "usd"
+    },
+    "otherRevenue": {
+      "path": "revenue.other",
+      "label": "Other revenue",
+      "unit": "usd"
+    },
+    "medicarePpsRate": {
+      "path": "reimbursement.medicare.ppsRate",
+      "label": "Medicare PPS rate per encounter (after geographic adjustment)",
+      "unit": "usd"
+    },
+    "medicareRevenue": {
+      "path": "reimbursement.medicare.revenue",
+      "label": "Medicare revenue (program payment plus coinsurance)",
+      "unit": "usd"
+    },
+    "medicaidPpsRate": {
+      "path": "reimbursement.medicaid.ppsRate",
+      "label": "Medicaid PPS rate per encounter",
+      "unit": "usd"
+    },
+    "managedCareVisits": {
+      "path": "reimbursement.medicaid.managedCareVisits",
+      "label": "Medicaid managed care visits",
+      "unit": "int"
+    },
+    "ffsVisits": {
+      "path": "reimbursement.medicaid.feeForServiceVisits",
+      "label": "Medicaid fee-for-service visits",
+      "unit": "int"
+    },
+    "planPaymentPerVisit": {
+      "path": "reimbursement.medicaid.planPaymentPerVisit",
+      "label": "What the Medicaid plans pay per visit, on average",
+      "unit": "usd"
+    },
+    "planPayments": {
+      "path": "reimbursement.medicaid.planPayments",
+      "label": "Payments from Medicaid plans",
+      "unit": "usd"
+    },
+    "wraparoundPerVisit": {
+      "path": "reimbursement.medicaid.wraparoundPerVisit",
+      "label": "State supplemental (wraparound) payment per managed care visit",
+      "unit": "usd"
+    },
+    "wraparoundPayments": {
+      "path": "reimbursement.medicaid.wraparoundPayments",
+      "label": "State supplemental (wraparound) payments",
+      "unit": "usd"
+    },
+    "ffsPayments": {
+      "path": "reimbursement.medicaid.feeForServicePayments",
+      "label": "Medicaid fee-for-service payments",
+      "unit": "usd"
+    },
+    "medicaidRevenue": {
+      "path": "reimbursement.medicaid.revenue",
+      "label": "Medicaid revenue",
+      "unit": "usd"
+    },
+    "commercialPayment": {
+      "path": "reimbursement.commercial.averagePayment",
+      "label": "Commercial: average payment per visit",
+      "unit": "usd"
+    },
+    "commercialRevenue": {
+      "path": "reimbursement.commercial.revenue",
+      "label": "Commercial revenue",
+      "unit": "usd"
+    },
+    "selfPayCharge": {
+      "path": "reimbursement.selfPay.chargePerVisit",
+      "label": "Full charge per visit",
+      "unit": "usd"
+    },
+    "selfPayCharges": {
+      "path": "reimbursement.selfPay.charges",
+      "label": "Self-pay: charges at full fee",
+      "unit": "usd"
+    },
+    "slidingFeeDiscounts": {
+      "path": "reimbursement.selfPay.slidingFeeDiscounts",
+      "label": "Self-pay: sliding fee discounts",
+      "unit": "usd"
+    },
+    "selfPayUncollected": {
+      "path": "reimbursement.selfPay.uncollected",
+      "label": "Self-pay: billed after discount and not collected",
+      "unit": "usd"
+    },
+    "selfPayCollections": {
+      "path": "reimbursement.selfPay.collections",
+      "label": "Self-pay: collections",
+      "unit": "usd"
     }
   }
 }

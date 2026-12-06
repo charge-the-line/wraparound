@@ -11,8 +11,8 @@
     {
       "id": "reimbursement",
       "subject": "Reimbursement",
-      "title": null,
-      "built": false
+      "title": "Encounter",
+      "built": true
     },
     {
       "id": "340b",
@@ -542,6 +542,234 @@
         "draft": 0,
         "checked": 0,
         "verified": 10,
+        "needsRecheck": 0
+      }
+    },
+    "reimbursement": {
+      "id": "reimbursement",
+      "title": "Encounter",
+      "subject": "Reimbursement",
+      "summary": "How a health center is paid for a visit: what counts as an encounter, how Medicare and Medicaid set the rate, how managed care and the state split a Medicaid payment, and why the rate is not the cost.",
+      "version": "0.1.0",
+      "jurisdiction": [
+        "federal"
+      ],
+      "bestAfter": [
+        "fqhc-foundations"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "text": "Explain what a billable encounter is and why payment follows the visit, not the service."
+        },
+        {
+          "id": "o2",
+          "text": "Calculate Medicare, Medicaid, managed care and self-pay revenue from rates, visits and discounts, and tie them to total patient revenue."
+        },
+        {
+          "id": "o3",
+          "text": "Recognize what moves a rate or a supplemental payment, and what does not, before agreeing to a change."
+        },
+        {
+          "id": "o4",
+          "text": "Explain revenue by payer, and the gap between cost and payment, to a board in plain language."
+        }
+      ],
+      "units": [
+        {
+          "id": "u1",
+          "title": "The unit of payment",
+          "activities": [
+            {
+              "id": "the-encounter",
+              "type": "concept",
+              "title": "The encounter",
+              "summary": "A health center is paid for the visit, not for what was done in it.",
+              "minutes": 9,
+              "difficulty": 1,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06",
+              "watch": [
+                "medicare-visit-rule-amendment"
+              ]
+            },
+            {
+              "id": "five-payment-beliefs",
+              "type": "gap-check",
+              "title": "Five payment beliefs",
+              "summary": "Five things people believe about how a health center is paid. Each wrong answer points at a specific gap.",
+              "minutes": 8,
+              "difficulty": 1,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "the-sliding-fee",
+              "type": "concept",
+              "title": "The sliding fee",
+              "summary": "Every health center has a fee schedule and a discount schedule. The rules for the discounts are specific.",
+              "minutes": 9,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "id": "u2",
+          "title": "The rates",
+          "activities": [
+            {
+              "id": "medicare-per-encounter",
+              "type": "calc",
+              "title": "Medicare, per encounter",
+              "summary": "Work out what Medicare pays for a Kestrel Bay visit, what the patient owes, and what the full fee has to do with it.",
+              "minutes": 12,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06",
+              "watch": [
+                "medicare-visit-rule-amendment",
+                "medicare-rate-figures"
+              ]
+            },
+            {
+              "id": "wraparound-math",
+              "type": "calc",
+              "title": "Wraparound math",
+              "summary": "Split Kestrel Bay's Medicaid revenue into what the plans pay and what the state makes up, and see what a counting error costs.",
+              "minutes": 14,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "cost-and-rate",
+              "type": "calc",
+              "title": "Cost and rate",
+              "summary": "Compare what a visit costs with what a visit pays, find what fills the gap, and see why a new service does not raise the rate by itself.",
+              "minutes": 14,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "id": "u3",
+          "title": "When something changes",
+          "activities": [
+            {
+              "id": "the-plan-changes-its-rate",
+              "type": "scenario",
+              "title": "The plan changes its rate",
+              "summary": "A Medicaid plan wants to pay Kestrel Bay less per visit. Decide what that really changes.",
+              "minutes": 11,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "a-new-service",
+              "type": "scenario",
+              "title": "A new service",
+              "summary": "Kestrel Bay wants to add a service that will raise the cost of a visit. Decide what happens to the rate, and when.",
+              "minutes": 11,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "explain-the-gap",
+              "type": "teach-back",
+              "title": "Explain the gap",
+              "summary": "A board member asks how Kestrel Bay stays open when a visit costs more than it pays. Answer in plain words.",
+              "minutes": 15,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "revenue-by-payer-brief",
+              "type": "capstone",
+              "title": "The revenue-by-payer brief",
+              "summary": "Write a one-page brief for Kestrel Bay's finance committee on where patient revenue comes from, by payer, and where it is exposed.",
+              "minutes": 45,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        }
+      ],
+      "regulatoryWatch": [
+        {
+          "id": "medicare-visit-rule-amendment",
+          "topic": "A pending amendment to Medicare's rules on what counts as a visit and how the rate is paid",
+          "lastChecked": "2026-12-06",
+          "note": "The official regulations site shows an amendment to 42 CFR 405.2463 and 405.2464 published November 9, 2026 (91 Fed. Reg. 71685) that is not yet reflected in the text. The amendment itself has not been read. The activities quote the text in force on December 3, 2026.",
+          "affects": [
+            "the-encounter",
+            "medicare-per-encounter"
+          ]
+        },
+        {
+          "id": "medicare-rate-figures",
+          "topic": "Medicare's national rate and the size of its adjustments",
+          "lastChecked": null,
+          "note": "The national Medicare rate for the year and the size of the adjustment for new patients and wellness visits are published by CMS in files this course has not opened. The activities say that the adjustments exist and use an invented rate for Kestrel Bay.",
+          "affects": [
+            "medicare-per-encounter"
+          ]
+        }
+      ],
+      "lastVerified": null,
+      "counts": {
+        "activities": 10,
+        "minutes": 148,
+        "draft": 0,
+        "checked": 10,
+        "verified": 0,
         "needsRecheck": 0
       }
     }

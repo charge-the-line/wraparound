@@ -105,6 +105,23 @@ eq('loses money without the pharmacy', env.operatingMargin - margin < 0, true);
   eq('ratio answer typed with an x', WA.parseAnswer('2.86x', 'x2'), 2.86);
   eq('practice label renders', WA.md('((practice)) A term.').includes('Typical market practice'), true);
 }
+// reimbursement: visits and revenue by payer tie to the totals the profile already had
+{
+  eq('visits by payer sum to total visits', env.medicaidVisits + env.medicareVisits + env.commercialVisits + env.selfPayVisits, env.totalVisits);
+  eq('revenue by payer sums to patient services revenue', env.medicaidRevenue + env.medicareRevenue + env.commercialRevenue + env.selfPayCollections, env.patientServicesRevenue);
+  eq('wraparound is the rate less the plan payment, per managed care visit', env.managedCareVisits * (env.medicaidPpsRate - env.planPaymentPerVisit), env.wraparoundPayments);
+  eq('Medicaid pieces add up', env.planPayments + env.wraparoundPayments + env.ffsPayments, env.medicaidRevenue);
+  eq('self-pay collections', env.selfPayCharges - env.slidingFeeDiscounts - env.selfPayUncollected, env.selfPayCollections);
+  eq('cost per visit to the cent', WA.fmt(env.operatingExpenses / env.totalVisits, 'usd2'), '$404.76');
+  eq('usd2 answer round-trips', WA.answerOk(WA.parseAnswer('$306.19', 'usd2'), { expected: 306.19, tolerance: 0.01, format: 'usd2' }), true);
+  eq('typical label renders', WA.md('((typical)) States differ.').includes('Typical practice'), true);
+}
+for (const f of fs.readdirSync(C('modules/reimbursement/activities'))) {
+  const act = JSON.parse(fs.readFileSync(C('modules/reimbursement/activities/' + f), 'utf8'));
+  eq(f + ': declares a basis', ['rule', 'market-practice', 'mixed'].includes(act.basis), true);
+  if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical)\)\)/.test(JSON.stringify(act.body)), true);
+  eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
+}
 // every Covenant activity declares its basis, and market practice is always labeled
 for (const f of fs.readdirSync(C('modules/capital-debt/activities'))) {
   const act = JSON.parse(fs.readFileSync(C('modules/capital-debt/activities/' + f), 'utf8'));

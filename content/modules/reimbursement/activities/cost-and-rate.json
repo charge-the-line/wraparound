@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "id": "cost-and-rate",
+  "type": "calc",
+  "title": "Cost and rate",
+  "summary": "Compare what a visit costs with what a visit pays, find what fills the gap, and see why a new service does not raise the rate by itself.",
+  "minutes": 14,
+  "difficulty": 3,
+  "objectives": [
+    "o2",
+    "o3",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "ssa-1902",
+      "locator": "42 U.S.C. § 1396a(bb)(2), (3)"
+    },
+    {
+      "ref": "cfr-405-2467",
+      "locator": "42 CFR § 405.2467(a), (c)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "setup": "Divide Kestrel Bay's operating expenses by its visits and you get a cost per visit far above any payer's rate. This exercise takes that number apart.\n\n**Why the rate is not the cost.** Neither rate is this year's cost. Medicaid's began as the health center's average cost per visit in two base years, and since then has moved only with an inflation index and with changes in the scope of services. Medicare's is a national rate, adjusted for geography, that does not look at this health center's costs at all.\n\n((typical)) A simple cost per visit also mixes in costs no visit rate was ever meant to cover. At Kestrel Bay the largest is the pharmacy, which has its own revenue.",
+    "inputs": [
+      "operatingExpenses",
+      "totalVisits",
+      "inHouseDrugCost",
+      "contractDrugCost",
+      "inHouseOperatingCost",
+      "contractFees",
+      "tpaFees",
+      "patientServicesRevenue",
+      "medicaidPpsRate",
+      "medicarePpsRate"
+    ],
+    "steps": [
+      {
+        "id": "costPerVisit",
+        "prompt": "What is the simple cost per visit: all operating expenses divided by all visits? Answer to the cent.",
+        "expr": "operatingExpenses / totalVisits",
+        "expected": 404.76,
+        "format": "usd2",
+        "tolerance": 0.01,
+        "worked": "{{operatingExpenses|usd}} ÷ {{totalVisits|int}} = {{costPerVisit|usd2}}."
+      },
+      {
+        "id": "pharmacyCosts",
+        "prompt": "How much of operating expenses is the pharmacy: drugs, pharmacy operations and fees?",
+        "expr": "inHouseDrugCost + contractDrugCost + inHouseOperatingCost + contractFees + tpaFees",
+        "expected": 20700000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{inHouseDrugCost|usd}} + {{contractDrugCost|usd}} + {{inHouseOperatingCost|usd}} + {{contractFees|usd}} + {{tpaFees|usd}} = {{pharmacyCosts|usd}}."
+      },
+      {
+        "id": "visitCost",
+        "prompt": "Leaving the pharmacy out, what is the cost per visit? Answer to the cent.",
+        "expr": "(operatingExpenses - pharmacyCosts) / totalVisits",
+        "expected": 306.19,
+        "format": "usd2",
+        "tolerance": 0.01,
+        "worked": "({{operatingExpenses|usd}} − {{pharmacyCosts|usd}}) ÷ {{totalVisits|int}} = {{visitCost|usd2}}."
+      },
+      {
+        "id": "visitRevenue",
+        "prompt": "What does a visit bring in from patients and their insurers, on average? Answer to the cent.",
+        "expr": "patientServicesRevenue / totalVisits",
+        "expected": 180.95,
+        "format": "usd2",
+        "tolerance": 0.01,
+        "worked": "{{patientServicesRevenue|usd}} ÷ {{totalVisits|int}} = {{visitRevenue|usd2}}."
+      },
+      {
+        "id": "gap",
+        "prompt": "Across all visits, how many dollars of visit cost are not covered by patient revenue?",
+        "expr": "operatingExpenses - pharmacyCosts - patientServicesRevenue",
+        "expected": 26300000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{operatingExpenses|usd}} − {{pharmacyCosts|usd}} − {{patientServicesRevenue|usd}} = {{gap|usd}}, or {{gapPerVisit|usd2}} a visit.",
+        "values": {
+          "gapPerVisit": "gap / totalVisits"
+        }
+      },
+      {
+        "id": "fill",
+        "prompt": "What fills it? Add the Section 330 grant, other grants and contracts, other revenue, and the net pharmacy margin.",
+        "expr": "section330Grant + otherGrants + otherRevenue + (pharmacyRevenue - pharmacyCosts)",
+        "expected": 28800000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{section330Grant|usd}} + {{otherGrants|usd}} + {{otherRevenue|usd}} + {{netPharmacyMargin|usd}} = {{fill|usd}}. That is {{gap|usd}} to close the gap, with {{operatingMargin|usd}} left over, which is the operating margin.",
+        "values": {
+          "netPharmacyMargin": "pharmacyRevenue - pharmacyCosts"
+        }
+      }
+    ],
+    "takeaway": "The simple figure, {{costPerVisit|usd2}}, overstates what a visit costs because it includes the pharmacy. The better figure is {{visitCost|usd2}}, against {{visitRevenue|usd2}} of patient revenue. The difference, {{gap|usd}} a year, is carried by grants and by the pharmacy. That is by design: the grant exists because the patients cannot pay the cost.\n\n**What this means for a new service.** Adding a service adds cost to every visit that uses it. It does not add a dollar to the Medicare rate, and it adds to the Medicaid rate only if it counts as a change in the scope of services and the state adjusts the rate for it. Until then the new cost lands in the gap, and the gap is already being carried by money that can shrink."
+  }
+}

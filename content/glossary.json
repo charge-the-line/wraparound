@@ -182,6 +182,74 @@
     {
       "term": "consultant call-in",
       "definition": "A covenant term requiring the borrower to hire an independent consultant and follow the recommendations when a ratio falls below a threshold. Often the upper tier of a two-tier covenant, with an event of default at a lower threshold. Set by the loan agreement, not by law."
+    },
+    {
+      "term": "encounter",
+      "definition": "One qualifying visit between a patient and a practitioner. Medicare and Medicaid pay a health center per encounter, at one rate, whatever was done in it.",
+      "sources": [
+        {
+          "ref": "cfr-405-2463",
+          "locator": "42 CFR § 405.2463(a)"
+        }
+      ]
+    },
+    {
+      "term": "prospective payment system",
+      "definition": "Payment at a rate set in advance, not at what the visit cost. Medicare and Medicaid each have one for health centers, and the two rates are set differently. Often shortened to PPS.",
+      "sources": [
+        {
+          "ref": "cfr-405-2467",
+          "locator": "42 CFR § 405.2467(a)"
+        },
+        {
+          "ref": "ssa-1902",
+          "locator": "42 U.S.C. § 1396a(bb)"
+        }
+      ]
+    },
+    {
+      "term": "wraparound",
+      "definition": "The supplemental payment a state makes to a health center for Medicaid managed care visits: the per-visit rate minus what the plan paid.",
+      "sources": [
+        {
+          "ref": "ssa-1902",
+          "locator": "42 U.S.C. § 1396a(bb)(5)"
+        }
+      ]
+    },
+    {
+      "term": "change in scope",
+      "definition": "An increase or decrease in the scope of services a health center furnishes. The Medicaid statute requires the per-visit rate to be adjusted for it; each state's plan says what counts and how to ask.",
+      "sources": [
+        {
+          "ref": "ssa-1902",
+          "locator": "42 U.S.C. § 1396a(bb)(3)(B)"
+        }
+      ]
+    },
+    {
+      "term": "coinsurance",
+      "definition": "The share of a Medicare payment the patient owes. For a health center visit, 20 percent of the lesser of the health center's charge or the Medicare rate.",
+      "sources": [
+        {
+          "ref": "cfr-405-2410",
+          "locator": "42 CFR § 405.2410(b)(2)"
+        }
+      ]
+    },
+    {
+      "term": "sliding fee discount schedule",
+      "definition": "A health center's schedule of discounts by income and family size: a full discount at or below the Federal Poverty Guidelines, none above twice the guidelines, and stepped discounts in between.",
+      "sources": [
+        {
+          "ref": "cfr-51c-303",
+          "locator": "42 CFR § 51c.303(f)"
+        },
+        {
+          "ref": "hrsa-compliance-manual-ch9",
+          "locator": "Chapter 9"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "id": "medicare-per-encounter",
+  "type": "calc",
+  "title": "Medicare, per encounter",
+  "summary": "Work out what Medicare pays for a Kestrel Bay visit, what the patient owes, and what the full fee has to do with it.",
+  "minutes": 12,
+  "difficulty": 2,
+  "objectives": [
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr-405-2462",
+      "locator": "42 CFR § 405.2462(e) and the paragraph beginning \"Eighty (80) percent of the lesser of\""
+    },
+    {
+      "ref": "cfr-405-2410",
+      "locator": "42 CFR § 405.2410(a)(2), (b)(2)"
+    },
+    {
+      "ref": "cfr-405-2464",
+      "locator": "42 CFR § 405.2464(b)"
+    },
+    {
+      "ref": "cfr-405-2467",
+      "locator": "42 CFR § 405.2467(a), (c)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "watch": [
+    "medicare-visit-rule-amendment",
+    "medicare-rate-figures"
+  ],
+  "body": {
+    "setup": "**How the rate is set.** Medicare calculates one rate by dividing health centers' total costs by their total daily encounters. It adjusts that rate for geographic differences in cost, and raises it when the patient is new to the health center or the visit is an initial preventive exam or an annual wellness visit. Each year the rate is increased by an index of health center costs.\n\n**How it is paid.** Medicare pays 80 percent of the lesser of the health center's actual charge or the rate. The patient owes coinsurance of 20 percent of the lesser of the two. The usual Part B deductible does not apply.\n\nKestrel Bay's rate after its geographic adjustment is {{medicarePpsRate|usd}} per encounter. That figure is invented for the case. Its full fee for a typical visit is {{selfPayCharge|usd}}.\n\n((typical)) Many patients have a second insurer, or Medicaid, that pays some or all of the coinsurance. **Simplification:** these figures assume all coinsurance is collected, from the patient or a second payer.",
+    "inputs": [
+      "medicarePpsRate",
+      "selfPayCharge",
+      "medicareVisits"
+    ],
+    "steps": [
+      {
+        "id": "programPays",
+        "prompt": "For a typical visit, the charge is higher than the rate, so the rate governs. What does Medicare pay?",
+        "expr": "medicarePpsRate * programShare",
+        "expected": 168,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{programShare|pct0}} × {{medicarePpsRate|usd}} = {{programPays|usd}}."
+      },
+      {
+        "id": "coinsurance",
+        "prompt": "What coinsurance does the patient owe for that visit?",
+        "expr": "medicarePpsRate * (1 - programShare)",
+        "expected": 42,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "20 percent of {{medicarePpsRate|usd}} = {{coinsurance|usd}}."
+      },
+      {
+        "id": "lowChargePays",
+        "prompt": "Suppose Kestrel Bay's fee for a visit were only {{lowCharge|usd}}, below the rate. What would Medicare pay?",
+        "expr": "lowCharge * programShare",
+        "expected": 144,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "The lesser of the charge and the rate is now the charge. {{programShare|pct0}} × {{lowCharge|usd}} = {{lowChargePays|usd}}, which is {{lostPerVisit|usd}} less than before.",
+        "values": {
+          "lostPerVisit": "programPays - lowChargePays"
+        }
+      },
+      {
+        "id": "yearTotal",
+        "prompt": "Back to the real fee. Across {{medicareVisits|int}} Medicare visits, what is Kestrel Bay's Medicare revenue for the year, counting both Medicare's payment and the coinsurance?",
+        "expr": "medicareVisits * medicarePpsRate",
+        "expected": 10206000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{medicareVisits|int}} × {{medicarePpsRate|usd}} = {{yearTotal|usd}}."
+      },
+      {
+        "id": "yearCoinsurance",
+        "prompt": "How much of that is coinsurance?",
+        "expr": "medicareVisits * coinsurance",
+        "expected": 2041200,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{medicareVisits|int}} × {{coinsurance|usd}} = {{yearCoinsurance|usd}}."
+      }
+    ],
+    "values": {
+      "programShare": 0.8,
+      "lowCharge": 180
+    },
+    "takeaway": "Two things a finance leader controls here, though the rate is set in Washington.\n\nThe fee schedule. Medicare pays on the lesser of the charge and the rate, so a fee set below the rate gives money away on every visit: {{lostPerVisit|usd}} a visit in the example.\n\nCoinsurance. {{yearCoinsurance|usd}} of Kestrel Bay's Medicare revenue does not come from Medicare at all. It has to be billed to a second payer or collected from the patient, with the sliding fee applied where the patient qualifies."
+  }
+}

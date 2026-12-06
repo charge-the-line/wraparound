@@ -240,6 +240,78 @@
       "citation": "HRSA, last updated January 23, 2014",
       "publisher": "Health Resources and Services Administration",
       "url": "https://www.hrsa.gov/sites/default/files/hrsa/grants/manage/property-actions-prior-approval-user-guide.pdf"
+    },
+    {
+      "id": "ssa-1902",
+      "kind": "statute",
+      "title": "Social Security Act, Section 1902: State plans for medical assistance (subsection (bb), payment to health centers)",
+      "citation": "42 U.S.C. § 1396a",
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXIX-sec1396a.htm"
+    },
+    {
+      "id": "ssa-1903",
+      "kind": "statute",
+      "title": "Social Security Act, Section 1903: Payment to States (managed care contract requirements)",
+      "citation": "42 U.S.C. § 1396b",
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXIX-sec1396b.htm"
+    },
+    {
+      "id": "cfr-405-2410",
+      "kind": "regulation",
+      "title": "Medicare: Application of Part B deductible and coinsurance (RHC and FQHC services)",
+      "citation": "42 CFR § 405.2410",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-405.2410"
+    },
+    {
+      "id": "cfr-405-2462",
+      "kind": "regulation",
+      "title": "Medicare: Payment for RHC and FQHC services",
+      "citation": "42 CFR § 405.2462",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-405.2462"
+    },
+    {
+      "id": "cfr-405-2463",
+      "kind": "regulation",
+      "title": "Medicare: What constitutes a visit",
+      "citation": "42 CFR § 405.2463",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-405.2463"
+    },
+    {
+      "id": "cfr-405-2464",
+      "kind": "regulation",
+      "title": "Medicare: Payment rate (RHC and FQHC)",
+      "citation": "42 CFR § 405.2464",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-405.2464"
+    },
+    {
+      "id": "cfr-405-2467",
+      "kind": "regulation",
+      "title": "Medicare: Requirements of the FQHC PPS",
+      "citation": "42 CFR § 405.2467",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-405.2467"
+    },
+    {
+      "id": "cfr-51c-303",
+      "kind": "regulation",
+      "title": "Grants for community health services: Project elements",
+      "citation": "42 CFR § 51c.303",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-51c.303"
+    },
+    {
+      "id": "hrsa-compliance-manual-ch9",
+      "kind": "agency-manual",
+      "title": "Health Center Program Compliance Manual, Chapter 9: Sliding Fee Discount Program",
+      "citation": "HRSA Bureau of Primary Health Care, page last reviewed November 2025",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/compliance/compliance-manual/chapter9"
     }
   ]
 }

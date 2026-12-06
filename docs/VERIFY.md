@@ -271,3 +271,130 @@ The validator recomputes every derived figure in the profile from its inputs, an
 6. **The tax-exempt rules were read only as far as claims C1 to C4.** Post-issuance compliance (limits on private business use, arbitrage) is not covered. It is on the module's watch list for Phase 2b, and the app shows that note on the module page. IRS Publication 4077 (Rev. 9-2019) was seen in extracted text and says of itself that it "isn't official guidance"; it is not cited.
 7. **The MSRB glossary is dated 2013** and disclaims being official.
 8. **The eleven market-practice statements above have no source.**
+
+---
+
+# Encounter (Reimbursement): verification log
+
+Phase 2c. All ten activities are `checked`. **None is verified.** All rows were read on 2026-12-06.
+
+## The module's accuracy rule
+
+- Statutes, regulations and HRSA's Compliance Manual are stated as rules, and each is in the claims table below.
+- What states, Medicaid plans and commercial insurers usually do is marked on screen with a "Typical practice" label and listed separately below. Those statements have **no primary source**.
+- Every activity declares a `basis`. The validator refuses one that states practice without showing the label.
+- **No Michigan rule appears in the module.** Kestrel Bay's Medicaid rate, plan payments and supplemental payment are invented and are not Michigan's.
+
+## Sources and how current they are
+
+| ID | Source | Read at | Current through |
+|---|---|---|---|
+| `ssa-1902` | 42 U.S.C. § 1396a(bb) | govinfo.gov, United States Code, 2024 Edition | 2024 Edition |
+| `ssa-1903` | 42 U.S.C. § 1396b(m)(2)(A)(ix) | govinfo.gov, United States Code, 2024 Edition | 2024 Edition |
+| `phsa-330` | 42 U.S.C. § 254b(k)(3)(G) | govinfo.gov, United States Code, 2024 Edition | 2024 Edition |
+| `cfr-405-2410`, `cfr-405-2462`, `cfr-405-2463`, `cfr-405-2464`, `cfr-405-2467`, `cfr-51c-303` | 42 CFR §§ 405.2410, 405.2462, 405.2463, 405.2464, 405.2467, 51c.303 | ecfr.gov | "Up to date as of 12/03/2026. Title 42 was last amended 11/30/2026." For §§ 405.2463 and 405.2464 the site also shows "Link to an amendment published at 91 FR 71685, Nov. 9, 2026," not yet reflected in the text. |
+| `hrsa-compliance-manual-ch9` | HRSA Health Center Program Compliance Manual, Chapter 9 | bphc.hrsa.gov | Page last reviewed November 2025 |
+
+## Claims stated as rules
+
+Short names: **enc** = the-encounter, **five** = five-payment-beliefs, **slide** = the-sliding-fee, **mcare** = medicare-per-encounter, **wrap** = wraparound-math, **cost** = cost-and-rate, **plan** = the-plan-changes-its-rate, **new** = a-new-service, **gap** = explain-the-gap, **brief** = revenue-by-payer-brief.
+
+| # | Claim as the course states it | Used in | Source | Section | What the source says | Read |
+|---|---|---|---|---|---|---|
+| E1 | A health center billing Medicare under the prospective payment system is paid one rate for each visit. | enc, five, brief | `cfr-405-2462` | § 405.2462(e) | "A FQHC that is authorized to bill under the PPS is paid a single, per diem rate based on the prospectively set rate for each beneficiary visit for covered services." | Direct |
+| E2 | A visit is a face-to-face encounter with a listed practitioner; for health centers it also includes medical nutrition therapy and diabetes self-management training; a mental health visit may be by video or, in some cases, audio. | enc | `cfr-405-2463` | § 405.2463(a)(1)-(2), (b) | Lists physician, physician assistant, nurse practitioner, certified nurse midwife, visiting nurse, clinical psychologist, clinical social worker, marriage and family therapist, mental health counselor; for FQHCs, "a qualified provider of medical nutrition therapy services" or "outpatient diabetes self-management training services." A mental health visit is "a face-to-face encounter or an encounter furnished using interactive, real-time, audio and video telecommunications technology or audio-only interactions in cases where the patient is not capable of, or does not consent to, the use of video." | Direct |
+| E3 | For health centers billing this way, two visits on one day are paid separately when the patient has an illness or injury after the first visit needing more care that day, or has a medical visit and a mental health visit on the same day. | enc | `cfr-405-2463` | § 405.2463(c)(4) | "For FQHCs billing under PPS … (i) Suffers an illness or injury subsequent to the first visit that requires additional diagnosis or treatment on the same day; or (ii) Has a medical visit and a mental health visit or intensive outpatient services on the same day." | Direct |
+| E4 | Medicare's rate is calculated by dividing total health center costs by total daily encounters, then adjusted for geography, for new patients, and for an initial preventive exam or annual wellness visit. | mcare, new, five | `cfr-405-2464`; `cfr-405-2462` | § 405.2464(b); § 405.2462(e)(1)-(2) | "a per diem rate is calculated by CMS by dividing total FQHC costs by total FQHC daily encounters." Adjusted "For geographic differences in the cost of inputs," "When the FQHC furnishes services to a new patient," and for "A comprehensive initial Medicare visit" or "A subsequent annual wellness visit." "A new patient is one that has not been treated by the FQHC's organization within the previous 3 years." | Direct |
+| E5 | The rate is increased each year by an index of health center costs. | mcare | `cfr-405-2467` | § 405.2467(c)(2) | "Beginning January 1, 2017, PPS rates will be increased by the percentage increase in a market basket of FQHC goods and services … or, if not available, the Medicare economic index." | Direct |
+| E6 | Health centers are paid the lesser of their actual charge or the rate; Medicare pays 80 percent of that. | mcare, five, slide | `cfr-405-2467`; `cfr-405-2462` | § 405.2467(a); § 405.2462, paragraph beginning "Eighty (80) percent" | "FQHCs are paid the lesser of their actual charges or the FQHC PPS rate." "Eighty (80) percent of the lesser of the FQHC's actual charge or the PPS encounter rate for FQHCs authorized to bill under the PPS." | Direct. The paragraph letter of the second quotation was not captured. |
+| E7 | The patient owes coinsurance of 20 percent of the lesser of the charge or the rate; the Part B deductible does not apply. | mcare | `cfr-405-2410` | § 405.2410(a)(2), (b)(2) | "Medicare payment for services covered under the FQHC benefit is not subject to the usual Part B deductible." "For FQHCs authorized to bill under the PPS, a coinsurance amount which is 20 percent of the lesser of— (i) The FQHC's actual charge; or (ii) The FQHC PPS rate for the covered service." | Direct |
+| E8 | Medicaid pays health centers an amount calculated per visit; the base was the average of the center's costs in fiscal years 1999 and 2000. | enc, cost, new | `ssa-1902` | § 1396a(bb)(2) | Payment "in an amount (calculated on a per visit basis) that is equal to 100 percent of the average of the costs of the center or clinic of furnishing such services during fiscal years 1999 and 2000 which are reasonable and related to the cost of furnishing such services." | Direct |
+| E9 | After the base year the rate changes only by an inflation index and by an adjustment for a change in the scope of services. | five, cost, new, gap | `ssa-1902` | § 1396a(bb)(3)(A)-(B) | The preceding year's amount "(A) increased by the percentage increase in the MEI … applicable to primary care services … and (B) adjusted to take into account any increase or decrease in the scope of such services furnished by the center or clinic during that fiscal year." | Direct |
+| E10 | For managed care visits the state must pay a supplemental payment equal to the per-visit amount minus the plan's payments. | five, wrap, plan, brief | `ssa-1902` | § 1396a(bb)(5)(A) | "the State plan shall provide for payment to the center or clinic by the State of a supplemental payment equal to the amount (if any) by which the amount determined under paragraphs (2), (3), and (4) of this subsection exceeds the amount of the payments provided under the contract." | Direct |
+| E11 | The supplemental payment is made on an agreed schedule, at least every four months. | wrap, plan | `ssa-1902` | § 1396a(bb)(5)(B) | "pursuant to a payment schedule agreed to by the State and the Federally-qualified health center or rural health clinic, but in no case less frequently than every 4 months." | Direct |
+| E12 | A plan must pay a health center no less than it would pay another provider for the same services. | five, wrap, plan | `ssa-1903` | § 1396b(m)(2)(A)(ix) | The contract must provide "payment that is not less than the level and amount of payment which the entity would make for the services if the services were furnished by a provider which is not a Federally-qualified health center or a rural health clinic." | Direct |
+| E13 | A state and a health center may agree on an alternative payment method that pays at least what the standard method would. | new | `ssa-1902` | § 1396a(bb)(6) | An alternative methodology that "(A) is agreed to by the State and the center or clinic; and (B) results in payment … of an amount which is at least equal to the amount otherwise required." | Direct |
+| E14 | A health center must have a fee schedule designed to cover its reasonable costs, a discount schedule based on ability to pay, make every reasonable effort to collect, and deny no patient for inability to pay. | slide, five, gap | `phsa-330` | § 254b(k)(3)(G)(i)-(iii) | "a schedule of fees … consistent with locally prevailing rates or charges and designed to cover its reasonable costs of operation" and "a corresponding schedule of discounts … adjusted on the basis of the patient's ability to pay"; "every reasonable effort"; "no patient will be denied health care services due to an individual's inability to pay"; fees "will be reduced or waived." | Direct |
+| E15 | Full discount at or below the poverty guidelines (a nominal fee may be charged); no discount above twice the guidelines. | slide | `cfr-51c-303` | § 51c.303(f) | "a full discount to individuals and families with annual incomes at or below" the guidelines; "no discount to individuals and families with annual incomes greater than twice" them; "nominal fees for services may be collected … where imposition of such fees is consistent with project goals." | Direct |
+| E16 | Between the two ends, at least three discount pay classes; eligibility based only on income and family size; a board-approved policy applied uniformly; a nominal charge that is nominal from the patient's point of view; evaluation at least once every three years. | slide | `hrsa-compliance-manual-ch9` | "Demonstrating Compliance" | "at least three discount pay classes"; "based only on income and family size"; "board-approved policy(ies) … that apply uniformly to all patients"; a nominal charge "at a level that would be nominal from the perspective of the patient … and would not reflect the actual cost of the service"; "evaluates, at least once every three years, its sliding fee discount program." | Direct. These are HRSA's ways of demonstrating compliance, not the text of the statute or regulation, and the activity says so. |
+
+## Statements labeled "typical practice" (no primary source)
+
+1. States define a Medicaid visit in their own plans, commonly along Medicare's lines (enc).
+2. Commercial plans usually pay by the service from a fee schedule (enc, gap).
+3. Many Medicare patients have a second payer for coinsurance (mcare).
+4. States commonly pay an estimated supplemental payment during the year and reconcile later against reported encounters and plan payments (wrap).
+5. A simple cost per visit mixes in costs no visit rate was meant to cover (cost). This is analysis more than practice.
+6. Whether a plan's quality bonus counts as a plan payment in the state's reconciliation is decided state by state (plan).
+7. States write the details of a change in scope: what counts, any minimum effect on cost, what to file, by when, and from what date (new).
+
+## Kestrel Bay reimbursement profile: the math
+
+All figures are synthetic and **await the owner's approval**. Existing figures are unchanged: 210,000 visits, 60,000 patients and their payer mix, $38,000,000 of patient services revenue, $85,000,000 of operating expenses.
+
+**Visits by payer.** Patients by payer stay as they are. Visits differ because each group comes at a different rate.
+
+| Payer | Patients | Visits per patient | Visits | Share of patients | Share of visits |
+|---|---|---|---|---|---|
+| Medicaid | 30,000 | 3.60 | 108,000 | 50% | 51.4% |
+| Medicare | 10,800 | 4.50 | 48,600 | 18% | 23.1% |
+| Commercial | 12,000 | 2.80 | 33,600 | 20% | 16.0% |
+| Self-pay | 7,200 | 2.75 | 19,800 | 12% | 9.4% |
+| Total | 60,000 | 3.50 | 210,000 | | |
+
+**Revenue by payer**
+
+| Item | Math | Amount |
+|---|---|---|
+| Medicare | 48,600 visits × $210 | $10,206,000 |
+| of which Medicare pays 80% | 48,600 × $168 | $8,164,800 |
+| of which coinsurance, 20% | 48,600 × $42 | $2,041,200 |
+| Medicaid, at the full rate | 108,000 visits × $190 | $20,520,000 |
+| Medicaid managed care visits | 108,000 × 80% | 86,400 |
+| Paid by the plans | 86,400 × $130 | $11,232,000 |
+| State supplemental (wraparound) | 86,400 × ($190 − $130) | $5,184,000 |
+| Medicaid fee-for-service | 21,600 × $190 | $4,104,000 |
+| Commercial | 33,600 visits × $185 | $6,216,000 |
+| Self-pay charges | 19,800 visits × $220 | $4,356,000 |
+| less sliding fee discounts | | −$2,860,000 |
+| less billed and not collected | | −$438,000 |
+| Self-pay collections | | $1,058,000 |
+| **Total** | $10,206,000 + $20,520,000 + $6,216,000 + $1,058,000 | **$38,000,000** |
+
+**Cost and rate**
+
+| Item | Math | Amount |
+|---|---|---|
+| Simple cost per visit | $85,000,000 ÷ 210,000 | $404.76 |
+| Pharmacy costs | $13,500,000 drugs + $4,200,000 + $2,400,000 + $600,000 | $20,700,000 |
+| Cost per visit outside the pharmacy | ($85,000,000 − $20,700,000) ÷ 210,000 | $306.19 |
+| Patient revenue per visit | $38,000,000 ÷ 210,000 | $180.95 |
+| Gap | $64,300,000 − $38,000,000 | $26,300,000 |
+| What fills it | $9,500,000 + $8,000,000 + $2,000,000 + $9,300,000 net pharmacy margin | $28,800,000 |
+| Left over | $28,800,000 − $26,300,000 | $2,500,000, the operating margin |
+
+The validator recomputes every one of these from its inputs and fails if revenue by payer does not sum to $38,000,000 or visits by payer to 210,000.
+
+**Simplifications, labeled on screen:** every visit is a billable encounter; all Medicare coinsurance is collected; one average plan payment stands for all Medicaid plans. Scenario-only figures: a proposed plan rate of $110; 2% of managed care visits uncounted; plan payments over-reported by $5 a visit; a $180 fee; a new service costing $2,100,000 a year.
+
+## Still not confirmed (Encounter)
+
+1. **Medicare's national rate and the size of the new-patient and wellness-visit adjustment.** CMS publishes them in files that were not opened. The activities say the adjustments exist and give no percentage. Kestrel Bay's $210 is invented.
+2. **The amendment at 91 Fed. Reg. 71685 (Nov. 9, 2026)** to 42 CFR §§ 405.2463 and 405.2464 was not read. It may change what counts as a visit or how the rate is adjusted. It is on the module's watch list.
+3. **"Cost per visit from Gap Finder Question 1."** I did not have that question. I took it to mean total operating expenses divided by total visits ($404.76). If it meant something else, the activity "Cost and rate" needs a different starting figure.
+4. **"A lab draw, an injection or an X-ray … done on its own is not an encounter"** (enc) is my reading of the list in claim E2, not a quotation.
+5. **Same-day visits.** The general statement that same-day encounters are one visit appears in the regulation for centers on the older payment system (§ 405.2463(c)(1)). For centers on the prospective system the regulation lists only the two exceptions (claim E3). The activity states the exceptions and treats everything else as one visit. That is my reading.
+6. **Sliding fee and Medicare coinsurance** (mcare: "with the sliding fee applied where the patient qualifies"). The Compliance Manual says patients with third-party coverage "are charged no more for any out-of-pocket costs than they would have paid under the applicable SFDS discount pay class," and adds that this is "subject to potential legal and contractual restrictions." The activity's sentence is shorter than that.
+7. **CMS manuals were not opened.** The Medicare Benefit Policy Manual chapter on health centers is a file download. Every Medicare claim rests on the regulations.
+8. **The seven typical-practice statements have no source.**
+9. **The U.S. Code text is the 2024 Edition.**
+
+## Phase 3 – Michigan
+
+Kept out of the module. Nothing here appears in any activity.
+
+- **No Michigan source was opened in this phase.** No Michigan Medicaid rate, plan payment, reconciliation method or change-in-scope rule was looked up.
+- **What to read in Phase 3:** the Michigan Medicaid State Plan section on health center payment and any alternative payment method; the Michigan Medicaid Provider Manual chapter for federally qualified health centers (encounter definition, same-day rules, the supplemental payment and its reconciliation, change in scope); and current provider bulletins.
+- **What will need to change in the module then:** the definition of a Medicaid visit (claim E8 leaves it to the state); how the supplemental payment is estimated and reconciled (typical-practice item 4); whether plan bonuses reduce it (item 6); and the change-in-scope process (item 7). Each is marked "Typical practice" today.
+- **Kestrel Bay's invented figures are not Michigan's.** The $190 Medicaid rate, the $130 plan payment and the 80% managed care share were chosen to tie to the profile. They should be compared with real Michigan figures before any Michigan activity is written, and the owner should decide whether the case should resemble Michigan or stay generic.
+- Earlier Michigan notes from the 340B work are in the section "Research log: Michigan" above.

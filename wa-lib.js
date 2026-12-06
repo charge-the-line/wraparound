@@ -12,6 +12,8 @@
     var neg = v < 0, a = Math.abs(v), s;
     switch (f || 'int') {
       case 'usd': s = '$' + commas(Math.round(a)); break;
+      case 'usd2': s = '$' + commas(a.toFixed(2).split('.')[0]) + '.' + a.toFixed(2).split('.')[1]; break;
+      case 'dec2': s = commas(a.toFixed(2).split('.')[0]) + '.' + a.toFixed(2).split('.')[1]; break;
       case 'usd0k': s = a >= 1e6 ? '$' + (a / 1e6).toFixed(1) + ' million' : '$' + commas(Math.round(a)); break;
       case 'int': s = commas(Math.round(a)); break;
       case 'dec1': s = commas(a.toFixed(1).split('.')[0]) + '.' + a.toFixed(1).split('.')[1]; break;
@@ -22,7 +24,7 @@
     }
     return (neg ? MINUS : '') + s;
   }
-  var FORMATS = ['usd', 'usd0k', 'int', 'dec1', 'x2', 'pct0', 'pct1'];
+  var FORMATS = ['usd', 'usd2', 'usd0k', 'int', 'dec1', 'dec2', 'x2', 'pct0', 'pct1'];
 
   /* ---------- formulas: + - * / and parentheses over named values. No eval. ---------- */
   function evalExpr(expr, env) {
@@ -93,6 +95,7 @@
   function inline(t) {
     return esc(t)
       .replace(/\(\(practice\)\)/g, '<span class="chip dim practice">Typical market practice</span>')
+      .replace(/\(\(typical\)\)/g, '<span class="chip dim practice">Typical practice</span>')
       .replace(/\[\[([^\]]+)\]\]/g, '<button type="button" class="term" data-term="$1">$1</button>')
       .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
       .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
@@ -126,7 +129,7 @@
     var tol = step.tolerance || 0;
     if (step.format === 'usd' || step.format === 'int' || step.format === 'usd0k') tol = Math.max(tol, 0.5);
     if (step.format === 'dec1') tol = Math.max(tol, 0.05);
-    if (step.format === 'x2') tol = Math.max(tol, 0.005);
+    if (step.format === 'x2' || step.format === 'usd2' || step.format === 'dec2') tol = Math.max(tol, 0.005);
     return Math.abs(v - step.expected) <= tol + 1e-9;
   }
 

@@ -9,6 +9,7 @@ Read this file first in every session. The full schemas and one worked example o
 - **Phase 0: approved by the owner on December 6, 2026.**
 - **Phase 1: approved and merged to `main` on December 6, 2026.** App version 0.1.0.
 - **Phase 2a (Covenant, the Capital and Debt module): approved and merged to `main` on December 6, 2026.** App version 0.2.0. All ten activities were marked `verified` by the owner that day.
+- **Phase 2c (Encounter, the Reimbursement module): built on the `phase-2c` branch on December 6, 2026, awaiting the owner's review. Not merged.** App version 0.3.0. All ten activities are `checked`. Its Kestrel Bay figures (rates, visits by payer, wraparound, self-pay) await the owner's approval.
 - **Phase 2b and the rest of Phase 2 (tax-exempt post-issuance compliance, finishing 340B and Covenant to 20, Michigan rules, Reimbursement, the light theme): not started. Do not start any of it until the owner says so.**
 - What exists: the app shell, two modules of 10 activities each (The Spread and Covenant), the validator, the tests, and `docs/VERIFY.md`.
 - All 20 activities were marked `verified` by the owner on December 6, 2026, after spot-checks. `docs/VERIFY.md` lists every claim and, at the end, what is still not confirmed.
@@ -146,6 +147,8 @@ localStorage, one key (`wraparound`), with export and import to a JSON file. Acc
 
 Simplification: all pharmacy revenue is treated as coming from 340B-eligible prescriptions, and contract pharmacy revenue is shown gross with fees as a separate expense.
 
+**Reimbursement figures (Phase 2c, awaiting owner approval):** visits by payer are Medicaid 108,000, Medicare 48,600, commercial 33,600, self-pay 19,800 (patients times 3.60, 4.50, 2.80 and 2.75 visits each). Medicare rate $210 per encounter; Medicaid rate $190, with 80% of Medicaid visits in managed care, plans paying $130 and the state's supplemental (wraparound) payment $60; commercial average $185; self-pay full fee $220, sliding fee discounts $2,860,000, collections $1,058,000. Revenue by payer: Medicaid $20,520,000 (plans $11,232,000, wraparound $5,184,000, fee-for-service $4,104,000), Medicare $10,206,000, commercial $6,216,000, self-pay $1,058,000, totaling the existing $38,000,000. These are invented and are not Michigan's rates.
+
 New figures for later modules are added to `profile.json` and need the owner's approval before use.
 
 ## Curriculum map
@@ -155,7 +158,7 @@ Every module gets a display name, and the plain subject always shows beside it.
 | # | Subject | ID | Display name |
 |---|---|---|---|
 | 1 | FQHC Foundations (Section 330, scope, UDS, Compliance Manual) | `fqhc-foundations` | to be proposed |
-| 2 | Reimbursement (Medicare and Medicaid PPS, MI wraparound, managed care, sliding fee) | `reimbursement` | to be proposed |
+| 2 | Reimbursement (Medicare and Medicaid PPS, MI wraparound, managed care, sliding fee) | `reimbursement` | Encounter |
 | 3 | 340B Drug Pricing Program | `340b` | The Spread |
 | 4 | Grants (Uniform Guidance, Single Audit, Ryan White, school-based, braided funding) | `grants` | to be proposed |
 | 5 | Cost Reports | `cost-reports` | Step-Down |
@@ -172,7 +175,7 @@ Every module gets a display name, and the plain subject always shows beside it.
 3. The owner reviews the log and marks the activity `verified`. Only then is `lastVerified` set.
 4. Flag anything Michigan-specific with `jurisdiction: MI`.
 
-**Contract terms are not law.** In any module about debt, most covenant terms come from loan agreements. Set `requireBasis: true` in `module.json`, give every activity a `basis` (`rule`, `market-practice` or `mixed`), and put `((practice))` in front of any statement of market practice; the app shows it as a "Typical market practice" label and the validator refuses an unlabeled one. Only statutes, regulations and agency statements are written as rules. List the market-practice statements separately in `docs/VERIFY.md`.
+**Contract terms are not law.** In any module about debt, most covenant terms come from loan agreements. Set `requireBasis: true` in `module.json`, give every activity a `basis` (`rule`, `market-practice` or `mixed`), and put `((practice))` in front of any statement of market practice; the app shows it as a "Typical market practice" label and the validator refuses an unlabeled one. For what payers and states usually do, use `((typical))`, shown as "Typical practice". Only statutes, regulations and agency statements are written as rules. List the market-practice statements separately in `docs/VERIFY.md`.
 
 Source rules: read statutes, regulations and notices on official sites (govinfo.gov, ecfr.gov, federalregister.gov, hrsa.gov), not on Cornell or in summaries, and record each source's "current through" date in `docs/VERIFY.md`. hrsa.gov blocks automated fetching but opens in a browser. A fast-moving topic gets a dated `body.status` block (`asOf`, `text`), shown as a card headed "As of [date]", and its watch item may carry `nextCheck`.
 5. Items on a module's `regulatoryWatch` list are rechecked at least quarterly.
@@ -185,6 +188,7 @@ The examples in `PHASE0.md` were written from memory and one of their citations 
 - **Phase 0 (done):** brief reviewed, schemas and folder structure confirmed, questions answered.
 - **Phase 1:** core check (see Design system); app shell (home, module list, module page, activity player for all 6 types, progress, export and import); validation tools; the 340B module as the pilot with about 10 activities. Pilot activities are federal only, with one on state Medicaid carve-in versus carve-out in general terms.
 - **Phase 2a (done):** Capital and Debt ("Covenant"), first 10 activities, federal only.
+- **Phase 2c:** Reimbursement ("Encounter"), first 10 activities, federal only. Michigan's Medicaid payment rules are held for Phase 3; what to read is listed in `docs/VERIFY.md` under "Phase 3 – Michigan".
 - **Phase 2b:** tax-exempt post-issuance compliance (private business use, arbitrage) for Covenant. It is on that module's watch list as not yet covered.
 - **Rest of Phase 2:** finish 340B and Covenant to 20 activities each, including Michigan-specific rules after verification; light reading theme; Reimbursement. No fixed date.
 - **Phase 3:** remaining modules; first role track beyond CFO.
@@ -198,7 +202,7 @@ The examples in `PHASE0.md` were written from memory and one of their citations 
 
 ## Open items
 
-1. Display names for the seven modules marked "to be proposed." Propose each when its module is built.
+1. Display names for the six modules marked "to be proposed." Propose each when its module is built.
 2. Recheck the `regulatoryWatch` items (in The Spread: rebate models, patient definition, contract pharmacy restrictions; in Covenant: HRSA's federal interest guidance, and post-issuance compliance, which is not yet written) at least quarterly. The rebate pilot starts January 1, 2027 and is in litigation; its watch item has `nextCheck: 2027-01-02`, and from that date the app shows "Recheck overdue" until `lastChecked`, `nextCheck` and the activity's `body.status` are updated.
 3. HRSA's guidance does not say how long the federal interest lasts or whether HRSA will subordinate to a lender, and the $500,000 notice threshold was read only for one capital program. HRSA and court PDFs cannot be fetched automatically; opening one in the browser pane gives the owner a save dialog, and the file can then be read from Downloads.
 4. Phase 2 Michigan work starts from the research log in `docs/VERIFY.md`: no manufacturer-facing contract pharmacy law had been enacted as of December 6, 2026.

@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "id": "five-payment-beliefs",
+  "type": "gap-check",
+  "title": "Five payment beliefs",
+  "summary": "Five things people believe about how a health center is paid. Each wrong answer points at a specific gap.",
+  "minutes": 8,
+  "difficulty": 1,
+  "objectives": [
+    "o1",
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr-405-2462",
+      "locator": "42 CFR § 405.2462(e) and the paragraph beginning \"Eighty (80) percent of the lesser of\""
+    },
+    {
+      "ref": "cfr-405-2467",
+      "locator": "42 CFR § 405.2467(a), (c)"
+    },
+    {
+      "ref": "ssa-1902",
+      "locator": "42 U.S.C. § 1396a(bb)(3), (5)"
+    },
+    {
+      "ref": "ssa-1903",
+      "locator": "42 U.S.C. § 1396b(m)(2)(A)(ix)"
+    },
+    {
+      "ref": "phsa-330",
+      "locator": "42 U.S.C. § 254b(k)(3)(G)(iii)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "intro": "Answer quickly, from what you already believe. The feedback is about your thinking, not your score.\n\n((typical)) Where an answer describes what states or plans usually do, it says so. Everything else here is a federal rule.",
+    "questions": [
+      {
+        "q": "Medicare pays a health center what each visit costs.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are thinking of the older cost-based system. Under the prospective payment system, a health center is paid the lesser of its actual charge or a rate set in advance, adjusted for geography and a few visit types. What the visit cost this health center does not enter into it."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know the rate is set ahead of time and is not tied to this health center's costs."
+          }
+        ]
+      },
+      {
+        "q": "When a health center's costs go up, its Medicaid rate goes up with them.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are treating the rate as a running reimbursement of cost. The statute starts from a base year and then changes the rate only two ways: an annual inflation index, and an adjustment for a change in the scope of services. A raise for staff, or higher rent, does not move it."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know the two things that move the rate: the inflation index and a change in scope."
+          }
+        ]
+      },
+      {
+        "q": "A Medicaid managed care plan must pay the health center its full Medicaid rate.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are putting the whole obligation on the plan. The statute requires the plan to pay no less than it would pay another provider for the same services. The state then pays the health center a supplemental payment for the difference between that and the full rate."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know the payment comes in two pieces from two payers, which is where the reconciliation risk comes from."
+          }
+        ]
+      },
+      {
+        "q": "A health center may turn away a patient who cannot pay the fee.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are thinking like a private practice. A health center must assure that no patient is denied services because of inability to pay, and that its fees are reduced or waived as needed to keep that assurance."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know the obligation runs to the patient first and the fee second."
+          }
+        ]
+      },
+      {
+        "q": "Seeing more patients is the surest way to fix a health center's finances.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are assuming each visit pays for itself. At Kestrel Bay a visit brings in about {{revenuePerVisit|usd}} of patient revenue and costs about {{costPerVisit|usd}} outside the pharmacy. More visits help only if they cost less to add than they bring in, and that depends on who the patients are and what the added visits cost."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You look at what a visit brings in against what it costs before deciding that more is better."
+          }
+        ]
+      }
+    ],
+    "values": {
+      "revenuePerVisit": "patientServicesRevenue / totalVisits",
+      "costPerVisit": "(operatingExpenses - inHouseDrugCost - contractDrugCost - inHouseOperatingCost - contractFees - tpaFees) / totalVisits"
+    }
+  }
+}

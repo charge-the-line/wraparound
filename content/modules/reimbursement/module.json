@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "id": "reimbursement",
+  "title": "Encounter",
+  "subject": "Reimbursement",
+  "summary": "How a health center is paid for a visit: what counts as an encounter, how Medicare and Medicaid set the rate, how managed care and the state split a Medicaid payment, and why the rate is not the cost.",
+  "version": "0.1.0",
+  "jurisdiction": [
+    "federal"
+  ],
+  "requireBasis": true,
+  "bestAfter": [
+    "fqhc-foundations"
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Explain what a billable encounter is and why payment follows the visit, not the service."
+    },
+    {
+      "id": "o2",
+      "text": "Calculate Medicare, Medicaid, managed care and self-pay revenue from rates, visits and discounts, and tie them to total patient revenue."
+    },
+    {
+      "id": "o3",
+      "text": "Recognize what moves a rate or a supplemental payment, and what does not, before agreeing to a change."
+    },
+    {
+      "id": "o4",
+      "text": "Explain revenue by payer, and the gap between cost and payment, to a board in plain language."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "The unit of payment",
+      "activities": [
+        "the-encounter",
+        "five-payment-beliefs",
+        "the-sliding-fee"
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "The rates",
+      "activities": [
+        "medicare-per-encounter",
+        "wraparound-math",
+        "cost-and-rate"
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "When something changes",
+      "activities": [
+        "the-plan-changes-its-rate",
+        "a-new-service",
+        "explain-the-gap",
+        "revenue-by-payer-brief"
+      ]
+    }
+  ],
+  "regulatoryWatch": [
+    {
+      "id": "medicare-visit-rule-amendment",
+      "topic": "A pending amendment to Medicare's rules on what counts as a visit and how the rate is paid",
+      "lastChecked": "2026-12-06",
+      "note": "The official regulations site shows an amendment to 42 CFR 405.2463 and 405.2464 published November 9, 2026 (91 Fed. Reg. 71685) that is not yet reflected in the text. The amendment itself has not been read. The activities quote the text in force on December 3, 2026.",
+      "affects": [
+        "the-encounter",
+        "medicare-per-encounter"
+      ]
+    },
+    {
+      "id": "medicare-rate-figures",
+      "topic": "Medicare's national rate and the size of its adjustments",
+      "lastChecked": null,
+      "note": "The national Medicare rate for the year and the size of the adjustment for new patients and wellness visits are published by CMS in files this course has not opened. The activities say that the adjustments exist and use an invented rate for Kestrel Bay.",
+      "affects": [
+        "medicare-per-encounter"
+      ]
+    }
+  ]
+}

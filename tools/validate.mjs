@@ -35,6 +35,23 @@ try { caseEnv = WA.caseEnv(profile); } catch (e) { err('profile.json', e.message
   chk(f.pharmacy.inHouse.revenue + f.pharmacy.contract.revenue === f.revenue.pharmacy, 'in-house plus contract revenue is not pharmacy revenue');
   chk(f.sites.medical + f.sites.dental + f.sites.schoolBased === f.sites.total, 'site counts do not sum to the total');
   for (const ch of ['inHouse', 'contract']) chk(f.pharmacy[ch].drugCostNon340b > f.pharmacy[ch].drugCost340b, `${ch}: non-340B drug cost must be higher than 340B drug cost`);
+  // reimbursement: visits and revenue by payer must tie to the totals already in the profile
+  const rb = f.reimbursement, vp = f.visits;
+  chk(sum(vp.byPayer) === vp.total, 'visits by payer do not sum to total visits');
+  for (const k of Object.keys(vp.byPayer)) chk(near(f.patients.byPrimaryInsurance[k] * vp.perPatient[k], vp.byPayer[k]), `visits (${k}) are not patients times visits per patient`);
+  chk(rb.medicare.revenue === vp.byPayer.medicare * rb.medicare.ppsRate, 'Medicare revenue is not visits times rate');
+  chk(rb.medicaid.managedCareVisits + rb.medicaid.feeForServiceVisits === vp.byPayer.medicaid, 'Medicaid managed care and fee-for-service visits do not sum to Medicaid visits');
+  chk(near(vp.byPayer.medicaid * rb.medicaid.managedCareShare, rb.medicaid.managedCareVisits), 'managed care visits are not the managed care share of Medicaid visits');
+  chk(rb.medicaid.planPayments === rb.medicaid.managedCareVisits * rb.medicaid.planPaymentPerVisit, 'plan payments are not managed care visits times the plan payment');
+  chk(rb.medicaid.wraparoundPerVisit === rb.medicaid.ppsRate - rb.medicaid.planPaymentPerVisit, 'wraparound per visit is not the PPS rate less the plan payment');
+  chk(rb.medicaid.wraparoundPayments === rb.medicaid.managedCareVisits * rb.medicaid.wraparoundPerVisit, 'wraparound payments do not tie');
+  chk(rb.medicaid.feeForServicePayments === rb.medicaid.feeForServiceVisits * rb.medicaid.ppsRate, 'fee-for-service payments do not tie');
+  chk(rb.medicaid.planPayments + rb.medicaid.wraparoundPayments + rb.medicaid.feeForServicePayments === rb.medicaid.revenue, 'Medicaid revenue does not add up');
+  chk(rb.medicaid.revenue === vp.byPayer.medicaid * rb.medicaid.ppsRate, 'Medicaid revenue is not visits times the PPS rate');
+  chk(rb.commercial.revenue === vp.byPayer.commercial * rb.commercial.averagePayment, 'commercial revenue is not visits times average payment');
+  chk(rb.selfPay.charges === vp.byPayer.selfPay * rb.selfPay.chargePerVisit, 'self-pay charges are not visits times the full charge');
+  chk(rb.selfPay.charges - rb.selfPay.slidingFeeDiscounts - rb.selfPay.uncollected === rb.selfPay.collections, 'self-pay charges less discounts and uncollected is not collections');
+  chk(rb.medicare.revenue + rb.medicaid.revenue + rb.commercial.revenue + rb.selfPay.collections === f.revenue.patientServicesNet, 'revenue by payer does not sum to patient services revenue');
   // debt: every derived figure must tie to its inputs
   const dx = f.debt.existing, dp = f.debt.proposed;
   chk(near(dx.bond.outstanding * dx.bond.rate, dx.bond.annualInterest), 'existing bond interest is not balance times rate');
@@ -120,7 +137,7 @@ for (const dir of fs.readdirSync(C('modules')).sort()) {
     // and any activity that states market practice must label it on screen.
     if (m.requireBasis || a.basis) {
       if (!['rule', 'market-practice', 'mixed'].includes(a.basis)) err(aw, 'basis must be "rule", "market-practice" or "mixed"');
-      if (a.basis !== 'rule' && !JSON.stringify(b).includes('((practice))')) err(aw, 'states market practice but never shows the ((practice)) label');
+      if (a.basis !== 'rule' && !/\(\((practice|typical)\)\)/.test(JSON.stringify(b))) err(aw, 'states practice but never shows the ((practice)) or ((typical)) label');
     }
 
     let env = { ...caseEnv };

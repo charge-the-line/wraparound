@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "id": "a-new-service",
+  "type": "scenario",
+  "title": "A new service",
+  "summary": "Kestrel Bay wants to add a service that will raise the cost of a visit. Decide what happens to the rate, and when.",
+  "minutes": 11,
+  "difficulty": 3,
+  "objectives": [
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "ssa-1902",
+      "locator": "42 U.S.C. § 1396a(bb)(2), (3)(A), (3)(B), (6)"
+    },
+    {
+      "ref": "cfr-405-2464",
+      "locator": "42 CFR § 405.2464(b)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "situation": "The medical director proposes putting behavioral health clinicians in every primary care site. The plan would add about {{addedCost|usd}} a year in cost. Some of the new work would be separate visits, but much of it would happen inside primary care visits that are already being paid for. Spread over all visits, it adds about {{addedPerVisit|usd2}} to the cost of each one.\n\n((typical)) How a state decides whether a rate should change, and when, is set out in its Medicaid plan. This scenario says where that matters.",
+    "values": {
+      "addedCost": 2100000,
+      "addedPerVisit": "addedCost / totalVisits"
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "The medical director says: \"Our rates are based on cost, so they will catch up.\" Will they?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Yes. Both rates are recalculated from cost each year.",
+            "guide": "What does the Medicaid statute say changes the rate after the base year? And whose costs does Medicare's rate look at?"
+          },
+          {
+            "id": "b",
+            "text": "Not on their own. Medicare's rate ignores Kestrel Bay's costs, and Medicaid's moves only with inflation or a change in scope.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "Yes, at the next cost report.",
+            "guide": "A cost report tells payers what happened. Does either rate rule say the rate is reset from it?"
+          }
+        ],
+        "reveal": "Medicare's rate is calculated nationally from all health centers' costs and encounters, then adjusted for geography and certain visit types. Kestrel Bay's own costs are not an input. Medicaid's rate is last year's rate, increased by an inflation index and \"adjusted to take into account any increase or decrease in the scope of such services furnished by the center.\" Rising cost, by itself, is neither."
+      },
+      "n2": {
+        "prompt": "Is adding behavioral health clinicians a change in the scope of services?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Obviously yes, so the rate will go up.",
+            "guide": "The statute uses the phrase. Does it say what counts, or who decides?"
+          },
+          {
+            "id": "b",
+            "text": "It may be. The statute requires an adjustment for a change in scope but leaves what counts, and how to ask, to the state's plan. Read it before deciding.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "text": "No. Scope only changes when a new site opens.",
+            "guide": "Where does that limit come from? Is it in the federal statute, or is it an assumption about one state's rules?"
+          }
+        ],
+        "reveal": "The federal statute requires the adjustment and stops there. ((typical)) States write the details: what counts as a change in scope, whether there is a minimum effect on cost, what the health center must file, by when, and from what date a new rate applies. The answer for Kestrel Bay is in its state's Medicaid plan and provider manual, which this module does not cover."
+      },
+      "n3": {
+        "prompt": "How should the proposal go to the board?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "With the rate increase built into the budget from day one.",
+            "guide": "If the adjustment is denied, is late, or starts from a later date than the service did, what does the first year look like?"
+          },
+          {
+            "id": "b",
+            "text": "With two cases: the service at today's rates, and the service with a rate adjustment from a realistic date. And with the filing plan attached.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "c",
+            "text": "Without financial detail. It is a clinical decision.",
+            "guide": "Who carries {{addedCost|usd}} a year if the rate does not move, and for how long?"
+          }
+        ],
+        "reveal": "At today's rates the service adds {{addedCost|usd}} to the gap between what visits cost and what they pay. That may still be the right decision. The board should make it knowing the cost is certain and the rate adjustment is not. The statute also allows a state and a health center to agree on an alternative payment method, provided it pays at least what the standard method would. Whether one exists, and whether it fits this service, is another question for the state's plan."
+      }
+    },
+    "debrief": "The instinct that a cost-based rate follows cost is the most expensive mistake in health center reimbursement. The rate follows a rule. Before adding a service, find out what the rule requires, what it leaves to the state, and what the first year looks like if nothing changes."
+  }
+}

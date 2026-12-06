@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "id": "revenue-by-payer-brief",
+  "type": "capstone",
+  "title": "The revenue-by-payer brief",
+  "summary": "Write a one-page brief for Kestrel Bay's finance committee on where patient revenue comes from, by payer, and where it is exposed.",
+  "minutes": 45,
+  "difficulty": 3,
+  "objectives": [
+    "o2",
+    "o3",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "ssa-1902",
+      "locator": "42 U.S.C. § 1396a(bb)(3), (5)"
+    },
+    {
+      "ref": "cfr-405-2462",
+      "locator": "42 CFR § 405.2462(e)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch9",
+      "locator": "Chapter 9, \"Requirements\""
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "brief": "The finance committee chair has asked for one page: \"Where does our {{patientServicesRevenue|usd0k}} of patient revenue come from, payer by payer, and which parts of it could move on us?\" Build it in six parts.\n\n((typical)) Describe what plans and the state usually do as practice, and what the statutes and regulations require as rules. Keep the two apart.",
+    "uses": [
+      "the-encounter",
+      "medicare-per-encounter",
+      "wraparound-math",
+      "cost-and-rate"
+    ],
+    "parts": [
+      {
+        "id": "p1",
+        "kind": "calc",
+        "title": "Medicaid's share",
+        "prompt": "Medicaid revenue is {{medicaidRevenue|usd}}. What share of patient revenue is that? Answer as a percentage to one decimal place.",
+        "expr": "medicaidRevenue / patientServicesRevenue",
+        "expected": 0.54,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{medicaidRevenue|usd}} ÷ {{patientServicesRevenue|usd}} = {{p1|pct1}}. Medicare is {{medicareShare|pct1}}, commercial {{commercialShare|pct1}} and self-pay {{selfPayShare|pct1}}."
+      },
+      {
+        "id": "p2",
+        "kind": "calc",
+        "title": "The piece that arrives late",
+        "prompt": "How much of Medicaid revenue comes as the state's supplemental payment, not from the plans or from fee-for-service claims?",
+        "expr": "medicaidRevenue - planPayments - ffsPayments",
+        "expected": 5184000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{medicaidRevenue|usd}} − {{planPayments|usd}} − {{ffsPayments|usd}} = {{p2|usd}}."
+      },
+      {
+        "id": "p3",
+        "kind": "calc",
+        "title": "Check the total",
+        "prompt": "Add the four payers: Medicaid, Medicare, commercial, and self-pay collections. What is the total?",
+        "expr": "medicaidRevenue + medicareRevenue + commercialRevenue + selfPayCollections",
+        "expected": 38000000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{medicaidRevenue|usd}} + {{medicareRevenue|usd}} + {{commercialRevenue|usd}} + {{selfPayCollections|usd}} = {{p3|usd}}, which is patient services revenue."
+      },
+      {
+        "id": "p4",
+        "kind": "write",
+        "title": "Where it could move",
+        "prompt": "For each payer, name the one thing most likely to change the revenue, and say whether Kestrel Bay controls it.",
+        "guidance": [
+          "Medicaid: the reconciliation, not the rate",
+          "Medicare: the fee schedule and coinsurance",
+          "Self-pay: collections after the discount, not the discount",
+          "One sentence each"
+        ],
+        "maxWords": 150
+      },
+      {
+        "id": "p5",
+        "kind": "write",
+        "title": "What the committee should see and decide",
+        "prompt": "Recommend what the committee should receive regularly, and one decision it should make now.",
+        "guidance": [
+          "Two or three measures, each with how often",
+          "At least one that would catch a reconciliation error early",
+          "A decision, not a topic for discussion"
+        ],
+        "maxWords": 120
+      },
+      {
+        "id": "p6",
+        "kind": "checklist",
+        "title": "Before you send it",
+        "items": [
+          "The four payers add up to total patient revenue",
+          "Rates are described as set by rule, and plan or state practice is described as practice",
+          "Sliding fee discounts are not described as a loss",
+          "A committee member with no finance background could read it in three minutes"
+        ]
+      }
+    ],
+    "rubric": [
+      {
+        "criterion": "Shows revenue by payer, in dollars and as shares, adding to the total",
+        "weight": 2
+      },
+      {
+        "criterion": "Separates what plans pay from the state's supplemental payment",
+        "weight": 2
+      },
+      {
+        "criterion": "Names a specific exposure for each payer and who controls it",
+        "weight": 2
+      },
+      {
+        "criterion": "Keeps rules apart from typical practice",
+        "weight": 2
+      },
+      {
+        "criterion": "Ends with a specific decision for the committee",
+        "weight": 2
+      }
+    ],
+    "tutor": "You are reviewing a one-page finance committee brief written as a training exercise by a health center finance leader. The health center is fictional (Kestrel Bay Community Health Centers). Its patient services revenue is {{patientServicesRevenue|usd}}: Medicaid {{medicaidRevenue|usd}} (of which {{planPayments|usd}} from managed care plans, {{p2|usd}} as the state's supplemental payment and {{ffsPayments|usd}} fee-for-service), Medicare {{medicareRevenue|usd}}, commercial {{commercialRevenue|usd}}, self-pay collections {{selfPayCollections|usd}} after {{slidingFeeDiscounts|usd}} of sliding fee discounts.\n\nScore the brief against each rubric line from 0 to 2 and give one sentence of reason per line:\n{{rubric}}\nThen name the single change that would most improve it. Flag any statement about Medicare or Medicaid payment rules you believe is wrong or cannot confirm, and any number that does not match the figures above.\n\nThe brief:\n{{response}}",
+    "values": {
+      "medicareShare": "medicareRevenue / patientServicesRevenue",
+      "commercialShare": "commercialRevenue / patientServicesRevenue",
+      "selfPayShare": "selfPayCollections / patientServicesRevenue"
+    }
+  }
+}

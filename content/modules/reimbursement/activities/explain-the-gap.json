@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "explain-the-gap",
+  "type": "teach-back",
+  "title": "Explain the gap",
+  "summary": "A board member asks how Kestrel Bay stays open when a visit costs more than it pays. Answer in plain words.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": [
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "ssa-1902",
+      "locator": "42 U.S.C. § 1396a(bb)(3)"
+    },
+    {
+      "ref": "phsa-330",
+      "locator": "42 U.S.C. § 254b(k)(3)(G)(iii)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "audience": "Renee, a school secretary and Kestrel Bay patient, in her first year on the board. She manages a tight household budget and wants a straight answer.",
+    "prompt": "Renee says: \"I did the division. A visit costs us about {{visitCost|usd}} and Medicaid pays {{medicaidPpsRate|usd}}. Half our patients are on Medicaid. How are we still open? And why don't we just take more people with good insurance?\" Answer her.\n\n((typical)) Commercial plans usually pay by the service, so a visit's payment varies. Use Kestrel Bay's average.",
+    "limits": {
+      "maxWords": 200,
+      "avoid": [
+        "PPS",
+        "wraparound",
+        "encounter rate",
+        "payer mix",
+        "FQHC"
+      ]
+    },
+    "mustCover": [
+      "Payment per visit is set by rules, not by what the visit costs us",
+      "A visit brings in about {{visitRevenue|usd}} on average and costs about {{visitCost|usd}}",
+      "Grants and the pharmacy cover the difference, about {{gap|usd0k}} a year",
+      "We may not turn patients away because they cannot pay; that is what the grant is for",
+      "Commercial visits pay about {{commercialPayment|usd}}, also below cost, so more of them would not close the gap"
+    ],
+    "values": {
+      "pharmacyCosts": "inHouseDrugCost + contractDrugCost + inHouseOperatingCost + contractFees + tpaFees",
+      "visitCost": "(operatingExpenses - pharmacyCosts) / totalVisits",
+      "visitRevenue": "patientServicesRevenue / totalVisits",
+      "gap": "operatingExpenses - pharmacyCosts - patientServicesRevenue"
+    },
+    "modelAnswer": "You did the division right. A visit costs us about {{visitCost|usd}}, and on average it brings in about {{visitRevenue|usd}}. Nobody pays us what a visit costs. Medicaid and Medicare each pay a set amount per visit under rules written a long time ago, and those amounts go up a little each year for inflation, not because our costs went up.\n\nSo every visit runs short, and over a year that adds up to about {{gap|usd0k}}. Two things cover it: our federal and other grants, and what the pharmacy earns. That is how a health center is meant to work. The grant exists because our patients cannot pay the full cost, and the law says we cannot turn someone away for that reason.\n\nMore patients with private insurance would not fix it. Those visits pay about {{commercialPayment|usd}}, which is still under what a visit costs. What we watch is the grants and the pharmacy, because they are what keeps the doors open.",
+    "tutor": "You are a patient tutor helping a health center finance leader practice explaining health center payment to a board member with no finance background.\n\nContext: the health center is fictional (Kestrel Bay Community Health Centers). Its figures: cost per visit outside the pharmacy {{visitCost|usd2}}; average patient revenue per visit {{visitRevenue|usd2}}; Medicaid rate {{medicaidPpsRate|usd}} per visit; Medicare rate {{medicarePpsRate|usd}}; average commercial payment {{commercialPayment|usd}}; the gap between visit cost and patient revenue {{gap|usd}} a year, covered by grants and the pharmacy.\n\nMy explanation is below. Please:\n1. Tell me which of these points I covered and which I missed:\n{{mustCover}}\n2. Point out any jargon a non-finance person would not follow.\n3. Point out anything that is factually wrong about how Medicare or Medicaid pays health centers, and say which rule it conflicts with. If you are not sure, say so.\n4. Ask me one follow-up question Renee might ask.\nDo not rewrite it for me.\n\nMy explanation:\n{{response}}"
+  }
+}

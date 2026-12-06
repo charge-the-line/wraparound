@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "the-sliding-fee",
+  "type": "concept",
+  "title": "The sliding fee",
+  "summary": "Every health center has a fee schedule and a discount schedule. The rules for the discounts are specific.",
+  "minutes": 9,
+  "difficulty": 2,
+  "objectives": [
+    "o1",
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "rule",
+  "sources": [
+    {
+      "ref": "phsa-330",
+      "locator": "42 U.S.C. § 254b(k)(3)(G)"
+    },
+    {
+      "ref": "cfr-51c-303",
+      "locator": "42 CFR § 51c.303(f)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch9",
+      "locator": "Chapter 9, \"Requirements\" and \"Demonstrating Compliance\""
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "idea": "A health center sets full fees meant to cover its costs, and a schedule of discounts based on the patient's ability to pay. Nobody is turned away for inability to pay, and the discounts follow rules the health center does not get to rewrite.",
+    "explain": "**The statute.** A health center must have a schedule of fees \"consistent with locally prevailing rates or charges and designed to cover its reasonable costs of operation,\" and a corresponding schedule of discounts \"adjusted on the basis of the patient's ability to pay.\" It must make every reasonable effort to collect. And it must assure that \"no patient will be denied health care services due to an individual's inability to pay,\" reducing or waiving fees as needed.\n\n**The regulation** sets the two ends of the discount schedule, measured against the Federal Poverty Guidelines:\n\n- a full discount for people with incomes at or below the guidelines, though a nominal fee may be charged;\n- no discount for people with incomes above twice the guidelines.\n\n**HRSA's Compliance Manual** says how a health center shows it is doing this:\n\n- between those two ends, partial discounts that step with income, in at least three discount pay classes;\n- eligibility based only on income and family size;\n- a board-approved policy applied uniformly to all patients;\n- any nominal charge set at a level that is nominal from the patient's point of view, not tied to the cost of the service;\n- an evaluation of the program at least once every three years.\n\nThe full fee still matters for patients who never pay it. It is the charge billed to insurers, and Medicare pays the lesser of that charge or its rate.",
+    "everyday": "A city pool posts one full price for a season pass and a table of reduced prices by household income. The clerk does not decide who looks like they can pay. The table does, and it is the same table for everyone.",
+    "inPractice": "Kestrel Bay's self-pay patients made {{selfPayVisits|int}} visits. At the full fee of {{selfPayCharge|usd}} a visit, that is {{selfPayCharges|usd}} in charges. Sliding fee discounts took off {{slidingFeeDiscounts|usd}}, which is {{discountShare|pct0}} of the charges. Of what was billed after the discount, {{selfPayUncollected|usd}} was not collected. Collections were {{selfPayCollections|usd}}, about {{collectedPerVisit|usd}} a visit.\n\nThe discounts are not a loss to be minimized. They are the program working as the law requires. The figure a finance committee should watch is the uncollected amount after the discount.",
+    "values": {
+      "discountShare": "slidingFeeDiscounts / selfPayCharges",
+      "collectedPerVisit": "selfPayCollections / selfPayVisits"
+    },
+    "checks": [
+      {
+        "q": "A family's income is below the Federal Poverty Guidelines. What does the discount schedule have to give them?",
+        "options": [
+          {
+            "text": "Half off",
+            "correct": false
+          },
+          {
+            "text": "A full discount, though a nominal fee may be charged",
+            "correct": true
+          },
+          {
+            "text": "Whatever the front desk decides",
+            "correct": false
+          }
+        ],
+        "why": "The regulation requires a full discount at or below the guidelines, and allows a nominal fee where that is consistent with project goals."
+      },
+      {
+        "q": "A patient's income is two and a half times the guidelines. What discount does the schedule give?",
+        "options": [
+          {
+            "text": "The smallest discount class",
+            "correct": false
+          },
+          {
+            "text": "None",
+            "correct": true
+          },
+          {
+            "text": "A discount if they ask",
+            "correct": false
+          }
+        ],
+        "why": "The regulation provides for no discount above twice the guidelines."
+      },
+      {
+        "q": "May Kestrel Bay base a patient's sliding fee discount on whether they have insurance?",
+        "options": [
+          {
+            "text": "Yes, uninsured patients need it more",
+            "correct": false
+          },
+          {
+            "text": "No. Eligibility is based only on income and family size",
+            "correct": true
+          },
+          {
+            "text": "Yes, if the board approves",
+            "correct": false
+          }
+        ],
+        "why": "HRSA's Compliance Manual calls for assessing all patients for eligibility based only on income and family size, under a policy applied uniformly to all patients."
+      }
+    ]
+  }
+}

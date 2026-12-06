@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "id": "wraparound-math",
+  "type": "calc",
+  "title": "Wraparound math",
+  "summary": "Split Kestrel Bay's Medicaid revenue into what the plans pay and what the state makes up, and see what a counting error costs.",
+  "minutes": 14,
+  "difficulty": 2,
+  "objectives": [
+    "o2",
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "ssa-1902",
+      "locator": "42 U.S.C. § 1396a(bb)(3), (5)(A), (5)(B)"
+    },
+    {
+      "ref": "ssa-1903",
+      "locator": "42 U.S.C. § 1396b(m)(2)(A)(ix)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "setup": "**The rule.** Medicaid pays a health center a set amount per visit. When the visit is covered by a managed care plan, the plan pays under its contract, and the state must pay the health center \"a supplemental payment equal to the amount (if any) by which\" the per-visit amount exceeds the plan's payments. The state must make that payment on a schedule agreed with the health center, \"but in no case less frequently than every 4 months.\" The plan, for its part, must pay no less than it would pay another provider for the same services.\n\nThis supplemental payment is what people call the wraparound.\n\n((typical)) How a state learns the number of visits and the plans' payments, and how it settles up afterwards, is set by each state. States commonly pay an estimate during the year and reconcile later against reported encounters and plan payments.\n\nKestrel Bay's Medicaid rate is {{medicaidPpsRate|usd}} per encounter. Of its {{medicaidVisits|int}} Medicaid visits, {{managedCareVisits|int}} were covered by managed care plans, which paid {{planPaymentPerVisit|usd}} a visit on average.",
+    "inputs": [
+      "medicaidPpsRate",
+      "medicaidVisits",
+      "managedCareVisits",
+      "ffsVisits",
+      "planPaymentPerVisit"
+    ],
+    "steps": [
+      {
+        "id": "entitled",
+        "prompt": "What is Kestrel Bay entitled to for all its Medicaid visits at the full rate?",
+        "expr": "medicaidVisits * medicaidPpsRate",
+        "expected": 20520000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{medicaidVisits|int}} × {{medicaidPpsRate|usd}} = {{entitled|usd}}."
+      },
+      {
+        "id": "fromPlans",
+        "prompt": "How much did the managed care plans pay?",
+        "expr": "managedCareVisits * planPaymentPerVisit",
+        "expected": 11232000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{managedCareVisits|int}} × {{planPaymentPerVisit|usd}} = {{fromPlans|usd}}."
+      },
+      {
+        "id": "wraparound",
+        "prompt": "What supplemental payment does the state owe on the managed care visits?",
+        "expr": "managedCareVisits * medicaidPpsRate - fromPlans",
+        "expected": 5184000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{managedCareVisits|int}} × {{medicaidPpsRate|usd}} = {{mcEntitled|usd}}. {{mcEntitled|usd}} − {{fromPlans|usd}} = {{wraparound|usd}}. That is {{perVisit|usd}} a visit.",
+        "values": {
+          "mcEntitled": "managedCareVisits * medicaidPpsRate",
+          "perVisit": "medicaidPpsRate - planPaymentPerVisit"
+        }
+      },
+      {
+        "id": "share",
+        "prompt": "What share of Kestrel Bay's Medicaid revenue arrives as the supplemental payment? Answer as a percentage to one decimal place.",
+        "expr": "wraparound / entitled",
+        "expected": 0.253,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{wraparound|usd}} ÷ {{entitled|usd}} = {{share|pct1}}."
+      },
+      {
+        "id": "missed",
+        "prompt": "Suppose {{missShare|pct0}} of the managed care visits never reach the state's count. The plans paid for them, but no supplemental payment follows. How much does Kestrel Bay lose?",
+        "expr": "managedCareVisits * missShare * (medicaidPpsRate - planPaymentPerVisit)",
+        "expected": 103680,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{managedCareVisits|int}} × {{missShare|pct0}} = {{missedVisits|int}} visits. {{missedVisits|int}} × {{perVisit|usd}} = {{missed|usd}}.",
+        "values": {
+          "missedVisits": "managedCareVisits * missShare"
+        }
+      },
+      {
+        "id": "overstated",
+        "prompt": "Now suppose the plans' payments are reported to the state as {{overReport|usd}} a visit higher than they really were. How much supplemental payment is lost?",
+        "expr": "managedCareVisits * overReport",
+        "expected": 432000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{managedCareVisits|int}} × {{overReport|usd}} = {{overstated|usd}}. Every dollar the state believes a plan paid is a dollar the state does not."
+      }
+    ],
+    "values": {
+      "missShare": 0.02,
+      "overReport": 5
+    },
+    "takeaway": "About a quarter of Kestrel Bay's Medicaid revenue, {{wraparound|usd}}, is not paid by anyone at the time of the visit. It is the result of a subtraction done later, and the subtraction is only as good as two inputs: the count of visits and the amount the plans paid.\n\nBoth errors in this exercise are quiet. Nothing is denied and no one sends a letter. The money simply does not arrive. That is why a finance leader reconciles encounters and plan payments to the health center's own records before the state does."
+  }
+}
