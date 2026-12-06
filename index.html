@@ -38,6 +38,7 @@ a.card:active{transform:translateY(1px)}
 .card.note{border-left-color:var(--warn)}
 .card b.t{display:block;font-family:"Saira Condensed",sans-serif;font-size:22px;font-weight:600;line-height:1.1}
 .card .l{font-size:15px;color:var(--soft);margin-top:3px;line-height:1.4}
+.card b.t.asof{font-size:28px;color:var(--warn);margin-top:2px}
 .meta{font-size:15px;color:var(--soft);margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 button{font-family:inherit;font-size:16px;border-radius:6px;padding:10px 12px;min-height:48px;cursor:pointer;color:var(--ink);background:var(--deck2);border:1px solid var(--line);touch-action:manipulation;line-height:1.2}
@@ -215,7 +216,7 @@ function viewModule(id) {
       h += '<a class="card" href="#/a/' + m.id + '/' + a.id + '"><b class="t">' + esc(a.title) + '</b><div class="l">' + esc(a.summary) + '</div><div class="meta"><span class="chip dim">' + TYPE[a.type] + '</span><span>' + a.minutes + ' min</span><span>' + LEVEL[a.difficulty] + '</span>' + statusChip(statusOf(m.id, a.id)) + '</div></a>';
     });
   });
-  if (m.regulatoryWatch.length) h += '<div class="sec">Areas under change</div>' + m.regulatoryWatch.map(w => '<div class="card note"><b style="display:block">' + esc(w.topic) + '</b><div class="l">' + esc(w.note || '') + ' ' + (w.lastChecked ? 'Last checked ' + niceDate(w.lastChecked) + '.' : 'Not yet checked.') + '</div></div>').join('');
+  if (m.regulatoryWatch.length) h += '<div class="sec">Areas under change</div>' + m.regulatoryWatch.map(w => '<div class="card note"><b style="display:block">' + esc(w.topic) + '</b><div class="l">' + esc(w.note || '') + ' ' + (w.lastChecked ? 'Last checked ' + niceDate(w.lastChecked) + '.' : 'Not yet checked.') + (w.nextCheck ? (today() >= w.nextCheck ? ' <b style="color:var(--warn)">Recheck overdue: was due ' + niceDate(w.nextCheck) + '.</b>' : ' Next check due ' + niceDate(w.nextCheck) + '.') : '') + '</div></div>').join('');
   page(h + footer());
 }
 
@@ -235,6 +236,7 @@ async function viewActivity(mod, id) {
   const host = $('play');
   const ctx = {
     act, env, host, key,
+    watch: (act.watch || []).map(w => x.m.regulatoryWatch.find(r => r.id === w)).filter(Boolean),
     T: (text, strings) => WA.md(WA.fill(text, env, strings)),
     plain: (text, strings) => WA.fill(text, env, strings),
     resp: () => (S.responses[key] = S.responses[key] || {}),
@@ -321,13 +323,25 @@ function wordLine(id, text, maxWords, avoid) {
   el.textContent = n + (maxWords ? ' of ' + maxWords + ' words' : ' words') + (maxWords && n > maxWords ? '. Over the limit.' : '') + (used.length ? ' Jargon to replace: ' + used.join(', ') + '.' : '');
 }
 
+/* A dated status for a fast-moving topic. The date is the headline; an old or overdue status says so. */
+function statusCard(ctx, st) {
+  const age = Math.round((Date.parse(today() + 'T00:00:00Z') - Date.parse(st.asOf + 'T00:00:00Z')) / 864e5);
+  const due = (ctx.watch || []).map(w => w.nextCheck).filter(Boolean).sort()[0];
+  const overdue = due && today() >= due;
+  return '<div class="card note"><span class="small">Current status</span><b class="t asof">As of ' + niceDate(st.asOf) + '</b>' +
+    (overdue ? '<p class="warnline" style="margin:4px 0 10px"><b>Recheck overdue.</b> This was due to be checked again on ' + niceDate(due) + ' and may be out of date.</p>'
+      : age > 30 ? '<p class="warnline" style="margin:4px 0 10px">This status is ' + age + ' days old. Check for changes before relying on it.</p>'
+      : due ? '<p class="small" style="margin:4px 0 10px">Next check due ' + niceDate(due) + '.</p>' : '<div style="height:8px"></div>') +
+    ctx.T(st.text) + '</div>';
+}
+
 /* ---------- the six players ---------- */
 const PLAYERS = {
   concept(ctx) {
     const b = ctx.act.body; let stage = 'read', qi = 0, picked = [], firstTry = 0, answered = false;
     function draw() {
       if (stage === 'read') {
-        ctx.host.innerHTML = (b.status ? '<div class="card note"><span class="small">Current status as of ' + niceDate(b.status.asOf) + '</span>' + ctx.T(b.status.text) + '</div>' : '') +
+        ctx.host.innerHTML = (b.status ? statusCard(ctx, b.status) : '') +
           '<div class="idea">' + ctx.T(b.idea) + '</div>' + ctx.T(b.explain) +
           '<div class="card"><span class="small">An everyday example</span>' + ctx.T(b.everyday) + '</div>' +
           '<div class="card"><span class="small">At Kestrel Bay</span>' + ctx.T(b.inPractice) + '</div>' +

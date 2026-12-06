@@ -76,7 +76,10 @@ for (const dir of fs.readdirSync(C('modules')).sort()) {
   const files = fs.readdirSync(C(`${where}/activities`)).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5));
   for (const f of files) if (!listed.includes(f)) err(where, `activity file ${f}.json is not listed in module.json`);
   const watchIds = new Set((m.regulatoryWatch || []).map(w => w.id));
-  for (const w of m.regulatoryWatch || []) for (const a of w.affects) if (!listed.includes(a)) err(where, `regulatoryWatch ${w.id} names unknown activity ${a}`);
+  for (const w of m.regulatoryWatch || []) {
+    for (const a of w.affects) if (!listed.includes(a)) err(where, `regulatoryWatch ${w.id} names unknown activity ${a}`);
+    for (const k of ['lastChecked', 'nextCheck']) if (w[k] != null && !DATE.test(w[k])) err(where, `regulatoryWatch ${w.id}: ${k} must be a date`);
+  }
   built[m.id] = listed;
 
   for (const id of listed) {

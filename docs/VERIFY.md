@@ -133,8 +133,8 @@ Recorded for Phase 2. **No activity, glossary entry or watch note mentions Michi
 6. **How many states have contract pharmacy laws.** An advocacy group counted 21 in mid-2026. The course says "a number of states."
 7. **Which drug makers exempt health centers from their contract pharmacy limits.** Trade summaries say exemptions are manufacturer-specific and have been shrinking. No manufacturer's own notice was opened, and the course says nothing on this.
 8. **The Seventh Circuit** had not ruled on manufacturer restrictions as of a March 2026 court filing reported by the research pass. Anything later was not found.
-9. **The rebate activity's illustration** (pilot drugs as one-tenth of purchases; rebates arriving in 30 days; list price equal to the non-340B price in Kestrel Bay's profile) is invented and labeled as an assumption. It needs the owner's approval like any other Kestrel Bay figure.
-10. **The rebate status will go stale.** An appeal or an emergency order could change it before January 1, 2027. The activity shows its "as of" date on screen.
+9. **The rebate activity's illustration.** The one-tenth share of purchases was approved by the owner on 2026-12-06 as an illustration. The timing is no longer an assumption: it uses the notice's 10-calendar-day payment deadline and 45-calendar-day submission window (claim 36). Two simplifications remain and are stated on screen: the list price is taken to be the non-340B price in Kestrel Bay's profile, and the low figure assumes a claim is submitted the day the drug is bought.
+10. **The rebate status will go stale.** An appeal or an emergency order could change it before January 1, 2027. The activity shows its "as of" date as the card's headline, and the watch list carries a recheck due **January 2, 2027**; from that date the app marks the status "Recheck overdue" until it is rechecked.
 
 ## Corrections made while checking
 

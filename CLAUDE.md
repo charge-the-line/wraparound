@@ -169,7 +169,7 @@ Every module gets a display name, and the plain subject always shows beside it.
 3. The owner reviews the log and marks the activity `verified`. Only then is `lastVerified` set.
 4. Flag anything Michigan-specific with `jurisdiction: MI`.
 
-Source rules: read statutes, regulations and notices on official sites (govinfo.gov, ecfr.gov, federalregister.gov, hrsa.gov), not on Cornell or in summaries, and record each source's "current through" date in `docs/VERIFY.md`. hrsa.gov blocks automated fetching but opens in a browser. A fast-moving topic gets a dated `body.status` block (`asOf`, `text`) so the app shows "Current status as of [date]".
+Source rules: read statutes, regulations and notices on official sites (govinfo.gov, ecfr.gov, federalregister.gov, hrsa.gov), not on Cornell or in summaries, and record each source's "current through" date in `docs/VERIFY.md`. hrsa.gov blocks automated fetching but opens in a browser. A fast-moving topic gets a dated `body.status` block (`asOf`, `text`), shown as a card headed "As of [date]", and its watch item may carry `nextCheck`.
 5. Items on a module's `regulatoryWatch` list are rechecked at least quarterly.
 6. The app shows "Last verified: [date]" on every module.
 
@@ -193,7 +193,7 @@ The examples in `PHASE0.md` were written from memory and one of their citations 
 
 1. Display names for the seven modules marked "to be proposed." Propose each when its module is built.
 2. Owner's review of `docs/VERIFY.md`, including its "Not verified" list, before any activity is marked `verified`.
-3. Recheck the three `regulatoryWatch` items (rebate models, patient definition, contract pharmacy restrictions) at least quarterly. The rebate pilot starts January 1, 2027 and is in litigation, so recheck it before then.
+3. Recheck the three `regulatoryWatch` items (rebate models, patient definition, contract pharmacy restrictions) at least quarterly. The rebate pilot starts January 1, 2027 and is in litigation; its watch item has `nextCheck: 2027-01-02`, and from that date the app shows "Recheck overdue" until `lastChecked`, `nextCheck` and the activity's `body.status` are updated.
 4. Phase 2 Michigan work starts from the research log in `docs/VERIFY.md`: no manufacturer-facing contract pharmacy law had been enacted as of December 6, 2026.
 
 ## Recommended models

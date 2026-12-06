@@ -69,7 +69,8 @@
         "where-the-money-comes-from",
         "discount-or-rebate",
         "dependency-memo"
-      ]
+      ],
+      "nextCheck": "2027-01-02"
     },
     {
       "id": "patient-definition",

@@ -6,18 +6,37 @@
   "summary": "Two ways to deliver the same 340B price, and what changes for a health center when the price comes back as a rebate.",
   "minutes": 9,
   "difficulty": 2,
-  "objectives": ["o1", "o4"],
-  "jurisdiction": ["federal"],
+  "objectives": [
+    "o1",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
   "sources": [
-    { "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(1) (\"taking into account any rebate or discount, as provided by the Secretary\")" },
-    { "ref": "hrsa-rebate-notice-2026", "locator": "91 Fed. Reg. 48883-84 (dates), 48885-86 (history of the earlier pilot), 48891 (ordering), 48895 (cash flow), 48900 n.32 (mandatory for covered entities), 48901 (no carve-out), 48902-03 (plan requirements)" },
-    { "ref": "hrsa-rebate-pilot-page", "locator": "Approved plans table; \"How the Pilot Works\"; FAQs" },
-    { "ref": "aha-v-kennedy-2026", "locator": "Order of Dec. 4, 2026 (ECF No. 108), introduction and conclusion" }
+    {
+      "ref": "phsa-340b",
+      "locator": "42 U.S.C. § 256b(a)(1) (\"taking into account any rebate or discount, as provided by the Secretary\")"
+    },
+    {
+      "ref": "hrsa-rebate-notice-2026",
+      "locator": "91 Fed. Reg. 48883-84 (dates), 48885-86 (history of the earlier pilot), 48891 (ordering), 48895 (cash flow), 48900 n.32 (mandatory for covered entities), 48901 (no carve-out), 48902 B.1 (45 calendar days to submit), 48902-03 C.4 (payment within 10 calendar days of a complete submission), 48903 C.5 (no denial for compliance concerns)"
+    },
+    {
+      "ref": "hrsa-rebate-pilot-page",
+      "locator": "Approved plans table; \"How the Pilot Works\"; FAQs"
+    },
+    {
+      "ref": "aha-v-kennedy-2026",
+      "locator": "Order of Dec. 4, 2026 (ECF No. 108), introduction and conclusion"
+    }
   ],
   "status": "checked",
   "checkedOn": "2026-12-06",
   "lastVerified": null,
-  "watch": ["rebate-models"],
+  "watch": [
+    "rebate-models"
+  ],
   "body": {
     "status": {
       "asOf": "2026-12-06",
@@ -26,38 +45,68 @@
     "idea": "Under the usual arrangement the 340B price is on the invoice. Under a rebate model the health center pays the list price first and gets the difference back afterwards. The price is the same in the end. The timing, the paperwork and the risk of a denied claim are not.",
     "explain": "The statute limits what a covered entity ends up paying \"taking into account any rebate or discount.\" HRSA calls the usual arrangement \"the current upfront discount model.\" It has now approved a pilot in which some drug makers deliver the 340B price as a rebate instead.\n\nFor a drug in the pilot, the covered entity orders through its usual 340B wholesaler account but is charged the wholesale acquisition cost, which is the list price. It then sends claims data for each prescription to the drug maker's platform, and the drug maker pays a rebate equal to the list price minus the [[ceiling price]].\n\nThe rules HRSA set in its notice:\n\n- The pilot covers only the drugs selected for Medicare price negotiation for the first two years of that program, and only where HRSA has approved the drug maker's plan. Every other drug stays on the upfront discount.\n- A drug maker may not switch to rebates without HRSA's approval.\n- Once a plan is approved, the rebate route is mandatory for covered entities buying that drug at the 340B price. HRSA decided not to exempt health centers, though a drug maker's own plan may make exceptions.\n- The covered entity has at least 45 calendar days from the date of dispense to submit a claim.\n- The drug maker must pay each rebate, or deny it with documentation, within 10 calendar days of a complete submission. If a submission is sent back as incomplete, the 10 days start again.\n- A rebate may not be denied over doubts about eligibility, diversion or a Medicaid [[duplicate discount]]. Those concerns must go to HRSA or through audit and dispute resolution.\n- The drug maker pays for the data platform.\n\nHRSA says it expects the effect on cash flow to be minimal, because in most cases the wholesaler's bill would come due after the rebate arrives. The hospitals challenging the pilot dispute that.",
     "everyday": "Two ways to get an employee discount. In the first, the register takes the discount off and you pay the lower price. In the second, you pay full price, send in the receipt, and the discount comes back to you later, if the form was filled in correctly. Same discount. In the second you need the money up front, you do the paperwork, and you carry the risk until the payment arrives.",
-    "inPractice": "Kestrel Bay's [[340B savings]] are {{savings340b|usd}} a year. Suppose, as an illustration only, that pilot drugs made up {{pilotShare|pct0}} of its purchases and that each rebate arrived {{floatDays|int}} days after the purchase. The cash tied up at any one time would be about {{float|usd}}, against {{unrestrictedCash|usd}} of unrestricted cash.\n\nAt that scale the float is small. What a CFO should watch is elsewhere: claims that miss the submission window, rebates that are denied or late, the staff time to submit and reconcile claims, and whether the pilot is extended to more drugs. The share and the number of days here are assumptions, not Kestrel Bay figures, and the list price is taken to be the non-340B price in its profile.",
+    "inPractice": "Kestrel Bay's [[340B savings]] are {{savings340b|usd}} a year. Suppose, as an illustration, that pilot drugs made up {{pilotShare|pct0}} of its purchases. HRSA's notice requires the drug maker to pay each rebate within {{payDays|int}} calendar days of a complete claim submission. If Kestrel Bay submitted every claim the day it bought the drug, the cash tied up at any one time would be about {{floatMin|usd}}.\n\nThat is the floor, because the {{payDays|int}} days start when the claim is submitted, not when the drug is bought. The notice gives a covered entity up to {{submitDays|int}} calendar days from dispensing to submit. A claim sent on the last day and paid on the deadline is outstanding for {{maxDays|int}} days, which would tie up about {{floatMax|usd}}. Kestrel Bay has {{unrestrictedCash|usd}} of unrestricted cash.\n\nEither way the float is small at this scale, and how small is partly in Kestrel Bay's hands: the faster it submits, the less cash is out. What a CFO should watch is elsewhere: claims that miss the submission window, rebates that are denied or late, the staff time to submit and reconcile claims, and whether the pilot is extended to more drugs. The share of purchases is an illustration, not a Kestrel Bay figure, and the list price is taken to be the non-340B price in its profile.",
     "values": {
       "savings340b": "(inHouseDrugCostNon340b + contractDrugCostNon340b) - (inHouseDrugCost + contractDrugCost)",
       "pilotShare": 0.1,
-      "floatDays": 30,
-      "float": "savings340b * pilotShare * floatDays / 365"
+      "payDays": 10,
+      "submitDays": 45,
+      "maxDays": "payDays + submitDays",
+      "floatMin": "savings340b * pilotShare * payDays / 365",
+      "floatMax": "savings340b * pilotShare * maxDays / 365"
     },
     "checks": [
       {
         "q": "For a drug in the pilot, what does Kestrel Bay pay when it orders?",
         "options": [
-          { "text": "The 340B price, as before", "correct": false },
-          { "text": "The list price, with the difference paid back later as a rebate", "correct": true },
-          { "text": "Nothing until the rebate has been calculated", "correct": false }
+          {
+            "text": "The 340B price, as before",
+            "correct": false
+          },
+          {
+            "text": "The list price, with the difference paid back later as a rebate",
+            "correct": true
+          },
+          {
+            "text": "Nothing until the rebate has been calculated",
+            "correct": false
+          }
         ],
         "why": "HRSA's notice has covered entities order through 340B wholesaler accounts loaded with list prices. The rebate equals the list price minus the 340B ceiling price on the day of dispense."
       },
       {
         "q": "A drug maker with no HRSA-approved plan announces it will move all its drugs to rebates next month. Can it?",
         "options": [
-          { "text": "Yes. Rebates are now allowed for any drug", "correct": false },
-          { "text": "No. It needs HRSA's approval first, and until then its drugs stay on the upfront discount", "correct": true },
-          { "text": "Yes, but only for hospitals", "correct": false }
+          {
+            "text": "Yes. Rebates are now allowed for any drug",
+            "correct": false
+          },
+          {
+            "text": "No. It needs HRSA's approval first, and until then its drugs stay on the upfront discount",
+            "correct": true
+          },
+          {
+            "text": "Yes, but only for hospitals",
+            "correct": false
+          }
         ],
         "why": "HRSA's notice says manufacturers may not implement plans without first receiving approval, and HRSA's page says all drugs without an approved plan remain subject to upfront 340B prices."
       },
       {
         "q": "A drug maker denies a rebate, saying the prescription looks like diversion. Do the pilot's rules allow that?",
         "options": [
-          { "text": "Yes. The drug maker decides which claims qualify", "correct": false },
-          { "text": "No. It must pay, and take that concern to HRSA or through audit and dispute resolution", "correct": true },
-          { "text": "Yes, if it gives 10 days' notice", "correct": false }
+          {
+            "text": "Yes. The drug maker decides which claims qualify",
+            "correct": false
+          },
+          {
+            "text": "No. It must pay, and take that concern to HRSA or through audit and dispute resolution",
+            "correct": true
+          },
+          {
+            "text": "Yes, if it gives 10 days' notice",
+            "correct": false
+          }
         ],
         "why": "The notice requires plans to ensure rebates are not denied over eligibility, diversion or Medicaid duplicate discount concerns. A drug maker must raise those with HRSA or use the statute's audit and dispute resolution mechanisms."
       }
