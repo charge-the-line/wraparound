@@ -761,11 +761,37 @@ The visit counts are not round because they were solved to reproduce $4,500,000 
 | Operating cost | $2,900,000 | $3,400,000 | $3,700,000 | $4,000,000 | $4,000,000 |
 | Operating result | −$900,000 | −$400,000 | $300,000 | $500,000 | $500,000 |
 | Cumulative | −$900,000 | −$1,300,000 | −$1,000,000 | −$500,000 | $0 |
-| After capital cost of $1,250,000 | −$2,150,000 | −$1,650,000 | −$950,000 | −$750,000 | −$750,000 |
+| After capital cost of $1,120,377 | −$2,020,377 | −$1,520,377 | −$820,377 | −$620,377 | −$620,377 |
 | Pharmacy margin at $44.29 a visit | $525,229 | $787,843 | $1,050,457 | $1,181,764 | $1,181,764 |
-| With everything counted | −$1,624,771 | −$862,157 | $100,457 | $431,764 | $431,764 |
+| With everything counted | −$1,495,149 | −$732,535 | $230,080 | $561,387 | $561,387 |
 
-Capital cost is $460,000 + ($1,400,000 − $610,000). It is the whole transaction's added interest, which includes refinancing the old bond at a higher rate and the line of credit at a lower one, and it is held level though interest falls as principal is repaid. Both simplifications are stated on screen.
+**Capital cost (changed at the owner's direction, December 6, 2026).** The site is charged depreciation and interest on the building's share of the bond only.
+
+| Item | How | Result |
+|---|---|---|
+| Direct uses for the building | $6,500,000 + $6,000,000 | $12,500,000 |
+| Direct uses for refinancing | $12,000,000 + $2,000,000 | $14,000,000 |
+| Building's share of direct uses | $12,500,000 ÷ $26,500,000 | 47.2% (47.1698%) |
+| Reserve fund and issuance costs, split pro rata | $1,500,000 × 47.1698% | $707,547 to the building; $792,453 to refinancing |
+| Building's share of the bond | $12,500,000 + $707,547 | $13,207,547 |
+| Interest on it | × 5.0% | $660,377 |
+| **Site's capital cost** | $460,000 + $660,377 | **$1,120,377** |
+| Refinanced share of the bond | $14,000,000 + $792,453 | $14,792,453 |
+| Interest on it | × 5.0% | $739,623 |
+| Added interest from refinancing | $739,623 − $610,000 | $129,623 (not charged to the site) |
+| Check | $660,377 + $129,623 | $790,000 = $1,400,000 − $610,000 |
+
+Two judgments, both labeled "Accounting judgment" on screen: (1) the reserve fund and issuance costs are split in proportion to direct uses (charging the building $12,500,000 alone would give $625,000 of interest, $35,377 less); (2) the refinancing interest is treated as an organization-level financing cost. The activity says it stays in interest expense and in Covenant's coverage figures, and that if the lender would refinance only as part of the building loan it is a cost of the decision to borrow and belongs on its own line. Capital cost is held level though interest falls as principal is repaid; interest the reserve fund earns is ignored. Covenant's figures are entity-level and did not change (2.86x, 3.19x, 1.21x, 1.54x).
+
+**Pharmacy sensitivity (added at the owner's direction, December 6, 2026).** Established site, after capital cost:
+
+| Share of the average net pharmacy margin per visit ($44.29) | Pharmacy margin | Result |
+|---|---|---|
+| 100% | $1,181,764 | $561,387 |
+| 50% | $590,882 | −$29,495 |
+| 0% | $0 | −$620,377 |
+
+The site needs $620,377 ÷ $1,181,764 = 52.5%. Net pharmacy margin without 340B savings is $9,300,000 − $7,500,000 = $1,800,000, or 19.4% of today's. The statements about the rebate pilot (the price is the same in the end; the risks are missed windows, denied or late rebates, staff time and extension to more drugs) repeat The Spread's "Discount or rebate" and rest on that activity's claims and its dated status card; nothing new about the pilot was read or asserted for this module. That the pilot "by itself changes when the cash arrives, not the margin" is the course's reading of that activity, not a quotation.
 
 **Other derived figures**
 

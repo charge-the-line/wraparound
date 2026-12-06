@@ -59,7 +59,16 @@
       "cumY4": "cumY3 + opY4",
       "cumY5": "cumY4 + opY4",
       "addedInterest": "newBondInterest - interestExpense",
-      "capitalCost": "newDepreciation + addedInterest",
+      "buildingDirect": "useBuilding + useRenovation",
+      "refiDirect": "useRefinanceBond + useRepayLoc",
+      "sharedUses": "reserveFund + useIssuance",
+      "buildingShare": "buildingDirect / (buildingDirect + refiDirect)",
+      "buildingBorrowed": "buildingDirect + buildingShare * sharedUses",
+      "refiBorrowed": "refiDirect + (1 - buildingShare) * sharedUses",
+      "buildingInterest": "buildingBorrowed * newBondRate",
+      "refiInterest": "refiBorrowed * newBondRate",
+      "refiAdded": "refiInterest - interestExpense",
+      "capitalCost": "newDepreciation + buildingInterest",
       "afterY1": "opY1 - capitalCost",
       "afterY2": "opY2 - capitalCost",
       "afterY3": "opY3 - capitalCost",
@@ -91,7 +100,7 @@
         "title": "The established site, everything counted",
         "prompt": "In year 5 the site's operating result is {{opY4|usd}}, capital cost is {{capitalCost|usd}}, and the pharmacy margin from its patients is projected at {{rxY4|usd}}. What is the result with everything counted?",
         "expr": "opY4 - capitalCost + rxY4",
-        "expected": 431764,
+        "expected": 561387,
         "format": "usd",
         "tolerance": 1,
         "worked": "{{opY4|usd}} − {{capitalCost|usd}} + {{rxY4|usd}} = {{p1|usd}}."
@@ -113,10 +122,21 @@
         "title": "What the pharmacy assumption carries",
         "prompt": "Without the pharmacy margin, how far short of its capital cost is the established site each year?",
         "expr": "capitalCost - opY4",
-        "expected": 750000,
+        "expected": 620377,
         "format": "usd",
-        "tolerance": 0,
+        "tolerance": 1,
         "worked": "{{capitalCost|usd}} − {{opY4|usd}} = {{p3|usd}}."
+      },
+      {
+        "id": "half",
+        "kind": "calc",
+        "title": "At half the pharmacy margin",
+        "prompt": "If the site's patients bring only half the projected pharmacy margin, what is the established site's result after capital cost?",
+        "expr": "opY4 - capitalCost + 0.5 * rxY4",
+        "expected": -29495,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{opY4|usd}} − {{capitalCost|usd}} + half of {{rxY4|usd}} = {{half|usd}}. The site needs a little more than half of the average pharmacy margin to cover its building."
       },
       {
         "id": "p4",
@@ -137,7 +157,7 @@
         "title": "What could change the answer",
         "prompt": "Name the two or three things that would change your recommendation, and what the board will see if they start to happen.",
         "guidance": [
-          "The pharmacy margin, and what a large fall does to coverage",
+          "The pharmacy margin: what half of it does to the site's result, and what a large fall does to coverage",
           "Payer mix or visits coming in below plan",
           "Enrollment with Medicare, the state and 340B taking longer than planned",
           "For each, the number the board will be shown and how often"
@@ -151,6 +171,7 @@
         "items": [
           "Break-even is stated with its definition: running costs, the building, or everything counted",
           "The pharmacy assumption is labeled as an assumption",
+          "The site is shown at more than one pharmacy margin, and the interest from refinancing is not charged to it",
           "HRSA's approval is not described as covering Medicare, Medicaid, 340B or FTCA",
           "The covenant is shown as dollars of room, not only as a ratio",
           "A board member with no finance background could read it in three minutes"
@@ -179,6 +200,6 @@
         "weight": 2
       }
     ],
-    "tutor": "You are reviewing a one-page board recommendation written as a training exercise by a health center finance leader. The health center is fictional (Kestrel Bay Community Health Centers). The new site's operating result by year is {{opY1|usd}}, {{opY2|usd}}, {{opY3|usd}}, {{opY4|usd}}, {{opY4|usd}}: it covers its running costs from year 3. The building adds {{capitalCost|usd}} a year in depreciation and added interest, so on visit revenue alone the established site is {{p3|usd}} short. If new patients use the pharmacy at the current rate, net pharmacy margin adds {{rxY4|usd}} a year at the established site, giving {{p1|usd}} with everything counted, and break-even in year 3. Opening-year debt service coverage is {{dscrOpen|x2}}, with {{p2|usd}} of room before the consultant threshold of {{dscrCallIn|x2}}. HRSA's approval of a site does not itself enroll it in Medicare or Medicaid, register it for 340B or settle FTCA coverage. All projections are the health center's own assumptions.\n\nScore the page against each rubric line from 0 to 2 and give one sentence of reason per line:\n{{rubric}}\nThen name the single change that would most improve it. Flag any projection presented as certain, any requirement presented loosely, and any number that does not match the figures above.\n\nThe page:\n{{response}}"
+    "tutor": "You are reviewing a one-page board recommendation written as a training exercise by a health center finance leader. The health center is fictional (Kestrel Bay Community Health Centers). The new site's operating result by year is {{opY1|usd}}, {{opY2|usd}}, {{opY3|usd}}, {{opY4|usd}}, {{opY4|usd}}: it covers its running costs from year 3. The building adds {{capitalCost|usd}} a year in depreciation and interest on the building's share of the bond (the added interest from refinancing existing debt, {{refiAdded|usd}} a year, is not charged to the site), so on visit revenue alone the established site is {{p3|usd}} short. If new patients use the pharmacy at the current rate, net pharmacy margin adds {{rxY4|usd}} a year at the established site, giving {{p1|usd}} with everything counted, and break-even in year 3. At half that pharmacy margin the established site's result is {{half|usd}} a year. Opening-year debt service coverage is {{dscrOpen|x2}}, with {{p2|usd}} of room before the consultant threshold of {{dscrCallIn|x2}}. HRSA's approval of a site does not itself enroll it in Medicare or Medicaid, register it for 340B or settle FTCA coverage. All projections are the health center's own assumptions.\n\nScore the page against each rubric line from 0 to 2 and give one sentence of reason per line:\n{{rubric}}\nThen name the single change that would most improve it. Flag any projection presented as certain, any requirement presented loosely, and any number that does not match the figures above.\n\nThe page:\n{{response}}"
   }
 }

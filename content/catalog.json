@@ -1128,7 +1128,7 @@
               "type": "calc",
               "title": "Five years of the new site",
               "summary": "Build the new site's first five years from visits, payer mix and cost, and find the break-even year under three definitions of cost.",
-              "minutes": 20,
+              "minutes": 25,
               "difficulty": 3,
               "jurisdiction": [
                 "federal"
@@ -1267,7 +1267,7 @@
       "lastVerified": null,
       "counts": {
         "activities": 10,
-        "minutes": 162,
+        "minutes": 167,
         "draft": 0,
         "checked": 10,
         "verified": 0,

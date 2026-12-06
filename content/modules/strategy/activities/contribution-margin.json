@@ -26,7 +26,7 @@
     "idea": "A site should be judged by what changes because it exists: the revenue it brings and the costs that are there only because of it. That difference is its contribution margin. Costs that would be there anyway belong to a different question.",
     "explain": "((practice)) Nothing in this activity is a rule. It is management accounting, and the test is whether the reasoning holds.\n\nStep-Down ended with two costs for the same visit. **Fully loaded cost** includes a share of the building, the computers and administration. **Incremental cost** is only what one more visit, or one more site, adds. This activity adds the third figure a decision needs.\n\n**Contribution margin** is revenue minus incremental cost. For a site, it is what the site brings in less what it costs to run, before any share of costs the organization would carry with or without it.\n\nEach figure answers one question:\n\n- **Should we open it, keep it or close it?** Contribution margin. If it is positive, the rest of the organization is better off with the site than without it.\n- **Can the organization sustain itself at its present size?** Fully loaded cost. Someone has to pay for the building and the finance office, and over time every service has to help.\n- **What does it take to pay back what we invested?** Contribution margin again, set against the capital cost of the decision.\n\nThe common mistake runs in one direction. A report spreads administration across every site, the new site shows a loss, and someone proposes closing it. Closing it removes the site's revenue and its own costs. The administration it was carrying stays, and lands on the sites that remain.\n\nOne caution in the other direction. Before the decision, the building and the debt are incremental: no site, no bond. After the bond is issued, they are committed, and a later decision about whether to open or close cannot undo them.",
     "everyday": "A family rents out a spare room. The rent, less the extra utilities and wear, is what the room contributes. Nobody charges the lodger a share of the mortgage to decide whether to keep letting the room; the mortgage is due either way. But if the family is deciding whether to buy a bigger house in order to have a room to let, the mortgage is the whole question.",
-    "inPractice": "Once it is established, Kestrel Bay's new site brings in {{matureRevenue|usd}} a year and costs {{matureCost|usd}} to run. Its contribution margin is {{contribution|usd}}.\n\nNow put it through the Step-Down report. Administration is spread at {{adminRate|pct1}} of each center's cost, so the site is assigned {{siteAdmin|usd}} of administration and shows a result of {{siteLoaded|usd}}. Nothing about the site changed between those two sentences.\n\nIf Kestrel Bay closed the site because of that report, it would lose the {{contribution|usd}} and keep the administration. The organization would be worse off by {{contribution|usd}} a year.\n\nThe building is the other half. It adds {{capitalCost|usd}} a year in depreciation and added interest. Set against that, {{contribution|usd}} is not enough, and the next activities work out what closes the gap.",
+    "inPractice": "Once it is established, Kestrel Bay's new site brings in {{matureRevenue|usd}} a year and costs {{matureCost|usd}} to run. Its contribution margin is {{contribution|usd}}.\n\nNow put it through the Step-Down report. Administration is spread at {{adminRate|pct1}} of each center's cost, so the site is assigned {{siteAdmin|usd}} of administration and shows a result of {{siteLoaded|usd}}. Nothing about the site changed between those two sentences.\n\nIf Kestrel Bay closed the site because of that report, it would lose the {{contribution|usd}} and keep the administration. The organization would be worse off by {{contribution|usd}} a year.\n\nThe building is the other half. It adds {{capitalCost|usd}} a year in depreciation and interest on the building's share of the bond. Set against that, {{contribution|usd}} is not enough, and the next activities work out what closes the gap.",
     "values": {
       "contribution": "matureRevenue - matureCost",
       "sqftTotal": "sqftIt + sqftAdmin + sqftMedical + sqftDental + sqftBh + sqftPharmacy + sqftEnabling + sqftNonReimb",
@@ -37,7 +37,17 @@
       "adminRate": "adminPool / (operatingExpenses - adminPool)",
       "siteAdmin": "matureCost * adminRate",
       "siteLoaded": "contribution - siteAdmin",
-      "capitalCost": "newDepreciation + newBondInterest - interestExpense"
+      "addedInterest": "newBondInterest - interestExpense",
+      "buildingDirect": "useBuilding + useRenovation",
+      "refiDirect": "useRefinanceBond + useRepayLoc",
+      "sharedUses": "reserveFund + useIssuance",
+      "buildingShare": "buildingDirect / (buildingDirect + refiDirect)",
+      "buildingBorrowed": "buildingDirect + buildingShare * sharedUses",
+      "refiBorrowed": "refiDirect + (1 - buildingShare) * sharedUses",
+      "buildingInterest": "buildingBorrowed * newBondRate",
+      "refiInterest": "refiBorrowed * newBondRate",
+      "refiAdded": "refiInterest - interestExpense",
+      "capitalCost": "newDepreciation + buildingInterest"
     },
     "checks": [
       {

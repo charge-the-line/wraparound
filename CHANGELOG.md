@@ -3,6 +3,7 @@
 ## 0.5.0 (Phase 2e, awaiting review)
 
 - Margin & Mission (Strategy): first 10 activities, federal only. All ten checked.
+- The site's capital cost counts interest on the building's share of the bond only; refinancing interest is shown separately. Pharmacy sensitivity at 100%, 50% and 0% added to the five-year calculation and the capstone.
 - Kestrel Bay's new site by year and by payer, tied to the figures Covenant, Encounter and The Spread already use, and two invented value-based contract examples.
 
 ## 0.4.0 (Phase 2d, released December 6, 2026)

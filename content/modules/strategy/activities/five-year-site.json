@@ -4,7 +4,7 @@
   "type": "calc",
   "title": "Five years of the new site",
   "summary": "Build the new site's first five years from visits, payer mix and cost, and find the break-even year under three definitions of cost.",
-  "minutes": 20,
+  "minutes": 25,
   "difficulty": 3,
   "objectives": [
     "o2"
@@ -17,13 +17,17 @@
     {
       "ref": "hrsa-scope-manual",
       "locator": "Chapter 10.A (a change in scope must be accomplished without additional Health Center Program award funding)"
+    },
+    {
+      "ref": "hrsa-rebate-notice-2026",
+      "locator": "91 Fed. Reg. 48895 (cash flow), 48902 B.1 (45 calendar days to submit), 48902-03 C.4 (payment within 10 calendar days), as read for The Spread's \"Discount or rebate\""
     }
   ],
   "status": "checked",
   "checkedOn": "2026-12-06",
   "lastVerified": null,
   "body": {
-    "setup": "((practice)) A projection is a set of assumptions, not a rule. Every assumption here is Kestrel Bay's and is listed.\n\nThe Covenant module gave the new site two years: a first year of {{rampRevenue|usd}} in revenue against {{rampCost|usd}} in cost, and an established year of {{matureRevenue|usd}} against {{matureCost|usd}}. This exercise fills in the years between and asks when the site breaks even.\n\n**Assumptions.**\n\n- Visits build over three years: {{siteVisitsY1|int}}, {{siteVisitsY2|int}}, {{siteVisitsY3|int}}, then {{siteVisits|int}} a year.\n- The payer mix is the same every year, so revenue follows visits.\n- Operating cost rises in steps as staff are added: {{rampCost|usd}}, {{siteCostY2|usd}}, {{siteCostY3|usd}}, then {{matureCost|usd}}.\n- No new grant. HRSA requires a health center to show that a change in scope \"will be accomplished without additional Health Center Program federal award funding.\"\n- Rates and costs are held at today's level. Nothing is inflated.\n\n\"Break-even\" has three meanings here, and the answers differ: covering the site's own operating cost; covering the building as well; and covering both once the pharmacy is counted.",
+    "setup": "((practice)) A projection is a set of assumptions, not a rule. Every assumption here is Kestrel Bay's and is listed.\n\nThe Covenant module gave the new site two years: a first year of {{rampRevenue|usd}} in revenue against {{rampCost|usd}} in cost, and an established year of {{matureRevenue|usd}} against {{matureCost|usd}}. This exercise fills in the years between and asks when the site breaks even.\n\n**Assumptions.**\n\n- Visits build over three years: {{siteVisitsY1|int}}, {{siteVisitsY2|int}}, {{siteVisitsY3|int}}, then {{siteVisits|int}} a year.\n- The payer mix is the same every year, so revenue follows visits.\n- Operating cost rises in steps as staff are added: {{rampCost|usd}}, {{siteCostY2|usd}}, {{siteCostY3|usd}}, then {{matureCost|usd}}.\n- No new grant. HRSA requires a health center to show that a change in scope \"will be accomplished without additional Health Center Program federal award funding.\"\n- Rates and costs are held at today's level. Nothing is inflated.\n\n- The site is charged for its own building: depreciation, and interest on the part of the bond that paid for the building. The rest of the bond refinanced debt Kestrel Bay already had, and that interest is shown separately.\n\n\"Break-even\" has three meanings here, and the answers differ: covering the site's own operating cost; covering the building as well; and covering both once the pharmacy is counted. The last one is then tested at lower pharmacy margins.",
     "inputs": [
       "siteVisitsY1",
       "siteVisitsY2",
@@ -37,7 +41,15 @@
       "newDepreciation",
       "interestExpense",
       "newBondInterest",
-      "totalVisits"
+      "totalVisits",
+      "useBuilding",
+      "useRenovation",
+      "useRefinanceBond",
+      "useRepayLoc",
+      "reserveFund",
+      "useIssuance",
+      "newBondRate",
+      "newBondPar"
     ],
     "values": {
       "siteVisits": "siteMedicaidVisits + siteMedicareVisits + siteCommercialVisits + siteSelfPayVisits",
@@ -56,7 +68,16 @@
       "cumY4": "cumY3 + opY4",
       "cumY5": "cumY4 + opY4",
       "addedInterest": "newBondInterest - interestExpense",
-      "capitalCost": "newDepreciation + addedInterest",
+      "buildingDirect": "useBuilding + useRenovation",
+      "refiDirect": "useRefinanceBond + useRepayLoc",
+      "sharedUses": "reserveFund + useIssuance",
+      "buildingShare": "buildingDirect / (buildingDirect + refiDirect)",
+      "buildingBorrowed": "buildingDirect + buildingShare * sharedUses",
+      "refiBorrowed": "refiDirect + (1 - buildingShare) * sharedUses",
+      "buildingInterest": "buildingBorrowed * newBondRate",
+      "refiInterest": "refiBorrowed * newBondRate",
+      "refiAdded": "refiInterest - interestExpense",
+      "capitalCost": "newDepreciation + buildingInterest",
       "afterY1": "opY1 - capitalCost",
       "afterY2": "opY2 - capitalCost",
       "afterY3": "opY3 - capitalCost",
@@ -71,7 +92,13 @@
       "allY2": "afterY2 + rxY2",
       "allY3": "afterY3 + rxY3",
       "allY4": "afterY4 + rxY4",
-      "shortfall": "capitalCost - opY4"
+      "shortfall": "capitalCost - opY4",
+      "half": "afterY4 + 0.5 * rxY4",
+      "rxNeeded": "shortfall / rxY4",
+      "savings340b": "(inHouseDrugCostNon340b + contractDrugCostNon340b) - (inHouseDrugCost + contractDrugCost)",
+      "marginNo340b": "netMargin - savings340b",
+      "shareNo340b": "marginNo340b / netMargin",
+      "sharedToBuilding": "buildingShare * sharedUses * newBondRate"
     },
     "steps": [
       {
@@ -111,21 +138,39 @@
         "worked": "{{opY1|usd}} + {{operatingY2|usd}} = {{lowPoint|usd}}. From there the site earns it back: {{cumY3|usd}} after year 3, {{cumY4|usd}} after year 4 and {{cumY5|usd}} after year 5. **It takes all five years to earn back its early operating losses.**"
       },
       {
-        "id": "capital",
-        "prompt": "The building adds {{newDepreciation|usd}} of depreciation a year, and the new bond raises interest expense from {{interestExpense|usd}} to {{newBondInterest|usd}}. What does the project add in capital cost each year?",
-        "expr": "newDepreciation + newBondInterest - interestExpense",
-        "expected": 1250000,
+        "id": "buildingInterest",
+        "prompt": "The {{newBondPar|usd}} bond put {{buildingDirect|usd}} into buying and renovating the building and {{refiDirect|usd}} into paying off existing debt. The reserve fund and issuance costs, {{sharedUses|usd}}, serve the whole bond, and the building's share of the direct uses is {{buildingShare|pct1}}. That makes the building's share of the bond {{buildingBorrowed|usd}}. At {{newBondRate|pct1}}, what is a year's interest on it?",
+        "expr": "buildingBorrowed * newBondRate",
+        "expected": 660377,
         "format": "usd",
-        "tolerance": 0,
-        "worked": "{{newDepreciation|usd}} + ({{newBondInterest|usd}} − {{interestExpense|usd}}) = {{capital|usd}}. As a simplification this is held level; interest falls a little each year as principal is repaid."
+        "tolerance": 1,
+        "worked": "{{buildingDirect|usd}} + {{buildingShare|pct1}} × {{sharedUses|usd}} = {{buildingBorrowed|usd}}. × {{newBondRate|pct1}} = {{buildingInterest|usd}}.\n\n((judgment)) Splitting the reserve fund and issuance costs in proportion is a choice. Charging the site interest on the {{buildingDirect|usd}} alone would also be defensible and would lower the figure by {{sharedToBuilding|usd}}."
+      },
+      {
+        "id": "capital",
+        "prompt": "The building also adds {{newDepreciation|usd}} of depreciation a year. What is the site's capital cost each year?",
+        "expr": "newDepreciation + buildingInterest",
+        "expected": 1120377,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{newDepreciation|usd}} + {{buildingInterest|usd}} = {{capital|usd}}. As a simplification this is held level; interest falls a little each year as principal is repaid."
+      },
+      {
+        "id": "refinancing",
+        "prompt": "The rest of the bond, {{refiBorrowed|usd}}, replaced the old bond and the line of credit. Interest on it at {{newBondRate|pct1}} is {{refiInterest|usd}}. Kestrel Bay pays {{interestExpense|usd}} on that debt today. How much more interest does the refinancing cost each year?",
+        "expr": "refiInterest - interestExpense",
+        "expected": 129623,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{refiInterest|usd}} − {{interestExpense|usd}} = {{refinancing|usd}}. Together with the building's {{buildingInterest|usd}} that is the whole rise in interest expense, {{addedInterest|usd}}.\n\n((judgment)) The {{refinancing|usd}} is not charged to the site. It comes from a financing decision about debt Kestrel Bay already had: one long fixed-rate bond in place of a {{bondRate|pct1}} bond and a {{locRate|pct1}} line of credit. That debt paid for the sites Kestrel Bay runs today. Nothing about the new site's patients, staff or building causes it, and it would be the same if the site never saw a patient. Charging it to the site would make a clinic look worse because of a choice made in the finance office.\n\nIt does not disappear. It is in Kestrel Bay's interest expense and in every coverage figure in Covenant, which are worked for the whole organization and do not change. If the lender would only refinance as part of the building loan, it is a cost of the decision to borrow, and the board should see it on its own line, as here."
       },
       {
         "id": "afterCapitalY5",
         "prompt": "In year 5 the established site's operating result is {{opY4|usd}}. What is the result after capital cost? It is negative.",
         "expr": "opY4 - capital",
-        "expected": -750000,
+        "expected": -620377,
         "format": "usd",
-        "tolerance": 0,
+        "tolerance": 1,
         "worked": "{{opY4|usd}} − {{capital|usd}} = {{afterCapitalY5|usd}}. **On its visit revenue alone the site never covers the building.**"
       },
       {
@@ -141,7 +186,7 @@
         "id": "allInY5",
         "prompt": "What is the year 5 result after capital cost and with that pharmacy margin?",
         "expr": "afterCapitalY5 + pharmacyY5",
-        "expected": 431764,
+        "expected": 561387,
         "format": "usd",
         "tolerance": 1,
         "worked": "{{afterCapitalY5|usd}} + {{pharmacyY5|usd}} = {{allInY5|usd}}."
@@ -150,12 +195,21 @@
         "id": "allInY3",
         "prompt": "Do the same for year 3: operating result, less capital cost, plus pharmacy margin on {{siteVisitsY3|int}} visits.",
         "expr": "operatingY3 - capital + netMargin / totalVisits * siteVisitsY3",
-        "expected": 100457,
+        "expected": 230080,
         "format": "usd",
         "tolerance": 1,
         "worked": "{{operatingY3|usd}} − {{capital|usd}} + {{rxY3|usd}} = {{allInY3|usd}}. Year 2 on the same basis is {{allY2|usd}}. **Counting everything, year 3 is the break-even year.**"
+      },
+      {
+        "id": "halfPharmacy",
+        "prompt": "Now test the pharmacy assumption. If the new site's patients bring only half of Kestrel Bay's average pharmacy margin per visit, what is the year 5 result after capital cost?",
+        "expr": "afterCapitalY5 + 0.5 * pharmacyY5",
+        "expected": -29495,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{afterCapitalY5|usd}} + half of {{pharmacyY5|usd}} = {{halfPharmacy|usd}}. With no pharmacy margin at all it is {{afterCapitalY5|usd}}. **The site needs {{rxNeeded|pct1}} of the average pharmacy margin per visit to cover its building.**"
       }
     ],
-    "takeaway": "The five years, side by side:\n\n- **Year 1:** {{siteVisitsY1|int}} visits. Revenue {{revY1|usd}} less operating cost {{rampCost|usd}} gives an operating result of {{opY1|usd}}. After capital cost: {{afterY1|usd}}. With pharmacy margin: {{allY1|usd}}.\n- **Year 2:** {{siteVisitsY2|int}} visits. Revenue {{revY2|usd}} less operating cost {{siteCostY2|usd}} gives an operating result of {{opY2|usd}}. After capital cost: {{afterY2|usd}}. With pharmacy margin: {{allY2|usd}}.\n- **Year 3:** {{siteVisitsY3|int}} visits. Revenue {{revY3|usd}} less operating cost {{siteCostY3|usd}} gives an operating result of {{opY3|usd}}. After capital cost: {{afterY3|usd}}. With pharmacy margin: {{allY3|usd}}.\n- **Years 4 and 5, each:** {{siteVisits|int}} visits. Revenue {{revY4|usd}} less operating cost {{matureCost|usd}} gives an operating result of {{opY4|usd}}. After capital cost: {{afterY4|usd}}. With pharmacy margin: {{allY4|usd}}.\n\nThree answers to \"when does it break even?\"\n\n- **On its own operating cost: year 3.** It takes until the end of year 5 to earn back the losses of years 1 and 2.\n- **After the building: never, on visit revenue alone.** The established site falls {{shortfall|usd}} a year short.\n- **With the pharmacy counted: year 3.**\n\nSo the site pays for itself only through the pharmacy. That is the dependency The Spread measured, showing up in a single decision. The Covenant module's coverage test left the pharmacy margin from new patients out, which is the cautious way to test a covenant. A recommendation to the board should show the site both ways and say which one it rests on.\n\nThe pharmacy line is also the least certain. It assumes the new site's patients fill prescriptions through Kestrel Bay's pharmacies at the same rate as today's patients, and that the margin per prescription holds."
+    "takeaway": "The five years, side by side:\n\n- **Year 1:** {{siteVisitsY1|int}} visits. Revenue {{revY1|usd}} less operating cost {{rampCost|usd}} gives an operating result of {{opY1|usd}}. After capital cost: {{afterY1|usd}}. With pharmacy margin: {{allY1|usd}}.\n- **Year 2:** {{siteVisitsY2|int}} visits. Revenue {{revY2|usd}} less operating cost {{siteCostY2|usd}} gives an operating result of {{opY2|usd}}. After capital cost: {{afterY2|usd}}. With pharmacy margin: {{allY2|usd}}.\n- **Year 3:** {{siteVisitsY3|int}} visits. Revenue {{revY3|usd}} less operating cost {{siteCostY3|usd}} gives an operating result of {{opY3|usd}}. After capital cost: {{afterY3|usd}}. With pharmacy margin: {{allY3|usd}}.\n- **Years 4 and 5, each:** {{siteVisits|int}} visits. Revenue {{revY4|usd}} less operating cost {{matureCost|usd}} gives an operating result of {{opY4|usd}}. After capital cost: {{afterY4|usd}}. With pharmacy margin: {{allY4|usd}}.\n\nThree answers to \"when does it break even?\"\n\n- **On its own operating cost: year 3.** It takes until the end of year 5 to earn back the losses of years 1 and 2.\n- **After the building: never, on visit revenue alone.** The established site falls {{shortfall|usd}} a year short.\n- **With the pharmacy counted: year 3.**\n\nSo the site pays for its building only through the pharmacy. That is the dependency The Spread measured, showing up in a single decision.\n\n**How much of the pharmacy margin does it need?** The established site, after capital cost:\n\n- **At the full average margin per visit:** {{allY4|usd}} a year.\n- **At half:** {{half|usd}}.\n- **At none:** {{afterY4|usd}}.\n\nThe line is crossed at {{rxNeeded|pct1}} of the average. There are two different reasons the site could fall below it.\n\n*Use.* The projection assumes the new site's patients fill prescriptions through Kestrel Bay's pharmacies at the same rate as today's patients. A new neighborhood may not.\n\n*The program.* The Spread showed that {{savings340b|usd}} of the {{netMargin|usd}} net pharmacy margin is 340B savings. Without 340B prices the margin would be {{marginNo340b|usd}}, or {{shareNo340b|pct1}} of today's: well under half, and close to the bottom line of the three. A loss of part of the program, such as the contract pharmacy channel in \"When a channel shrinks,\" moves the site down this list, and it moves every existing site with it.\n\nThe rebate pilot in \"Discount or rebate\" is a different kind of risk. Under a rebate the price is the same in the end, so the pilot by itself changes when the cash arrives, not the margin. What would lower the margin is what that activity told a CFO to watch: claims that miss the submission window, rebates denied or paid late, the staff time to submit and reconcile, and whether the pilot is extended to more drugs. Check the date on that activity's status card before relying on it.\n\n**What is not in the site's result.** Refinancing the existing debt adds {{refiAdded|usd}} of interest a year. It belongs to Kestrel Bay as a whole and is already inside Covenant's coverage figures, which also leave the pharmacy margin from new patients out. That is the cautious way to test a covenant. A recommendation to the board should show the site at more than one pharmacy margin and say which one it rests on."
   }
 }
