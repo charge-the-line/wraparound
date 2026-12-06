@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "id": "reserve-request",
+  "type": "scenario",
+  "title": "Four hundred thousand before the meeting",
+  "summary": "The chief executive wants to use the reserve for an unbudgeted purchase before the board next meets. Decide who decides, and whether this is an emergency.",
+  "minutes": 15,
+  "difficulty": 3,
+  "objectives": [
+    "o2",
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "hrsa-compliance-manual-ch19",
+      "locator": "\"Demonstrating Compliance\" a and footnote 11; \"Requirements\" and footnote 3 (monthly meetings; meeting by telephone or other electronic means); \"Related Considerations\" (quorum)"
+    },
+    {
+      "ref": "cfr-51c-304",
+      "locator": "42 CFR § 51c.304(d)(3)(iii) (financial management policy, accountability for resources, approval of the budget)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "situation": "It is twelve days before the next board meeting. The chief executive calls the CFO. A dental equipment supplier is offering an imaging unit and four chairs from a cancelled order for {{reserveRequest|usd}}, well under list price, if Kestrel Bay signs within ten days. Nothing like it is in this year's budget.\n\n\"We have {{boardDesignated|usd}} sitting in the reserve,\" the chief executive says. \"Have the executive committee approve it as an emergency and the board can ratify it next month.\"\n\nThree of Kestrel Bay's documents apply. All three are invented for the course.\n\n- **Bylaws:** between meetings the executive committee may act for the board in an emergency, and the full board votes on the action at its next meeting. The chair may call a special meeting on five days' notice, and members may take part by video or telephone.\n- **Delegation of authority:** the CFO may approve a budgeted commitment up to {{doaCfo|usd}} and the chief executive up to {{doaCeo|usd}}. The chief executive may approve an unbudgeted commitment up to {{doaCeoUnbudgeted|usd}} and reports it to the finance committee. Anything larger, and any use of the board-designated reserve, goes to the full board.\n- **Reserve policy:** the reserve exists to keep services running through a shortfall or an emergency. It is not for new projects.\n\n((typical)) Dollar limits like these are each board's choice. No federal rule sets them.",
+    "values": {
+      "daily": "(operatingExpenses - depreciation) / 365",
+      "dailyNew": "(operatingExpenses - depreciation - interestExpense + newBondInterest + rampCost) / 365",
+      "undesignated": "unrestrictedCash - boardDesignated",
+      "daysToday": "unrestrictedCash / daily",
+      "target": "reserveTargetDays * daily",
+      "reserveGap": "target - boardDesignated",
+      "designatedDays": "boardDesignated / daily",
+      "covenantDays": "unrestrictedCash / dailyNew",
+      "floor": "daysCashMinimum * dailyNew",
+      "cushion": "unrestrictedCash - floor",
+      "cashAfter": "unrestrictedCash - reserveRequest",
+      "daysAfter": "cashAfter / dailyNew",
+      "cushionAfter": "cashAfter - floor",
+      "reserveAfter": "boardDesignated - reserveRequest",
+      "reserveDaysAfter": "reserveAfter / daily",
+      "monthly": "reserveRequest / reserveReplenishMonths",
+      "perDay": "daily"
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "Under Kestrel Bay's own policies, whose decision is this?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The chief executive's. It is under the {{doaCeo|usd}} limit.",
+            "guide": "Which of the chief executive's two limits applies to something that is not in the budget?"
+          },
+          {
+            "id": "b",
+            "text": "The full board's. It is unbudgeted, above {{doaCeoUnbudgeted|usd}}, and it draws on the reserve.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "The executive committee's, because the board does not meet in time.",
+            "guide": "Read the bylaw again. What has to be true before the executive committee acts for the board? Is a short deadline the same thing?"
+          }
+        ],
+        "reveal": "Two separate rules send this to the full board: it is an unbudgeted commitment above {{doaCeoUnbudgeted|usd}}, and it would use the board-designated reserve. The {{doaCeo|usd}} limit is for commitments already in the approved budget. The executive committee comes into it only if this is an emergency, which is the next question."
+      },
+      "n2": {
+        "prompt": "Is it an emergency?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Yes. The price is gone before the board meets.",
+            "guide": "What happens to patients, staff or the organization's assets if Kestrel Bay does not buy? Who set the ten days?"
+          },
+          {
+            "id": "b",
+            "text": "No. Nothing is harmed if Kestrel Bay waits or passes. A seller's deadline is an opportunity with a clock on it.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "text": "Yes, if the executive committee agrees to call it one.",
+            "guide": "If a committee can make something an emergency by naming it one, what is left of the board's authority over the reserve?"
+          }
+        ],
+        "reveal": "HRSA's manual says a health center's documents must not let any committee \"reserve approval authority or have veto power over the health center board.\" Its footnote then allows one thing: \"This does not preclude an executive committee from taking actions on behalf of the board in emergencies, on which the full board will subsequently vote.\"\n\nThe manual does not define an emergency. The course's reading, and the sense of Kestrel Bay's bylaw, is an event that would harm patients, staff, assets or compliance before the board could meet. A failed vaccine freezer is one. So is a burst pipe that closes a site. In both, waiting causes the damage.\n\nHere waiting costs a discount. That may be worth acting on, but it does not make the purchase an emergency. If the executive committee signs and the board later disagrees, the equipment is already bought and the \"subsequent vote\" decides nothing."
+      },
+      "n3": {
+        "prompt": "What should the CFO propose?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Tell the chief executive the answer is no and leave it there.",
+            "guide": "Is the purchase a bad idea, or is it only in the wrong channel? What can be done in ten days?"
+          },
+          {
+            "id": "b",
+            "text": "Ask the chair to call a special board meeting, bring one page on cost and cash, and ask the supplier for a few more days.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "c",
+            "text": "Split the order into four purchases, each under {{doaCeoUnbudgeted|usd}}.",
+            "guide": "What is the limit for? What would an auditor call four orders to one supplier in one week?"
+          }
+        ],
+        "reveal": "The board can decide this in time. Kestrel Bay's bylaws allow a special meeting on five days' notice, and HRSA accepts meetings \"by telephone or other means of electronic communication where all parties can both listen and speak to all other parties.\" How notice and quorum work is set by the bylaws and by state law.\n\nThe one page should separate three questions.\n\n- **Is it a good purchase?** Does dental have the visits and the staff to use it, and what would it cost later at full price?\n- **Where does the money come from?** The reserve policy says the reserve is not for new projects. The honest request is to amend the budget and pay from working cash, or to ask the board to make an exception to its own policy and say so.\n- **What does it do to cash?** Covenant days cash goes from {{covenantDays|dec1}} to {{daysAfter|dec1}}, and room above the minimum from {{cushion|usd}} to {{cushionAfter|usd}}, whichever pocket pays. If the board does use the reserve, it falls to {{reserveDaysAfter|dec1}} days against a target of {{reserveTargetDays|int}}, and restoring it within {{reserveReplenishMonths|int}} months takes {{monthly|usd}} a month.\n\nSplitting the order defeats the limit it pretends to respect."
+      }
+    },
+    "debrief": "The chief executive's instinct was about the price. The CFO's job was to move the request into the channel that can say yes.\n\nThree habits carry over.\n\n- **Ask whose decision it is before asking whether it is a good one.** The delegation policy answers the first question in a minute.\n- **Keep the emergency path for emergencies.** Each time it is used for convenience, the limits look more optional and the board's later vote means less.\n- **Keep the reserve's purpose apart from its balance.** The reserve had the money. Its policy did not cover the use.\n\n((typical)) Boards that write \"emergency\" into their bylaws usually define it, name who may declare one, and cap what the executive committee may commit. Kestrel Bay's bylaw does none of these, and the capstone asks you to fix that."
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "id": "approve-or-delegate",
+  "type": "gap-check",
+  "title": "Approve or delegate",
+  "summary": "Five quick questions on what the board must decide itself and what it can hand to a committee or to management.",
+  "minutes": 8,
+  "difficulty": 2,
+  "objectives": [
+    "o1",
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "hrsa-compliance-manual-ch19",
+      "locator": "\"Requirements\"; \"Demonstrating Compliance\" a, c, d and e; footnotes 11 and 13; \"Related Considerations\""
+    },
+    {
+      "ref": "cfr-51c-304",
+      "locator": "42 CFR § 51c.304(d)(3)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "intro": "Answer quickly, from what you already believe. The feedback is about your thinking, not your score.\n\n((typical)) HRSA says what the board must hold. How a board organizes the rest, including dollar limits and committees, is its own choice, and the feedback says where that line falls.",
+    "questions": [
+      {
+        "q": "To save meeting time, the board can let its finance committee give final approval to the annual budget.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are treating the committee as a smaller board. The manual says \"The health center governing board must review and approve the annual Health Center Program project budget,\" and that no committee may \"reserve approval authority or have veto power over the health center board.\" It does not say in so many words whether a board may hand budget approval to a committee. The course's reading is that the full board votes, and the committee's job is to bring it a budget it can understand."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You keep a committee's recommendation apart from the board's approval."
+          }
+        ]
+      },
+      {
+        "q": "HRSA requires the board to approve the hiring of the chief financial officer.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are adding to the board's list. The manual names one position: the board approves \"the selection and termination/dismissal of the health center's Project Director/Chief Executive Officer.\" For everyone else the board's part is to establish the personnel policies, \"including those addressing selection and dismissal procedures, salary and benefit scales.\" ((typical)) Many chief executives consult the board chair or treasurer before hiring a CFO. That is good practice, not a requirement."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know the board hires one person and sets the rules for hiring the rest."
+          }
+        ]
+      },
+      {
+        "q": "Once the board has adopted a billing and collections policy, it does not need to look at it again unless something goes wrong.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are treating adoption as the end of the board's work. HRSA looks for policies that the board has \"adopted, evaluated at least once every three years, and, as needed, approved updates to.\" That covers the sliding fee discount program, quality improvement, billing and collections, financial management and personnel."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know a board policy carries a review date."
+          }
+        ]
+      },
+      {
+        "q": "Writing the step-by-step procedure that carries out a board policy is management's job.",
+        "options": [
+          {
+            "text": "True",
+            "correct": true,
+            "shows": "You separate policy from procedure. The manual puts it this way: the board \"is generally responsible for establishing and/or approving policies that govern health center operations, while the health center's staff is generally responsible for implementing and ensuring adherence to these policies (including through operating procedures).\""
+          },
+          {
+            "text": "False",
+            "correct": false,
+            "shows": "You are pulling the board into operations. The manual says the board \"is generally responsible for establishing and/or approving policies,\" while staff are \"generally responsible for implementing and ensuring adherence to these policies (including through operating procedures).\" A board that writes procedures has less time for the decisions only it can make."
+          }
+        ]
+      },
+      {
+        "q": "The executive committee can approve adding a new site at its regular meeting and tell the full board afterwards.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are using the emergency path for ordinary business. Approving sites is one of the board's required authorities. The manual allows one exception to the rule against committees holding them: it \"does not preclude an executive committee from taking actions on behalf of the board in emergencies, on which the full board will subsequently vote.\" A site is planned for months. It is not an emergency."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know the executive committee acts for the board only in an emergency, and that the full board still votes."
+          }
+        ]
+      }
+    ]
+  }
+}

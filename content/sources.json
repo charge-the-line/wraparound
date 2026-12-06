@@ -528,6 +528,110 @@
       "citation": "42 U.S.C. § 1395jjj",
       "publisher": "govinfo.gov (U.S. Government Publishing Office), United States Code, 2024 Edition",
       "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXVIII-partE-sec1395jjj.htm"
+    },
+    {
+      "id": "hrsa-compliance-manual-ch13",
+      "kind": "agency-manual",
+      "title": "Health Center Program Compliance Manual, Chapter 13: Conflict of Interest",
+      "citation": "HRSA Bureau of Primary Health Care, page last reviewed December 2025",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/compliance/compliance-manual/chapter13"
+    },
+    {
+      "id": "hrsa-compliance-manual-ch20",
+      "kind": "agency-manual",
+      "title": "Health Center Program Compliance Manual, Chapter 20: Board Composition",
+      "citation": "HRSA Bureau of Primary Health Care, page last reviewed November 2025",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/compliance/compliance-manual/chapter20"
+    },
+    {
+      "id": "cfr-51c-304",
+      "kind": "regulation",
+      "title": "Grants for community health services: Governing board",
+      "citation": "42 CFR § 51c.304",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-51c.304"
+    },
+    {
+      "id": "cfr2-200-303",
+      "kind": "regulation",
+      "title": "Uniform Guidance: Internal controls",
+      "citation": "2 CFR § 200.303",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.303"
+    },
+    {
+      "id": "cfr2-200-318",
+      "kind": "regulation",
+      "title": "Uniform Guidance: General procurement standards",
+      "citation": "2 CFR § 200.318",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.318"
+    },
+    {
+      "id": "cfr2-200-501",
+      "kind": "regulation",
+      "title": "Uniform Guidance: Audit requirements",
+      "citation": "2 CFR § 200.501",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.501"
+    },
+    {
+      "id": "cfr2-200-502",
+      "kind": "regulation",
+      "title": "Uniform Guidance: Basis for determining Federal awards expended",
+      "citation": "2 CFR § 200.502",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.502"
+    },
+    {
+      "id": "cfr2-200-508",
+      "kind": "regulation",
+      "title": "Uniform Guidance: Auditee responsibilities",
+      "citation": "2 CFR § 200.508",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.508"
+    },
+    {
+      "id": "cfr2-200-511",
+      "kind": "regulation",
+      "title": "Uniform Guidance: Audit findings follow-up",
+      "citation": "2 CFR § 200.511",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.511"
+    },
+    {
+      "id": "cfr2-200-512",
+      "kind": "regulation",
+      "title": "Uniform Guidance: Report submission",
+      "citation": "2 CFR § 200.512",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.512"
+    },
+    {
+      "id": "cfr2-200-516",
+      "kind": "regulation",
+      "title": "Uniform Guidance: Audit findings",
+      "citation": "2 CFR § 200.516",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.516"
+    },
+    {
+      "id": "cfr2-200-518",
+      "kind": "regulation",
+      "title": "Uniform Guidance: Major program determination",
+      "citation": "2 CFR § 200.518",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.518"
+    },
+    {
+      "id": "irs-990-instructions-2025",
+      "kind": "agency-manual",
+      "title": "Instructions for Form 990, Return of Organization Exempt From Income Tax (2025)",
+      "citation": "Internal Revenue Service, Instructions for Form 990 (2025)",
+      "publisher": "Internal Revenue Service",
+      "url": "https://www.irs.gov/instructions/i990"
     }
   ]
 }

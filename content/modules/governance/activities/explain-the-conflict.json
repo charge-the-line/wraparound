@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "explain-the-conflict",
+  "type": "teach-back",
+  "title": "Explain the conflict",
+  "summary": "A new board member wants to help choose a supplier that happens to be her employer. Explain why she cannot, without making it an accusation.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": [
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr2-200-318",
+      "locator": "2 CFR § 200.318(c)(1)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch13",
+      "locator": "\"Requirements\"; \"Demonstrating Compliance\" a and d; footnotes 1 and 3"
+    },
+    {
+      "ref": "irs-990-instructions-2025",
+      "locator": "Part VI, lines 12a and 12b"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "audience": "Denise, a patient member elected in the spring. She manages the regional office of a dental supply distributor and knows the products better than anyone at Kestrel Bay.",
+    "prompt": "Kestrel Bay is choosing a dental supply contract that will be paid partly from its federal grant. Denise's employer is one of three bidders. She says: \"I can tell you which of these companies will actually deliver on time. Let me sit in on the selection. I won't vote.\" Answer her.\n\n((typical)) Kestrel Bay asks every board member and manager to complete a written disclosure form each year and whenever something changes. The yearly form is the organization's choice; the written disclosure is a federal requirement.",
+    "limits": {
+      "maxWords": 200,
+      "avoid": [
+        "recusal",
+        "procurement",
+        "fiduciary",
+        "Uniform Guidance",
+        "arm's length"
+      ]
+    },
+    "mustCover": [
+      "She has to tell Kestrel Bay about the connection in writing",
+      "She cannot take part in choosing, awarding or managing this contract, and sitting in on the discussion is taking part",
+      "It covers how things look as well as how they are",
+      "She may not accept gifts or favors from any of the bidders",
+      "This is not an accusation: she stays on the board and her knowledge is welcome everywhere else"
+    ],
+    "values": {},
+    "modelAnswer": "Denise, you probably do know these companies best, and that is exactly why you have to stay out of this one.\n\nWhen a contract is paid with federal money, the rule is plain. Nobody whose employer is bidding may take part in choosing the supplier, awarding the contract or managing it afterwards. Sitting in and advising is taking part, even without a vote. The rule also covers how it looks. If your company won after you were in the room, nobody could show your presence made no difference.\n\nSo three things. Put the connection in writing on our disclosure form. Step out whenever this contract is discussed, and we will note that in the minutes and in the contract file. And take nothing from any bidder, not a lunch.\n\nNone of this says you did anything wrong. You told us, which is what the rule asks. You stay on the board, and on anything that does not involve your employer, we want everything you know.",
+    "tutor": "You are a patient tutor helping a health center finance leader practice explaining a conflict of interest rule to a new board member with no legal training.\n\nContext: the health center is fictional (Kestrel Bay Community Health Centers). It is choosing a supply contract paid partly with federal grant funds, and the board member's employer is a bidder. Federal rules (2 CFR 200.318(c)(1)) say no employee, officer, agent or board member with a real or apparent conflict of interest may participate in the selection, award or administration of a contract supported by a federal award; a conflict includes a financial interest held by an organization that employs the person; and none of them may solicit or accept gratuities or favors from contractors. HRSA expects written disclosure and a record in the contract file. The board member has done nothing wrong and remains on the board.\n\nMy explanation is below. Please:\n1. Tell me which of these points I covered and which I missed:\n{{mustCover}}\n2. Point out any jargon a non-lawyer would not follow.\n3. Point out anything that sounds like an accusation, and anything I stated as a federal rule that is only this health center's practice.\n4. Ask me one follow-up question Denise might ask.\nDo not rewrite it for me.\n\nMy explanation:\n{{response}}"
+  }
+}

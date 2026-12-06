@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "id": "governance",
+  "title": "Consumer Majority",
+  "subject": "Governance",
+  "summary": "Who sits on a health center board, what it must decide itself and what it can hand to management, how reserves and spending limits are set, and what the board owes the audit.",
+  "version": "0.1.0",
+  "jurisdiction": [
+    "federal"
+  ],
+  "requireBasis": true,
+  "bestAfter": [
+    "capital-debt",
+    "strategy"
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "State who may sit on a health center board and which decisions federal rules give to the board itself."
+    },
+    {
+      "id": "o2",
+      "text": "Separate what the board must approve from what it may delegate, and write dollar limits and an emergency path that respect the difference."
+    },
+    {
+      "id": "o3",
+      "text": "Tell undesignated, board-designated and donor-restricted money apart, and work out what a reserve policy does to days cash and covenant headroom."
+    },
+    {
+      "id": "o4",
+      "text": "Explain the board's part in internal control, conflicts of interest and the Single Audit."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "The board",
+      "activities": [
+        "the-board-hrsa-requires",
+        "counting-the-board",
+        "approve-or-delegate",
+        "explain-the-conflict"
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Reserves and authority",
+      "activities": [
+        "three-kinds-of-money",
+        "reserve-days",
+        "reserve-request"
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Controls and the audit",
+      "activities": [
+        "single-audit-numbers",
+        "the-finding",
+        "authority-and-reserves"
+      ]
+    }
+  ],
+  "regulatoryWatch": [
+    {
+      "id": "governance-chapters",
+      "topic": "HRSA Compliance Manual chapters on the board, conflicts of interest and financial management",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-06-30",
+      "note": "Chapters 19 and 20 were read as last reviewed November 2025; Chapters 13 and 15 as last reviewed December 2025.",
+      "affects": [
+        "the-board-hrsa-requires",
+        "counting-the-board",
+        "approve-or-delegate",
+        "explain-the-conflict",
+        "reserve-request",
+        "the-finding"
+      ]
+    },
+    {
+      "id": "single-audit-threshold",
+      "topic": "The Single Audit threshold and the Uniform Guidance",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-06-30",
+      "note": "2 CFR Part 200 was read on ecfr.gov as up to date on December 3, 2026. The threshold in § 200.501 is the current one; the 2025 Form 990 instructions still describe the earlier, lower figure in Part XII, line 3a.",
+      "affects": [
+        "single-audit-numbers",
+        "the-finding"
+      ]
+    }
+  ],
+  "basisNotes": {
+    "mixed": "This activity mixes federal requirements with a board's own choices. Dollar limits, committees and reserve targets are set by each board; anything marked “Typical practice” or “Typical market practice” is not law.",
+    "market-practice": "This activity is about a board's own policies and typical practice, not law."
+  }
+}

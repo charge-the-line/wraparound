@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "id": "three-kinds-of-money",
+  "type": "concept",
+  "title": "Three kinds of money",
+  "summary": "Undesignated, board-designated and donor-restricted: who put the limit on each, who can lift it, and which ones a lender counts.",
+  "minutes": 10,
+  "difficulty": 2,
+  "objectives": [
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "irs-990-instructions-2025",
+      "locator": "Part X, lines 27 and 28, and the caution before line 27"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch15",
+      "locator": "\"Requirements\" (use of non-grant funds; drawing federal funds)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch19",
+      "locator": "\"Requirements\" (the board adopts financial management policies)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "idea": "Whoever put the limit on a dollar is the one who can lift it. A donor's restriction binds the organization. A board's designation lasts until the board votes otherwise.",
+    "explain": "A nonprofit's balance sheet sorts what it owns into two classes, and the dividing line is whether a donor set a condition.\n\n**With donor restrictions.** The Form 990 instructions describe them: \"Donors' restrictions may require that resources be used after a specified date (time restrictions), or that resources be used for a specified purpose (purpose restrictions), or both.\" The organization accepted the gift on those terms. Neither management nor the board can redirect it.\n\n**Without donor restrictions.** Everything else. Inside this class a board may set money aside for a purpose of its own choosing: an operating reserve, a building fund. That is a board designation, and the instructions are direct about where it goes: \"All funds without donor-imposed restrictions must be reported on line 27, regardless of the existence of any board designations or appropriations.\" Line 27 is net assets without donor restrictions.\n\nSo a board-designated reserve is unrestricted money with a rule the board wrote for itself. ((typical)) The board that made the designation can change or release it by its own vote, in whatever way its reserve policy says.\n\nTwo other kinds of cash are easy to mistake for reserves.\n\n- **Federal award cash.** A health center must have procedures for \"drawing down Federal award funds in a manner that minimizes the time elapsing between the transfer of the Federal award funds from HRSA and the disbursement of these funds.\" Grant cash is drawn to be spent, not held.\n- **Cash held under a loan agreement,** such as the trustee-held reserve fund in Covenant. The loan documents decide when it can be touched.\n\nOne limit applies to all of a health center's own money. Non-grant funds may be used for purposes \"not specifically prohibited under section 330, if such use furthers the objectives of the [health center] project.\" A reserve is the health center's to direct, inside that boundary.",
+    "everyday": "A grandmother gives a family money \"for the child's schooling.\" That money has her condition on it. The same family decides to put something aside each month for a new roof. That is their own rule, and if the car breaks down they can vote at the kitchen table to use the roof fund. The checking account has no label at all.",
+    "inPractice": "Kestrel Bay has {{unrestrictedCash|usd}} of unrestricted cash. The board has designated {{boardDesignated|usd}} of it as an operating reserve, which leaves {{undesignated|usd}} undesignated. Both parts are unrestricted, and on the balance sheet both sit in net assets without donor restrictions.\n\nSeparately, it holds {{donorRestricted|usd}} given by a local foundation for dental equipment. That is donor-restricted. It is not part of the {{unrestrictedCash|usd}} and has never been in Kestrel Bay's days cash.\n\nWhat each means for a spending decision:\n\n- **Undesignated:** management spends it within the budget and the dollar limits the board has set.\n- **Board-designated:** Kestrel Bay's reserve policy requires a vote of the full board.\n- **Donor-restricted:** dental equipment only.\n\n((practice)) Loan agreements usually count board-designated money in days cash, because the board can release it, and leave out donor-restricted money and funds held by a trustee. That is a contract term, and Kestrel Bay's draft agreement says so in words. So designating the reserve did not change the figures in Covenant.",
+    "values": {
+      "undesignated": "unrestrictedCash - boardDesignated"
+    },
+    "checks": [
+      {
+        "q": "The board votes to designate part of Kestrel Bay's cash as an operating reserve. Where does that money appear on the balance sheet afterwards?",
+        "options": [
+          {
+            "text": "In net assets with donor restrictions",
+            "correct": false
+          },
+          {
+            "text": "In net assets without donor restrictions, as before",
+            "correct": true
+          },
+          {
+            "text": "In a liability, because it is owed to the reserve",
+            "correct": false
+          }
+        ],
+        "why": "Only a donor creates a donor restriction. The Form 990 instructions say funds without donor-imposed restrictions are reported as such \"regardless of the existence of any board designations.\""
+      },
+      {
+        "q": "Payroll is tight for two weeks. The chief executive suggests using the foundation's dental equipment gift and putting it back next month. Can the board approve that?",
+        "options": [
+          {
+            "text": "Yes, with a vote of the full board",
+            "correct": false
+          },
+          {
+            "text": "No. The restriction is the donor's, and the board cannot lift it",
+            "correct": true
+          },
+          {
+            "text": "Yes, because the money will be replaced",
+            "correct": false
+          }
+        ],
+        "why": "The gift was accepted for a purpose. A short cash need is what the line of credit and the board's own reserve are for, and the board can release its own reserve."
+      },
+      {
+        "q": "Did designating the reserve change Kestrel Bay's days cash under its loan covenant?",
+        "options": [
+          {
+            "text": "Yes. It fell, because the reserve is set aside",
+            "correct": false
+          },
+          {
+            "text": "No. The cash is the same; what changed is who must approve spending it",
+            "correct": true
+          },
+          {
+            "text": "Yes. It rose, because reserves count double",
+            "correct": false
+          }
+        ],
+        "why": "Kestrel Bay's agreement counts all unrestricted cash, designated or not. A designation is a governance step. Only spending the money changes the ratio."
+      }
+    ]
+  }
+}

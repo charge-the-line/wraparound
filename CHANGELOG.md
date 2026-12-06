@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 (Phase 2f, awaiting review)
+
+- Consumer Majority (Governance): first 10 activities, federal only. All ten checked.
+- Kestrel Bay's board, committees, board-designated reserve and reserve policy, delegation-of-authority limits and federal awards, tied to the existing profile. Covenant's days cash figures are unchanged.
+
 ## 0.5.0 (Phase 2e, released December 6, 2026)
 
 - Margin & Mission (Strategy): first 10 activities, federal only. All ten verified by the owner on December 6, 2026.

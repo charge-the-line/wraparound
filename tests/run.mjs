@@ -204,6 +204,36 @@ for (const f of fs.readdirSync(C('modules/strategy/activities'))) {
   if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical|judgment)\)\)/.test(JSON.stringify(act.body)), true);
   eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
 }
+// governance: the board, the reserve and the audit figures must tie to the rest of the profile, and Covenant's days cash must not move
+{
+  eq('board: members sum', env.boardPatients + env.boardNonPatients, env.boardMembers);
+  eq('board: patient share', WA.fmt(env.boardPatients / env.boardMembers, 'pct1'), '60.0%');
+  eq('board: three patient vacancies leave exactly half', (env.boardPatients - 3) / (env.boardMembers - 3), 0.5);
+  eq('board: health care income limit', env.boardNonPatients / 2, 3);
+  const daily = (env.operatingExpenses - env.depreciation) / 365;
+  const dailyNew = (env.operatingExpenses - env.depreciation - env.interestExpense + env.newBondInterest + env.rampCost) / 365;
+  eq('reserve: days cash today is unchanged by the designation', WA.fmt(env.unrestrictedCash / daily, 'dec1'), '62.3');
+  eq('reserve: target in dollars', Math.round(env.reserveTargetDays * daily), 6739726);
+  eq('reserve: gap to target', Math.round(env.reserveTargetDays * daily - env.boardDesignated), 739726);
+  eq('reserve: days in the reserve', WA.fmt(env.boardDesignated / daily, 'dec1'), '26.7');
+  eq('reserve: working cash in days', WA.fmt((env.unrestrictedCash - env.boardDesignated) / daily, 'dec1'), '35.6');
+  eq('reserve: covenant days cash still matches Covenant', WA.fmt(env.unrestrictedCash / dailyNew, 'dec1'), '59.6');
+  eq('reserve: covenant headroom still matches Covenant', Math.round(env.unrestrictedCash - env.daysCashMinimum * dailyNew), 3435479);
+  eq('reserve: days cash if designated funds were excluded', WA.fmt((env.unrestrictedCash - env.boardDesignated) / dailyNew, 'dec1'), '34.1');
+  eq('reserve: days cash after the request is spent', WA.fmt((env.unrestrictedCash - env.reserveRequest) / dailyNew, 'dec1'), '57.9');
+  eq('reserve: headroom after the request is spent', Math.round(env.unrestrictedCash - env.reserveRequest - env.daysCashMinimum * dailyNew), 3035479);
+  eq('reserve: monthly rebuilding', Math.round(env.reserveRequest / env.reserveReplenishMonths), 16667);
+  eq('delegation: the request is above the CEO unbudgeted limit', env.reserveRequest > env.doaCeoUnbudgeted, true);
+  eq('audit: federal awards expended', env.section330Grant + env.otherFederal, 13000000);
+  eq('audit: 40 percent coverage', 0.4 * (env.section330Grant + env.otherFederal), 5200000);
+  eq('audit: Section 330 share', WA.fmt(env.section330Grant / (env.section330Grant + env.otherFederal), 'pct1'), '73.1%');
+}
+for (const f of fs.readdirSync(C('modules/governance/activities'))) {
+  const act = JSON.parse(fs.readFileSync(C('modules/governance/activities/' + f), 'utf8'));
+  eq(f + ': declares a basis', ['rule', 'market-practice', 'mixed'].includes(act.basis), true);
+  if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical|judgment)\)\)/.test(JSON.stringify(act.body)), true);
+  eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
+}
 // every Covenant activity declares its basis, and market practice is always labeled
 for (const f of fs.readdirSync(C('modules/capital-debt/activities'))) {
   const act = JSON.parse(fs.readFileSync(C('modules/capital-debt/activities/' + f), 'utf8'));

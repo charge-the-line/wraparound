@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "id": "counting-the-board",
+  "type": "calc",
+  "title": "Counting the board",
+  "summary": "Work out how close Kestrel Bay's board is to each composition limit, and what a few resignations would do.",
+  "minutes": 14,
+  "difficulty": 2,
+  "objectives": [
+    "o1"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "rule",
+  "sources": [
+    {
+      "ref": "hrsa-compliance-manual-ch20",
+      "locator": "\"Requirements\"; \"Demonstrating Compliance\" b and c; footnotes 9 and 13"
+    },
+    {
+      "ref": "cfr-51c-304",
+      "locator": "42 CFR § 51c.304(a), (b)(1), (b)(2)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "setup": "Board composition is arithmetic that changes every time a member joins, leaves or stops being a patient. HRSA's tests are:\n\n- at least 9 and no more than 25 voting members;\n- at least 51 percent of them patients;\n- of the non-patient members, no more than one-half earning more than 10 percent of their income from the health care industry.\n\nHRSA's own example: \"in a 9 member board with 5 patient board members, there could be 4 non-patient board members. In this case, no more than 2 non-patient board members could earn more than 10 percent of their income from the health care industry.\"\n\nKestrel Bay has {{boardMembers|int}} voting members: {{boardPatients|int}} patients and {{boardNonPatients|int}} others, {{boardHealthIncome|int}} of whom earn more than 10 percent of their income from health care.\n\nThis exercise counts the members actually seated. That is the course's reading of \"board members\"; the manual does not discuss vacant seats.",
+    "inputs": [
+      "boardMembers",
+      "boardPatients",
+      "boardNonPatients",
+      "boardHealthIncome"
+    ],
+    "values": {
+      "minShare": 0.51,
+      "left3": "boardPatients - 3",
+      "seats3": "boardMembers - 3",
+      "left2": "boardPatients - 2",
+      "grown": "boardMembers + 2",
+      "grownNon": "boardNonPatients + 2",
+      "grownLimit": "(boardNonPatients + 2) / 2",
+      "grownHealth": "boardHealthIncome + 2",
+      "left1": "boardPatients - 1"
+    },
+    "steps": [
+      {
+        "id": "share",
+        "prompt": "What share of Kestrel Bay's voting members are patients?",
+        "expr": "boardPatients / boardMembers",
+        "expected": 0.6,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{boardPatients|int}} ÷ {{boardMembers|int}} = {{share|pct1}}. The test is at least 51 percent."
+      },
+      {
+        "id": "needed",
+        "prompt": "What is 51 percent of {{boardMembers|int}} members? Give the figure before rounding.",
+        "expr": "minShare * boardMembers",
+        "expected": 7.65,
+        "format": "dec2",
+        "tolerance": 0.005,
+        "worked": "0.51 × {{boardMembers|int}} = {{needed|dec2}}. People come whole, so a board of {{boardMembers|int}} needs 8 patient members. Kestrel Bay has one to spare."
+      },
+      {
+        "id": "vacant",
+        "prompt": "Three patient members resign in one season and their seats stay empty. What share of the seated members are patients now?",
+        "expr": "(boardPatients - 3) / (boardMembers - 3)",
+        "expected": 0.5,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{left3|int}} ÷ {{seats3|int}} = {{vacant|pct1}}. **Half is not a majority of at least 51 percent.** Two resignations would have left {{left2|int}} of 13, which still passes."
+      },
+      {
+        "id": "replaced",
+        "prompt": "Instead, two patient members leave and the board fills both seats with non-patient members. What is the patient share?",
+        "expr": "(boardPatients - 2) / boardMembers",
+        "expected": 0.467,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{left2|int}} ÷ {{boardMembers|int}} = {{replaced|pct1}}. **Filling a patient seat with a non-patient costs more than leaving it empty.**"
+      },
+      {
+        "id": "limit",
+        "prompt": "How many of the {{boardNonPatients|int}} non-patient members may earn more than 10 percent of their income from health care?",
+        "expr": "boardNonPatients / 2",
+        "expected": 3,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{boardNonPatients|int}} ÷ 2 = {{limit|int}}. Kestrel Bay has {{boardHealthIncome|int}}, so one more is allowed."
+      },
+      {
+        "id": "grow",
+        "prompt": "The nominating committee wants to add two non-patient members, a hospital executive and a physician who still consults, and grow the board to {{grown|int}}. What would the patient share be?",
+        "expr": "boardPatients / (boardMembers + 2)",
+        "expected": 0.529,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{boardPatients|int}} ÷ {{grown|int}} = {{grow|pct1}}, which passes. The other test is at its edge: {{grownNon|int}} non-patient members allow {{grownLimit|int}} with health care income, and the board would have {{grownHealth|int}}. Both tests pass with nothing to spare on either."
+      }
+    ],
+    "takeaway": "Kestrel Bay passes every test today, with a margin of one person on the patient majority and one on health care income.\n\nThree things move the count without anyone voting on it:\n\n- **A resignation.** The share is of the members seated.\n- **A lapse.** A patient member who has had no in-scope visit for 24 months no longer counts as a patient. With one lapse Kestrel Bay would have {{left1|int}} patient members of {{boardMembers|int}}, still passing, with nothing to spare.\n- **A job change.** A non-patient member who takes work in health care can tip the income test.\n\nHRSA expects the health center to have \"documentation that the board is composed of\" members who meet these tests, and to verify \"periodically (for example, annually or during the selection or renewal of board member terms)\" that no member is an employee or an employee's immediate family. The board's own count, kept current, is that documentation."
+  }
+}
