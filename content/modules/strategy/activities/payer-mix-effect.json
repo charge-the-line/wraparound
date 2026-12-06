@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "id": "payer-mix-effect",
+  "type": "calc",
+  "title": "What the payer mix does",
+  "summary": "The new site sees more Medicaid and self-pay patients than Kestrel Bay as a whole. Work out what that does to each visit and to the year.",
+  "minutes": 14,
+  "difficulty": 2,
+  "objectives": [
+    "o1",
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "market-practice",
+  "sources": [
+    {
+      "ref": "cfr-51c-303",
+      "locator": "42 CFR § 51c.303(f) (a schedule of discounts adjusted on the basis of the patient's ability to pay)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "setup": "((practice)) This is arithmetic on Kestrel Bay's own rates. The rates are invented and are not any state's.\n\nA visit costs about the same to deliver whoever pays for it. What it brings in depends on the payer. Kestrel Bay's rates from the Encounter module: Medicaid {{medicaidPpsRate|usd}} a visit, Medicare {{medicarePpsRate|usd}}, commercial {{commercialPayment|usd}} on average. Self-pay patients are charged on the sliding fee, and Kestrel Bay collects {{selfPayCollections|usd}} on {{selfPayVisits|int}} self-pay visits.\n\nThe new site is in a neighborhood with more Medicaid coverage and more people without insurance than Kestrel Bay's average. Once established, it expects {{siteMedicaidVisits|int}} Medicaid visits, {{siteMedicareVisits|int}} Medicare, {{siteCommercialVisits|int}} commercial and {{siteSelfPayVisits|int}} self-pay, at a cost of {{matureCost|usd}} a year.",
+    "inputs": [
+      "siteMedicaidVisits",
+      "siteMedicareVisits",
+      "siteCommercialVisits",
+      "siteSelfPayVisits",
+      "medicaidPpsRate",
+      "medicarePpsRate",
+      "commercialPayment",
+      "selfPayCollections",
+      "selfPayVisits",
+      "patientServicesRevenue",
+      "totalVisits",
+      "matureCost"
+    ],
+    "values": {
+      "siteVisits": "siteMedicaidVisits + siteMedicareVisits + siteCommercialVisits + siteSelfPayVisits",
+      "kbSelfPayShare": "selfPayVisits / totalVisits",
+      "enrollVisits": 1000
+    },
+    "steps": [
+      {
+        "id": "selfPayShare",
+        "prompt": "The site expects {{siteVisits|int}} visits a year once established. What share of them are self-pay? Answer as a percentage to one decimal place.",
+        "expr": "siteSelfPayVisits / siteVisits",
+        "expected": 0.167,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{siteSelfPayVisits|int}} ÷ {{siteVisits|int}} = {{selfPayShare|pct1}}. Across Kestrel Bay it is {{kbSelfPayShare|pct1}}."
+      },
+      {
+        "id": "selfPayPerVisit",
+        "prompt": "What does Kestrel Bay collect on an average self-pay visit? Answer to the cent.",
+        "expr": "selfPayCollections / selfPayVisits",
+        "expected": 53.43,
+        "format": "usd2",
+        "tolerance": 0.01,
+        "worked": "{{selfPayCollections|usd}} ÷ {{selfPayVisits|int}} = {{selfPayPerVisit|usd2}}."
+      },
+      {
+        "id": "siteRevenue",
+        "prompt": "At those rates, what does the established site bring in from visits in a year?",
+        "expr": "siteMedicaidVisits * medicaidPpsRate + siteMedicareVisits * medicarePpsRate + siteCommercialVisits * commercialPayment + siteSelfPayVisits * selfPayPerVisit",
+        "expected": 4500000,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{siteMedicaidVisits|int}} × {{medicaidPpsRate|usd}} + {{siteMedicareVisits|int}} × {{medicarePpsRate|usd}} + {{siteCommercialVisits|int}} × {{commercialPayment|usd}} + {{siteSelfPayVisits|int}} × {{selfPayPerVisit|usd2}} = {{siteRevenue|usd}}. This is the established-year revenue the Covenant module used."
+      },
+      {
+        "id": "sitePerVisit",
+        "prompt": "What is that per visit? Answer to the cent.",
+        "expr": "siteRevenue / siteVisits",
+        "expected": 168.63,
+        "format": "usd2",
+        "tolerance": 0.01,
+        "worked": "{{siteRevenue|usd}} ÷ {{siteVisits|int}} = {{sitePerVisit|usd2}}."
+      },
+      {
+        "id": "kbPerVisit",
+        "prompt": "Kestrel Bay as a whole brings in {{patientServicesRevenue|usd}} on {{totalVisits|int}} visits. What is that per visit? Answer to the cent.",
+        "expr": "patientServicesRevenue / totalVisits",
+        "expected": 180.95,
+        "format": "usd2",
+        "tolerance": 0.01,
+        "worked": "{{patientServicesRevenue|usd}} ÷ {{totalVisits|int}} = {{kbPerVisit|usd2}}."
+      },
+      {
+        "id": "mixGap",
+        "prompt": "If the site's visits paid like Kestrel Bay's average visit, how much more would it bring in each year?",
+        "expr": "(kbPerVisit - sitePerVisit) * siteVisits",
+        "expected": 328714,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "({{kbPerVisit|usd2}} − {{sitePerVisit|usd2}}) × {{siteVisits|int}} = {{mixGap|usd}}. That is the cost of the site's payer mix, set against a contribution margin of {{contribution|usd}}.",
+        "values": {
+          "contribution": "matureRevenue - matureCost"
+        }
+      },
+      {
+        "id": "costPerVisit",
+        "prompt": "What does a visit at the established site cost to deliver? Answer to the cent.",
+        "expr": "matureCost / siteVisits",
+        "expected": 149.9,
+        "format": "usd2",
+        "tolerance": 0.01,
+        "worked": "{{matureCost|usd}} ÷ {{siteVisits|int}} = {{costPerVisit|usd2}}."
+      },
+      {
+        "id": "selfPayResult",
+        "prompt": "What is the result on an average self-pay visit at the site: what is collected less what the visit costs? Answer to the cent; it is negative.",
+        "expr": "selfPayPerVisit - costPerVisit",
+        "expected": -96.47,
+        "format": "usd2",
+        "tolerance": 0.01,
+        "worked": "{{selfPayPerVisit|usd2}} − {{costPerVisit|usd2}} = {{selfPayResult|usd2}}. A Medicaid visit at the same cost leaves {{medicaidResult|usd2}}.",
+        "values": {
+          "medicaidResult": "medicaidPpsRate - costPerVisit"
+        }
+      },
+      {
+        "id": "enrollGain",
+        "prompt": "Suppose enrollment help moves {{enrollVisits|int}} of the site's self-pay visits to Medicaid, because those patients were eligible all along. How much does the site's revenue rise?",
+        "expr": "enrollVisits * (medicaidPpsRate - selfPayPerVisit)",
+        "expected": 136566,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{enrollVisits|int}} × ({{medicaidPpsRate|usd}} − {{selfPayPerVisit|usd2}}) = {{enrollGain|usd}}."
+      }
+    ],
+    "takeaway": "The site earns {{sitePerVisit|usd2}} a visit against Kestrel Bay's {{kbPerVisit|usd2}}. Over a year that difference is {{mixGap|usd}}, which is most of the site's contribution margin.\n\nTwo things follow, and they pull in different directions.\n\n**Margin.** Every self-pay visit at the site costs Kestrel Bay {{selfPayResult|usd2}} more than it brings in. A projection that gets the payer mix wrong by a few points gets the site wrong.\n\n**Mission.** Those are the patients the health center exists for. The sliding fee is a requirement of the program, and a neighborhood with many people who cannot pay is a reason to open there, not a reason to stay away. The finance leader's job is to say what serving them costs and where the money to do it comes from.\n\nThe one lever that serves both is enrollment. Helping eligible patients get coverage raises revenue by {{enrollGain|usd}} for every {{enrollVisits|int}} visits and costs the patient nothing."
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "kbchc",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "fictional": true,
   "name": "Kestrel Bay Community Health Centers",
   "shortName": "Kestrel Bay",
@@ -218,6 +218,43 @@
       "uncollectedWithDocumentation": 200000,
       "reimbursableShare": 0.65,
       "slidingFeeWithIndigenceDetermination": 120000
+    },
+    "newSite": {
+      "matureVisitsByPayer": {
+        "medicaid": 17280,
+        "medicare": 2520,
+        "commercial": 2430,
+        "selfPay": 4455
+      },
+      "visitsByYear": {
+        "y1": 11860,
+        "y2": 17790,
+        "y3": 23720,
+        "y4": 26685,
+        "y5": 26685
+      },
+      "operatingCostByYear": {
+        "y1": 2900000,
+        "y2": 3400000,
+        "y3": 3700000,
+        "y4": 4000000,
+        "y5": 4000000
+      },
+      "holdingCostIfDelayed": 300000
+    },
+    "valueBased": {
+      "sharedSavings": {
+        "beneficiaries": 9000,
+        "benchmarkPerBeneficiary": 11000,
+        "actualPerBeneficiary": 10560,
+        "sharingRate": 0.5,
+        "kestrelBayShareOfAco": 0.4
+      },
+      "capitation": {
+        "members": 12000,
+        "perMemberPerMonth": 36,
+        "visitReduction": 0.1
+      }
     }
   },
   "vars": {
@@ -815,6 +852,96 @@
       "path": "medicareCoinsurance.slidingFeeWithIndigenceDetermination",
       "label": "Of the sliding fee discounts, for patients with a documented Medicare indigence determination",
       "unit": "usd"
+    },
+    "siteMedicaidVisits": {
+      "path": "newSite.matureVisitsByPayer.medicaid",
+      "label": "New site, established: Medicaid visits",
+      "unit": "int"
+    },
+    "siteMedicareVisits": {
+      "path": "newSite.matureVisitsByPayer.medicare",
+      "label": "New site, established: Medicare visits",
+      "unit": "int"
+    },
+    "siteCommercialVisits": {
+      "path": "newSite.matureVisitsByPayer.commercial",
+      "label": "New site, established: commercial visits",
+      "unit": "int"
+    },
+    "siteSelfPayVisits": {
+      "path": "newSite.matureVisitsByPayer.selfPay",
+      "label": "New site, established: self-pay visits",
+      "unit": "int"
+    },
+    "siteVisitsY1": {
+      "path": "newSite.visitsByYear.y1",
+      "label": "New site visits, year 1",
+      "unit": "int"
+    },
+    "siteVisitsY2": {
+      "path": "newSite.visitsByYear.y2",
+      "label": "New site visits, year 2",
+      "unit": "int"
+    },
+    "siteVisitsY3": {
+      "path": "newSite.visitsByYear.y3",
+      "label": "New site visits, year 3",
+      "unit": "int"
+    },
+    "siteCostY2": {
+      "path": "newSite.operatingCostByYear.y2",
+      "label": "New site operating cost, year 2",
+      "unit": "usd"
+    },
+    "siteCostY3": {
+      "path": "newSite.operatingCostByYear.y3",
+      "label": "New site operating cost, year 3",
+      "unit": "usd"
+    },
+    "holdingCost": {
+      "path": "newSite.holdingCostIfDelayed",
+      "label": "Cost of holding the building closed for a year",
+      "unit": "usd"
+    },
+    "acoBeneficiaries": {
+      "path": "valueBased.sharedSavings.beneficiaries",
+      "label": "Medicare beneficiaries assigned to the accountable care organization",
+      "unit": "int"
+    },
+    "acoBenchmark": {
+      "path": "valueBased.sharedSavings.benchmarkPerBeneficiary",
+      "label": "Benchmark spending per beneficiary",
+      "unit": "usd"
+    },
+    "acoActual": {
+      "path": "valueBased.sharedSavings.actualPerBeneficiary",
+      "label": "Actual spending per beneficiary",
+      "unit": "usd"
+    },
+    "acoSharingRate": {
+      "path": "valueBased.sharedSavings.sharingRate",
+      "label": "Share of savings paid to the organization",
+      "unit": "pct0"
+    },
+    "acoKbShare": {
+      "path": "valueBased.sharedSavings.kestrelBayShareOfAco",
+      "label": "Kestrel Bay's share of the organization's payment",
+      "unit": "pct0"
+    },
+    "capMembers": {
+      "path": "valueBased.capitation.members",
+      "label": "Plan members assigned to Kestrel Bay under the capitation proposal",
+      "unit": "int"
+    },
+    "capPmpm": {
+      "path": "valueBased.capitation.perMemberPerMonth",
+      "label": "Capitation per member per month",
+      "unit": "usd"
+    },
+    "capVisitDrop": {
+      "path": "valueBased.capitation.visitReduction",
+      "label": "Fall in visits if care is managed differently",
+      "unit": "pct0"
     }
   }
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 (Phase 2e, awaiting review)
+
+- Margin & Mission (Strategy): first 10 activities, federal only. All ten checked.
+- Kestrel Bay's new site by year and by payer, tied to the figures Covenant, Encounter and The Spread already use, and two invented value-based contract examples.
+
 ## 0.4.0 (Phase 2d, released December 6, 2026)
 
 - Step-Down (Cost Reports): first 10 activities, federal only. All ten verified by the owner on December 6, 2026.

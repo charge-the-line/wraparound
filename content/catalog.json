@@ -53,8 +53,8 @@
     {
       "id": "strategy",
       "subject": "Strategy",
-      "title": null,
-      "built": false
+      "title": "Margin & Mission",
+      "built": true
     },
     {
       "id": "cfo-leadership",
@@ -1030,6 +1030,247 @@
         "draft": 0,
         "checked": 0,
         "verified": 10,
+        "needsRecheck": 0
+      }
+    },
+    "strategy": {
+      "id": "strategy",
+      "title": "Margin & Mission",
+      "subject": "Strategy",
+      "summary": "How to judge a new site or service: what it contributes, when it pays back, what its payer mix does, what has to be approved before it can bill, and how budgets, forecasts and value-based contracts fit around it.",
+      "version": "0.1.0",
+      "jurisdiction": [
+        "federal"
+      ],
+      "bestAfter": [
+        "reimbursement",
+        "340b",
+        "cost-reports",
+        "capital-debt"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "text": "Judge a site or service by its contribution margin and its incremental cost, and say when fully loaded cost is the wrong figure."
+        },
+        {
+          "id": "o2",
+          "text": "Build a multi-year site projection from visits, payer mix and cost, and name the break-even year for each definition of cost."
+        },
+        {
+          "id": "o3",
+          "text": "Explain what adding a site to scope requires from HRSA, and what it does not do automatically for Medicare, Medicaid, 340B and FTCA."
+        },
+        {
+          "id": "o4",
+          "text": "Explain how budgets, forecasts and value-based contracts work alongside the per-visit rate, and recommend a site decision to a board."
+        }
+      ],
+      "units": [
+        {
+          "id": "u1",
+          "title": "Cost and contribution",
+          "activities": [
+            {
+              "id": "contribution-margin",
+              "type": "concept",
+              "title": "What a site contributes",
+              "summary": "Average cost, incremental cost and contribution margin, and which one answers a question about opening, keeping or closing a site.",
+              "minutes": 9,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "payer-mix-effect",
+              "type": "calc",
+              "title": "What the payer mix does",
+              "summary": "The new site sees more Medicaid and self-pay patients than Kestrel Bay as a whole. Work out what that does to each visit and to the year.",
+              "minutes": 14,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "five-growth-beliefs",
+              "type": "gap-check",
+              "title": "Five growth beliefs",
+              "summary": "Five things people believe about growing a health center. Each wrong answer points at a specific gap.",
+              "minutes": 8,
+              "difficulty": 1,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06",
+              "watch": [
+                "scope-manual",
+                "medicaid-value-based"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "u2",
+          "title": "The new site",
+          "activities": [
+            {
+              "id": "five-year-site",
+              "type": "calc",
+              "title": "Five years of the new site",
+              "summary": "Build the new site's first five years from visits, payer mix and cost, and find the break-even year under three definitions of cost.",
+              "minutes": 20,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "adding-a-site",
+              "type": "concept",
+              "title": "Adding a site to scope",
+              "summary": "What HRSA has to approve before a new site is part of the health center, and the four things that approval does not do by itself.",
+              "minutes": 10,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06",
+              "watch": [
+                "scope-manual"
+              ]
+            },
+            {
+              "id": "open-now-or-wait",
+              "type": "scenario",
+              "title": "Open now or wait a year",
+              "summary": "The bond is issued and the building is ready. A board member asks whether to delay the opening for a year. Work out what waiting changes and what it does not.",
+              "minutes": 15,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "explain-the-ramp",
+              "type": "teach-back",
+              "title": "Explain the ramp",
+              "summary": "A board member has heard that the new site makes money and that it loses money. Explain how both are true.",
+              "minutes": 15,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "id": "u3",
+          "title": "Budgets and contracts",
+          "activities": [
+            {
+              "id": "forecast-or-budget",
+              "type": "scenario",
+              "title": "Forecast or budget",
+              "summary": "The chief executive wants to stop building an annual budget and manage from a rolling forecast. Decide what each one is for, and what the board still has to approve.",
+              "minutes": 13,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "value-based-math",
+              "type": "calc",
+              "title": "Value-based contract math",
+              "summary": "Work a shared savings payment and a capitation contract, and see what each does next to the per-visit rate.",
+              "minutes": 18,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06",
+              "watch": [
+                "medicaid-value-based"
+              ]
+            },
+            {
+              "id": "site-recommendation",
+              "type": "capstone",
+              "title": "The site recommendation",
+              "summary": "One page for the Kestrel Bay board: should the new site open as planned, what does it cost, when does it pay back, and what could change the answer?",
+              "minutes": 40,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        }
+      ],
+      "regulatoryWatch": [
+        {
+          "id": "scope-manual",
+          "topic": "HRSA's Scope of Project Policy Manual",
+          "lastChecked": "2026-12-06",
+          "nextCheck": "2027-06-30",
+          "note": "Read as last updated August 11, 2026. It is HRSA's primary scope of project policy. HRSA's page on eligibility for other federal programs was last reviewed November 2026.",
+          "affects": [
+            "adding-a-site",
+            "five-growth-beliefs"
+          ]
+        },
+        {
+          "id": "medicaid-value-based",
+          "topic": "Value-based payment and the Medicaid per-visit rate",
+          "lastChecked": "2026-12-06",
+          "nextCheck": "2027-06-30",
+          "note": "Federal law sets the floor: a supplemental payment up to the per-visit amount under managed care, and any alternative methodology must be agreed to and pay at least as much. How capitation, incentive payments and shared savings are counted against that floor is set state by state and was not researched for any state.",
+          "affects": [
+            "value-based-math",
+            "five-growth-beliefs"
+          ]
+        }
+      ],
+      "basisNotes": {
+        "mixed": "This activity mixes rules with typical practice and management judgment. Anything marked “Typical practice” or “Accounting judgment” is not law.",
+        "market-practice": "This activity is about management reasoning and typical practice, not law."
+      },
+      "lastVerified": null,
+      "counts": {
+        "activities": 10,
+        "minutes": 162,
+        "draft": 0,
+        "checked": 10,
+        "verified": 0,
         "needsRecheck": 0
       }
     }

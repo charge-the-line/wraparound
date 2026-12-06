@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "id": "five-growth-beliefs",
+  "type": "gap-check",
+  "title": "Five growth beliefs",
+  "summary": "Five things people believe about growing a health center. Each wrong answer points at a specific gap.",
+  "minutes": 8,
+  "difficulty": 1,
+  "objectives": [
+    "o1",
+    "o3",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "hrsa-scope-manual",
+      "locator": "Chapter 1.E; Chapter 10.A"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch19",
+      "locator": "\"Requirements\""
+    },
+    {
+      "ref": "ssa-1902",
+      "locator": "42 U.S.C. § 1396a(bb)(5)(A), (6)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "watch": [
+    "scope-manual",
+    "medicaid-value-based"
+  ],
+  "body": {
+    "intro": "Answer quickly, from what you already believe. The feedback is about your thinking, not your score.\n\n((practice)) Two of these are about management reasoning, where there is no rule. They say so.",
+    "questions": [
+      {
+        "q": "A site that shows a loss after its share of administration should be closed.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are reading an allocated loss as money that would be saved. Closing a site removes its revenue and its own costs. The administration it was carrying stays and moves to the other sites. The test is contribution margin: what the site brings in less what exists only because of it. This is reasoning, not a rule."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You separate what a site causes from what it is assigned."
+          }
+        ]
+      },
+      {
+        "q": "Once HRSA approves a new site, it can bill Medicare and Medicaid as a health center site, buy 340B drugs and is covered under FTCA.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are treating HRSA's approval as the last step. HRSA's scope manual says these benefits \"are not guaranteed solely by the inclusion of services, sites, and activities\" in the approved scope of project. Medicare enrollment, any state Medicaid enrollment and 340B registration are each separate, and FTCA coverage turns on more than the site list."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know scope approval opens the door to the other programs and that each has its own process."
+          }
+        ]
+      },
+      {
+        "q": "Two sites with the same visits and the same costs will have the same financial result.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are leaving out who pays. At Kestrel Bay a Medicaid visit brings in more than three times what a self-pay visit does, and the visit costs the same to deliver. Payer mix can be the whole difference between two sites. This is arithmetic, not a rule."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You look at payer mix before you look at volume."
+          }
+        ]
+      },
+      {
+        "q": "A health center that manages with a rolling forecast no longer needs its board to approve an annual budget.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are treating the budget as only a management tool. HRSA's Compliance Manual says the health center \"must develop an annual budget\" and that the governing board \"must review and approve the annual Health Center Program project budget.\" A forecast can inform that budget. It cannot stand in for the approval."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You keep the board's approval apart from management's forecasting."
+          }
+        ]
+      },
+      {
+        "q": "Under a capitation contract with a Medicaid health plan, a health center's Medicaid revenue for those patients no longer depends on how many visits they make.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are assuming capitation replaces the per-visit amount. Under federal law the state pays a supplemental payment equal to the amount by which the per-visit amount exceeds what the plan paid, so the total still follows visits. An alternative methodology can change that, but only if the health center agrees and it pays at least as much. ((typical)) The details vary by state."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know the per-visit amount is still the floor under a plan contract, and that the details vary by state."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -661,3 +661,147 @@ Kept out of the module. Reported by a research pass; not read by me.
 - **A proposed Michigan policy would change health center payment.** MDHHS Notice of Proposed Policy, Project 2632-Clinic, "Medicaid Health Plan Clinic Prospective Payment System/All-Inclusive Rate Reimbursement Transition": comments were due November 2, 2026; proposed effective date April 1, 2027. It refers to "An annual reconciliation cost report," due "on or before the last day of the fifth month following the close of its cost reporting period fiscal year end." It is a proposal, not final. If adopted it bears directly on the supplemental payment and reconciliation taught in Encounter. Source: a file hosted on govdelivery, linked from MDHHS.
 - A 2017 MDHHS training deck (search snippet only) says "Each Facility is required to submit an annual Medicaid Cost Report."
 - Not found: the form's official name or number, and the current Medicaid Provider Manual text.
+
+# Margin & Mission (Strategy): verification log
+
+Phase 2e. All ten activities are `checked`. **None is verified.** All rows were read on 2026-12-06.
+
+## Sources read, and how current each is
+
+| Source | What it is | Read where | Current through |
+|---|---|---|---|
+| `hrsa-scope-manual` | HRSA Health Center Program Scope of Project Policy Manual | bphc.hrsa.gov, PDF text extracted in the browser pane. **Word spacing is lost in extraction; every quotation was re-spaced by hand.** | Last updated August 11, 2026 |
+| `hrsa-scope-other-programs` | HRSA web page, Health Center Eligibility for Other Federal Programs | bphc.hrsa.gov | Page last reviewed November 2026 |
+| `hrsa-compliance-manual-ch15` | Compliance Manual, Chapter 15 | bphc.hrsa.gov | Page last reviewed December 2025 |
+| `hrsa-compliance-manual-ch17` | Compliance Manual, Chapter 17: Budget | bphc.hrsa.gov | Page last reviewed December 2025 |
+| `hrsa-compliance-manual-ch19` | Compliance Manual, Chapter 19: Board Authority | bphc.hrsa.gov | Page last reviewed November 2025 |
+| `hrsa-compliance-manual-ch21` | Compliance Manual, Chapter 21: FTCA Deeming Requirements | bphc.hrsa.gov | Page last reviewed December 2025 |
+| `hrsa-340b-registration` | HRSA Office of Pharmacy Affairs, Registration page | hrsa.gov | Page last reviewed June 2024 |
+| `cfr2-200-308` | 2 CFR § 200.308 | ecfr.gov | Not recorded for Title 2 on this pass |
+| `cfr-491-5`, `cfr-6-6`, `cfr-438-2`, `cfr-425-20` | 42 CFR §§ 491.5, 6.6, 438.2, 425.20 | ecfr.gov | Up to date as of December 3, 2026; Title 42 last amended November 30, 2026 |
+| `ssa-1899` | 42 U.S.C. § 1395jjj | govinfo.gov | United States Code, 2024 Edition |
+| `ssa-1902` | 42 U.S.C. § 1396a(bb)(5), (6) | govinfo.gov (read for Encounter, claims on the supplemental payment and alternative methodology) | 2024 Edition |
+
+## Claims stated as rules
+
+Short names: **scope** = adding-a-site, **five** = five-growth-beliefs, **fb** = forecast-or-budget, **vb** = value-based-math, **yr5** = five-year-site, **rec** = site-recommendation.
+
+| # | Claim as the course states it | Used in | Source | Section | What the source says | Read |
+|---|---|---|---|---|---|---|
+| M1 | All sites must be on Form 5B and approved by HRSA to be in scope. | scope | `hrsa-scope-manual` | Ch. 5.A | "All sites must be listed on a health center's Form 5B and approved by HRSA to be part of the health center's scope of project." | Extracted; re-spaced |
+| M2 | Federal grant rules require prior written approval for a change in scope. | scope, fb | `cfr2-200-308` | § 200.308(f)(1) | "A recipient or subrecipient must request prior written approval … for the following program and budget-related reasons: (1) Change in the scope or the objective of the project or program (even if there is no associated budget revision requiring prior written approval)." | Direct |
+| M3 | A formal change in scope request is required to add, delete or move a site. | scope | `hrsa-scope-manual` | Ch. 10.B | "A formal change in scope request is required to make any of the following changes … Adding or deleting a site, including moving a site from one physical address to another." | Extracted; re-spaced |
+| M4 | The request must document four things, including no additional award funding and no shift of resources. | scope, yr5 | `hrsa-scope-manual` | Ch. 10.A, a-d | "a. Is consistent with the purposes of the Health Center Program and meets all applicable program requirements; b. Will be accomplished without additional Health Center Program federal award funding (for Health Center Program award recipients only); c. Will not shift resources away from carrying out the current HRSA-approved scope of project; and d. Will either: i. Deliver services, operate sites, and conduct activities on behalf of the health center; and address unmet need, maintain, or increase access to care for the patient population; or ii. Remove a site or service without reducing or limiting the accessibility of services." The activity quotes part of d.i. and omits the parenthetical in b. | Extracted; re-spaced |
+| M5 | The board must approve the site. | scope, rec | `hrsa-scope-manual`; `hrsa-compliance-manual-ch19` | Ch. 1.B; Ch. 5.B(d); "Requirements" | Scope manual: "The governing board must approve the health center's: Sites …; Hours of operation; Services." A service site criterion is that the board "Approved the addition of the service site." Compliance Manual: board authority includes "Service site location(s)." | Extracted; Direct |
+| M6 | A change is in scope only after HRSA approves it and it is verified as operational. | scope, five | `hrsa-scope-manual` | Ch. 10.A | "A requested change in the scope of project is reflected in the health center's scope of project only after the change is approved by HRSA and verified as implemented and operational by the health center." | Extracted; re-spaced |
+| M7 | Benefits of other programs are not guaranteed by inclusion in scope. | scope, five, rec | `hrsa-scope-manual` | Ch. 1.E | "These benefits are not guaranteed solely by the inclusion of services, sites, and activities in a health center's HRSA-approved Health Center Program scope of project." The programs listed are FQHC status under Medicare and Medicaid, 340B, the National Health Service Corps and FTCA. | Extracted; re-spaced |
+| M8 | HRSA's approval does not enroll the site in Medicare; the health center enrolls it and provides the notice of HRSA's approval. | scope | `hrsa-scope-other-programs` | "Medicare and Medicaid enrollment for new FQHC sites" | "HRSA approval of the service site through the change in scope (CIS) process or a funded application does not automatically enroll the site into Medicare as an FQHC site." "health centers must provide the Notice of Award (NoA) or Notice of Look-alike Designation (NLD) that documents HRSA approval for the new site." | Direct |
+| M9 | Medicare considers each permanent location separately. | scope | `cfr-491-5` | § 491.5(a)(3)(iii) | "If clinic or center services are furnished at permanent units in more than one location, each unit is independently considered for approval as a rural health clinic or for approval as an FQHC." | Direct |
+| M10 | Many state Medicaid programs require new sites to enroll individually. | scope | `hrsa-scope-other-programs` | same | "many state Medicaid programs require new sites to enroll individually and bill for services using a site-specific billing number." | Direct |
+| M11 | HRSA's change in scope is not a state change in scope of services for the Medicaid rate. | scope | `hrsa-scope-manual` | Ch. 10.A, note 126 | "A 'change in scope of project' under the Health Center Program is not the same as a state-approved change in the scope of services which may result in an increase or decrease in Federally Qualified Health Center (FQHC) Medicaid reimbursement and which is defined within each state's Medicaid Plan." | Extracted; re-spaced |
+| M12 | Adding a site does not update the 340B database. | scope | `hrsa-scope-other-programs` | "340B Drug Pricing Program" | "changes to the scope of project, including adding new HRSA-approved service sites, do not automatically update within the 340B Drug Pricing Program's Database." | Direct |
+| M13 | 340B registration is open in the first fifteen days of January, April, July and October; the start date is the first day of the next quarter. | scope | `hrsa-340b-registration` | registration table; "Grantee registration" | "The quarterly registration periods take place from the first through the fifteenth of January, April, July, and October. This is the only time you will be able to submit a new registration. Once approved, the covered entity's start date will be the first day of the next quarter." The table pairs January 1–15 with April 1, April 1–15 with July 1, and so on. | Direct |
+| M14 | FTCA covers only acts related to the grant-supported activity and within the scope of employment. | scope | `cfr-6-6` | § 6.6(c), (d) | "With respect to covered individuals, only acts and omissions within the scope of their employment (or contract for services) are covered." "Only acts and omissions related to the grant-supported activity of entities are covered." | Direct |
+| M15 | Deemed status does not imply coverage in all cases; scope of project and scope of employment are not the same; deeming is applied for annually. | scope | `hrsa-compliance-manual-ch21`; `hrsa-scope-manual` | note under "Requirements"; Ch. 1.E, note 22 | "A health center's deemed employment status does not imply FTCA coverage in all cases." Health centers "must submit for approval by HRSA an annual deeming application." Scope manual: "'scope of project' and 'scope of employment' for purposes of FTCA coverage are not synonymous." | Direct; Extracted |
+| M16 | A health center must develop an annual budget covering project costs, award-supported costs and all other revenue, and submit it annually. | fb, five | `hrsa-compliance-manual-ch17` | "Requirements" | "The health center must develop an annual budget that: Identifies the projected costs of the Health Center Program project; … Includes all other non-Federal revenue sources that will support the Health Center Program project." "The health center must submit this budget annually by a date specified by HRSA for approval through the Federal award or designation process." | Direct |
+| M17 | HRSA calls it the total budget, reflecting costs and revenues for the scope of project. | fb | `hrsa-compliance-manual-ch17` | "Demonstrating Compliance" a | "an annual budget, also referred to as a 'total budget,' that reflects projected costs and revenues necessary to support the health center's proposed or HRSA-approved scope of project." | Direct |
+| M18 | The board must review and approve the annual project budget, and no other person or committee may hold that approval. | fb, five | `hrsa-compliance-manual-ch19` | "Requirements" | "The health center governing board must review and approve the annual Health Center Program project budget." The organizational documents "do not allow for any other individual, entity or committee … to reserve approval authority or have veto power over the health center board with regard to the required authorities and functions." | Direct |
+| M19 | Expenditures must be consistent with the HRSA-approved total budget; long-range planning at least every three years. | fb | `hrsa-compliance-manual-ch15`; `hrsa-compliance-manual-ch19` | "Demonstrating Compliance" | "Health center expenditures are consistent with the HRSA-approved total budget and with any additional applicable HRSA approvals that have been requested and received." "Conducting long-range/strategic planning at least once every three years, which at a minimum addresses financial management and capital expenditure needs." | Direct |
+| M20 | Under Medicare's shared savings program, usual payments continue and shared savings is paid in addition if quality and savings requirements are met. | vb | `ssa-1899` | § 1395jjj(d)(1)(A) | "payments shall continue to be made to providers of services and suppliers participating in an ACO under the original Medicare fee-for-service program under parts A and B in the same manner as they would otherwise be made except that a participating ACO is eligible to receive payment for shared savings under paragraph (2) if— (i) the ACO meets quality performance standards …; and (ii) the ACO meets the requirement under subparagraph (B)(i)." | Direct |
+| M21 | The payment is a percent of the difference from the benchmark. | vb | `ssa-1899`; `cfr-425-20` | § 1395jjj(d)(2); "Shared savings" | "a percent (as determined appropriate by the Secretary) of the difference between such estimated average per capita Medicare expenditures in a year … and such benchmark for the ACO may be paid to the ACO as shared savings and the remainder of such difference shall be retained by the program." | Direct |
+| M22 | A capitation payment is made whether or not the person receives services. | vb | `cfr-438-2` | "Capitation payment" | "a payment the State makes periodically to a contractor on behalf of each beneficiary enrolled under a contract … The State makes the payment regardless of whether the particular beneficiary receives services during the period covered by the payment." The activity says this definition is written for what a state pays a plan. | Direct |
+| M23 | Under a managed care contract the state pays a supplemental payment up to the per-visit amount. | vb, five | `ssa-1902` | § 1396a(bb)(5)(A) | Read for Encounter: "a supplemental payment equal to the amount (if any) by which the amount determined under paragraphs (2), (3), and (4) of this subsection exceeds the amount of the payments provided under the contract." | Direct (Encounter) |
+| M24 | An alternative methodology needs the health center's agreement and must pay at least as much. | vb, five | `ssa-1902` | § 1396a(bb)(6) | Read for Encounter: "(A) is agreed to by the State and the center or clinic; and (B) results in payment … of an amount which is at least equal to the amount otherwise required." | Direct (Encounter) |
+
+## Statements labeled as practice or judgment (no primary source)
+
+1. Everything about contribution margin, average and incremental cost, and which figure answers which question (contribution-margin, five, open-now-or-wait). Management accounting.
+2. The whole site projection: visits, ramp, cost steps, the pharmacy margin per visit (yr5, payer-mix-effect, explain-the-ramp, rec). Kestrel Bay's assumptions.
+3. What rate a new site is paid by Medicaid, and from when, varies by state (scope).
+4. Health centers start enrollments the day approval arrives and hold cash for the months before the first payment (scope).
+5. What a budget is for and what a forecast is for; the design in which the forecast produces the annual budget the board approves (fb).
+6. Plans sometimes pay providers by capitation; an accountable care organization divides its payment under its own agreement (vb).
+7. How a state counts capitation, incentive payments and shared savings against the supplemental payment varies by state (vb, five).
+8. Hiring paced to visits, quarterly coverage reporting and a named point to reconvene (open-now-or-wait).
+
+## Kestrel Bay figures: the math
+
+Existing figures used, unchanged: first-year site revenue $2,000,000 and cost $2,900,000; established revenue $4,500,000 and cost $4,000,000; new depreciation $460,000; interest $610,000 today and $1,400,000 in the bond's first year; new debt service $1,821,440; consultant threshold 1.25x; rates of $190 (Medicaid), $210 (Medicare) and $185 (commercial); self-pay collections of $1,058,000 on 19,800 visits; patient services revenue $38,000,000 on 210,000 visits; net pharmacy margin $9,300,000; the step-down administration rate of 13.2%; Medicaid visits per patient 3.6.
+
+**New, awaiting the owner's approval**
+
+| Item | Amount |
+|---|---|
+| Established site visits: Medicaid, Medicare, commercial, self-pay | 17,280; 2,520; 2,430; 4,455 (total 26,685) |
+| Site visits by year | 11,860; 17,790; 23,720; 26,685; 26,685 |
+| Site operating cost, years 2 and 3 | $3,400,000; $3,700,000 |
+| Cost of holding the building closed for a year | $300,000 |
+| Shared savings example | 9,000 beneficiaries; benchmark $11,000; actual $10,560; sharing rate 50%; Kestrel Bay's share 40% |
+| Capitation example | 12,000 members; $36 per member per month; visits fall 10% |
+| Scenario figures | 1,000 self-pay visits moved to Medicaid (payer-mix-effect) |
+
+**Tie-out of the established site to $4,500,000**
+
+| Payer | Visits | Per visit | Revenue |
+|---|---|---|---|
+| Medicaid | 17,280 | $190 | $3,283,200 |
+| Medicare | 2,520 | $210 | $529,200 |
+| Commercial | 2,430 | $185 | $449,550 |
+| Self-pay | 4,455 | $1,058,000 ÷ 19,800 = $53.43 | $238,050 |
+| Total | 26,685 | $168.63 | $4,500,000 |
+
+The visit counts are not round because they were solved to reproduce $4,500,000 exactly at the existing rates. Year 1 visits are four-ninths of established visits, which reproduces $2,000,000.
+
+**Five years**
+
+| | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 |
+|---|---|---|---|---|---|
+| Visits | 11,860 | 17,790 | 23,720 | 26,685 | 26,685 |
+| Revenue ($168.63 a visit) | $2,000,000 | $3,000,000 | $4,000,000 | $4,500,000 | $4,500,000 |
+| Operating cost | $2,900,000 | $3,400,000 | $3,700,000 | $4,000,000 | $4,000,000 |
+| Operating result | −$900,000 | −$400,000 | $300,000 | $500,000 | $500,000 |
+| Cumulative | −$900,000 | −$1,300,000 | −$1,000,000 | −$500,000 | $0 |
+| After capital cost of $1,250,000 | −$2,150,000 | −$1,650,000 | −$950,000 | −$750,000 | −$750,000 |
+| Pharmacy margin at $44.29 a visit | $525,229 | $787,843 | $1,050,457 | $1,181,764 | $1,181,764 |
+| With everything counted | −$1,624,771 | −$862,157 | $100,457 | $431,764 | $431,764 |
+
+Capital cost is $460,000 + ($1,400,000 − $610,000). It is the whole transaction's added interest, which includes refinancing the old bond at a higher rate and the line of credit at a lower one, and it is held level though interest falls as principal is repaid. Both simplifications are stated on screen.
+
+**Other derived figures**
+
+| Item | How | Result |
+|---|---|---|
+| Established site contribution margin | $4,500,000 − $4,000,000 | $500,000 |
+| Administration assigned at the step-down rate | $4,000,000 × 13.21257% | $528,503; the site then shows −$28,503 |
+| Kestrel Bay revenue per visit | $38,000,000 ÷ 210,000 | $180.95 |
+| Cost of the site's payer mix | ($180.95 − $168.63) × 26,685 | $328,714 |
+| Site cost per visit | $4,000,000 ÷ 26,685 | $149.90; a self-pay visit loses $96.47, a Medicaid visit leaves $40.10 |
+| 1,000 visits moved from self-pay to Medicaid | 1,000 × ($190 − $53.43) | $136,566 |
+| Coverage if the site opens (from Covenant) | $5,210,000 ÷ $1,821,440 | 2.86x; $2,933,200 of room |
+| Coverage if it waits | ($950,000 + $3,460,000 + $1,400,000) ÷ $1,821,440 | 3.19x; $3,533,200 of room |
+| After a $3,000,000 fall in net pharmacy margin | | 1.21x open; 1.54x waiting |
+| Shared savings | $440 × 9,000 × 50% × 40% | $792,000 to Kestrel Bay |
+| Capitation | $36 × 12,000 × 12 | $5,184,000 |
+| Per-visit amount | 12,000 × 3.6 × $190 | $8,208,000; supplemental payment $3,024,000 |
+| Visits fall 10% | 4,320 × $190 | revenue falls $820,800 |
+
+## Still not confirmed (Margin & Mission)
+
+1. **The scope manual was read as extracted text.** Quotations were re-spaced by hand, and footnote numbers that run into the text were removed. Chapter and section labels come from the manual's table of contents.
+2. **How long HRSA allows to open an approved site** was not found in the pages read (the manual points to HRSA's scope web page for "the process and timelines"). The activities give no number of days.
+3. **340B and unregistered sites.** The activity states the registration windows and start dates. It does not state what may or may not be purchased or dispensed for a site's patients before its start date; that was not read.
+4. **Medicare enrollment mechanics** (the form, how long it takes, the effective date of billing) are from HRSA's page only. CMS's own enrollment instructions were not read.
+5. **The Medicare Shared Savings Program** was read in the statute and one definition. Whether and how a health center's patients are assigned, the minimum savings rate, and current sharing rates were not read; the example's 50% is invented and the activity says the organization "cleared the minimum savings required" without giving one.
+6. **Capitation and the supplemental payment.** The statute's words are quoted. That the comparison is made on total payments for the period, as the example does, is my reading; states do it in different ways. CMS's State Health Official letter on supplemental payments in managed care (2016) was not read.
+7. **"A budget is a decision and a forecast is an estimate"** and the recommended design are practice statements. HRSA's manual says nothing about rolling forecasts. Whether HRSA would accept a budget revised during the year as "the annual budget" was not found; the activity advises against it on reasoning, not on a rule.
+8. **Depreciation while the building is closed.** The scenario treats capital cost as the same whether the site opens or waits. Coverage adds depreciation back, so the coverage figures do not depend on it, but an accountant might start depreciation only when the building is placed in service.
+9. **Days cash on hand** is not worked in the open-or-wait scenario; only the coverage covenant is.
+10. **Title 2's "up to date as of" date** on ecfr.gov was not recorded.
+
+## Phase 3 – Michigan (added in Phase 2e)
+
+Nothing Michigan-specific was read for this module and nothing is in it. For Phase 3, read in Michigan's Medicaid provider manual and state plan:
+
+- how a new site of an existing health center is enrolled and what rate it is paid, and from what date;
+- whether adding a site is a change in scope of services for the rate;
+- whether Michigan has an alternative payment methodology for health centers, and how capitation and health plan incentive payments are counted in the quarterly reconciliation.

@@ -161,6 +161,37 @@ for (const f of fs.readdirSync(C('modules/cost-reports/activities'))) {
   if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical|judgment)\)\)/.test(JSON.stringify(act.body)), true);
   eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
 }
+// new site and value-based examples: the Strategy figures must tie to what Covenant, Encounter and The Spread already use
+{
+  const V = env.siteMedicaidVisits + env.siteMedicareVisits + env.siteCommercialVisits + env.siteSelfPayVisits;
+  const spv = env.selfPayCollections / env.selfPayVisits;
+  const rev = env.siteMedicaidVisits * env.medicaidPpsRate + env.siteMedicareVisits * env.medicarePpsRate + env.siteCommercialVisits * env.commercialPayment + env.siteSelfPayVisits * spv;
+  eq('new site: established revenue from its payer mix', Math.round(rev), env.matureRevenue);
+  const per = env.matureRevenue / V, r = n => Math.round(per * n);
+  eq('new site: year 1 revenue', r(env.siteVisitsY1), env.rampRevenue);
+  eq('new site: year 2 revenue', r(env.siteVisitsY2), 3000000);
+  eq('new site: year 3 revenue', r(env.siteVisitsY3), 4000000);
+  const op = [env.rampRevenue - env.rampCost, 3000000 - env.siteCostY2, 4000000 - env.siteCostY3, env.matureRevenue - env.matureCost, env.matureRevenue - env.matureCost];
+  eq('new site: operating results by year', op.join(','), '-900000,-400000,300000,500000,500000');
+  eq('new site: operating losses earned back by the end of year 5', op.reduce((s, x) => s + x, 0), 0);
+  const capital = env.newDepreciation + env.newBondInterest - env.interestExpense;
+  eq('new site: capital cost a year', capital, 1250000);
+  const rx = (env.pharmacyRevenue - env.directPharmacy) / env.totalVisits;
+  eq('new site: year 3 with everything counted', Math.round(op[2] - capital + rx * env.siteVisitsY3), 100457);
+  eq('new site: year 2 with everything counted is still negative', op[1] - capital + rx * env.siteVisitsY2 < 0, true);
+  eq('new site: year 5 with everything counted', Math.round(op[4] - capital + rx * V), 431764);
+  eq('new site: revenue per visit', WA.fmt(per, 'usd2'), '$168.63');
+  const avail = (env.operatingMargin - (env.newBondInterest - env.interestExpense) - env.newDepreciation - env.holdingCost) + env.depreciation + env.newDepreciation + env.newBondInterest;
+  eq('waiting a year: coverage', WA.fmt(avail / env.newDebtService, 'x2'), '3.19x');
+  eq('shared savings to Kestrel Bay', (env.acoBenchmark - env.acoActual) * env.acoBeneficiaries * env.acoSharingRate * env.acoKbShare, 792000);
+  eq('capitation plus supplemental payment equals the per-visit amount', env.capPmpm * env.capMembers * 12 + (env.capMembers * env.medicaidVisitsPerPatient * env.medicaidPpsRate - env.capPmpm * env.capMembers * 12), 8208000);
+}
+for (const f of fs.readdirSync(C('modules/strategy/activities'))) {
+  const act = JSON.parse(fs.readFileSync(C('modules/strategy/activities/' + f), 'utf8'));
+  eq(f + ': declares a basis', ['rule', 'market-practice', 'mixed'].includes(act.basis), true);
+  if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical|judgment)\)\)/.test(JSON.stringify(act.body)), true);
+  eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
+}
 // every Covenant activity declares its basis, and market practice is always labeled
 for (const f of fs.readdirSync(C('modules/capital-debt/activities'))) {
   const act = JSON.parse(fs.readFileSync(C('modules/capital-debt/activities/' + f), 'utf8'));

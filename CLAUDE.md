@@ -11,6 +11,7 @@ Read this file first in every session. The full schemas and one worked example o
 - **Phase 2a (Covenant, the Capital and Debt module): approved and merged to `main` on December 6, 2026.** App version 0.2.0. All ten activities were marked `verified` by the owner that day.
 - **Phase 2c (Encounter, the Reimbursement module): approved and merged to `main` on December 6, 2026.** App version 0.3.0. All ten activities were marked `verified` by the owner that day, and its Kestrel Bay figures were approved.
 - **Phase 2d (Step-Down, the Cost Reports module): approved and merged to `main` on December 6, 2026.** App version 0.4.0. All ten activities were marked `verified` by the owner that day, and its Kestrel Bay cost figures were approved.
+- **Phase 2e (Margin & Mission, the Strategy module): built on the `phase-2e` branch on December 6, 2026, awaiting the owner's review. Not merged.** App version 0.5.0. All ten activities are `checked`. Its new Kestrel Bay figures await the owner's approval.
 - **Phase 2b and the rest of Phase 2 (tax-exempt post-issuance compliance, finishing 340B and Covenant to 20, Michigan rules, Reimbursement, the light theme): not started. Do not start any of it until the owner says so.**
 - What exists: the app shell, four modules of 10 activities each (Encounter, The Spread, Step-Down and Covenant), the validator, the tests, and `docs/VERIFY.md`.
 - All 40 activities were marked `verified` by the owner on December 6, 2026, after spot-checks. `docs/VERIFY.md` lists every claim and, at the end, what is still not confirmed.
@@ -152,6 +153,8 @@ Simplification: all pharmacy revenue is treated as coming from 340B-eligible pre
 
 **Cost figures (approved December 6, 2026):** visits by service line are medical 150,000, dental 36,000, behavioral health 24,000. Direct costs: medical $30,000,000, dental $7,200,000, behavioral health $4,200,000, pharmacy $20,700,000, enabling services $3,400,000, non-reimbursable $1,000,000. Overhead: facility $6,500,000 (spread by square feet), information technology $3,000,000 (by users), administration and general $9,000,000 (by accumulated cost), closed in that order. Fully loaded cost per visit: medical $265.86, dental $268.09, behavioral health $234.44. Medicare coinsurance of $2,041,200: $1,224,720 paid by second payers, $204,120 discounted through the sliding fee, $372,360 collected, $240,000 uncollected, of which $200,000 has a documented collection effort. Of the sliding fee discounts, $120,000 went to patients with a documented Medicare indigence determination (income and assets), so allowable bad debt is $320,000, reimbursed at 65%, or $208,000. A sliding fee application alone (income and family size) is not Medicare's indigence determination. Administration by accumulated cost loads $2,819,563 onto the pharmacy; with drug costs ($13,500,000) out of the base it is $1,262,956, and cost per visit becomes medical $272.66, dental $274.95, behavioral health $240.44. The choice of base is labeled an accounting judgment (`((judgment))`). **Medicare's health center cost report form (CMS-224-14) does not use a step-down; it uses a single overhead ratio. The step-down is taught as the regulation's method and Kestrel Bay's internal one.**
 
+**New site and value-based figures (Phase 2e, awaiting owner approval):** the established site has 26,685 visits a year: Medicaid 17,280, Medicare 2,520, commercial 2,430, self-pay 4,455. At the existing rates (self-pay at the existing $53.43 collected per visit) that is exactly the existing $4,500,000. Visits build 11,860, 17,790, 23,720, then 26,685; revenue $2,000,000, $3,000,000, $4,000,000, then $4,500,000; operating cost $2,900,000, $3,400,000, $3,700,000, then $4,000,000. Operating result −$900,000, −$400,000, $300,000, $500,000, $500,000: the site covers its running costs from year 3 and earns back its early losses by the end of year 5. Capital cost is the existing $460,000 of depreciation plus $790,000 of added interest, $1,250,000 a year, held level as a labeled simplification. On visit revenue alone the established site is $750,000 short of that. **The site pays for the building only with the pharmacy counted:** at Kestrel Bay's existing net pharmacy margin per visit ($44.29) the established site adds $1,181,764, and the all-in break-even year is year 3. Covenant's coverage test leaves that pharmacy margin out. Holding the building closed for a year costs $300,000; coverage would then be 3.19x against 2.86x. Value-based examples: shared savings on 9,000 beneficiaries, benchmark $11,000, actual $10,560, 50% sharing, 40% to Kestrel Bay, or $792,000; capitation of $36 per member per month for 12,000 members, with a 10% fall in visits.
+
 New figures for later modules are added to `profile.json` and need the owner's approval before use.
 
 ## Curriculum map
@@ -168,7 +171,7 @@ Every module gets a display name, and the plain subject always shows beside it.
 | 6 | Compliance (HIPAA, FTCA, Anti-Kickback/Stark, program integrity) | `compliance` | to be proposed |
 | 7 | Capital and Debt (bonds, covenants, days cash, capital planning) | `capital-debt` | Covenant |
 | 8 | Governance (consumer-majority board, finance committee, delegation of authority) | `governance` | to be proposed |
-| 9 | Strategy (site economics, value-based contracts, forecasting) | `strategy` | to be proposed |
+| 9 | Strategy (site economics, value-based contracts, forecasting) | `strategy` | Margin & Mission |
 | 10 | CFO Leadership (org design, external relationships, team development) | `cfo-leadership` | to be proposed |
 
 ## Content accuracy workflow
@@ -193,6 +196,7 @@ The examples in `PHASE0.md` were written from memory and one of their citations 
 - **Phase 2a (done):** Capital and Debt ("Covenant"), first 10 activities, federal only.
 - **Phase 2c (done):** Reimbursement ("Encounter"), first 10 activities, federal only. Michigan's Medicaid payment rules are held for Phase 3; what to read is listed in `docs/VERIFY.md` under "Phase 3 – Michigan".
 - **Phase 2d (done):** Cost Reports ("Step-Down"), first 10 activities, federal only.
+- **Phase 2e:** Strategy ("Margin & Mission"), first 10 activities, federal only.
 - **Phase 2b:** tax-exempt post-issuance compliance (private business use, arbitrage) for Covenant. It is on that module's watch list as not yet covered.
 - **Rest of Phase 2:** finish 340B and Covenant to 20 activities each, including Michigan-specific rules after verification; light reading theme; Reimbursement. No fixed date.
 - **Phase 3:** remaining modules; first role track beyond CFO.
@@ -206,7 +210,7 @@ The examples in `PHASE0.md` were written from memory and one of their citations 
 
 ## Open items
 
-1. Display names for the six modules marked "to be proposed." Propose each when its module is built.
+1. Display names for the five modules marked "to be proposed." Propose each when its module is built.
 2. Recheck the `regulatoryWatch` items (in The Spread: rebate models, patient definition, contract pharmacy restrictions; in Covenant: HRSA's federal interest guidance, and post-issuance compliance, which is not yet written; in Step-Down: the cost report form, UDS Table 8A, and Medicare bad debt for dual eligibles, which is not yet written and is planned for that module's expansion to 20 activities) at least quarterly. The rebate pilot starts January 1, 2027 and is in litigation; its watch item has `nextCheck: 2027-01-02`, and from that date the app shows "Recheck overdue" until `lastChecked`, `nextCheck` and the activity's `body.status` are updated.
 3. HRSA's guidance does not say how long the federal interest lasts or whether HRSA will subordinate to a lender, and the $500,000 notice threshold was read only for one capital program. HRSA and court PDFs cannot be fetched automatically; opening one in the browser pane gives the owner a save dialog, and the file can then be read from Downloads. HRSA's PDFs can also be read without saving: with a bphc.hrsa.gov page open in the browser pane, the PDF's text can be extracted in the page (word spacing is lost, so re-space quotations by hand and say so in `docs/VERIFY.md`).
 4. Phase 2 Michigan work starts from the research log in `docs/VERIFY.md`: no manufacturer-facing contract pharmacy law had been enacted as of December 6, 2026.

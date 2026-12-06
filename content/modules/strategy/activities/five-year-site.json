@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "id": "five-year-site",
+  "type": "calc",
+  "title": "Five years of the new site",
+  "summary": "Build the new site's first five years from visits, payer mix and cost, and find the break-even year under three definitions of cost.",
+  "minutes": 20,
+  "difficulty": 3,
+  "objectives": [
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "market-practice",
+  "sources": [
+    {
+      "ref": "hrsa-scope-manual",
+      "locator": "Chapter 10.A (a change in scope must be accomplished without additional Health Center Program award funding)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "setup": "((practice)) A projection is a set of assumptions, not a rule. Every assumption here is Kestrel Bay's and is listed.\n\nThe Covenant module gave the new site two years: a first year of {{rampRevenue|usd}} in revenue against {{rampCost|usd}} in cost, and an established year of {{matureRevenue|usd}} against {{matureCost|usd}}. This exercise fills in the years between and asks when the site breaks even.\n\n**Assumptions.**\n\n- Visits build over three years: {{siteVisitsY1|int}}, {{siteVisitsY2|int}}, {{siteVisitsY3|int}}, then {{siteVisits|int}} a year.\n- The payer mix is the same every year, so revenue follows visits.\n- Operating cost rises in steps as staff are added: {{rampCost|usd}}, {{siteCostY2|usd}}, {{siteCostY3|usd}}, then {{matureCost|usd}}.\n- No new grant. HRSA requires a health center to show that a change in scope \"will be accomplished without additional Health Center Program federal award funding.\"\n- Rates and costs are held at today's level. Nothing is inflated.\n\n\"Break-even\" has three meanings here, and the answers differ: covering the site's own operating cost; covering the building as well; and covering both once the pharmacy is counted.",
+    "inputs": [
+      "siteVisitsY1",
+      "siteVisitsY2",
+      "siteVisitsY3",
+      "rampRevenue",
+      "rampCost",
+      "siteCostY2",
+      "siteCostY3",
+      "matureRevenue",
+      "matureCost",
+      "newDepreciation",
+      "interestExpense",
+      "newBondInterest",
+      "totalVisits"
+    ],
+    "values": {
+      "siteVisits": "siteMedicaidVisits + siteMedicareVisits + siteCommercialVisits + siteSelfPayVisits",
+      "selfPayPerVisit": "selfPayCollections / selfPayVisits",
+      "siteRevPerVisit": "matureRevenue / siteVisits",
+      "revY1": "siteRevPerVisit * siteVisitsY1",
+      "revY2": "siteRevPerVisit * siteVisitsY2",
+      "revY3": "siteRevPerVisit * siteVisitsY3",
+      "revY4": "matureRevenue",
+      "opY1": "revY1 - rampCost",
+      "opY2": "revY2 - siteCostY2",
+      "opY3": "revY3 - siteCostY3",
+      "opY4": "matureRevenue - matureCost",
+      "cumY2": "opY1 + opY2",
+      "cumY3": "cumY2 + opY3",
+      "cumY4": "cumY3 + opY4",
+      "cumY5": "cumY4 + opY4",
+      "addedInterest": "newBondInterest - interestExpense",
+      "capitalCost": "newDepreciation + addedInterest",
+      "afterY1": "opY1 - capitalCost",
+      "afterY2": "opY2 - capitalCost",
+      "afterY3": "opY3 - capitalCost",
+      "afterY4": "opY4 - capitalCost",
+      "netMargin": "pharmacyRevenue - directPharmacy",
+      "rxPerVisit": "netMargin / totalVisits",
+      "rxY1": "rxPerVisit * siteVisitsY1",
+      "rxY2": "rxPerVisit * siteVisitsY2",
+      "rxY3": "rxPerVisit * siteVisitsY3",
+      "rxY4": "rxPerVisit * siteVisits",
+      "allY1": "afterY1 + rxY1",
+      "allY2": "afterY2 + rxY2",
+      "allY3": "afterY3 + rxY3",
+      "allY4": "afterY4 + rxY4",
+      "shortfall": "capitalCost - opY4"
+    },
+    "steps": [
+      {
+        "id": "revenueY2",
+        "prompt": "The site earns {{siteRevPerVisit|usd2}} a visit on its payer mix. In year 2 it expects {{siteVisitsY2|int}} visits. What is year 2 revenue?",
+        "expr": "siteRevPerVisit * siteVisitsY2",
+        "expected": 3000000,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{siteRevPerVisit|usd2}} × {{siteVisitsY2|int}} = {{revenueY2|usd}}. Year 1 is {{revY1|usd}} on {{siteVisitsY1|int}} visits, as in Covenant."
+      },
+      {
+        "id": "operatingY2",
+        "prompt": "Year 2 operating cost is {{siteCostY2|usd}}. What is the site's operating result in year 2? It is negative.",
+        "expr": "revenueY2 - siteCostY2",
+        "expected": -400000,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{revenueY2|usd}} − {{siteCostY2|usd}} = {{operatingY2|usd}}."
+      },
+      {
+        "id": "operatingY3",
+        "prompt": "In year 3 the site expects {{siteVisitsY3|int}} visits and costs {{siteCostY3|usd}}. What is its operating result?",
+        "expr": "siteRevPerVisit * siteVisitsY3 - siteCostY3",
+        "expected": 300000,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{siteRevPerVisit|usd2}} × {{siteVisitsY3|int}} − {{siteCostY3|usd}} = {{operatingY3|usd}}. **Year 3 is the first year the site covers its own operating cost.**"
+      },
+      {
+        "id": "lowPoint",
+        "prompt": "Add up the operating results for years 1 and 2. How far behind is the site at its lowest point? It is negative.",
+        "expr": "opY1 + operatingY2",
+        "expected": -1300000,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{opY1|usd}} + {{operatingY2|usd}} = {{lowPoint|usd}}. From there the site earns it back: {{cumY3|usd}} after year 3, {{cumY4|usd}} after year 4 and {{cumY5|usd}} after year 5. **It takes all five years to earn back its early operating losses.**"
+      },
+      {
+        "id": "capital",
+        "prompt": "The building adds {{newDepreciation|usd}} of depreciation a year, and the new bond raises interest expense from {{interestExpense|usd}} to {{newBondInterest|usd}}. What does the project add in capital cost each year?",
+        "expr": "newDepreciation + newBondInterest - interestExpense",
+        "expected": 1250000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{newDepreciation|usd}} + ({{newBondInterest|usd}} − {{interestExpense|usd}}) = {{capital|usd}}. As a simplification this is held level; interest falls a little each year as principal is repaid."
+      },
+      {
+        "id": "afterCapitalY5",
+        "prompt": "In year 5 the established site's operating result is {{opY4|usd}}. What is the result after capital cost? It is negative.",
+        "expr": "opY4 - capital",
+        "expected": -750000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{opY4|usd}} − {{capital|usd}} = {{afterCapitalY5|usd}}. **On its visit revenue alone the site never covers the building.**"
+      },
+      {
+        "id": "pharmacyY5",
+        "prompt": "Kestrel Bay's net pharmacy margin is {{netMargin|usd}} on {{totalVisits|int}} visits. If the new site's patients use Kestrel Bay's pharmacies at the same rate, what net pharmacy margin do {{siteVisits|int}} visits add in year 5?",
+        "expr": "netMargin / totalVisits * siteVisits",
+        "expected": 1181764,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{netMargin|usd}} ÷ {{totalVisits|int}} = {{rxPerVisit|usd2}} a visit. × {{siteVisits|int}} = {{pharmacyY5|usd}}."
+      },
+      {
+        "id": "allInY5",
+        "prompt": "What is the year 5 result after capital cost and with that pharmacy margin?",
+        "expr": "afterCapitalY5 + pharmacyY5",
+        "expected": 431764,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{afterCapitalY5|usd}} + {{pharmacyY5|usd}} = {{allInY5|usd}}."
+      },
+      {
+        "id": "allInY3",
+        "prompt": "Do the same for year 3: operating result, less capital cost, plus pharmacy margin on {{siteVisitsY3|int}} visits.",
+        "expr": "operatingY3 - capital + netMargin / totalVisits * siteVisitsY3",
+        "expected": 100457,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{operatingY3|usd}} − {{capital|usd}} + {{rxY3|usd}} = {{allInY3|usd}}. Year 2 on the same basis is {{allY2|usd}}. **Counting everything, year 3 is the break-even year.**"
+      }
+    ],
+    "takeaway": "The five years, side by side:\n\n- **Year 1:** {{siteVisitsY1|int}} visits. Revenue {{revY1|usd}} less operating cost {{rampCost|usd}} gives an operating result of {{opY1|usd}}. After capital cost: {{afterY1|usd}}. With pharmacy margin: {{allY1|usd}}.\n- **Year 2:** {{siteVisitsY2|int}} visits. Revenue {{revY2|usd}} less operating cost {{siteCostY2|usd}} gives an operating result of {{opY2|usd}}. After capital cost: {{afterY2|usd}}. With pharmacy margin: {{allY2|usd}}.\n- **Year 3:** {{siteVisitsY3|int}} visits. Revenue {{revY3|usd}} less operating cost {{siteCostY3|usd}} gives an operating result of {{opY3|usd}}. After capital cost: {{afterY3|usd}}. With pharmacy margin: {{allY3|usd}}.\n- **Years 4 and 5, each:** {{siteVisits|int}} visits. Revenue {{revY4|usd}} less operating cost {{matureCost|usd}} gives an operating result of {{opY4|usd}}. After capital cost: {{afterY4|usd}}. With pharmacy margin: {{allY4|usd}}.\n\nThree answers to \"when does it break even?\"\n\n- **On its own operating cost: year 3.** It takes until the end of year 5 to earn back the losses of years 1 and 2.\n- **After the building: never, on visit revenue alone.** The established site falls {{shortfall|usd}} a year short.\n- **With the pharmacy counted: year 3.**\n\nSo the site pays for itself only through the pharmacy. That is the dependency The Spread measured, showing up in a single decision. The Covenant module's coverage test left the pharmacy margin from new patients out, which is the cautious way to test a covenant. A recommendation to the board should show the site both ways and say which one it rests on.\n\nThe pharmacy line is also the least certain. It assumes the new site's patients fill prescriptions through Kestrel Bay's pharmacies at the same rate as today's patients, and that the margin per prescription holds."
+  }
+}
