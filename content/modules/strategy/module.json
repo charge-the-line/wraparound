@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "strategy",
+  "title": "Margin & Mission",
+  "subject": "Strategy",
+  "summary": "How to judge a new site or service: what it contributes, when it pays back, what its payer mix does, what has to be approved before it can bill, and how budgets, forecasts and value-based contracts fit around it.",
+  "version": "0.1.0",
+  "jurisdiction": [
+    "federal"
+  ],
+  "requireBasis": true,
+  "bestAfter": [
+    "reimbursement",
+    "340b",
+    "cost-reports",
+    "capital-debt"
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Judge a site or service by its contribution margin and its incremental cost, and say when fully loaded cost is the wrong figure."
+    },
+    {
+      "id": "o2",
+      "text": "Build a multi-year site projection from visits, payer mix and cost, and name the break-even year for each definition of cost."
+    },
+    {
+      "id": "o3",
+      "text": "Explain what adding a site to scope requires from HRSA, and what it does not do automatically for Medicare, Medicaid, 340B and FTCA."
+    },
+    {
+      "id": "o4",
+      "text": "Explain how budgets, forecasts and value-based contracts work alongside the per-visit rate, and recommend a site decision to a board."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Cost and contribution",
+      "activities": [
+        "contribution-margin",
+        "payer-mix-effect",
+        "five-growth-beliefs"
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "The new site",
+      "activities": [
+        "five-year-site",
+        "adding-a-site",
+        "open-now-or-wait",
+        "explain-the-ramp"
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Budgets and contracts",
+      "activities": [
+        "forecast-or-budget",
+        "value-based-math",
+        "site-recommendation"
+      ]
+    }
+  ],
+  "regulatoryWatch": [
+    {
+      "id": "scope-manual",
+      "topic": "HRSA's Scope of Project Policy Manual",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-06-30",
+      "note": "Read as last updated August 11, 2026. It is HRSA's primary scope of project policy. HRSA's page on eligibility for other federal programs was last reviewed November 2026.",
+      "affects": [
+        "adding-a-site",
+        "five-growth-beliefs"
+      ]
+    },
+    {
+      "id": "medicaid-value-based",
+      "topic": "Value-based payment and the Medicaid per-visit rate",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-06-30",
+      "note": "Federal law sets the floor: a supplemental payment up to the per-visit amount under managed care, and any alternative methodology must be agreed to and pay at least as much. How capitation, incentive payments and shared savings are counted against that floor is set state by state and was not researched for any state.",
+      "affects": [
+        "value-based-math",
+        "five-growth-beliefs"
+      ]
+    }
+  ],
+  "basisNotes": {
+    "mixed": "This activity mixes rules with typical practice and management judgment. Anything marked “Typical practice” or “Accounting judgment” is not law.",
+    "market-practice": "This activity is about management reasoning and typical practice, not law."
+  }
+}

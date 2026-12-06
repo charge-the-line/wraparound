@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "explain-the-ramp",
+  "type": "teach-back",
+  "title": "Explain the ramp",
+  "summary": "A board member has heard that the new site makes money and that it loses money. Explain how both are true.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": [
+    "o2",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "market-practice",
+  "sources": [
+    {
+      "ref": "hrsa-compliance-manual-ch19",
+      "locator": "\"Requirements\" (the board approves sites and the annual budget)"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "audience": "Tomás, who runs a bakery and joined the board as a patient member last year. He opened a second location once and remembers what the first year was like.",
+    "prompt": "Tomás says: \"In the spring you told us the new site would make {{contribution|usd}} a year. Tonight's packet says it loses {{rampLoss|usd}} this year and that it never covers the building. Which is it?\" Answer him.\n\n((practice)) The projection is Kestrel Bay's own set of assumptions. Say so; do not present any of it as certain.",
+    "limits": {
+      "maxWords": 220,
+      "avoid": [
+        "contribution margin",
+        "ramp",
+        "fully loaded",
+        "debt service coverage",
+        "amortization"
+      ]
+    },
+    "mustCover": [
+      "Both figures are right: {{contribution|usd}} is the site once it is full; the first year it is still filling",
+      "Staff are hired before patients arrive, so cost comes first and visits catch up by year 3",
+      "The building costs {{capitalCost|usd}} a year whether the site is full or empty",
+      "Visits alone do not cover the building; the pharmacy margin from the new patients does, from year 3",
+      "That last part is an assumption about the pharmacy, and it is the least certain number"
+    ],
+    "values": {
+      "siteVisits": "siteMedicaidVisits + siteMedicareVisits + siteCommercialVisits + siteSelfPayVisits",
+      "selfPayPerVisit": "selfPayCollections / selfPayVisits",
+      "siteRevPerVisit": "matureRevenue / siteVisits",
+      "revY1": "siteRevPerVisit * siteVisitsY1",
+      "revY2": "siteRevPerVisit * siteVisitsY2",
+      "revY3": "siteRevPerVisit * siteVisitsY3",
+      "revY4": "matureRevenue",
+      "opY1": "revY1 - rampCost",
+      "opY2": "revY2 - siteCostY2",
+      "opY3": "revY3 - siteCostY3",
+      "opY4": "matureRevenue - matureCost",
+      "cumY2": "opY1 + opY2",
+      "cumY3": "cumY2 + opY3",
+      "cumY4": "cumY3 + opY4",
+      "cumY5": "cumY4 + opY4",
+      "addedInterest": "newBondInterest - interestExpense",
+      "buildingDirect": "useBuilding + useRenovation",
+      "refiDirect": "useRefinanceBond + useRepayLoc",
+      "sharedUses": "reserveFund + useIssuance",
+      "buildingShare": "buildingDirect / (buildingDirect + refiDirect)",
+      "buildingBorrowed": "buildingDirect + buildingShare * sharedUses",
+      "refiBorrowed": "refiDirect + (1 - buildingShare) * sharedUses",
+      "buildingInterest": "buildingBorrowed * newBondRate",
+      "refiInterest": "refiBorrowed * newBondRate",
+      "refiAdded": "refiInterest - interestExpense",
+      "capitalCost": "newDepreciation + buildingInterest",
+      "afterY1": "opY1 - capitalCost",
+      "afterY2": "opY2 - capitalCost",
+      "afterY3": "opY3 - capitalCost",
+      "afterY4": "opY4 - capitalCost",
+      "netMargin": "pharmacyRevenue - directPharmacy",
+      "rxPerVisit": "netMargin / totalVisits",
+      "rxY1": "rxPerVisit * siteVisitsY1",
+      "rxY2": "rxPerVisit * siteVisitsY2",
+      "rxY3": "rxPerVisit * siteVisitsY3",
+      "rxY4": "rxPerVisit * siteVisits",
+      "allY1": "afterY1 + rxY1",
+      "allY2": "afterY2 + rxY2",
+      "allY3": "afterY3 + rxY3",
+      "allY4": "afterY4 + rxY4",
+      "contribution": "matureRevenue - matureCost",
+      "rampLoss": "rampCost - rampRevenue",
+      "shortfall": "capitalCost - opY4"
+    },
+    "modelAnswer": "Both are right, and you have lived it. Your second bakery had bakers on the payroll before it had regulars.\n\nThe {{contribution|usd}} is the site once it is full: what its visits bring in, less what it costs to run. This year it is not full. We hire the staff first and the patients come over about three years, so this year it costs {{rampLoss|usd}} more than it earns. By year 3 the visits cover the running costs.\n\nThe building is separate. It costs us {{capitalCost|usd}} a year in wear and interest, full or empty. Visits alone never cover that; the full site falls {{shortfall|usd}} short.\n\nWhat covers it is the pharmacy. New patients fill prescriptions with us, and on our current numbers that brings in about {{rxY4|usd0k}} a year at a full site. Counting that, we are ahead from year 3.\n\nThat pharmacy number is the one I am least sure of. It assumes the new patients use our pharmacies the way today's patients do, and that the program behind it does not change. I will show you the site both ways every quarter.",
+    "tutor": "You are a patient tutor helping a health center finance leader practice explaining a new site's finances to a board member who runs a small business and has no finance training.\n\nContext: the health center is fictional (Kestrel Bay Community Health Centers). The new site loses {{rampLoss|usd}} in year 1, covers its operating cost from year 3, and earns {{contribution|usd}} a year once established. The building adds {{capitalCost|usd}} a year in depreciation and interest on the building's share of the bond, so on visit revenue alone the established site is {{shortfall|usd}} short. If the new patients use the pharmacy at the same rate as current patients, net pharmacy margin adds about {{rxY4|usd}} a year at an established site, and the site is ahead from year 3. All of this is the health center's own projection.\n\nMy explanation is below. Please:\n1. Tell me which of these points I covered and which I missed:\n{{mustCover}}\n2. Point out any jargon a non-finance person would not follow.\n3. Point out anything I stated as certain that is an assumption, and any number that does not match the context above.\n4. Ask me one follow-up question Tomás might ask.\nDo not rewrite it for me.\n\nMy explanation:\n{{response}}"
+  }
+}

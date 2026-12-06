@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "id": "open-now-or-wait",
+  "type": "scenario",
+  "title": "Open now or wait a year",
+  "summary": "The bond is issued and the building is ready. A board member asks whether to delay the opening for a year. Work out what waiting changes and what it does not.",
+  "minutes": 15,
+  "difficulty": 3,
+  "objectives": [
+    "o1",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "market-practice",
+  "sources": [
+    {
+      "ref": "hrsa-scope-manual",
+      "locator": "Chapter 10.A (a site is in scope only after it is approved and verified as operational)"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "situation": "The new bond has closed and the renovation is finished. Debt service is now {{newDebtService|usd}} a year. The site is due to open at the start of the fiscal year.\n\nAt the finance committee, a board member raises the 340B rebate pilot and the first-year loss. \"We know the site loses {{rampLoss|usd}} in year one. We don't know what happens to the pharmacy. Why not wait a year and see?\"\n\nThe loan agreement's coverage covenant calls in a consultant below {{dscrCallIn|x2}} and is in default below {{dscrDefault|x2}}.\n\n((practice)) The covenant terms are Kestrel Bay's, from the Covenant module. Everything else here is management reasoning, not a rule.",
+    "values": {
+      "marginOpen": "operatingMargin - (newBondInterest - interestExpense) - newDepreciation - (rampCost - rampRevenue)",
+      "availOpen": "marginOpen + depreciation + newDepreciation + newBondInterest",
+      "dscrOpen": "availOpen / newDebtService",
+      "cushionOpen": "availOpen - dscrCallIn * newDebtService",
+      "marginWait": "operatingMargin - (newBondInterest - interestExpense) - newDepreciation - holdingCost",
+      "availWait": "marginWait + depreciation + newDepreciation + newBondInterest",
+      "dscrWait": "availWait / newDebtService",
+      "cushionWait": "availWait - dscrCallIn * newDebtService",
+      "rampLoss": "rampCost - rampRevenue",
+      "waitSaves": "rampLoss - holdingCost",
+      "shock": 3000000,
+      "dscrOpenShock": "(availOpen - shock) / newDebtService",
+      "dscrWaitShock": "(availWait - shock) / newDebtService"
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "A closed building still has to be insured, secured and heated. Kestrel Bay puts that at {{holdingCost|usd}} for the year. What does waiting a year save?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The first-year loss of {{rampLoss|usd}} and the year's debt service.",
+            "guide": "Is the debt service owed only if the site is open?"
+          },
+          {
+            "id": "b",
+            "text": "Nothing permanent. This year is better by {{waitSaves|usd}}, and the first-year loss arrives a year later.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "The first-year loss of {{rampLoss|usd}}.",
+            "guide": "Two things are missing. What does an empty building cost? And when the site does open, what does its first year look like?"
+          }
+        ],
+        "reveal": "The debt service is owed either way. Waiting swaps a {{rampLoss|usd}} loss for a {{holdingCost|usd}} holding cost this year, a difference of {{waitSaves|usd}}. But a site's first year is its first year whenever it comes. The loss is postponed, the break-even year moves back by one, and the holding cost is extra."
+      },
+      "n2": {
+        "prompt": "Now the covenant. Opening on plan, coverage is {{dscrOpen|x2}}, with {{cushionOpen|usd}} of room before the consultant threshold. Waiting, it is {{dscrWait|x2}}, with {{cushionWait|usd}} of room. Is the covenant a reason to wait?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Yes. Higher coverage is always safer.",
+            "guide": "Safer against what? How large would a shortfall have to be, in the same year, to use up the room Kestrel Bay has when it opens?"
+          },
+          {
+            "id": "b",
+            "text": "Not on plan. It becomes one only if something close to {{cushionOpen|usd}} goes wrong in the same year.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "text": "No. Covenants are tested on the whole organization, so the site does not affect them.",
+            "guide": "The site is part of the whole organization. What did its first-year loss do to coverage in the Covenant module?"
+          }
+        ],
+        "reveal": "On plan, both choices pass with room to spare. The covenant binds only in a bad year. The Covenant module's test was a {{shock|usd}} fall in net pharmacy margin: opening, coverage would be {{dscrOpenShock|x2}}, below the consultant threshold and above default. Waiting, it would be {{dscrWaitShock|x2}}. So waiting buys protection against one specific event: a pharmacy shock of that size landing in the opening year."
+      },
+      "n3": {
+        "prompt": "What do you recommend to the board?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Wait a year. The pharmacy risk is real and the covenant room is larger.",
+            "guide": "What does the board give up for that room? Count the holding cost, the year's visits, and the fact that the first-year loss is still ahead."
+          },
+          {
+            "id": "b",
+            "text": "Open now, with the downside stated: what a pharmacy shock would do to coverage, what a consultant call-in means, and what Kestrel Bay would slow or stop if it came.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "c",
+            "text": "Open now. The numbers pass, so there is nothing to add.",
+            "guide": "The numbers pass on plan. What would you want to have told the board in advance if the pharmacy margin fell in month four?"
+          }
+        ],
+        "reveal": "This is a judgment, and a board could reasonably decide the other way. The case for opening: waiting costs {{holdingCost|usd}}, leaves {{siteVisitsY1|int}} visits undelivered in a neighborhood chosen because it needs them, and avoids nothing, since the ramp is still ahead. The worst case tested is a consultant call-in, not a default.\n\nThe case for waiting is stronger if the board thinks a pharmacy shock is likely this year and larger than the one tested.\n\nWhat a finance leader owes the board either way is the same: both paths in dollars, the event that would change the answer, and a plan agreed in advance. ((typical)) That usually means hiring paced to visits, coverage reported every quarter, and a named point at which the committee meets again."
+      }
+    },
+    "debrief": "Waiting feels cautious because it avoids a visible loss. Most of what it avoids is only moved. The questions that sort it out are the ones from the first activity in this module: which costs differ between the two choices, and which are owed either way.\n\nThe covenant belongs in the decision as a constraint, in dollars of room, tested against a named bad year. It is not a score to maximize."
+  }
+}

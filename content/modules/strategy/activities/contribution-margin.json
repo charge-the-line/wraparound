@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "id": "contribution-margin",
+  "type": "concept",
+  "title": "What a site contributes",
+  "summary": "Average cost, incremental cost and contribution margin, and which one answers a question about opening, keeping or closing a site.",
+  "minutes": 9,
+  "difficulty": 2,
+  "objectives": [
+    "o1"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "market-practice",
+  "sources": [
+    {
+      "ref": "cfr-413-24",
+      "locator": "42 CFR § 413.24(b)(1) (cost finding spreads indirect cost; it does not create it)"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "idea": "A site should be judged by what changes because it exists: the revenue it brings and the costs that are there only because of it. That difference is its contribution margin. Costs that would be there anyway belong to a different question.",
+    "explain": "((practice)) Nothing in this activity is a rule. It is management accounting, and the test is whether the reasoning holds.\n\nStep-Down ended with two costs for the same visit. **Fully loaded cost** includes a share of the building, the computers and administration. **Incremental cost** is only what one more visit, or one more site, adds. This activity adds the third figure a decision needs.\n\n**Contribution margin** is revenue minus incremental cost. For a site, it is what the site brings in less what it costs to run, before any share of costs the organization would carry with or without it.\n\nEach figure answers one question:\n\n- **Should we open it, keep it or close it?** Contribution margin. If it is positive, the rest of the organization is better off with the site than without it.\n- **Can the organization sustain itself at its present size?** Fully loaded cost. Someone has to pay for the building and the finance office, and over time every service has to help.\n- **What does it take to pay back what we invested?** Contribution margin again, set against the capital cost of the decision.\n\nThe common mistake runs in one direction. A report spreads administration across every site, the new site shows a loss, and someone proposes closing it. Closing it removes the site's revenue and its own costs. The administration it was carrying stays, and lands on the sites that remain.\n\nOne caution in the other direction. Before the decision, the building and the debt are incremental: no site, no bond. After the bond is issued, they are committed, and a later decision about whether to open or close cannot undo them.",
+    "everyday": "A family rents out a spare room. The rent, less the extra utilities and wear, is what the room contributes. Nobody charges the lodger a share of the mortgage to decide whether to keep letting the room; the mortgage is due either way. But if the family is deciding whether to buy a bigger house in order to have a room to let, the mortgage is the whole question.",
+    "inPractice": "Once it is established, Kestrel Bay's new site brings in {{matureRevenue|usd}} a year and costs {{matureCost|usd}} to run. Its contribution margin is {{contribution|usd}}.\n\nNow put it through the Step-Down report. Administration is spread at {{adminRate|pct1}} of each center's cost, so the site is assigned {{siteAdmin|usd}} of administration and shows a result of {{siteLoaded|usd}}. Nothing about the site changed between those two sentences.\n\nIf Kestrel Bay closed the site because of that report, it would lose the {{contribution|usd}} and keep the administration. The organization would be worse off by {{contribution|usd}} a year.\n\nThe building is the other half. It adds {{capitalCost|usd}} a year in depreciation and interest on the building's share of the bond. Set against that, {{contribution|usd}} is not enough, and the next activities work out what closes the gap.",
+    "values": {
+      "contribution": "matureRevenue - matureCost",
+      "sqftTotal": "sqftIt + sqftAdmin + sqftMedical + sqftDental + sqftBh + sqftPharmacy + sqftEnabling + sqftNonReimb",
+      "facRate": "facilityCost / sqftTotal",
+      "usersTotal": "usersAdmin + usersMedical + usersDental + usersBh + usersPharmacy + usersEnabling + usersNonReimb",
+      "itRate": "(itCost + facRate * sqftIt) / usersTotal",
+      "adminPool": "adminCost + facRate * sqftAdmin + itRate * usersAdmin",
+      "adminRate": "adminPool / (operatingExpenses - adminPool)",
+      "siteAdmin": "matureCost * adminRate",
+      "siteLoaded": "contribution - siteAdmin",
+      "addedInterest": "newBondInterest - interestExpense",
+      "buildingDirect": "useBuilding + useRenovation",
+      "refiDirect": "useRefinanceBond + useRepayLoc",
+      "sharedUses": "reserveFund + useIssuance",
+      "buildingShare": "buildingDirect / (buildingDirect + refiDirect)",
+      "buildingBorrowed": "buildingDirect + buildingShare * sharedUses",
+      "refiBorrowed": "refiDirect + (1 - buildingShare) * sharedUses",
+      "buildingInterest": "buildingBorrowed * newBondRate",
+      "refiInterest": "refiBorrowed * newBondRate",
+      "refiAdded": "refiInterest - interestExpense",
+      "capitalCost": "newDepreciation + buildingInterest"
+    },
+    "checks": [
+      {
+        "q": "A report shows the established site losing money after its share of administration. Its contribution margin is positive. What happens to Kestrel Bay's result if the site is closed?",
+        "options": [
+          {
+            "text": "It improves by the loss shown on the report",
+            "correct": false
+          },
+          {
+            "text": "It gets worse by the contribution margin",
+            "correct": true
+          },
+          {
+            "text": "It does not change",
+            "correct": false
+          }
+        ],
+        "why": "Closing the site removes its revenue and its own costs. The administration it was assigned is still there and moves to the remaining sites."
+      },
+      {
+        "q": "Which figure tells the board whether Kestrel Bay as a whole can keep going at its present size?",
+        "options": [
+          {
+            "text": "Contribution margin by site",
+            "correct": false
+          },
+          {
+            "text": "Fully loaded cost",
+            "correct": true
+          },
+          {
+            "text": "Incremental cost of the next visit",
+            "correct": false
+          }
+        ],
+        "why": "Every service has to help pay for the building and administration over time. Fully loaded cost shows whether, together, they do."
+      },
+      {
+        "q": "The bond has been issued and the building bought. Is the debt service still part of the decision about whether to open the site this year?",
+        "options": [
+          {
+            "text": "Yes. It is the largest cost of the site",
+            "correct": false
+          },
+          {
+            "text": "No. It is owed whether the site opens or not, so it does not differ between the choices",
+            "correct": true
+          },
+          {
+            "text": "Only the interest, not the principal",
+            "correct": false
+          }
+        ],
+        "why": "A cost belongs in a decision only if the decision changes it. The debt service was part of the decision to borrow. It is not part of a later decision about timing."
+      }
+    ]
+  }
+}

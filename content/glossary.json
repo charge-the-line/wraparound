@@ -296,6 +296,75 @@
           "locator": "§ 4414, lines 10-11"
         }
       ]
+    },
+    {
+      "term": "contribution margin",
+      "definition": "What a site or service brings in, less the costs that exist only because of it. It is what the rest of the organization would lose if the site or service stopped.",
+      "sources": []
+    },
+    {
+      "term": "break-even",
+      "definition": "The point at which revenue covers cost. Always say which costs: a site can cover its own operating cost long before it covers the building and the debt behind it.",
+      "sources": []
+    },
+    {
+      "term": "scope of project",
+      "definition": "A health center's HRSA-approved sites, services, providers, service area and populations served. Sites are listed on Form 5B.",
+      "sources": [
+        {
+          "ref": "hrsa-scope-manual",
+          "locator": "Chapter 1.A; Chapter 5.A"
+        }
+      ]
+    },
+    {
+      "term": "Form 5B",
+      "definition": "The HRSA form that lists a health center's service sites and other sites. A site must be on Form 5B and approved by HRSA to be part of the scope of project.",
+      "sources": [
+        {
+          "ref": "hrsa-scope-manual",
+          "locator": "Chapter 5.A"
+        }
+      ]
+    },
+    {
+      "term": "rolling forecast",
+      "definition": "A projection that is updated on a regular cycle and always looks the same distance ahead, for example the next six quarters. It is a management tool, not an approval.",
+      "sources": []
+    },
+    {
+      "term": "capitation",
+      "definition": "A fixed payment per enrolled person per period, paid whether or not that person receives services in the period.",
+      "sources": [
+        {
+          "ref": "cfr-438-2",
+          "locator": "42 CFR § 438.2, \"Capitation payment\""
+        }
+      ]
+    },
+    {
+      "term": "shared savings",
+      "definition": "A payment for holding a group of patients' total spending below a benchmark. In Medicare's program it is a portion of the difference, paid to an accountable care organization that also meets quality standards.",
+      "sources": [
+        {
+          "ref": "ssa-1899",
+          "locator": "42 U.S.C. § 1395jjj(d)"
+        },
+        {
+          "ref": "cfr-425-20",
+          "locator": "42 CFR § 425.20, \"Shared savings\""
+        }
+      ]
+    },
+    {
+      "term": "alternative payment methodology",
+      "definition": "A way for a state Medicaid program to pay a health center other than the standard per-visit rate. The health center must agree to it, and it must pay at least what the standard method would.",
+      "sources": [
+        {
+          "ref": "ssa-1902",
+          "locator": "42 U.S.C. § 1396a(bb)(6)"
+        }
+      ]
     }
   ]
 }

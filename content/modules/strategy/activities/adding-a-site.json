@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "id": "adding-a-site",
+  "type": "concept",
+  "title": "Adding a site to scope",
+  "summary": "What HRSA has to approve before a new site is part of the health center, and the four things that approval does not do by itself.",
+  "minutes": 10,
+  "difficulty": 2,
+  "objectives": [
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "hrsa-scope-manual",
+      "locator": "Chapter 1.B, 1.E; Chapter 5.A-B; Chapter 10.A-B"
+    },
+    {
+      "ref": "cfr2-200-308",
+      "locator": "2 CFR § 200.308(f)(1)"
+    },
+    {
+      "ref": "hrsa-scope-other-programs",
+      "locator": "\"Medicare and Medicaid enrollment for new FQHC sites\"; \"340B Drug Pricing Program\""
+    },
+    {
+      "ref": "cfr-491-5",
+      "locator": "42 CFR § 491.5(a)(3)(iii)"
+    },
+    {
+      "ref": "hrsa-340b-registration",
+      "locator": "registration dates; \"Grantee registration\""
+    },
+    {
+      "ref": "cfr-6-6",
+      "locator": "42 CFR § 6.6(c)-(d)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch21",
+      "locator": "note under \"Requirements\""
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "watch": [
+    "scope-manual"
+  ],
+  "body": {
+    "status": {
+      "asOf": "2026-12-06",
+      "text": "HRSA's Scope of Project Policy Manual was read as last updated August 11, 2026. HRSA calls it the primary scope of project policy."
+    },
+    "idea": "A new building is not a health center site until HRSA approves it and it is open. And HRSA's approval does not, by itself, let the site bill as a health center, buy 340B drugs or rely on FTCA. Each of those has its own application and its own clock.",
+    "explain": "**Scope of project.** HRSA records a health center's sites on Form 5B. \"All sites must be listed on a health center's Form 5B and approved by HRSA to be part of the health center's scope of project.\"\n\n**Adding one.** The federal grant rules require prior written approval for a \"change in the scope or the objective of the project or program (even if there is no associated budget revision requiring prior written approval).\" HRSA's manual applies that to health centers: a formal change in scope request is required for \"Adding or deleting a site, including moving a site from one physical address to another.\"\n\nThe request must document that the change:\n\n- \"Is consistent with the purposes of the Health Center Program and meets all applicable program requirements\"\n- \"Will be accomplished without additional Health Center Program federal award funding\"\n- \"Will not shift resources away from carrying out the current HRSA-approved scope of project\"\n- will \"address unmet need, maintain, or increase access to care for the patient population\"\n\nThe governing board must approve the site first. And the change \"is reflected in the health center's scope of project only after the change is approved by HRSA and verified as implemented and operational by the health center.\"\n\n**What approval does not do.** HRSA's manual says the benefits tied to health center status \"are not guaranteed solely by the inclusion of services, sites, and activities in a health center's HRSA-approved Health Center Program scope of project.\" Four follow.\n\n- **Medicare.** HRSA: approval of the site \"does not automatically enroll the site into Medicare as an FQHC site.\" The health center enrolls it with Medicare, and must provide the notice that documents HRSA's approval. Medicare's regulation treats each permanent location separately: \"each unit is independently considered … for approval as an FQHC.\"\n- **Medicaid.** HRSA: \"many state Medicaid programs require new sites to enroll individually and bill for services using a site-specific billing number.\" HRSA's manual also warns that its change in scope \"is not the same as a state-approved change in the scope of services which may result in an increase or decrease\" in the Medicaid rate, \"which is defined within each state's Medicaid Plan.\" ((typical)) What rate a new site is paid, and from when, varies by state.\n- **340B.** HRSA: adding approved sites does \"not automatically update within the 340B Drug Pricing Program's Database.\" Registration is open only in the first fifteen days of January, April, July and October, and \"once approved, the covered entity's start date will be the first day of the next quarter.\"\n- **FTCA.** The regulation covers \"only acts and omissions related to the grant-supported activity\" and, for individuals, only those \"within the scope of their employment.\" HRSA adds that deemed status \"does not imply FTCA coverage in all cases,\" and that \"scope of project\" and \"scope of employment\" for FTCA purposes \"are not synonymous.\" Deeming is applied for every year.",
+    "everyday": "Buying a second shop does not make it part of the business. It needs to be added to the business license, the insurance policy, the card processor and the supplier account, and each of those offices works to its own calendar. The shop can be stocked and staffed and still unable to take a card payment.",
+    "inPractice": "Kestrel Bay's projection has the new site earning {{rampRevenue|usd}} in its first year. Almost all of that is Medicaid and Medicare, paid at health center rates. None of it can be billed that way from a site Medicare and the state have not yet enrolled.\n\nThe pharmacy line has its own clock. The projection counts on about {{rxPerVisit|usd2}} of net pharmacy margin for each visit. A site approved by HRSA in the middle of a quarter waits for the next registration window and then for the first day of the following quarter. That can be several months of visits with the pharmacy line not yet started.\n\nSo the finance leader's first-year plan is a calendar as much as a budget: the board's approval, HRSA's approval, the site verified as open, Medicare enrollment, state enrollment, the 340B window. ((typical)) Health centers start the enrollments the day the approval arrives and hold enough cash to carry the months before the first payment.",
+    "values": {
+      "rxPerVisit": "(pharmacyRevenue - directPharmacy) / totalVisits"
+    },
+    "checks": [
+      {
+        "q": "HRSA has approved Kestrel Bay's change in scope request for the new site. Is the site now enrolled in Medicare as a health center site?",
+        "options": [
+          {
+            "text": "Yes. HRSA notifies Medicare",
+            "correct": false
+          },
+          {
+            "text": "No. Kestrel Bay must enroll the site with Medicare itself",
+            "correct": true
+          },
+          {
+            "text": "Yes, after 30 days",
+            "correct": false
+          }
+        ],
+        "why": "HRSA says approval of the site \"does not automatically enroll the site into Medicare as an FQHC site.\""
+      },
+      {
+        "q": "HRSA approves the site on February 20. Kestrel Bay registers it for 340B in the next window. When is the earliest 340B start date?",
+        "options": [
+          {
+            "text": "February 20",
+            "correct": false
+          },
+          {
+            "text": "April 1",
+            "correct": false
+          },
+          {
+            "text": "July 1",
+            "correct": true
+          }
+        ],
+        "why": "The next window after February 20 is April 1 to 15. A registration made in that window starts July 1, the first day of the next quarter."
+      },
+      {
+        "q": "Which of these must happen before HRSA will consider the site part of the scope of project?",
+        "options": [
+          {
+            "text": "The board approves it, HRSA approves it, and it is verified as open and operating",
+            "correct": true
+          },
+          {
+            "text": "The bond closes",
+            "correct": false
+          },
+          {
+            "text": "The site reaches break-even",
+            "correct": false
+          }
+        ],
+        "why": "The board must approve the site, and the change is reflected in scope \"only after the change is approved by HRSA and verified as implemented and operational.\""
+      }
+    ]
+  }
+}

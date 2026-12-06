@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "id": "value-based-math",
+  "type": "calc",
+  "title": "Value-based contract math",
+  "summary": "Work a shared savings payment and a capitation contract, and see what each does next to the per-visit rate.",
+  "minutes": 18,
+  "difficulty": 3,
+  "objectives": [
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "ssa-1899",
+      "locator": "42 U.S.C. § 1395jjj(d)(1)(A), (d)(1)(B)(i), (d)(2)"
+    },
+    {
+      "ref": "cfr-425-20",
+      "locator": "42 CFR § 425.20, \"Shared savings\""
+    },
+    {
+      "ref": "cfr-438-2",
+      "locator": "42 CFR § 438.2, \"Capitation payment\""
+    },
+    {
+      "ref": "ssa-1902",
+      "locator": "42 U.S.C. § 1396a(bb)(5)(A), (6)"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "watch": [
+    "medicaid-value-based"
+  ],
+  "body": {
+    "setup": "A value-based contract pays for results across a group of patients, not for each visit. Two forms come up most. Both have to live alongside the per-visit rate a health center is entitled to.\n\n**Shared savings.** Medicare's program is the model. Providers in an accountable care organization keep being paid as usual: payments \"shall continue to be made … under the original Medicare fee-for-service program under parts A and B in the same manner as they would otherwise be made.\" On top of that, the organization \"is eligible to receive payment for shared savings\" if it meets quality standards and its patients' spending is far enough below a benchmark. The payment is \"a percent (as determined appropriate by the Secretary) of the difference.\"\n\nSo a health center in such an organization keeps its per-visit payment, and shared savings is added to it. ((typical)) How the organization divides the payment among its members is set by its own agreement.\n\n**Capitation.** The federal definition is written for what a state pays a health plan: a periodic payment for each enrolled person, made \"regardless of whether the particular beneficiary receives services during the period covered by the payment.\" ((typical)) Plans sometimes pay providers the same way: a fixed amount per member per month.\n\n**Where the per-visit rate comes in.** For services under a contract with a Medicaid managed care plan, the state must pay the health center \"a supplemental payment equal to the amount (if any) by which\" the per-visit amount \"exceeds the amount of the payments provided under the contract.\" A state may use a different method only if it \"is agreed to by the State and the center\" and \"results in payment … of an amount which is at least equal to\" what the standard method would pay.\n\n((typical)) How a state counts capitation, incentive payments and shared savings from a plan against that supplemental payment **varies by state**, and so does whether it offers an alternative method at all. The numbers below show the federal floor only.\n\n**Kestrel Bay's two offers, both invented.** An accountable care organization has {{acoBeneficiaries|int}} Medicare beneficiaries assigned through Kestrel Bay. A Medicaid plan proposes to pay {{capPmpm|usd}} per member per month for {{capMembers|int}} members in place of its per-visit payment.",
+    "inputs": [
+      "acoBeneficiaries",
+      "acoBenchmark",
+      "acoActual",
+      "acoSharingRate",
+      "acoKbShare",
+      "capMembers",
+      "capPmpm",
+      "medicaidVisitsPerPatient",
+      "medicaidPpsRate",
+      "capVisitDrop"
+    ],
+    "values": {
+      "months": 12
+    },
+    "steps": [
+      {
+        "id": "savings",
+        "prompt": "The benchmark is {{acoBenchmark|usd}} per beneficiary and actual spending was {{acoActual|usd}}. What are total savings across {{acoBeneficiaries|int}} beneficiaries?",
+        "expr": "(acoBenchmark - acoActual) * acoBeneficiaries",
+        "expected": 3960000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "({{acoBenchmark|usd}} − {{acoActual|usd}}) × {{acoBeneficiaries|int}} = {{savings|usd}}. This is spending on all of those patients' care, most of it in hospitals and specialists' offices, not at Kestrel Bay."
+      },
+      {
+        "id": "acoPayment",
+        "prompt": "The organization met its quality standard and cleared the minimum savings required. Its sharing rate is {{acoSharingRate|pct0}}. What is its shared savings payment?",
+        "expr": "savings * acoSharingRate",
+        "expected": 1980000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{savings|usd}} × {{acoSharingRate|pct0}} = {{acoPayment|usd}}. The rest stays with Medicare."
+      },
+      {
+        "id": "kbPayment",
+        "prompt": "Under the organization's own agreement, Kestrel Bay receives {{acoKbShare|pct0}} of the payment. How much is that?",
+        "expr": "acoPayment * acoKbShare",
+        "expected": 792000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{acoPayment|usd}} × {{acoKbShare|pct0}} = {{kbPayment|usd}}, on top of Kestrel Bay's Medicare per-visit payments, which continued all year."
+      },
+      {
+        "id": "capRevenue",
+        "prompt": "Now the plan's offer. What does {{capPmpm|usd}} per member per month pay in a year for {{capMembers|int}} members?",
+        "expr": "capPmpm * capMembers * months",
+        "expected": 5184000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{capPmpm|usd}} × {{capMembers|int}} × 12 = {{capRevenue|usd}}."
+      },
+      {
+        "id": "capVisits",
+        "prompt": "Kestrel Bay's Medicaid patients average {{medicaidVisitsPerPatient|dec1}} visits a year. How many visits will {{capMembers|int}} members make?",
+        "expr": "capMembers * medicaidVisitsPerPatient",
+        "expected": 43200,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{capMembers|int}} × {{medicaidVisitsPerPatient|dec1}} = {{capVisits|int}}."
+      },
+      {
+        "id": "ppsAmount",
+        "prompt": "At the Medicaid per-visit rate of {{medicaidPpsRate|usd}}, what is the per-visit amount for those visits?",
+        "expr": "capVisits * medicaidPpsRate",
+        "expected": 8208000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{capVisits|int}} × {{medicaidPpsRate|usd}} = {{ppsAmount|usd}}."
+      },
+      {
+        "id": "supplemental",
+        "prompt": "What supplemental payment does the state owe?",
+        "expr": "ppsAmount - capRevenue",
+        "expected": 3024000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{ppsAmount|usd}} − {{capRevenue|usd}} = {{supplemental|usd}}. Capitation plus the supplemental payment equals the per-visit amount. The contract changed who pays and when, not how much."
+      },
+      {
+        "id": "fewerVisits",
+        "prompt": "Kestrel Bay now manages these patients differently: more phone follow-up, fewer repeat visits. Visits fall by {{capVisitDrop|pct0}}. The capitation is unchanged. By how much does total Medicaid revenue for these members fall?",
+        "expr": "capVisits * capVisitDrop * medicaidPpsRate",
+        "expected": 820800,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{capVisits|int}} × {{capVisitDrop|pct0}} × {{medicaidPpsRate|usd}} = {{fewerVisits|usd}}. The capitation still pays {{capRevenue|usd}}, the per-visit amount falls to {{ppsAfter|usd}}, and the supplemental payment falls to {{suppAfter|usd}}.",
+        "values": {
+          "ppsAfter": "ppsAmount - fewerVisits",
+          "suppAfter": "ppsAmount - fewerVisits - capRevenue"
+        }
+      }
+    ],
+    "takeaway": "The two contracts behave in opposite ways next to the per-visit rate.\n\n**Shared savings adds.** Kestrel Bay's per-visit payments continued, and {{kbPayment|usd}} arrived on top. The work that earns it, keeping patients out of the hospital, often means more primary care visits, which are also paid.\n\n**Capitation, at the federal floor, changes nothing and then punishes success.** Total revenue was {{ppsAmount|usd}} either way. When better care meant {{capVisitDrop|pct0}} fewer visits, revenue fell by {{fewerVisits|usd}}, because the floor is counted in visits.\n\nThat is the real difficulty with value-based payment for a health center: the protection is per visit, and value-based care tries to need fewer of them. The statute's way out is an alternative methodology the health center agrees to and that pays at least as much. Whether one exists, and how it treats capitation and incentive payments, **varies by state**.\n\nBefore signing either contract, a finance leader asks three questions. Does this payment add to the per-visit amount or count against it? What happens to revenue if visits fall? And who answers those questions: the plan, or the state?"
+  }
+}

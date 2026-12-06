@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "id": "forecast-or-budget",
+  "type": "scenario",
+  "title": "Forecast or budget",
+  "summary": "The chief executive wants to stop building an annual budget and manage from a rolling forecast. Decide what each one is for, and what the board still has to approve.",
+  "minutes": 13,
+  "difficulty": 2,
+  "objectives": [
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "hrsa-compliance-manual-ch17",
+      "locator": "\"Requirements\"; \"Demonstrating Compliance\" a-c"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch19",
+      "locator": "\"Requirements\" (board reviews and approves the annual budget); \"Demonstrating Compliance\" a and footnote 11 (no other individual, entity or committee may reserve approval authority or hold veto power over the board)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch15",
+      "locator": "\"Demonstrating Compliance\" and footnote 3"
+    },
+    {
+      "ref": "cfr2-200-308",
+      "locator": "2 CFR § 200.308(f)"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "situation": "Kestrel Bay's budget takes four months to build and is out of date by the second quarter. This year it will be wrong from the first day, because nobody knows how fast the new site will fill.\n\nThe chief executive has read about organizations that dropped the annual budget. \"Let's do what they did. A rolling forecast, six quarters ahead, updated every quarter. No more budget season, and no more explaining variances against a number we knew was wrong.\"\n\nYou like the forecast. The question is what it can replace.",
+    "values": {
+      "rampLoss": "rampCost - rampRevenue"
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "What does a rolling forecast do that an annual budget does not?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "It authorizes spending for the period it covers.",
+            "guide": "Who authorizes spending at Kestrel Bay? Does a projection that management updates each quarter carry anyone's approval?"
+          },
+          {
+            "id": "b",
+            "text": "It gives the best current estimate of where the organization is heading, always the same distance ahead.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "It holds managers to a target for the year.",
+            "guide": "A target that moves every quarter holds nobody to anything. Which of the two documents stays fixed?"
+          }
+        ],
+        "reveal": "((typical)) The two answer different questions. A budget is a decision: this is what the organization intends to do this year and what it is permitted to spend, approved by the people accountable for it. A forecast is an estimate: this is what management now expects, given what has happened since. A budget that is revised whenever the estimate changes stops being a decision, and a forecast that cannot change stops being an estimate. For a year like this one, with a site whose first-year loss could be {{rampLoss|usd}} or well off that, the forecast is the better steering tool."
+      },
+      "n2": {
+        "prompt": "Can Kestrel Bay stop bringing an annual budget to its board?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Yes, if the board agrees to review the forecast each quarter in its place.",
+            "guide": "Is the annual budget only the board's own practice, or does something outside the organization require it?"
+          },
+          {
+            "id": "b",
+            "text": "No. A health center must develop an annual budget and its board must approve it.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "text": "Yes. Only the grant portion needs a budget.",
+            "guide": "Read what HRSA says the annual budget includes. Is it limited to the award?"
+          }
+        ],
+        "reveal": "HRSA's Compliance Manual: \"The health center must develop an annual budget\" that identifies the projected costs of the project, the costs to be supported by the award, and \"all other non-Federal revenue sources that will support the Health Center Program project.\" It must be submitted \"annually by a date specified by HRSA.\" HRSA calls it the total budget: it \"reflects projected costs and revenues necessary to support the health center's proposed or HRSA-approved scope of project.\"\n\nOn the board: \"The health center governing board must review and approve the annual Health Center Program project budget.\" To show compliance, the health center's \"organizational structure and documents do not allow for any other individual, entity or committee (including, but not limited to, an executive committee authorized by the board) to reserve approval authority or have veto power over the health center board with regard to the required authorities and functions.\" A footnote adds: \"This does not preclude an executive committee from taking actions on behalf of the board in emergencies, on which the full board will subsequently vote.\"\n\nThat wording is about no one else overriding the board. The chapter does not say in so many words whether a board may hand budget approval to a committee. The course's reading is that the full board votes on the annual budget.\n\nSo the annual budget is not optional and is not limited to the grant. What the manual does not prescribe is how a health center manages between budgets."
+      },
+      "n3": {
+        "prompt": "How do you give the chief executive the forecast without giving up what the board must approve?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Keep both, and build the annual budget from the forecast: once a year the board approves a budget drawn from it, and every quarter it sees the forecast against that budget.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "text": "Relabel the forecast as the budget and have the board approve each quarterly update.",
+            "guide": "If the approved number changes four times a year, what is the budget HRSA approved, and what are expenditures being compared against?"
+          },
+          {
+            "id": "c",
+            "text": "Keep the old process. The forecast adds work and no authority.",
+            "guide": "What did the old process tell the board in the second quarter of a year like this one?"
+          }
+        ],
+        "reveal": "((typical)) The usual design keeps one annual approval and makes it cheaper to produce. The forecast runs all year. At the point HRSA's submission is due, the next four quarters of the forecast become the proposed annual budget, the board reviews and approves it, and that is the budget HRSA receives. After that the board sees each quarter's forecast beside the approved budget, with the reasons for the difference.\n\nTwo rules sit behind that design. HRSA expects that \"health center expenditures are consistent with the HRSA-approved total budget,\" and the federal grant rules require prior written approval for certain budget and program revisions. A forecast that drifts from the approved budget is information the board needs; it does not change what was approved.\n\nThe manual also asks the board for something longer than either: long-range planning \"at least once every three years, which at a minimum addresses financial management and capital expenditure needs.\" A six-quarter forecast does not reach that far."
+      }
+    },
+    "debrief": "The annual budget is the board's decision and HRSA's requirement. The rolling forecast is management's estimate. A health center can stop spending four months on a fixed budget, but it cannot stop having one approved. The practical answer is to let the forecast do the work and the budget carry the authority."
+  }
+}

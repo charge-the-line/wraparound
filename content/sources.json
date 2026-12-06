@@ -424,6 +424,110 @@
       "citation": "HRSA Bureau of Primary Health Care, updated August 2026",
       "publisher": "Health Resources and Services Administration",
       "url": "https://bphc.hrsa.gov/sites/default/files/bphc/data-reporting/table-8a-fact-sheet.pdf"
+    },
+    {
+      "id": "hrsa-compliance-manual-ch15",
+      "kind": "agency-manual",
+      "title": "Health Center Program Compliance Manual, Chapter 15: Financial Management and Accounting Systems",
+      "citation": "HRSA Bureau of Primary Health Care, page last reviewed December 2025",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/compliance/compliance-manual/chapter15"
+    },
+    {
+      "id": "hrsa-compliance-manual-ch17",
+      "kind": "agency-manual",
+      "title": "Health Center Program Compliance Manual, Chapter 17: Budget",
+      "citation": "HRSA Bureau of Primary Health Care, page last reviewed December 2025",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/compliance/compliance-manual/chapter17"
+    },
+    {
+      "id": "hrsa-compliance-manual-ch19",
+      "kind": "agency-manual",
+      "title": "Health Center Program Compliance Manual, Chapter 19: Board Authority",
+      "citation": "HRSA Bureau of Primary Health Care, page last reviewed November 2025",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/compliance/compliance-manual/chapter19"
+    },
+    {
+      "id": "hrsa-compliance-manual-ch21",
+      "kind": "agency-manual",
+      "title": "Health Center Program Compliance Manual, Chapter 21: Federal Tort Claims Act (FTCA) Deeming Requirements",
+      "citation": "HRSA Bureau of Primary Health Care, page last reviewed December 2025",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/compliance/compliance-manual/chapter21"
+    },
+    {
+      "id": "hrsa-scope-manual",
+      "kind": "agency-manual",
+      "title": "Health Center Program Scope of Project Policy Manual",
+      "citation": "HRSA Bureau of Primary Health Care, last updated August 11, 2026",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/sites/default/files/bphc/compliance/scopemanual.pdf"
+    },
+    {
+      "id": "hrsa-scope-other-programs",
+      "kind": "agency-guidance",
+      "title": "Health Center Eligibility for Other Federal Programs (web page)",
+      "citation": "HRSA Bureau of Primary Health Care, page last reviewed November 2026",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/compliance/scope-project/health-center-eligibility-for-other-federal-programs"
+    },
+    {
+      "id": "hrsa-340b-registration",
+      "kind": "agency-guidance",
+      "title": "340B Drug Pricing Program: Registration (web page)",
+      "citation": "HRSA Office of Pharmacy Affairs, page last reviewed June 2024",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.hrsa.gov/opa/registration"
+    },
+    {
+      "id": "cfr-491-5",
+      "kind": "regulation",
+      "title": "Rural health clinics and FQHCs: Location of clinic",
+      "citation": "42 CFR § 491.5",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-491.5"
+    },
+    {
+      "id": "cfr-6-6",
+      "kind": "regulation",
+      "title": "Federal Tort Claims Act coverage of certain grantees and individuals: Covered acts and omissions",
+      "citation": "42 CFR § 6.6",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-6.6"
+    },
+    {
+      "id": "cfr-438-2",
+      "kind": "regulation",
+      "title": "Medicaid managed care: Definitions",
+      "citation": "42 CFR § 438.2",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-438.2"
+    },
+    {
+      "id": "cfr-425-20",
+      "kind": "regulation",
+      "title": "Medicare Shared Savings Program: Definitions",
+      "citation": "42 CFR § 425.20",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-425.20"
+    },
+    {
+      "id": "cfr2-200-308",
+      "kind": "regulation",
+      "title": "Uniform Guidance: Revision of budget and program plans",
+      "citation": "2 CFR § 200.308",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.308"
+    },
+    {
+      "id": "ssa-1899",
+      "kind": "statute",
+      "title": "Social Security Act § 1899: Shared savings program",
+      "citation": "42 U.S.C. § 1395jjj",
+      "publisher": "govinfo.gov (U.S. Government Publishing Office), United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXVIII-partE-sec1395jjj.htm"
     }
   ]
 }

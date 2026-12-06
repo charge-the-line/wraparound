@@ -62,6 +62,15 @@ try { caseEnv = WA.caseEnv(profile); } catch (e) { err('profile.json', e.message
   chk(mc.paidBySecondPayers + mc.slidingFeeDiscounts + mc.collectedFromPatients + mc.uncollected === mc.maximum, 'the four pieces of Medicare coinsurance do not sum to the total');
   chk(mc.uncollectedWithDocumentation <= mc.uncollected, 'documented bad debt exceeds uncollected coinsurance');
   chk(mc.slidingFeeWithIndigenceDetermination <= mc.slidingFeeDiscounts, 'indigence determinations exceed the sliding fee discounts on Medicare coinsurance');
+  // new site: visits, revenue and cost must tie to the figures Covenant already uses
+  const ns = f.newSite, bld = f.debt.proposed.building, mv = ns.matureVisitsByPayer, siteV = sum(mv);
+  const spv = rb.selfPay.collections / vp.byPayer.selfPay;
+  const siteRev = mv.medicaid * rb.medicaid.ppsRate + mv.medicare * rb.medicare.ppsRate + mv.commercial * rb.commercial.averagePayment + mv.selfPay * spv;
+  chk(Math.abs(siteRev - bld.mature.revenue) < 0.01, 'new site visits by payer at the existing rates do not give the established-year revenue');
+  chk(ns.visitsByYear.y4 === siteV && ns.visitsByYear.y5 === siteV, 'new site visits in years 4 and 5 must equal the established-year visits');
+  chk(Math.abs(bld.mature.revenue * ns.visitsByYear.y1 / siteV - bld.rampYear.revenue) < 0.01, 'new site year 1 visits do not give the first-year revenue');
+  chk(ns.operatingCostByYear.y1 === bld.rampYear.operatingCost && ns.operatingCostByYear.y4 === bld.mature.operatingCost && ns.operatingCostByYear.y5 === bld.mature.operatingCost, 'new site costs by year do not match the first-year and established-year costs');
+  chk(ns.visitsByYear.y1 < ns.visitsByYear.y2 && ns.visitsByYear.y2 < ns.visitsByYear.y3 && ns.visitsByYear.y3 < siteV, 'new site visits must rise each year until established');
   // debt: every derived figure must tie to its inputs
   const dx = f.debt.existing, dp = f.debt.proposed;
   chk(near(dx.bond.outstanding * dx.bond.rate, dx.bond.annualInterest), 'existing bond interest is not balance times rate');
