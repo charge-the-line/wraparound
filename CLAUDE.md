@@ -10,7 +10,8 @@ Read this file first in every session. The full schemas and one worked example o
 - **Phase 1: built on the `phase-1` branch, awaiting the owner's review (December 6, 2026). Not merged.**
 - **Phase 2: not started. Do not start it until the owner says so.**
 - What exists: the app shell (version 0.1.0), the 340B module with 10 activities, the validator, the tests, and `docs/VERIFY.md`.
-- All 10 activities are `checked`. None is `verified`. `docs/VERIFY.md` lists every claim and, at the end, what could not be verified.
+- All 10 activities are `checked`. None is `verified`. `docs/VERIFY.md` lists every claim and, at the end, what is still not confirmed.
+- A second source pass on December 6, 2026 re-read every claim in official sources, added the rebate pilot activity and the Genesis ruling, and logged Michigan research for Phase 2.
 
 Update this section at the end of every phase.
 
@@ -167,6 +168,8 @@ Every module gets a display name, and the plain subject always shows beside it.
 2. Claude opens each cited primary source and logs every claim in `docs/VERIFY.md`: claim, source, section, date. Status `checked`.
 3. The owner reviews the log and marks the activity `verified`. Only then is `lastVerified` set.
 4. Flag anything Michigan-specific with `jurisdiction: MI`.
+
+Source rules: read statutes, regulations and notices on official sites (govinfo.gov, ecfr.gov, federalregister.gov, hrsa.gov), not on Cornell or in summaries, and record each source's "current through" date in `docs/VERIFY.md`. hrsa.gov blocks automated fetching but opens in a browser. A fast-moving topic gets a dated `body.status` block (`asOf`, `text`) so the app shows "Current status as of [date]".
 5. Items on a module's `regulatoryWatch` list are rechecked at least quarterly.
 6. The app shows "Last verified: [date]" on every module.
 
@@ -190,7 +193,8 @@ The examples in `PHASE0.md` were written from memory and one of their citations 
 
 1. Display names for the seven modules marked "to be proposed." Propose each when its module is built.
 2. Owner's review of `docs/VERIFY.md`, including its "Not verified" list, before any activity is marked `verified`.
-3. Research for the two `regulatoryWatch` items (contract pharmacy restrictions, rebate models). Nothing was read for either in Phase 1.
+3. Recheck the three `regulatoryWatch` items (rebate models, patient definition, contract pharmacy restrictions) at least quarterly. The rebate pilot starts January 1, 2027 and is in litigation, so recheck it before then.
+4. Phase 2 Michigan work starts from the research log in `docs/VERIFY.md`: no manufacturer-facing contract pharmacy law had been enacted as of December 6, 2026.
 
 ## Recommended models
 

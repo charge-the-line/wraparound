@@ -327,7 +327,8 @@ const PLAYERS = {
     const b = ctx.act.body; let stage = 'read', qi = 0, picked = [], firstTry = 0, answered = false;
     function draw() {
       if (stage === 'read') {
-        ctx.host.innerHTML = '<div class="idea">' + ctx.T(b.idea) + '</div>' + ctx.T(b.explain) +
+        ctx.host.innerHTML = (b.status ? '<div class="card note"><span class="small">Current status as of ' + niceDate(b.status.asOf) + '</span>' + ctx.T(b.status.text) + '</div>' : '') +
+          '<div class="idea">' + ctx.T(b.idea) + '</div>' + ctx.T(b.explain) +
           '<div class="card"><span class="small">An everyday example</span>' + ctx.T(b.everyday) + '</div>' +
           '<div class="card"><span class="small">At Kestrel Bay</span>' + ctx.T(b.inPractice) + '</div>' +
           '<button class="go" data-a="start">Check yourself: ' + b.checks.length + ' questions</button>';

@@ -9,7 +9,7 @@
   "objectives": ["o2", "o4"],
   "jurisdiction": ["federal"],
   "sources": [
-    { "ref": "hrsa-contract-pharmacy-2010", "locator": "75 Fed. Reg. 10272, Background (use of contract pharmacies is voluntary)" }
+    { "ref": "hrsa-contract-pharmacy-2010", "locator": "75 Fed. Reg. 10272, sentence beginning \"Covered entities should also be mindful that use of a contract pharmacy is voluntary\"; section C(3), element (a)" }
   ],
   "status": "checked",
   "checkedOn": "2026-12-06",

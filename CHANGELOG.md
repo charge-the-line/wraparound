@@ -6,3 +6,4 @@
 - The Spread (340B): first 10 activities, federal only. All are "checked against sources," none verified.
 - Content validator, catalog builder and logic tests.
 - Preconnect's shared core loaded unchanged; rose accent `#ff7ab4`.
+- Second source pass: new concept "Discount or rebate" with a dated status block; "The specialist's prescription" now covers the Genesis ruling and its limits; "In-house or contract" removed; every claim re-read in official sources.

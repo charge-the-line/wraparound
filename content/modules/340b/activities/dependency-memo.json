@@ -18,7 +18,7 @@
   "watch": ["contract-pharmacy-restrictions", "rebate-models"],
   "body": {
     "brief": "The finance committee chair has asked for a one-page memo for next month's board packet: \"How dependent are we on the pharmacy and on 340B, what could go wrong, and what should the board ask for?\" Build it in five parts.",
-    "uses": ["what-the-pharmacy-carries", "in-house-or-contract", "when-a-channel-shrinks", "explain-it-to-the-board"],
+    "uses": ["what-the-pharmacy-carries", "when-a-channel-shrinks", "discount-or-rebate", "explain-it-to-the-board"],
     "parts": [
       {
         "id": "p1",

@@ -2,27 +2,31 @@
   "schema": 1,
   "id": "whose-prescription",
   "type": "scenario",
-  "title": "Whose prescription?",
-  "summary": "A sample of contract pharmacy claims turns up prescriptions Kestrel Bay cannot tie to its own care.",
-  "minutes": 10,
+  "title": "The specialist's prescription",
+  "summary": "Contract pharmacy claims include prescriptions from an outside specialist. Decide whether they count, and what a 2023 court ruling changes.",
+  "minutes": 12,
   "difficulty": 3,
   "objectives": ["o3"],
   "jurisdiction": ["federal"],
   "sources": [
     { "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(5)(B), (a)(5)(C), (a)(5)(D)" },
     { "ref": "hrsa-patient-def-1996", "locator": "61 Fed. Reg. 55156, 55157-58, part (C), Definition of a Patient" },
+    { "ref": "genesis-2023", "locator": "Order of Nov. 3, 2023 (ECF No. 143), at 17-21 and 28-31, including footnote 4" },
+    { "ref": "hrsa-patient-def-resources", "locator": "Body text and the footnote on Genesis" },
+    { "ref": "crs-r48696", "locator": "Section \"'Patient' Definition Litigation\"; note 258" },
     { "ref": "hrsa-contract-pharmacy-2010", "locator": "75 Fed. Reg. 10272, section C(3), element (g); section C(4)" }
   ],
   "status": "checked",
   "checkedOn": "2026-12-06",
   "lastVerified": null,
+  "watch": ["patient-definition", "contract-pharmacy-restrictions"],
   "body": {
     "situation": "Before the annual pharmacy audit, your compliance manager pulls a sample of contract pharmacy claims. The administrator's software counts a prescription as 340B whenever the person has had any Kestrel Bay visit in the past two years. In the sample are prescriptions written by an outside orthopedic practice. The patients are Kestrel Bay's, but there is no referral, and Kestrel Bay's records show nothing about the orthopedic visits.",
     "values": { "claims": 140, "savings": 210000 },
     "start": "n1",
     "nodes": {
       "n1": {
-        "prompt": "Are those prescriptions 340B-eligible?",
+        "prompt": "Under the HRSA guidelines Kestrel Bay would be audited against, are those prescriptions 340B-eligible?",
         "choices": [
           {
             "id": "a",
@@ -41,21 +45,43 @@
             "guide": "Does filling a prescription correctly tell you anything about whether the person was Kestrel Bay's patient for that care?"
           }
         ],
-        "reveal": "Under HRSA's 1996 definition, a person is a patient of a covered entity only if the entity maintains records of the person's health care, and the person receives health care services from a professional who is employed by the entity or provides care under an arrangement, such as a referral for consultation, such that responsibility for the care remains with the entity. Here there is no record and no arrangement. Having been a patient for something else is not enough."
+        "reveal": "Under HRSA's 1996 guidelines, a person is a patient of a covered entity only if the entity maintains records of the person's health care, and the person receives health care services from a professional who is employed by the entity or provides care under an arrangement, such as a referral for consultation, such that responsibility for the care remains with the entity. Here there is no record and no arrangement."
       },
       "n2": {
+        "prompt": "The administrator's account manager objects: \"That guidance is dead. A federal court threw out HRSA's patient definition in the Genesis case. Any prescription for one of your patients counts now.\" What is your answer?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Good news. Leave the rule as it is.",
+            "guide": "Who brought that case, and whom did the court's order protect? What has HRSA said about whether it reaches anyone else?"
+          },
+          {
+            "id": "b",
+            "text": "That order protects Genesis only. HRSA still points everyone else to its 1996 guidelines, and even that court required an ongoing patient relationship and would not say that any prescription from any source counts.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "text": "The Genesis ruling was overturned, so it does not matter.",
+            "guide": "Nothing in the record says it was overturned. The useful question is narrower: whose audits does that ruling govern?"
+          }
+        ],
+        "reveal": "In Genesis Health Care v. Becerra, a federal district court in South Carolina held in November 2023 that the 340B statute does not require the covered entity to have initiated the health care service that led to the prescription, and it barred HRSA from enforcing that position against Genesis.\n\nThe limits matter as much as the holding. The court agreed that relief should be limited to Genesis. It said the statute does require an ongoing patient relationship. It refused, as too broad, to declare that any prescription from any source qualifies. HRSA's website says the decision \"is applicable solely to Genesis Health Care\" and still directs covered entities to the 1996 guidelines. The Congressional Research Service reported in 2025 that HRSA did not appeal and that the ruling does not stop HRSA from applying the same definition to others.\n\nFor Kestrel Bay, the ruling is a reason to watch this area. It is not permission to count these prescriptions."
+      },
+      "n3": {
         "prompt": "A wider look finds {{claims|int}} such claims over the past year, worth about {{savings|usd}} in 340B discounts. What do you do?",
         "choices": [
           {
             "id": "a",
             "text": "Fix the software rule going forward and leave the past claims alone.",
-            "guide": "The drugs have already been transferred to people who were not Kestrel Bay's patients for that care. What does HRSA's guidance say a covered entity must do once it determines that has happened?"
+            "guide": "Those drugs have already been dispensed. What does HRSA's guidance say a covered entity must do once it determines that diversion has occurred?"
           },
           {
             "id": "b",
             "text": "Stop the rule, size the problem, correct it, and notify HRSA of the problem and the remedy.",
             "best": true,
-            "next": "n3"
+            "next": "n4"
           },
           {
             "id": "c",
@@ -65,7 +91,7 @@
         ],
         "reveal": "HRSA's contract pharmacy guidance says that when a covered entity determines that diversion has occurred, it must take immediate remedial action to assure compliance and notify HRSA's Office of Pharmacy Affairs about the problem and the actions taken. Separately, the statute makes a covered entity that violates the resale prohibition liable to the manufacturer for the amount of the discount, after an audit and notice and hearing."
       },
-      "n3": {
+      "n4": {
         "prompt": "The board asks what control should have caught this. Which answer is strongest?",
         "choices": [
           {
@@ -88,6 +114,6 @@
         "reveal": "HRSA's guidance has the covered entity establish a process for periodic comparison of its prescribing records with the contract pharmacy's dispensing records to detect irregularities, and says annual audits by an independent outside auditor are expected. Both are the covered entity's job. The pharmacy and the administrator can help, but only Kestrel Bay holds the records that show who its patients are."
       }
     },
-    "debrief": "The software rule was written to be easy to run, not to match the definition. A CFO does not need to write matching logic, but does need to ask one question of any vendor: \"Show me how your rule tests each part of the patient definition, and show me the last time we compared your claims to our records.\""
+    "debrief": "Two habits to take from this. First, a vendor's rule is written to be easy to run, not to match the definition, so ask to see how it tests each part of the patient definition and when its claims were last compared with your records. Second, when someone says a court changed the rules, ask who was in the case and whom the order covers before changing anything."
   }
 }

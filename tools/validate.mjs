@@ -44,7 +44,7 @@ function walkStrings(o, fn, key) {
   else if (Array.isArray(o)) o.forEach(x => walkStrings(x, fn, key));
   else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) walkStrings(v, fn, k);
 }
-const NOT_PROSE = new Set(['expr', 'locator', 'ref', 'id', 'type', 'format', 'next', 'start', 'kind', 'status', 'lastVerified', 'checkedOn']);
+const NOT_PROSE = new Set(['expr', 'locator', 'ref', 'id', 'type', 'format', 'next', 'start', 'kind', 'lastVerified', 'checkedOn', 'asOf']);
 function checkText(where, obj, env) {
   walkStrings(obj, (s, key) => {
     if (NOT_PROSE.has(key)) return;
@@ -117,6 +117,8 @@ for (const dir of fs.readdirSync(C('modules')).sort()) {
     const oneCorrect = (q, label) => { if ((q.options || []).filter(o => o.correct === true).length !== 1) err(aw, `${label}: needs exactly one correct option`); };
     if (a.type === 'concept') {
       for (const k of ['idea', 'explain', 'everyday', 'inPractice']) if (!b[k]) err(aw, `missing body.${k}`);
+      // A fast-moving topic carries a dated status block, so the reader always sees how old it is.
+      if (b.status && (!DATE.test(b.status.asOf || '') || !b.status.text)) err(aw, 'body.status needs asOf (a date) and text');
       if ((b.checks || []).length !== 3) err(aw, 'a concept has exactly 3 checks');
       (b.checks || []).forEach((q, i) => { oneCorrect(q, `check ${i + 1}`); if (!q.why) err(aw, `check ${i + 1}: missing why`); });
     }

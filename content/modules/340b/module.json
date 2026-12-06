@@ -5,33 +5,92 @@
   "subject": "340B Drug Pricing Program",
   "summary": "What 340B is, where the money comes from, what the pharmacy carries at Kestrel Bay, and what can take it away.",
   "version": "0.1.0",
-  "jurisdiction": ["federal"],
-  "bestAfter": ["fqhc-foundations"],
+  "jurisdiction": [
+    "federal"
+  ],
+  "bestAfter": [
+    "fqhc-foundations"
+  ],
   "objectives": [
-    { "id": "o1", "text": "Explain how a 340B discount becomes revenue for a health center." },
-    { "id": "o2", "text": "Tell 340B savings apart from net pharmacy margin, calculate both, and show how much of the operating budget depends on the pharmacy." },
-    { "id": "o3", "text": "Recognize diversion and duplicate discount risk in day-to-day decisions." },
-    { "id": "o4", "text": "Explain pharmacy dependency and 340B risk to a board finance committee in plain language." }
+    {
+      "id": "o1",
+      "text": "Explain how a 340B discount becomes revenue for a health center."
+    },
+    {
+      "id": "o2",
+      "text": "Tell 340B savings apart from net pharmacy margin, calculate both, and show how much of the operating budget depends on the pharmacy."
+    },
+    {
+      "id": "o3",
+      "text": "Recognize diversion and duplicate discount risk in day-to-day decisions."
+    },
+    {
+      "id": "o4",
+      "text": "Explain pharmacy dependency and 340B risk to a board finance committee in plain language."
+    }
   ],
   "units": [
-    { "id": "u1", "title": "How it works", "activities": ["where-the-money-comes-from", "five-easy-questions", "carve-in-or-carve-out"] },
-    { "id": "u2", "title": "What it carries", "activities": ["what-the-pharmacy-carries", "in-house-or-contract", "explain-it-to-the-board"] },
-    { "id": "u3", "title": "Keeping it", "activities": ["medicaid-at-the-contract-pharmacy", "whose-prescription", "when-a-channel-shrinks", "dependency-memo"] }
+    {
+      "id": "u1",
+      "title": "How it works",
+      "activities": [
+        "where-the-money-comes-from",
+        "five-easy-questions",
+        "carve-in-or-carve-out",
+        "discount-or-rebate"
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "What it carries",
+      "activities": [
+        "what-the-pharmacy-carries",
+        "explain-it-to-the-board"
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Keeping it",
+      "activities": [
+        "medicaid-at-the-contract-pharmacy",
+        "whose-prescription",
+        "when-a-channel-shrinks",
+        "dependency-memo"
+      ]
+    }
   ],
   "regulatoryWatch": [
     {
-      "id": "contract-pharmacy-restrictions",
-      "topic": "Manufacturer restrictions on contract pharmacy distribution, and related litigation and state laws",
-      "lastChecked": null,
-      "note": "Not yet researched. The pilot activities treat a drop in contract pharmacy activity as a hypothetical and make no claim about current restrictions.",
-      "affects": ["in-house-or-contract", "when-a-channel-shrinks", "dependency-memo"]
-    },
-    {
       "id": "rebate-models",
       "topic": "Delivering the 340B price as a rebate after purchase instead of an upfront discount",
-      "lastChecked": null,
-      "note": "HRSA's 340B site lists a \"340B Rebate Model Pilot Program\" page (seen in the site menu on 2026-12-06). The page has not been read. The pilot activities describe the upfront-discount arrangement only.",
-      "affects": ["where-the-money-comes-from", "dependency-memo"]
+      "lastChecked": "2026-12-06",
+      "note": "HRSA's revised Rebate Model Pilot is scheduled to begin January 1, 2027, with ten drug makers approved. An earlier pilot was vacated in February 2026. A federal court in Maine declined on December 4, 2026 to block the revised pilot; the plaintiffs say they will appeal. Separately, a federal appeals court in Washington held in July 2026 that drug makers may not adopt rebate models without HRSA's approval. See the activity \"Discount or rebate.\"",
+      "affects": [
+        "where-the-money-comes-from",
+        "discount-or-rebate",
+        "dependency-memo"
+      ]
+    },
+    {
+      "id": "patient-definition",
+      "topic": "Who counts as a patient, after the Genesis ruling",
+      "lastChecked": "2026-12-06",
+      "note": "A 2023 federal court ruling rejected part of HRSA's reading of \"patient,\" but only for the health center that sued. HRSA still points everyone else to its 1996 guidelines. Reported but not confirmed from primary sources: a drug maker sued in April 2026 to narrow the definition, and bills introduced in mid-2026 would write a narrower definition into the statute. See the activity \"The specialist's prescription.\"",
+      "affects": [
+        "five-easy-questions",
+        "whose-prescription"
+      ]
+    },
+    {
+      "id": "contract-pharmacy-restrictions",
+      "topic": "Drug makers' limits on contract pharmacies, and state laws that push back",
+      "lastChecked": "2026-12-06",
+      "note": "Since 2020 many drug makers have limited how many contract pharmacies they will ship 340B drugs to, often to one unless claims data is shared. Two federal appeals courts (2023 and 2024) held that the 340B statute does not forbid such limits. A number of states have passed laws protecting contract pharmacy access, and courts disagree about them: two federal appeals courts have upheld state laws, one has a case under rehearing, and a request for the Supreme Court to step in is pending. The terms differ by drug maker and change often. The pilot activities treat a drop in contract pharmacy activity as a hypothetical and state none of this as settled.",
+      "affects": [
+        "whose-prescription",
+        "when-a-channel-shrinks",
+        "dependency-memo"
+      ]
     }
   ]
 }

@@ -6,32 +6,48 @@
       "kind": "statute",
       "title": "Public Health Service Act, Section 340B: Limitation on prices of drugs purchased by covered entities",
       "citation": "42 U.S.C. § 256b",
-      "publisher": "U.S. Congress",
-      "url": "https://www.law.cornell.edu/uscode/text/42/256b"
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap6A-subchapII-partD-subpartvii-sec256b.htm"
     },
     {
       "id": "ssa-1927",
       "kind": "statute",
       "title": "Social Security Act, Section 1927: Payment for covered outpatient drugs",
       "citation": "42 U.S.C. § 1396r-8",
-      "publisher": "U.S. Congress",
-      "url": "https://www.law.cornell.edu/uscode/text/42/1396r-8"
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXIX-sec1396r-8.htm"
     },
     {
       "id": "phsa-330",
       "kind": "statute",
       "title": "Public Health Service Act, Section 330: Health centers",
       "citation": "42 U.S.C. § 254b",
-      "publisher": "U.S. Congress",
-      "url": "https://www.law.cornell.edu/uscode/text/42/254b"
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap6A-subchapII-partD-subparti-sec254b.htm"
     },
     {
       "id": "cfr-447-518",
       "kind": "regulation",
       "title": "Medicaid payment for drugs: State plan requirements, findings, and assurances",
       "citation": "42 CFR § 447.518",
-      "publisher": "Centers for Medicare & Medicaid Services",
+      "publisher": "eCFR (National Archives)",
       "url": "https://www.ecfr.gov/current/title-42/section-447.518"
+    },
+    {
+      "id": "cfr-447-502",
+      "kind": "regulation",
+      "title": "Medicaid payment for drugs: Definitions",
+      "citation": "42 CFR § 447.502",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-447.502"
+    },
+    {
+      "id": "cfr-447-512",
+      "kind": "regulation",
+      "title": "Medicaid payment for drugs: Aggregate upper limits of payment",
+      "citation": "42 CFR § 447.512",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-447.512"
     },
     {
       "id": "hrsa-patient-def-1996",
@@ -50,6 +66,22 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2010-03-05/html/2010-4755.htm"
     },
     {
+      "id": "hrsa-rebate-notice-2026",
+      "kind": "federal-register",
+      "title": "Notice Regarding 340B Rebate Model Pilot Program",
+      "citation": "91 Fed. Reg. 48883 (Aug. 3, 2026)",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-03/html/2026-15633.htm"
+    },
+    {
+      "id": "hrsa-rebate-pilot-page",
+      "kind": "agency-guidance",
+      "title": "340B Rebate Model Pilot Program (web page)",
+      "citation": "HRSA Office of Pharmacy Affairs, page last reviewed November 2026",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.hrsa.gov/opa/340b-model-pilot-program"
+    },
+    {
       "id": "hrsa-duplicate-discount",
       "kind": "agency-guidance",
       "title": "Duplicate Discount Prohibition (340B program web page)",
@@ -64,6 +96,46 @@
       "citation": "HRSA Office of Pharmacy Affairs, page last reviewed June 2024",
       "publisher": "Health Resources and Services Administration",
       "url": "https://www.hrsa.gov/opa/program-requirements"
+    },
+    {
+      "id": "hrsa-contract-pharmacy-page",
+      "kind": "agency-guidance",
+      "title": "Contract Pharmacy Services (340B program web page)",
+      "citation": "HRSA Office of Pharmacy Affairs, page last reviewed June 2024",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.hrsa.gov/opa/implementation-contract"
+    },
+    {
+      "id": "hrsa-patient-def-resources",
+      "kind": "agency-guidance",
+      "title": "340B Patient Definition Compliance Resources (web page)",
+      "citation": "HRSA Office of Pharmacy Affairs, page last reviewed January 2024",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.hrsa.gov/opa/educational-resources/patient-definition-resources"
+    },
+    {
+      "id": "genesis-2023",
+      "kind": "court",
+      "title": "Genesis Health Care, Inc. v. Becerra, order on summary judgment",
+      "citation": "701 F. Supp. 3d 312 (D.S.C. Nov. 3, 2023), No. 4:19-cv-01531-RBH",
+      "publisher": "U.S. District Court for the District of South Carolina (copy of the filed order hosted by a law firm)",
+      "url": "https://www.hlc.com/-/media/project/english-site/our-thinking/pdfs/attachment-3-genesis-decision.pdf"
+    },
+    {
+      "id": "aha-v-kennedy-2026",
+      "kind": "court",
+      "title": "American Hospital Association v. Kennedy, order denying motion for temporary restraining order",
+      "citation": "No. 1:26-cv-00515-LEW (D. Me. Dec. 4, 2026), ECF No. 108",
+      "publisher": "U.S. District Court for the District of Maine (copy of the filed order hosted by a plaintiff)",
+      "url": "https://sponsors.aha.org/rs/710-ZLL-651/images/DE%20108%20-%20Order.pdf?version=0"
+    },
+    {
+      "id": "crs-r48696",
+      "kind": "secondary",
+      "title": "The 340B Drug Discount Program: Litigation Topics and Trends",
+      "citation": "Congressional Research Service, Report R48696 (Sept. 2025)",
+      "publisher": "Congressional Research Service",
+      "url": "https://www.congress.gov/crs-product/R48696"
     }
   ]
 }

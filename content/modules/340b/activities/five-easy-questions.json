@@ -11,11 +11,13 @@
   "sources": [
     { "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(1), (a)(5)(A)(i), (a)(5)(B)" },
     { "ref": "hrsa-patient-def-1996", "locator": "61 Fed. Reg. 55156, 55157-58, part (C), Definition of a Patient" },
-    { "ref": "phsa-330", "locator": "42 U.S.C. § 254b(e)(5)(D) (use of nongrant funds)" }
+    { "ref": "phsa-330", "locator": "42 U.S.C. § 254b(e)(5)(D) (use of nongrant funds)" },
+    { "ref": "hrsa-patient-def-resources", "locator": "Footnote on Genesis" }
   ],
   "status": "checked",
   "checkedOn": "2026-12-06",
   "lastVerified": null,
+  "watch": ["patient-definition"],
   "body": {
     "intro": "Answer quickly, from what you already believe. The feedback is about your thinking, not your score.",
     "questions": [
