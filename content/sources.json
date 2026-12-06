@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "id": "phsa-340b",
+      "kind": "statute",
+      "title": "Public Health Service Act, Section 340B: Limitation on prices of drugs purchased by covered entities",
+      "citation": "42 U.S.C. § 256b",
+      "publisher": "U.S. Congress",
+      "url": "https://www.law.cornell.edu/uscode/text/42/256b"
+    },
+    {
+      "id": "ssa-1927",
+      "kind": "statute",
+      "title": "Social Security Act, Section 1927: Payment for covered outpatient drugs",
+      "citation": "42 U.S.C. § 1396r-8",
+      "publisher": "U.S. Congress",
+      "url": "https://www.law.cornell.edu/uscode/text/42/1396r-8"
+    },
+    {
+      "id": "phsa-330",
+      "kind": "statute",
+      "title": "Public Health Service Act, Section 330: Health centers",
+      "citation": "42 U.S.C. § 254b",
+      "publisher": "U.S. Congress",
+      "url": "https://www.law.cornell.edu/uscode/text/42/254b"
+    },
+    {
+      "id": "cfr-447-518",
+      "kind": "regulation",
+      "title": "Medicaid payment for drugs: State plan requirements, findings, and assurances",
+      "citation": "42 CFR § 447.518",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "url": "https://www.ecfr.gov/current/title-42/section-447.518"
+    },
+    {
+      "id": "hrsa-patient-def-1996",
+      "kind": "federal-register",
+      "title": "Notice Regarding Section 602 of the Veterans Health Care Act of 1992 Patient and Entity Eligibility",
+      "citation": "61 Fed. Reg. 55156 (Oct. 24, 1996)",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.govinfo.gov/content/pkg/FR-1996-10-24/html/96-27344.htm"
+    },
+    {
+      "id": "hrsa-contract-pharmacy-2010",
+      "kind": "federal-register",
+      "title": "Notice Regarding 340B Drug Pricing Program: Contract Pharmacy Services",
+      "citation": "75 Fed. Reg. 10272 (Mar. 5, 2010)",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2010-03-05/html/2010-4755.htm"
+    },
+    {
+      "id": "hrsa-duplicate-discount",
+      "kind": "agency-guidance",
+      "title": "Duplicate Discount Prohibition (340B program web page)",
+      "citation": "HRSA Office of Pharmacy Affairs, page last reviewed July 2020",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.hrsa.gov/opa/program-requirements/medicaid-exclusion"
+    },
+    {
+      "id": "hrsa-program-requirements",
+      "kind": "agency-guidance",
+      "title": "340B Program Requirements (web page)",
+      "citation": "HRSA Office of Pharmacy Affairs, page last reviewed June 2024",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.hrsa.gov/opa/program-requirements"
+    }
+  ]
+}

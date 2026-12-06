@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "id": "dependency-memo",
+  "type": "capstone",
+  "title": "The pharmacy dependency memo",
+  "summary": "Write a one-page memo to Kestrel Bay's board on how much the organization depends on its pharmacy and on 340B, and what to do about it.",
+  "minutes": 45,
+  "difficulty": 3,
+  "objectives": ["o2", "o3", "o4"],
+  "jurisdiction": ["federal"],
+  "sources": [
+    { "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(1), (a)(5)(A)-(D)" },
+    { "ref": "hrsa-contract-pharmacy-2010", "locator": "75 Fed. Reg. 10272, sections C(3) and C(4)" }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "watch": ["contract-pharmacy-restrictions", "rebate-models"],
+  "body": {
+    "brief": "The finance committee chair has asked for a one-page memo for next month's board packet: \"How dependent are we on the pharmacy and on 340B, what could go wrong, and what should the board ask for?\" Build it in five parts.",
+    "uses": ["what-the-pharmacy-carries", "in-house-or-contract", "when-a-channel-shrinks", "explain-it-to-the-board"],
+    "parts": [
+      {
+        "id": "p1",
+        "kind": "calc",
+        "title": "Two numbers, kept apart",
+        "prompt": "Start with the figure the board will remember. What is Kestrel Bay's net pharmacy margin? (You will state 340B savings, {{savings340b|usd}}, beside it in the memo.)",
+        "expr": "pharmacyRevenue - (inHouseDrugCost + contractDrugCost) - inHouseOperatingCost - contractFees - tpaFees",
+        "expected": 9300000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{pharmacyRevenue|usd}} − {{drugCostTotal|usd}} − {{inHouseOperatingCost|usd}} − {{contractFees|usd}} − {{tpaFees|usd}} = {{p1|usd}}. 340B savings are a different figure: {{savings340b|usd}}."
+      },
+      {
+        "id": "p2",
+        "kind": "calc",
+        "title": "Stress test",
+        "prompt": "Suppose contract pharmacy activity fell by half, with its costs falling in proportion. What is Kestrel Bay's operating margin then?",
+        "expr": "operatingMargin - contractNet * 0.5",
+        "expected": 700000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "The contract channel's net margin is {{contractNet|usd}}; half is {{halfLoss|usd}}. {{operatingMargin|usd}} − {{halfLoss|usd}} = {{p2|usd}}."
+      },
+      {
+        "id": "p3",
+        "kind": "write",
+        "title": "Three risks",
+        "prompt": "Name the three risks to pharmacy income you would put in front of the board. For each: what happens, who controls it, and whether Kestrel Bay can see it coming.",
+        "guidance": ["At least one risk Kestrel Bay controls (compliance)", "At least one it does not (drug makers, payers, lawmakers)", "No more than two sentences each"],
+        "maxWords": 150
+      },
+      {
+        "id": "p4",
+        "kind": "write",
+        "title": "What the board should ask for",
+        "prompt": "Recommend what the board should receive regularly, and one decision it should make now.",
+        "guidance": ["Two or three measures, each with how often", "A decision, not a topic for discussion"],
+        "maxWords": 120
+      },
+      {
+        "id": "p5",
+        "kind": "checklist",
+        "title": "Before you send it",
+        "items": [
+          "Every number comes from Kestrel Bay's profile or your own calculation above",
+          "Net pharmacy margin and 340B savings appear as two separate figures",
+          "A board member with no finance background could read it in three minutes",
+          "It says what you recommend, not only what could happen"
+        ]
+      }
+    ],
+    "rubric": [
+      { "criterion": "States net pharmacy margin and 340B savings as separate figures, and sizes the margin against the operating margin", "weight": 2 },
+      { "criterion": "Separates in-house from contract pharmacy exposure", "weight": 2 },
+      { "criterion": "Shows one stress test with the arithmetic visible", "weight": 2 },
+      { "criterion": "Distinguishes risks the organization controls from ones it does not", "weight": 2 },
+      { "criterion": "Ends with a specific request of the board", "weight": 2 }
+    ],
+    "tutor": "You are reviewing a one-page board memo written as a training exercise by a health center finance leader. The health center is fictional (Kestrel Bay Community Health Centers). Its figures: net pharmacy margin {{p1|usd}}, of which {{contractNet|usd}} comes through contract pharmacies; 340B savings {{savings340b|usd}} (a different figure from the margin); operating margin {{operatingMargin|usd}}.\n\nScore the memo against each rubric line from 0 to 2 and give one sentence of reason per line:\n{{rubric}}\nThen name the single change that would most improve it. Flag any statement about 340B law you believe is wrong or cannot confirm.\n\nThe memo:\n{{response}}",
+    "values": {
+      "drugCostTotal": "inHouseDrugCost + contractDrugCost",
+      "savings340b": "(inHouseDrugCostNon340b + contractDrugCostNon340b) - (inHouseDrugCost + contractDrugCost)",
+      "contractNet": "contractRevenue - contractDrugCost - contractFees - tpaFees",
+      "halfLoss": "contractNet * 0.5"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "id": "when-a-channel-shrinks",
+  "type": "calc",
+  "title": "When a channel shrinks",
+  "summary": "Stress-test Kestrel Bay's budget and cash against a drop in contract pharmacy activity.",
+  "minutes": 14,
+  "difficulty": 3,
+  "objectives": ["o2", "o4"],
+  "jurisdiction": ["federal"],
+  "sources": [
+    { "ref": "hrsa-contract-pharmacy-2010", "locator": "75 Fed. Reg. 10272, Background (use of contract pharmacies is voluntary)" }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "watch": ["contract-pharmacy-restrictions"],
+  "body": {
+    "setup": "Suppose contract pharmacy activity fell, for any reason: a drug maker changes its terms, a pharmacy chain ends its agreement, a payer changes what it pays. Kestrel Bay does not control any of those. Assume the channel's drug costs and fees fall in proportion to its revenue, and nothing else changes.",
+    "inputs": ["contractRevenue", "contractDrugCost", "contractFees", "tpaFees", "operatingMargin", "operatingExpenses", "depreciation", "unrestrictedCash"],
+    "steps": [
+      {
+        "id": "contractNet",
+        "prompt": "What is the contract pharmacy channel's net margin today?",
+        "expr": "contractRevenue - contractDrugCost - contractFees - tpaFees",
+        "expected": 3600000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{contractRevenue|usd}} − {{contractDrugCost|usd}} − {{contractFees|usd}} − {{tpaFees|usd}} = {{contractNet|usd}}."
+      },
+      {
+        "id": "marginAtHalf",
+        "prompt": "If contract pharmacy activity fell by half, what would Kestrel Bay's operating margin be?",
+        "expr": "operatingMargin - contractNet * 0.5",
+        "expected": 700000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "Half of {{contractNet|usd}} is {{halfLoss|usd}}. {{operatingMargin|usd}} − {{halfLoss|usd}} = {{marginAtHalf|usd}}.",
+        "values": { "halfLoss": "contractNet * 0.5" }
+      },
+      {
+        "id": "breakEven",
+        "prompt": "What share of the contract channel's net margin would have to disappear to take the operating margin to zero? Answer as a percentage to one decimal place.",
+        "expr": "operatingMargin / contractNet",
+        "expected": 0.694,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{operatingMargin|usd}} ÷ {{contractNet|usd}} = {{breakEven|pct1}}."
+      },
+      {
+        "id": "dailyCash",
+        "prompt": "What does one day of cash operating expenses cost Kestrel Bay? Leave out depreciation, and round to the nearest dollar.",
+        "expr": "(operatingExpenses - depreciation) / 365",
+        "expected": 224658,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "({{operatingExpenses|usd}} − {{depreciation|usd}}) ÷ 365 = {{dailyCash|usd}}."
+      },
+      {
+        "id": "daysCash",
+        "prompt": "How many days cash on hand does Kestrel Bay have? Answer to one decimal place.",
+        "expr": "unrestrictedCash / dailyCash",
+        "expected": 62.3,
+        "format": "dec1",
+        "tolerance": 0.05,
+        "worked": "{{unrestrictedCash|usd}} ÷ {{dailyCash|usd}} = {{daysCash|dec1}} days."
+      },
+      {
+        "id": "daysLost",
+        "prompt": "If the whole contract channel were lost for a year and nothing else changed, the operating result would be a loss. How many days of cash would that loss use up? Answer to one decimal place.",
+        "expr": "(contractNet - operatingMargin) / dailyCash",
+        "expected": 4.9,
+        "format": "dec1",
+        "tolerance": 0.05,
+        "worked": "The loss would be {{contractNet|usd}} − {{operatingMargin|usd}} = {{yearLoss|usd}}. {{yearLoss|usd}} ÷ {{dailyCash|usd}} = {{daysLost|dec1}} days.",
+        "values": { "yearLoss": "contractNet - operatingMargin" }
+      }
+    ],
+    "takeaway": "Losing {{breakEven|pct1}} of one channel's net margin erases the whole operating margin. Kestrel Bay would survive the first year: a total loss of the channel uses about {{daysLost|dec1}} of its {{daysCash|dec1}} days of cash. But it would do so by running a deficit, and anyone who lends to Kestrel Bay or reads its statements will look at both the margin and the [[days cash on hand]].\n\nThe proportional-cost assumption is generous. Fees may fall with volume, but the work of running the program does not shrink as neatly."
+  }
+}

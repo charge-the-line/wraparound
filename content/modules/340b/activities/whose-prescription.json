@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "whose-prescription",
+  "type": "scenario",
+  "title": "Whose prescription?",
+  "summary": "A sample of contract pharmacy claims turns up prescriptions Kestrel Bay cannot tie to its own care.",
+  "minutes": 10,
+  "difficulty": 3,
+  "objectives": ["o3"],
+  "jurisdiction": ["federal"],
+  "sources": [
+    { "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(5)(B), (a)(5)(C), (a)(5)(D)" },
+    { "ref": "hrsa-patient-def-1996", "locator": "61 Fed. Reg. 55156, 55157-58, part (C), Definition of a Patient" },
+    { "ref": "hrsa-contract-pharmacy-2010", "locator": "75 Fed. Reg. 10272, section C(3), element (g); section C(4)" }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "situation": "Before the annual pharmacy audit, your compliance manager pulls a sample of contract pharmacy claims. The administrator's software counts a prescription as 340B whenever the person has had any Kestrel Bay visit in the past two years. In the sample are prescriptions written by an outside orthopedic practice. The patients are Kestrel Bay's, but there is no referral, and Kestrel Bay's records show nothing about the orthopedic visits.",
+    "values": { "claims": 140, "savings": 210000 },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "Are those prescriptions 340B-eligible?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Yes. The patients are established Kestrel Bay patients.",
+            "guide": "HRSA's definition has more than one part. Besides a relationship and records, who must have provided the care, and where must responsibility for that care sit?"
+          },
+          {
+            "id": "b",
+            "text": "Not on these facts. Kestrel Bay has no record of the care, and the prescriber is not employed by or under an arrangement with Kestrel Bay.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "Yes, as long as the contract pharmacy filled them correctly.",
+            "guide": "Does filling a prescription correctly tell you anything about whether the person was Kestrel Bay's patient for that care?"
+          }
+        ],
+        "reveal": "Under HRSA's 1996 definition, a person is a patient of a covered entity only if the entity maintains records of the person's health care, and the person receives health care services from a professional who is employed by the entity or provides care under an arrangement, such as a referral for consultation, such that responsibility for the care remains with the entity. Here there is no record and no arrangement. Having been a patient for something else is not enough."
+      },
+      "n2": {
+        "prompt": "A wider look finds {{claims|int}} such claims over the past year, worth about {{savings|usd}} in 340B discounts. What do you do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Fix the software rule going forward and leave the past claims alone.",
+            "guide": "The drugs have already been transferred to people who were not Kestrel Bay's patients for that care. What does HRSA's guidance say a covered entity must do once it determines that has happened?"
+          },
+          {
+            "id": "b",
+            "text": "Stop the rule, size the problem, correct it, and notify HRSA of the problem and the remedy.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "text": "Wait for the audit. If the auditor does not find it, it is not material.",
+            "guide": "Whose finding is it now? Does Kestrel Bay's duty to act depend on an outside auditor repeating what its own staff already found?"
+          }
+        ],
+        "reveal": "HRSA's contract pharmacy guidance says that when a covered entity determines that diversion has occurred, it must take immediate remedial action to assure compliance and notify HRSA's Office of Pharmacy Affairs about the problem and the actions taken. Separately, the statute makes a covered entity that violates the resale prohibition liable to the manufacturer for the amount of the discount, after an audit and notice and hearing."
+      },
+      "n3": {
+        "prompt": "The board asks what control should have caught this. Which answer is strongest?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The contract pharmacies should check each prescriber before filling.",
+            "guide": "Can a pharmacist at an outside pharmacy see Kestrel Bay's referral records? Who can?"
+          },
+          {
+            "id": "b",
+            "text": "Kestrel Bay should regularly compare its own prescribing records with what the contract pharmacies dispensed, and have an independent audit each year.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "c",
+            "text": "The administrator's contract should guarantee compliance.",
+            "guide": "A guarantee moves money after the fact. Which control would have shown Kestrel Bay the mismatch while it was still small?"
+          }
+        ],
+        "reveal": "HRSA's guidance has the covered entity establish a process for periodic comparison of its prescribing records with the contract pharmacy's dispensing records to detect irregularities, and says annual audits by an independent outside auditor are expected. Both are the covered entity's job. The pharmacy and the administrator can help, but only Kestrel Bay holds the records that show who its patients are."
+      }
+    },
+    "debrief": "The software rule was written to be easy to run, not to match the definition. A CFO does not need to write matching logic, but does need to ask one question of any vendor: \"Show me how your rule tests each part of the patient definition, and show me the last time we compared your claims to our records.\""
+  }
+}

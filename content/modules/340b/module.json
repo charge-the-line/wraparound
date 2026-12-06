@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "340b",
+  "title": "The Spread",
+  "subject": "340B Drug Pricing Program",
+  "summary": "What 340B is, where the money comes from, what the pharmacy carries at Kestrel Bay, and what can take it away.",
+  "version": "0.1.0",
+  "jurisdiction": ["federal"],
+  "bestAfter": ["fqhc-foundations"],
+  "objectives": [
+    { "id": "o1", "text": "Explain how a 340B discount becomes revenue for a health center." },
+    { "id": "o2", "text": "Tell 340B savings apart from net pharmacy margin, calculate both, and show how much of the operating budget depends on the pharmacy." },
+    { "id": "o3", "text": "Recognize diversion and duplicate discount risk in day-to-day decisions." },
+    { "id": "o4", "text": "Explain pharmacy dependency and 340B risk to a board finance committee in plain language." }
+  ],
+  "units": [
+    { "id": "u1", "title": "How it works", "activities": ["where-the-money-comes-from", "five-easy-questions", "carve-in-or-carve-out"] },
+    { "id": "u2", "title": "What it carries", "activities": ["what-the-pharmacy-carries", "in-house-or-contract", "explain-it-to-the-board"] },
+    { "id": "u3", "title": "Keeping it", "activities": ["medicaid-at-the-contract-pharmacy", "whose-prescription", "when-a-channel-shrinks", "dependency-memo"] }
+  ],
+  "regulatoryWatch": [
+    {
+      "id": "contract-pharmacy-restrictions",
+      "topic": "Manufacturer restrictions on contract pharmacy distribution, and related litigation and state laws",
+      "lastChecked": null,
+      "note": "Not yet researched. The pilot activities treat a drop in contract pharmacy activity as a hypothetical and make no claim about current restrictions.",
+      "affects": ["in-house-or-contract", "when-a-channel-shrinks", "dependency-memo"]
+    },
+    {
+      "id": "rebate-models",
+      "topic": "Delivering the 340B price as a rebate after purchase instead of an upfront discount",
+      "lastChecked": null,
+      "note": "HRSA's 340B site lists a \"340B Rebate Model Pilot Program\" page (seen in the site menu on 2026-12-06). The page has not been read. The pilot activities describe the upfront-discount arrangement only.",
+      "affects": ["where-the-money-comes-from", "dependency-memo"]
+    }
+  ]
+}

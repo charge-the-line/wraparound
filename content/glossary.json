@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "terms": [
+    { "term": "340B savings", "definition": "What 340B pricing takes off the drug bill: the non-340B price of the drugs minus their 340B price. A price difference, not a line on the income statement. Not the same as net pharmacy margin." },
+    { "term": "net pharmacy margin", "definition": "Pharmacy revenue minus drug cost, pharmacy operating costs and fees. What the pharmacy program leaves after its own costs. Not the same as 340B savings." },
+    { "term": "spread", "definition": "The gap between what a payer reimburses for a prescription and what the health center paid for the drug." },
+    { "term": "covered entity", "definition": "A provider type that the 340B statute allows to buy at 340B prices. Federally qualified health centers are one.", "sources": [{ "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(4)(A)" }] },
+    { "term": "ceiling price", "definition": "The most a manufacturer may charge a covered entity for a drug under 340B: the average manufacturer price reduced by a rebate percentage set in the statute.", "sources": [{ "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(1)" }] },
+    { "term": "diversion", "definition": "Reselling or transferring a 340B drug to someone who is not a patient of the covered entity. Prohibited.", "sources": [{ "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(5)(B)" }] },
+    { "term": "duplicate discount", "definition": "A manufacturer giving the 340B price and also paying a Medicaid rebate on the same drug. Prohibited.", "sources": [{ "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(5)(A)(i)" }] },
+    { "term": "contract pharmacy", "definition": "An outside pharmacy that dispenses 340B drugs to a covered entity's patients under a written agreement. The covered entity buys the drug and keeps title to it.", "sources": [{ "ref": "hrsa-contract-pharmacy-2010", "locator": "75 Fed. Reg. 10272, section C(3), element (a)" }] },
+    { "term": "third-party administrator", "definition": "A vendor that matches prescriptions filled at contract pharmacies to the health center's patients and handles the accounting. Often shortened to TPA." },
+    { "term": "carve-in", "definition": "Choosing to use 340B drugs for Medicaid fee-for-service patients, and telling HRSA so.", "sources": [{ "ref": "hrsa-duplicate-discount", "locator": "Second paragraph" }] },
+    { "term": "carve-out", "definition": "Choosing to buy drugs for Medicaid fee-for-service patients outside 340B.", "sources": [{ "ref": "hrsa-duplicate-discount", "locator": "Second paragraph" }] },
+    { "term": "Medicaid Exclusion File", "definition": "HRSA's list of covered entity sites that carve in, with the Medicaid billing numbers they use. It covers Medicaid fee-for-service only, not Medicaid managed care.", "sources": [{ "ref": "hrsa-duplicate-discount", "locator": "Paragraphs on the HRSA MEF" }] },
+    { "term": "days cash on hand", "definition": "How many days the organization could pay its cash operating expenses from unrestricted cash: cash divided by one day of operating expenses, leaving out depreciation." }
+  ]
+}

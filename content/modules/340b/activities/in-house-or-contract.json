@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "in-house-or-contract",
+  "type": "calc",
+  "title": "In-house or contract",
+  "summary": "Split the net pharmacy margin by where prescriptions are filled, and see who keeps how much of the spread.",
+  "minutes": 12,
+  "difficulty": 2,
+  "objectives": ["o2"],
+  "jurisdiction": ["federal"],
+  "sources": [
+    { "ref": "hrsa-contract-pharmacy-2010", "locator": "75 Fed. Reg. 10272, section C(3), element (a) (covered entity purchases the drug and keeps title); section C(2) (multiple contract pharmacies)" }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "watch": ["contract-pharmacy-restrictions"],
+  "body": {
+    "setup": "Kestrel Bay fills prescriptions two ways: at its own pharmacy, and at {{contractPharmacies|int}} outside pharmacies under contract. Under HRSA's contract pharmacy guidance the health center buys the drug and keeps title to it even when an outside pharmacy dispenses it, which is why the revenue is Kestrel Bay's and the pharmacy's cut shows up as a fee. Find out what each channel contributes.",
+    "inputs": ["inHouseRevenue", "inHouseDrugCost", "inHouseOperatingCost", "contractRevenue", "contractDrugCost", "contractFees", "tpaFees"],
+    "steps": [
+      {
+        "id": "inHouseNet",
+        "prompt": "What is the net margin of the in-house pharmacy: its revenue, minus its drug cost, minus its operating cost?",
+        "expr": "inHouseRevenue - inHouseDrugCost - inHouseOperatingCost",
+        "expected": 5700000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{inHouseRevenue|usd}} − {{inHouseDrugCost|usd}} − {{inHouseOperatingCost|usd}} = {{inHouseNet|usd}}."
+      },
+      {
+        "id": "contractNet",
+        "prompt": "What is the net margin of the contract pharmacy channel: its revenue, minus drug cost, minus pharmacy fees, minus administrator fees?",
+        "expr": "contractRevenue - contractDrugCost - contractFees - tpaFees",
+        "expected": 3600000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{contractRevenue|usd}} − {{contractDrugCost|usd}} − {{contractFees|usd}} − {{tpaFees|usd}} = {{contractNet|usd}}."
+      },
+      {
+        "id": "contractSpread",
+        "prompt": "What is the contract channel's spread before fees: revenue minus drug cost?",
+        "expr": "contractRevenue - contractDrugCost",
+        "expected": 6600000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{contractRevenue|usd}} − {{contractDrugCost|usd}} = {{contractSpread|usd}}."
+      },
+      {
+        "id": "feeShare",
+        "prompt": "What share of that spread goes to the pharmacies and the administrator in fees? Answer as a percentage to one decimal place.",
+        "expr": "(contractFees + tpaFees) / contractSpread",
+        "expected": 0.455,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "({{contractFees|usd}} + {{tpaFees|usd}}) ÷ {{contractSpread|usd}} = {{feeShare|pct1}}."
+      }
+    ],
+    "takeaway": "The in-house pharmacy contributes {{inHouseNet|usd}} and the contract channel {{contractNet|usd}}, which together are the net pharmacy margin. In the contract channel, {{feeShare|pct1}} of the spread leaves as fees before Kestrel Bay sees it.\n\nThe two channels carry different kinds of risk. In-house, the cost is staff and space that Kestrel Bay controls and cannot shed quickly. In the contract channel, the cost is set by agreements with other companies, and the volume depends on those companies continuing to take part."
+  }
+}

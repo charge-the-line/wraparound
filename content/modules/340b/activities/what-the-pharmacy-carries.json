@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "id": "what-the-pharmacy-carries",
+  "type": "calc",
+  "title": "What the pharmacy carries",
+  "summary": "Work out Kestrel Bay's net pharmacy margin and its 340B savings, and see why they are not the same number.",
+  "minutes": 14,
+  "difficulty": 2,
+  "objectives": ["o2"],
+  "jurisdiction": ["federal"],
+  "sources": [
+    { "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(1)" }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "setup": "The board chair asks two questions that sound like one: \"How much does the pharmacy make us?\" and \"How much is 340B worth to us?\" Use Kestrel Bay's figures for last year to answer each.",
+    "inputs": ["pharmacyRevenue", "inHouseDrugCost", "contractDrugCost", "inHouseDrugCostNon340b", "contractDrugCostNon340b", "inHouseOperatingCost", "contractFees", "tpaFees", "operatingExpenses", "operatingMargin"],
+    "steps": [
+      {
+        "id": "grossSpread",
+        "prompt": "What is the gross spread: pharmacy revenue minus what the drugs cost at 340B prices?",
+        "expr": "pharmacyRevenue - (inHouseDrugCost + contractDrugCost)",
+        "expected": 16500000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{pharmacyRevenue|usd}} − ({{inHouseDrugCost|usd}} + {{contractDrugCost|usd}}) = {{grossSpread|usd}}."
+      },
+      {
+        "id": "netPharmacyMargin",
+        "prompt": "Now take out what it costs to run the program: in-house pharmacy operations, contract pharmacy fees, and administrator fees. What is the net pharmacy margin?",
+        "expr": "grossSpread - inHouseOperatingCost - contractFees - tpaFees",
+        "expected": 9300000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{grossSpread|usd}} − {{inHouseOperatingCost|usd}} − {{contractFees|usd}} − {{tpaFees|usd}} = {{netPharmacyMargin|usd}}. This answers \"how much does the pharmacy make us?\""
+      },
+      {
+        "id": "savings340b",
+        "prompt": "Different question. The same drugs would have cost {{inHouseDrugCostNon340b|usd}} in-house and {{contractDrugCostNon340b|usd}} at the contract pharmacies without 340B pricing. What are Kestrel Bay's 340B savings?",
+        "expr": "(inHouseDrugCostNon340b + contractDrugCostNon340b) - (inHouseDrugCost + contractDrugCost)",
+        "expected": 7500000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "({{inHouseDrugCostNon340b|usd}} + {{contractDrugCostNon340b|usd}}) − ({{inHouseDrugCost|usd}} + {{contractDrugCost|usd}}) = {{savings340b|usd}}. This answers \"how much is 340B worth to us?\" It is a price difference, not a line on the income statement."
+      },
+      {
+        "id": "marginAtFullPrice",
+        "prompt": "If Kestrel Bay had paid non-340B prices and nothing else changed, what would the net pharmacy margin have been?",
+        "expr": "netPharmacyMargin - savings340b",
+        "expected": 1800000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{netPharmacyMargin|usd}} − {{savings340b|usd}} = {{marginAtFullPrice|usd}}. Part of the pharmacy margin has nothing to do with 340B."
+      },
+      {
+        "id": "shareOfBudget",
+        "prompt": "What share of Kestrel Bay's operating expenses does the net pharmacy margin pay for? Answer as a percentage to one decimal place.",
+        "expr": "netPharmacyMargin / operatingExpenses",
+        "expected": 0.109,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{netPharmacyMargin|usd}} ÷ {{operatingExpenses|usd}} = {{shareOfBudget|pct1}}."
+      },
+      {
+        "id": "withoutPharmacy",
+        "prompt": "Kestrel Bay finished the year with an operating margin of {{operatingMargin|usd}}. What would the result have been with no net pharmacy margin and nothing else changed? (A loss is a negative number.)",
+        "expr": "operatingMargin - netPharmacyMargin",
+        "expected": -6800000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{operatingMargin|usd}} − {{netPharmacyMargin|usd}} = {{withoutPharmacy|usd}}. A surplus becomes a loss."
+      }
+    ],
+    "takeaway": "Two numbers, two questions. [[net pharmacy margin]], {{netPharmacyMargin|usd}}, is what the pharmacy leaves after its own costs, and it is larger than the entire operating margin. [[340B savings]], {{savings340b|usd}}, is what 340B pricing took off the drug bill. People use the two as if they were one. A CFO who reports the pharmacy margin as \"our 340B savings\" overstates what the program provides, and one who reports only the savings understates how much of the organization the pharmacy holds up.\n\nThe fourth step is a deliberately simple view. Contract pharmacy revenue exists only because of 340B, so losing the program would cost more than the price difference alone."
+  }
+}

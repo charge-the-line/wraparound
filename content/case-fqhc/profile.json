@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "kbchc",
+  "version": "1.0.0",
+  "fictional": true,
+  "name": "Kestrel Bay Community Health Centers",
+  "shortName": "Kestrel Bay",
+  "abbreviation": "KBCHC",
+  "city": "Port Ellis",
+  "state": "MI",
+  "disclaimer": "Kestrel Bay Community Health Centers and Port Ellis, Michigan are fictional. Every figure is invented for teaching.",
+  "fiscalYear": { "label": "FY2026", "start": "2025-10-01", "end": "2026-09-30" },
+  "facts": {
+    "sites": { "medical": 8, "dental": 3, "schoolBased": 4, "total": 15 },
+    "visits": { "total": 210000 },
+    "patients": {
+      "total": 60000,
+      "byPrimaryInsurance": { "medicaid": 30000, "medicare": 10800, "commercial": 12000, "selfPay": 7200 }
+    },
+    "payerMix": {
+      "basis": "patients by primary insurance (UDS Table 4)",
+      "medicaid": 0.5, "medicare": 0.18, "commercial": 0.2, "selfPay": 0.12
+    },
+    "revenue": {
+      "total": 87500000,
+      "patientServicesNet": 38000000,
+      "pharmacy": 30000000,
+      "section330Grant": 9500000,
+      "otherGrantsAndContracts": 8000000,
+      "other": 2000000
+    },
+    "expenses": { "operating": 85000000, "depreciation": 3000000 },
+    "operatingMargin": 2500000,
+    "cash": { "unrestricted": 14000000 },
+    "pharmacy": {
+      "inHouse": { "locations": 1, "revenue": 18000000, "drugCost340b": 8100000, "drugCostNon340b": 12600000, "operatingCost": 4200000 },
+      "contract": { "pharmacies": 3, "revenue": 12000000, "drugCost340b": 5400000, "drugCostNon340b": 8400000, "dispensingAndAdminFees": 2400000, "tpaFees": 600000 }
+    },
+    "debt": {
+      "instruments": [
+        { "id": "bond", "kind": "tax-exempt-bond", "note": "Terms to be set in the Capital and Debt module" },
+        { "id": "loc", "kind": "line-of-credit", "note": "Terms to be set in the Capital and Debt module" }
+      ],
+      "underConsideration": "Financing for a new building"
+    }
+  },
+  "vars": {
+    "totalVisits": { "path": "visits.total", "label": "Annual visits", "unit": "int" },
+    "totalPatients": { "path": "patients.total", "label": "Patients", "unit": "int" },
+    "medicaidPatients": { "path": "patients.byPrimaryInsurance.medicaid", "label": "Patients with Medicaid as primary insurance", "unit": "int" },
+    "totalRevenue": { "path": "revenue.total", "label": "Total revenue", "unit": "usd" },
+    "operatingExpenses": { "path": "expenses.operating", "label": "Operating expenses", "unit": "usd" },
+    "depreciation": { "path": "expenses.depreciation", "label": "Depreciation (included in operating expenses)", "unit": "usd" },
+    "operatingMargin": { "path": "operatingMargin", "label": "Operating margin", "unit": "usd" },
+    "unrestrictedCash": { "path": "cash.unrestricted", "label": "Unrestricted cash", "unit": "usd" },
+    "pharmacyRevenue": { "path": "revenue.pharmacy", "label": "Pharmacy revenue", "unit": "usd" },
+    "inHouseRevenue": { "path": "pharmacy.inHouse.revenue", "label": "In-house pharmacy revenue", "unit": "usd" },
+    "inHouseDrugCost": { "path": "pharmacy.inHouse.drugCost340b", "label": "In-house drug cost at 340B prices", "unit": "usd" },
+    "inHouseDrugCostNon340b": { "path": "pharmacy.inHouse.drugCostNon340b", "label": "In-house drug cost at non-340B prices", "unit": "usd" },
+    "inHouseOperatingCost": { "path": "pharmacy.inHouse.operatingCost", "label": "In-house pharmacy operating cost", "unit": "usd" },
+    "contractPharmacies": { "path": "pharmacy.contract.pharmacies", "label": "Contract pharmacies", "unit": "int" },
+    "contractRevenue": { "path": "pharmacy.contract.revenue", "label": "Contract pharmacy revenue", "unit": "usd" },
+    "contractDrugCost": { "path": "pharmacy.contract.drugCost340b", "label": "Contract pharmacy drug cost at 340B prices", "unit": "usd" },
+    "contractDrugCostNon340b": { "path": "pharmacy.contract.drugCostNon340b", "label": "Contract pharmacy drug cost at non-340B prices", "unit": "usd" },
+    "contractFees": { "path": "pharmacy.contract.dispensingAndAdminFees", "label": "Contract pharmacy dispensing and administrative fees", "unit": "usd" },
+    "tpaFees": { "path": "pharmacy.contract.tpaFees", "label": "Third-party administrator fees", "unit": "usd" }
+  }
+}

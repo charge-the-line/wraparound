@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wraparound</title>
+<script src="preconnect-core.js"></script>
+<script src="wa-lib.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Wraparound: a scenario-based course on health center finance, built around a fictional health center.">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/saira-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/saira-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/saira-condensed-latin-700-normal.woff2) format("woff2")}
+/* Preconnect's "Station" tokens with Wraparound's rose accent. Dark ink on rose: white on rose fails contrast. */
+:root{--bg:#0a0c0f;--deck:#14171c;--deck2:#1c2026;--line:#2a2f37;--ink:#f6f7f9;--soft:#aab2bd;--acc:#ff7ab4;--acc-ink:#0a0c0f;--good:#39e36f;--warn:#ffc23d;--bad:#ff6b61}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{max-width:620px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));font-size:17px;line-height:1.5;overflow-wrap:break-word}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;margin:0;line-height:1.1}
+h1{font-size:32px}h2{font-size:24px}h3{font-size:20px}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:22px}li{margin-bottom:6px}
+a{color:var(--acc)}
+.brand{font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:36px;letter-spacing:4px;color:var(--acc);line-height:1;min-width:0;display:inline-flex;align-items:center;min-height:46px}
+/* The shared core's caption size is 13px; captions here are often full sentences (citations), so they use the 15px floor. */
+.small{font-size:15px}
+@media(max-width:359px){.brand{font-size:29px;letter-spacing:2px}}
+.tag{font-size:17px;margin:4px 0 0}.sub{font-size:15px;color:var(--soft);margin:2px 0 8px}
+.card{display:block;background:var(--deck);border-left:4px solid var(--acc);border-radius:6px;padding:12px 14px;margin-bottom:10px;color:var(--ink);text-decoration:none}
+a.card:active{transform:translateY(1px)}
+.card.dim{border-left-color:var(--line);color:var(--soft)}
+.card.note{border-left-color:var(--warn)}
+.card b.t{display:block;font-family:"Saira Condensed",sans-serif;font-size:22px;font-weight:600;line-height:1.1}
+.card .l{font-size:15px;color:var(--soft);margin-top:3px;line-height:1.4}
+.meta{font-size:15px;color:var(--soft);margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font-family:inherit;font-size:16px;border-radius:6px;padding:10px 12px;min-height:48px;cursor:pointer;color:var(--ink);background:var(--deck2);border:1px solid var(--line);touch-action:manipulation;line-height:1.2}
+button:active{transform:translateY(1px)}button:disabled{cursor:default;transform:none}
+.go{display:block;width:100%;background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-family:"Saira Condensed",sans-serif;font-weight:600;font-size:19px;letter-spacing:.5px;text-transform:uppercase;min-height:52px;margin-top:12px}
+.btnlink{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--ink);background:var(--deck2);border:1px solid var(--line);border-radius:6px;min-height:48px;padding:10px 12px;font-size:16px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-family:"Saira Condensed",sans-serif;font-size:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--acc);text-decoration:none}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;min-height:52px;padding:12px 14px;font-size:17px;line-height:1.4}
+.opt.right{border:2px solid var(--good)}.opt.wrong{border:2px dashed var(--bad);color:var(--soft)}
+.opt .mark{font-weight:700;margin-right:6px}
+.fb{border-left:4px solid var(--line);background:var(--deck);border-radius:6px;padding:10px 14px;margin:10px 0}
+.fb.good{border-left-color:var(--good)}.fb.bad{border-left-color:var(--bad)}.fb.guide{border-left-color:var(--warn)}
+.fb .h{font-family:"Saira Condensed",sans-serif;font-weight:600;font-size:15px;letter-spacing:1.5px;text-transform:uppercase;color:var(--soft);display:block;margin-bottom:2px}
+.fb p:last-child,.card p:last-child{margin-bottom:0}
+.idea{font-size:20px;line-height:1.45;border-left:4px solid var(--acc);padding:2px 0 2px 14px;margin:14px 0}
+input[type=text],textarea{font-family:inherit;font-size:17px;padding:12px;border-radius:6px;border:1px solid var(--line);background:#0a0c0f;color:var(--ink);width:100%;min-height:48px}
+textarea{display:block;min-height:180px;resize:vertical;line-height:1.45}
+label.chk{display:flex;gap:12px;align-items:flex-start;min-height:48px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+label.chk:first-of-type{border-top:0}
+label.chk input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--acc)}
+table.kv{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 4px}
+table.kv td,table.kv th{padding:7px 0;border-top:1px solid var(--line);vertical-align:top;text-align:left;font-weight:400}
+table.kv tr:first-child td,table.kv tr:first-child th{border-top:0}
+table.kv td.n{text-align:right;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums;font-weight:700}
+table.kv th{color:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:1px}
+details{background:var(--deck);border-radius:6px;padding:4px 14px;margin:10px 0}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-family:"Saira Condensed",sans-serif;font-weight:600;font-size:17px;letter-spacing:1px;text-transform:uppercase;color:var(--soft)}
+details[open]{padding-bottom:10px}
+.term{display:inline;min-height:0;padding:0;border:0;border-bottom:2px dotted var(--acc);border-radius:0;background:none;color:inherit;font:inherit;line-height:inherit}
+.warnline{font-size:15px;color:var(--warn);margin:6px 0 0}
+.legal{font-size:15px;color:#9aa1ab;line-height:1.5;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+.score{font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:72px;line-height:1;color:var(--acc)}
+.overlay{position:fixed;inset:0;background:rgba(4,6,9,.94);display:flex;align-items:flex-start;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));z-index:10;overflow:auto}
+.overlay .box{background:var(--deck);border:1px solid var(--line);border-radius:8px;padding:18px;max-width:480px;width:100%;margin:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--deck2);border-top:2px solid var(--acc);padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:70vh;overflow:auto}
+.sheet .in{max-width:588px;margin:0 auto}
+.chip.st-done{background:var(--good);color:#06130a}.chip.st-due,.chip.st-again{background:var(--warn);color:#0a0c0f}
+.hidden{display:none!important}
+html[data-contrast="day"] .card{border-left-color:var(--acc)}
+</style>
+</head>
+<body>
+<div id="app"><p class="sub" style="margin-top:40px">Loading…</p></div>
+
+<div class="overlay hidden" id="setov"><div class="box">
+  <div class="flex" style="margin-bottom:8px"><h2>Settings</h2><div class="sp"></div><button id="set-close">Done</button></div>
+  <div class="set"><div class="k">Text size</div><div class="seg2" data-set="text"><button data-val="normal">Normal</button><button data-val="large">Large</button></div></div>
+  <div class="set"><div class="k">Contrast</div><div class="seg2" data-set="contrast"><button data-val="normal">Normal</button><button data-val="high">High</button><button data-val="day">Day</button></div></div>
+  <div class="set"><div class="k">Motion</div><div class="seg2" data-set="motion"><button data-val="auto">Auto</button><button data-val="off">Off</button></div></div>
+  <div class="set"><div class="k">Sound</div><div class="seg2" data-set="sound"><button data-val="off">Off</button><button data-val="on">On</button></div></div>
+  <div class="set"><div class="k">Vibration</div><div class="seg2" data-set="haptics"><button data-val="on">On</button><button data-val="off">Off</button></div></div>
+  <p class="small" style="margin:12px 0 0">These settings are shared with Preconnect on this device.</p>
+</div></div>
+
+<div class="sheet hidden" id="termsheet" role="dialog" aria-label="Glossary term"><div class="in">
+  <div class="flex"><h3 id="term-t"></h3><div class="sp"></div><button id="term-close">Close</button></div>
+  <p id="term-d" style="margin:8px 0 0"></p>
+</div></div>
+
+<script>
+'use strict';
+const APP_VERSION = '0.1.0';
+const KEY = 'wraparound';
+const $ = id => document.getElementById(id);
+const esc = WA.esc;
+const app = $('app');
+const hasCore = typeof applySettings === 'function';
+
+const TYPE = { concept: 'Concept', calc: 'Calculation', scenario: 'Scenario', 'gap-check': 'Gap check', 'teach-back': 'Teach-back', capstone: 'Capstone' };
+const LEVEL = { 1: 'Foundational', 2: 'Applied', 3: 'Judgment' };
+const REAL_DATA_LINE = 'Use Kestrel Bay’s numbers only. Do not type real health center data.';
+
+let CAT, PROFILE, SOURCES, GLOSS, CASE_ENV;
+const ACTS = {};
+
+/* ---------- saved progress: one key, on this device only ---------- */
+function blank() { return { schema: 1, track: 'cfo', seenFictional: false, done: {}, responses: {} }; }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.schema === 1) return Object.assign(blank(), s); } catch (e) {} return blank(); }
+let S = load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function niceDate(iso) { return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' }); }
+
+/* ---------- small helpers ---------- */
+/* no-cache = always ask the server whether the file changed, so a content fix is never hidden by the browser's own cache. */
+async function getJson(url) { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(url + ' (' + r.status + ')'); return r.json(); }
+function cue(kind) { try { if (typeof pcCue === 'function') pcCue(kind); if (typeof pcBuzz === 'function') pcBuzz(kind); } catch (e) {} }
+function numbered(list) { return list.map((t, i) => (i + 1) + '. ' + t).join('\n'); }
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  try { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e) { return false; }
+}
+function footer() {
+  return '<p class="legal">' + esc(PROFILE.disclaimer) + ' Wraparound is education, not legal, accounting or compliance advice. It is independent and is not affiliated with or endorsed by HRSA, CMS or any health center. ' +
+    '<a href="#/about">About</a> · <a href="#/sources">Sources</a> · <a href="#/glossary">Glossary</a> · Version ' + APP_VERSION + '</p>';
+}
+function header() {
+  return '<div class="flex" style="margin-bottom:2px"><a class="brand" href="#/" style="text-decoration:none">WRAPAROUND</a><div class="sp"></div><button class="gear" id="h-set">Settings</button></div>';
+}
+function page(html) { app.innerHTML = html; window.scrollTo(0, 0); if (typeof settingsBind === 'function') settingsBind(); }
+
+/* ---------- the track: which activities count, in order ---------- */
+function track() { return CAT.tracks.find(t => t.id === S.track) || CAT.tracks[0]; }
+function trackModules() {
+  return track().modules.map(e => {
+    const cur = CAT.curriculum.find(c => c.id === e.id) || { id: e.id, subject: e.id, title: null };
+    const m = CAT.modules[e.id];
+    if (!m) return { id: e.id, cur, built: false, acts: [] };
+    const all = m.units.flatMap(u => u.activities);
+    const ids = WA.trackActivities(e, all.map(a => a.id));
+    return { id: e.id, cur, built: true, m, acts: all.filter(a => ids.includes(a.id)), ids };
+  });
+}
+function rec(mod, id) { return S.done[mod + '/' + id]; }
+function statusOf(mod, id) { return WA.reviewStatus(rec(mod, id), today()); }
+function statusChip(st) {
+  if (st.status === 'done') return '<span class="chip st-done">✓ Done</span>';
+  if (st.status === 'due') return '<span class="chip st-due">Due for review</span>';
+  if (st.status === 'again') return '<span class="chip st-again">Try again</span>';
+  return '';
+}
+function verifyLine(m) {
+  const c = m.counts;
+  if (m.lastVerified) return 'Last verified: ' + niceDate(m.lastVerified);
+  const bits = [];
+  if (c.verified) bits.push(c.verified + ' verified');
+  if (c.checked) bits.push(c.checked + ' checked against sources, awaiting review');
+  if (c.draft) bits.push(c.draft + ' in draft');
+  if (c.needsRecheck) bits.push(c.needsRecheck + ' to be rechecked');
+  return 'Last verified: not yet. Of ' + c.activities + ' activities: ' + bits.join(', ') + '.';
+}
+
+/* ---------- home ---------- */
+function viewHome() {
+  const mods = trackModules();
+  const flat = mods.flatMap(x => x.acts.map(a => ({ mod: x.id, a, m: x.m })));
+  const doneCount = flat.filter(x => rec(x.mod, x.a.id)).length;
+  const next = flat.find(x => !rec(x.mod, x.a.id));
+  const due = flat.filter(x => ['due', 'again'].includes(statusOf(x.mod, x.a.id).status));
+  let h = header() + '<p class="tag">Health center finance, one decision at a time.</p><p class="sub">Scenarios, calculations and plain-language practice, built around a fictional health center.</p>';
+  if (!S.seenFictional) h += '<div class="card note"><b class="t">Kestrel Bay is not real</b><p class="l" style="color:var(--ink)">' + esc(PROFILE.disclaimer) + ' Use only its numbers when you type an answer.</p><button data-go="seen" style="margin-top:10px">Got it</button></div>';
+  h += '<div class="sec">Today</div>';
+  if (next) h += '<a class="card" href="#/a/' + next.mod + '/' + next.a.id + '"><span class="small">' + (doneCount ? 'Next up' : 'Start here') + ' · ' + esc(next.m.title) + '</span><b class="t">' + esc(next.a.title) + '</b><div class="l">' + esc(next.a.summary) + '</div><div class="meta"><span class="chip dim">' + TYPE[next.a.type] + '</span><span>' + next.a.minutes + ' min</span></div></a>';
+  else if (flat.length) h += '<div class="card"><b class="t">Everything available is done</b><div class="l">Reviews will appear here when they come due.</div></div>';
+  due.slice(0, 3).forEach(x => { h += '<a class="card" href="#/a/' + x.mod + '/' + x.a.id + '"><span class="small">' + (statusOf(x.mod, x.a.id).status === 'again' ? 'Missed last time' : 'Due for review') + '</span><b class="t">' + esc(x.a.title) + '</b><div class="meta"><span class="chip dim">' + TYPE[x.a.type] + '</span><span>' + x.a.minutes + ' min</span></div></a>'; });
+  h += '<div class="card dim" style="border-left-color:var(--acc)"><div class="flex"><div><span class="small">' + esc(track().title) + ' track</span><b class="t" style="color:var(--ink)">' + doneCount + ' of ' + flat.length + ' activities</b></div><div class="sp"></div><div class="num">' + (flat.length ? Math.round(doneCount / flat.length * 100) : 0) + '%</div></div>' +
+    '<div class="seg">' + flat.map(x => '<i class="' + (rec(x.mod, x.a.id) ? 'on' : '') + '"></i>').join('') + '</div></div>';
+  h += '<div class="sec">Modules</div>';
+  mods.forEach((x, i) => {
+    const name = x.cur.title ? esc(x.cur.title) : esc(x.cur.subject);
+    const subj = x.cur.title ? esc(x.cur.subject) : '';
+    if (x.built) {
+      const d = x.acts.filter(a => rec(x.id, a.id)).length;
+      h += '<a class="card" href="#/m/' + x.id + '"><span class="small">Module ' + (i + 1) + (subj ? ' · ' + subj : '') + '</span><b class="t">' + name + '</b><div class="l">' + esc(x.m.summary) + '</div><div class="meta"><span>' + d + ' of ' + x.acts.length + ' done</span></div></a>';
+    } else h += '<div class="card dim"><span class="small">Module ' + (i + 1) + (subj ? ' · ' + subj : '') + '</span><b class="t">' + name + '</b><div class="meta"><span class="chip dim">Coming</span></div></div>';
+  });
+  h += '<div class="sec">More</div><div class="row"><a class="btnlink" href="#/progress">Progress and backup</a><a class="btnlink" href="#/case">Kestrel Bay’s figures</a><a class="btnlink" href="#/sources">Sources</a><a class="btnlink" href="#/glossary">Glossary</a></div>' + footer();
+  page(h);
+}
+
+/* ---------- module page ---------- */
+function viewModule(id) {
+  const x = trackModules().find(t => t.id === id && t.built);
+  if (!x) return viewMissing();
+  const m = x.m;
+  let h = '<a class="back" href="#/">◂ Wraparound</a><h1>' + esc(m.title) + '</h1><p class="sub" style="font-size:17px">' + esc(m.subject) + '</p><p>' + esc(m.summary) + '</p>' +
+    '<p class="sub">' + esc(verifyLine(m)) + '</p>';
+  if (m.bestAfter.length) h += '<p class="sub">Best after: ' + m.bestAfter.map(b => { const c = CAT.curriculum.find(c => c.id === b); return esc(c ? c.subject : b); }).join(', ') + '. You can start here anyway.</p>';
+  h += '<details><summary>What you will be able to do</summary><ul>' + m.objectives.map(o => '<li>' + esc(o.text) + '</li>').join('') + '</ul></details>';
+  m.units.forEach(u => {
+    const acts = u.activities.filter(a => x.ids.includes(a.id));
+    if (!acts.length) return;
+    h += '<div class="sec">' + esc(u.title) + '</div>';
+    acts.forEach(a => {
+      h += '<a class="card" href="#/a/' + m.id + '/' + a.id + '"><b class="t">' + esc(a.title) + '</b><div class="l">' + esc(a.summary) + '</div><div class="meta"><span class="chip dim">' + TYPE[a.type] + '</span><span>' + a.minutes + ' min</span><span>' + LEVEL[a.difficulty] + '</span>' + statusChip(statusOf(m.id, a.id)) + '</div></a>';
+    });
+  });
+  if (m.regulatoryWatch.length) h += '<div class="sec">Areas under change</div>' + m.regulatoryWatch.map(w => '<div class="card note"><b style="display:block">' + esc(w.topic) + '</b><div class="l">' + esc(w.note || '') + ' ' + (w.lastChecked ? 'Last checked ' + niceDate(w.lastChecked) + '.' : 'Not yet checked.') + '</div></div>').join('');
+  page(h + footer());
+}
+
+/* ---------- activity shell ---------- */
+async function viewActivity(mod, id) {
+  const x = trackModules().find(t => t.id === mod && t.built);
+  const row = x && x.m.units.flatMap(u => u.activities).find(a => a.id === id);
+  if (!row) return viewMissing();
+  const key = mod + '/' + id;
+  let act;
+  try { act = ACTS[key] || (ACTS[key] = await getJson('content/modules/' + mod + '/activities/' + id + '.json')); }
+  catch (e) { return page('<a class="back" href="#/m/' + mod + '">◂ ' + esc(x.m.title) + '</a><div class="card note"><b class="t">This activity could not be loaded</b><div class="l">Check your connection and try again.</div></div>'); }
+  let env;
+  try { env = WA.activityEnv(PROFILE, act); } catch (e) { return page('<div class="card note"><b class="t">This activity has a content error</b><div class="l">' + esc(e.message) + '</div></div>'); }
+  const head = '<a class="back" href="#/m/' + mod + '">◂ ' + esc(x.m.title) + '</a><div class="meta" style="margin:0 0 6px"><span class="chip">' + TYPE[act.type] + '</span><span>' + act.minutes + ' min</span><span>' + LEVEL[act.difficulty] + '</span></div><h1>' + esc(act.title) + '</h1>';
+  page(head + '<div id="play"></div>' + sourcesBlock(act, x.m) + footer());
+  const host = $('play');
+  const ctx = {
+    act, env, host, key,
+    T: (text, strings) => WA.md(WA.fill(text, env, strings)),
+    plain: (text, strings) => WA.fill(text, env, strings),
+    resp: () => (S.responses[key] = S.responses[key] || {}),
+    finish: (score, extraHtml) => finish(mod, id, act, x, score, extraHtml)
+  };
+  PLAYERS[act.type](ctx);
+}
+function sourcesBlock(act, m) {
+  let st;
+  if (act.status === 'verified') st = 'Last verified: ' + niceDate(act.lastVerified) + '.';
+  else if (act.status === 'checked') st = 'Checked against its sources on ' + niceDate(act.checkedOn) + '. Awaiting the owner’s review; not yet verified.';
+  else if (act.status === 'needs-recheck') st = 'Flagged for recheck. Treat with care until it is rechecked.';
+  else st = 'Draft. Not yet checked against its sources.';
+  const watch = (act.watch || []).map(w => m.regulatoryWatch.find(r => r.id === w)).filter(Boolean);
+  return '<details style="margin-top:22px"><summary>Sources and status</summary><p>' + esc(st) + '</p>' +
+    (watch.length ? '<p class="warnline" style="margin-bottom:12px">This activity touches an area under change: ' + watch.map(w => esc(w.topic)).join('; ') + '.</p>' : '') +
+    '<ul>' + act.sources.map(c => { const s = SOURCES.find(s => s.id === c.ref) || {}; return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '</a><br><span class="small">' + esc(s.citation) + '. ' + esc(c.locator) + '</span></li>'; }).join('') + '</ul></details>';
+}
+function finish(mod, id, act, x, score, extraHtml) {
+  score = Math.max(0, Math.min(100, Math.round(score)));
+  const key = mod + '/' + id;
+  S.done[key] = WA.recordRun(S.done[key], act.type, score, today(), x.m.version);
+  save();
+  const r = S.done[key];
+  const order = x.acts.map(a => a.id), nextId = order[order.indexOf(id) + 1];
+  const nextRow = nextId && x.acts.find(a => a.id === nextId);
+  let review = '';
+  if (r.due) review = r.level === 0 ? '<p>Below ' + WA.PASS + ', so it stays on your list to try again.</p>' : '<p>Comes back for review on ' + niceDate(r.due) + '.</p>';
+  const selfScored = act.type === 'teach-back' || act.type === 'capstone';
+  cue(score >= WA.PASS ? 'good' : 'bad');
+  page('<a class="back" href="#/m/' + mod + '">◂ ' + esc(x.m.title) + '</a><div class="meta" style="margin:0 0 6px"><span class="chip">' + TYPE[act.type] + '</span><span>Done</span></div><h1>' + esc(act.title) + '</h1>' +
+    '<div class="flex" style="margin:16px 0 4px;align-items:flex-end"><div class="score" id="sc">' + score + '</div><div class="sub" style="margin-bottom:10px">' + (selfScored ? 'out of 100, by your own check' : 'out of 100, counting first tries') + (r.attempts > 1 ? '<br>Best so far: ' + r.best : '') + '</div></div>' +
+    review + (extraHtml || '') +
+    (nextRow ? '<a class="go btnlink" style="color:var(--acc-ink);background:var(--acc);border-color:var(--acc)" href="#/a/' + mod + '/' + nextRow.id + '">Next: ' + esc(nextRow.title) + '</a>' : '') +
+    '<a class="btnlink" style="margin-top:8px" href="#/m/' + mod + '">Back to ' + esc(x.m.title) + '</a>' + footer());
+  try { if (typeof countUp === 'function') countUp($('sc'), score); } catch (e) {}
+}
+
+/* ---------- shared pieces the players use ---------- */
+function optionsHtml(options, picked, textOf) {
+  return options.map((o, i) => {
+    const p = picked.includes(i), right = p && (o.correct || o.best);
+    return '<button class="opt' + (p ? (right ? ' right' : ' wrong') : '') + '" data-pick="' + i + '"' + (p ? ' disabled' : '') + '>' + (p ? '<span class="mark">' + (right ? '✓' : '✗') + '</span>' : '') + textOf(o) + '</button>';
+  }).join('');
+}
+function inputsTable(names) {
+  return '<details open><summary>Kestrel Bay’s figures</summary><table class="kv">' + names.map(n => '<tr><td>' + esc(PROFILE.vars[n].label) + '</td><td class="n">' + WA.fmt(CASE_ENV[n], PROFILE.vars[n].unit) + '</td></tr>').join('') + '</table></details>';
+}
+/* One calculation step: two tries, then the worked answer. Returns HTML; state lives in `st` {tries, done, right}. */
+function calcStepHtml(ctx, step, st) {
+  let h = '<div class="fb" style="border-left-color:var(--acc)">' + ctx.T(step.prompt) + '</div>';
+  if (!st.done) {
+    h += '<label class="small" for="ans">Your answer</label><input type="text" id="ans" inputmode="decimal" autocomplete="off" value="' + esc(st.last || '') + '" placeholder="' + (step.format.indexOf('pct') === 0 ? 'for example 12.5%' : step.format === 'dec1' ? 'for example 12.5' : 'for example $1,250,000') + '">' +
+      (st.tries === 1 ? '<div class="fb guide in"><span class="h">Not yet</span><p>Check which figures the question names, then try once more.</p></div>' : '') +
+      (st.blank ? '<p class="warnline">Type a number first.</p>' : '') +
+      '<button class="go" data-a="check">Check</button>';
+  } else {
+    h += '<div class="fb ' + (st.right ? 'good' : 'bad') + ' in"><span class="h">' + (st.right ? (st.tries === 0 ? 'Right' : 'Right, second try') : 'The worked answer') + '</span>' + ctx.T(step.worked) + '</div>';
+  }
+  return h;
+}
+function calcCheck(step, st) {
+  st.last = ($('ans') || {}).value || '';   /* keep what was typed so a near miss can be edited, not retyped */
+  const v = WA.parseAnswer(st.last, step.format);
+  if (v == null) { st.blank = true; return; }
+  st.blank = false;
+  if (WA.answerOk(v, step)) { st.done = true; st.right = true; cue('good'); }
+  else if (st.tries === 0) { st.tries = 1; cue('bad'); }
+  else { st.tries = 2; st.done = true; st.right = false; cue('bad'); }
+}
+const calcCredit = st => st.right ? (st.tries === 0 ? 1 : 0.5) : 0;
+function tutorHtml(label) {
+  return '<div class="card" style="margin-top:16px"><b class="t">Get feedback from Claude</b><div class="l">This copies a tutor prompt with what you wrote. Nothing is sent from this page.</div>' +
+    '<button class="go" data-a="copy">' + label + '</button><p class="sub hidden" id="copied" style="margin:8px 0 0" aria-live="polite"></p>' +
+    '<p style="margin:10px 0 0"><a href="https://claude.ai" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;min-height:44px">Open claude.ai</a></p></div>';
+}
+async function doCopy(text) { const ok = await copyText(text); const c = $('copied'); if (c) { c.textContent = ok ? 'Copied. Paste it into a new chat in Claude.' : 'Copying is blocked here. Select the text of your answer and copy it by hand.'; c.classList.remove('hidden'); } }
+function writeBox(id, value, maxWords) {
+  return '<textarea id="' + id + '" aria-describedby="' + id + '-w">' + esc(value || '') + '</textarea><p class="warnline" id="' + id + '-w">' + REAL_DATA_LINE + '</p><p class="small" id="' + id + '-c" aria-live="polite"></p>';
+}
+function wordLine(id, text, maxWords, avoid) {
+  const n = WA.wordCount(text), el = $(id + '-c'); if (!el) return;
+  const used = (avoid || []).filter(w => new RegExp('(^|[^a-z])' + w.toLowerCase().replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&') + '([^a-z]|$)').test(String(text).toLowerCase()));
+  el.textContent = n + (maxWords ? ' of ' + maxWords + ' words' : ' words') + (maxWords && n > maxWords ? '. Over the limit.' : '') + (used.length ? ' Jargon to replace: ' + used.join(', ') + '.' : '');
+}
+
+/* ---------- the six players ---------- */
+const PLAYERS = {
+  concept(ctx) {
+    const b = ctx.act.body; let stage = 'read', qi = 0, picked = [], firstTry = 0, answered = false;
+    function draw() {
+      if (stage === 'read') {
+        ctx.host.innerHTML = '<div class="idea">' + ctx.T(b.idea) + '</div>' + ctx.T(b.explain) +
+          '<div class="card"><span class="small">An everyday example</span>' + ctx.T(b.everyday) + '</div>' +
+          '<div class="card"><span class="small">At Kestrel Bay</span>' + ctx.T(b.inPractice) + '</div>' +
+          '<button class="go" data-a="start">Check yourself: ' + b.checks.length + ' questions</button>';
+      } else {
+        const q = b.checks[qi];
+        ctx.host.innerHTML = '<div class="seg">' + b.checks.map((_, i) => '<i class="' + (i < qi || (i === qi && answered) ? 'on' : '') + '"></i>').join('') + '</div><p class="small" style="margin-top:10px">Question ' + (qi + 1) + ' of ' + b.checks.length + '</p><h2 style="margin-bottom:10px">' + ctx.T(q.q).replace(/^<p>|<\/p>$/g, '') + '</h2>' +
+          optionsHtml(q.options, answered ? q.options.map((_, i) => i).filter(i => picked.includes(i) || q.options[i].correct) : picked, o => esc(ctx.plain(o.text))) +
+          (answered ? '<div class="fb good in"><span class="h">Why</span>' + ctx.T(q.why) + '</div><button class="go" data-a="next">' + (qi + 1 < b.checks.length ? 'Next question' : 'Finish') + '</button>'
+            : (picked.length ? '<div class="fb guide in"><span class="h">Not quite</span><p>Look again at the idea, then pick another.</p></div>' : ''));
+      }
+    }
+    ctx.host.onclick = e => {
+      const t = e.target.closest('button'); if (!t) return;
+      if (t.dataset.a === 'start') { stage = 'q'; draw(); window.scrollTo(0, 0); }
+      else if (t.dataset.pick !== undefined && !answered) {
+        const i = +t.dataset.pick, q = b.checks[qi];
+        if (q.options[i].correct) { if (!picked.length) firstTry++; answered = true; cue('good'); } else { cue('bad'); }
+        picked.push(i); draw();
+      } else if (t.dataset.a === 'next') {
+        if (qi + 1 < b.checks.length) { qi++; picked = []; answered = false; draw(); window.scrollTo(0, 0); }
+        else ctx.finish(firstTry / b.checks.length * 100, '<div class="fb"><span class="h">The idea</span>' + ctx.T(b.idea) + '</div>');
+      }
+    };
+    draw();
+  },
+
+  calc(ctx) {
+    const b = ctx.act.body; let i = 0; const sts = b.steps.map(() => ({ tries: 0, done: false, right: false }));
+    function draw(focus) {
+      const step = b.steps[i], st = sts[i];
+      ctx.host.innerHTML = ctx.T(b.setup) + inputsTable(b.inputs) +
+        '<div class="seg">' + b.steps.map((_, k) => '<i class="' + (sts[k].done ? 'on' : '') + '"></i>').join('') + '</div><p class="small" style="margin-top:10px">Step ' + (i + 1) + ' of ' + b.steps.length + '</p>' +
+        calcStepHtml(ctx, step, st) + (st.done ? '<button class="go" data-a="next">' + (i + 1 < b.steps.length ? 'Next step' : 'See the takeaway') + '</button>' : '');
+      const a = $('ans'); if (a) { a.onkeydown = e => { if (e.key === 'Enter') { calcCheck(step, st); draw(true); } }; if (focus) a.focus(); }
+    }
+    ctx.host.onclick = e => {
+      const t = e.target.closest('button'); if (!t) return;
+      if (t.dataset.a === 'check') { calcCheck(b.steps[i], sts[i]); draw(true); }
+      else if (t.dataset.a === 'next') {
+        if (i + 1 < b.steps.length) { i++; draw(); const p = ctx.host.querySelector('.seg'); if (p) p.scrollIntoView(); }
+        else {
+          const rows = b.steps.map((s, k) => '<tr><td>' + (sts[k].right ? (sts[k].tries ? '✓ second try' : '✓ first try') : '✗ shown') + '</td><td class="n">' + WA.fmt(ctx.env[s.id], s.format) + '</td></tr>').join('');
+          ctx.finish(sts.reduce((s, st) => s + calcCredit(st), 0) / sts.length * 100, '<div class="fb"><span class="h">Takeaway</span>' + ctx.T(b.takeaway) + '</div><details><summary>Your steps</summary><table class="kv">' + rows + '</table></details>');
+        }
+      }
+    };
+    draw();
+  },
+
+  scenario(ctx) {
+    const b = ctx.act.body; let nid = b.start, wrong = [], settled = false, visited = 0, firstTry = 0;
+    function draw() {
+      const n = b.nodes[nid], bestI = n.choices.findIndex(c => c.best);
+      const picked = settled ? wrong.concat([bestI]) : wrong;
+      const lastWrong = wrong.length ? n.choices[wrong[wrong.length - 1]] : null;
+      ctx.host.innerHTML = '<div class="card"><span class="small">The situation</span>' + ctx.T(b.situation) + '</div><h2 style="margin:16px 0 8px">' + ctx.T(n.prompt).replace(/^<p>|<\/p>$/g, '') + '</h2>' +
+        optionsHtml(n.choices, picked, o => esc(ctx.plain(o.text))) +
+        (!settled && lastWrong ? '<div class="fb guide in"><span class="h">Before you choose again</span>' + ctx.T(lastWrong.guide) + '</div>' : '') +
+        (settled ? '<div class="fb ' + (wrong.length < 2 ? 'good' : 'bad') + ' in"><span class="h">' + (wrong.length === 0 ? 'Right' : wrong.length === 1 ? 'Right, second try' : 'The answer') + '</span>' + ctx.T(n.reveal) + '</div><button class="go" data-a="next">Continue</button>' : '');
+    }
+    ctx.host.onclick = e => {
+      const t = e.target.closest('button'); if (!t) return;
+      const n = b.nodes[nid];
+      if (t.dataset.pick !== undefined && !settled) {
+        const i = +t.dataset.pick;
+        if (n.choices[i].best) { settled = true; if (!wrong.length) firstTry++; cue('good'); }
+        else { wrong.push(i); cue('bad'); if (wrong.length >= 2) settled = true; }   /* answer after 2 wrong attempts */
+        draw();
+      } else if (t.dataset.a === 'next') {
+        visited++;
+        const nx = n.choices.find(c => c.best).next;
+        if (nx && nx !== 'end') { nid = nx; wrong = []; settled = false; draw(); window.scrollTo(0, 0); }
+        else ctx.finish(firstTry / visited * 100, '<div class="fb"><span class="h">Debrief</span>' + ctx.T(b.debrief) + '</div>');
+      }
+    };
+    draw();
+  },
+
+  'gap-check'(ctx) {
+    const b = ctx.act.body; let qi = -1, pick = null, right = 0; const gaps = [];
+    function draw() {
+      if (qi < 0) { ctx.host.innerHTML = ctx.T(b.intro) + '<button class="go" data-a="next">Start: ' + b.questions.length + ' questions</button>'; return; }
+      const q = b.questions[qi];
+      ctx.host.innerHTML = '<div class="seg">' + b.questions.map((_, i) => '<i class="' + (i < qi || (i === qi && pick !== null) ? 'on' : '') + '"></i>').join('') + '</div><p class="small" style="margin-top:10px">Question ' + (qi + 1) + ' of ' + b.questions.length + '</p><h2 style="margin-bottom:10px">' + ctx.T(q.q).replace(/^<p>|<\/p>$/g, '') + '</h2>' +
+        optionsHtml(q.options, pick === null ? [] : q.options.map((_, i) => i).filter(i => i === pick || q.options[i].correct), o => esc(ctx.plain(o.text))) +
+        (pick !== null ? '<div class="fb ' + (q.options[pick].correct ? 'good' : 'bad') + ' in"><span class="h">What your answer shows</span>' + ctx.T(q.options[pick].shows) + '</div><button class="go" data-a="next">' + (qi + 1 < b.questions.length ? 'Next question' : 'Finish') + '</button>' : '');
+    }
+    ctx.host.onclick = e => {
+      const t = e.target.closest('button'); if (!t) return;
+      if (t.dataset.pick !== undefined && pick === null) {
+        pick = +t.dataset.pick; const q = b.questions[qi];
+        if (q.options[pick].correct) { right++; cue('good'); } else { gaps.push({ q: q.q, shows: q.options[pick].shows }); cue('bad'); }
+        draw();
+      } else if (t.dataset.a === 'next') {
+        if (qi + 1 < b.questions.length) { qi++; pick = null; draw(); window.scrollTo(0, 0); }
+        else ctx.finish(right / b.questions.length * 100, gaps.length ? '<div class="sec">Gaps this found</div>' + gaps.map(g => '<div class="fb bad"><b>' + esc(ctx.plain(g.q)) + '</b>' + ctx.T(g.shows) + '</div>').join('') : '<div class="fb good"><p>No gaps on these five.</p></div>');
+      }
+    };
+    draw();
+  },
+
+  'teach-back'(ctx) {
+    const b = ctx.act.body, r = ctx.resp(); let stage = 'write'; const ticks = new Set();
+    const must = b.mustCover.map(m => ctx.plain(m));
+    const lim = b.limits || {};
+    function draw() {
+      if (stage === 'write') {
+        ctx.host.innerHTML = '<div class="card"><span class="small">Who you are talking to</span>' + ctx.T(b.audience) + '</div>' + ctx.T(b.prompt) +
+          (lim.maxWords || (lim.avoid || []).length ? '<p class="sub">' + (lim.maxWords ? 'Keep it under ' + lim.maxWords + ' words. ' : '') + ((lim.avoid || []).length ? 'Do without: ' + lim.avoid.map(esc).join(', ') + '.' : '') + '</p>' : '') +
+          writeBox('tb', r.text) + '<p class="warnline hidden" id="tb-empty">Write your explanation first.</p><button class="go" data-a="done">I’ve written it</button>';
+        const ta = $('tb'); ta.oninput = () => { r.text = ta.value; save(); wordLine('tb', ta.value, lim.maxWords, lim.avoid); }; wordLine('tb', ta.value, lim.maxWords, lim.avoid);
+      } else {
+        ctx.host.innerHTML = '<div class="sec">What you wrote</div><div class="fb">' + WA.md(r.text || '') + '</div><button data-a="edit">Edit it</button>' +
+          '<div class="sec">Did you cover these?</div><div class="card">' + must.map((m, i) => '<label class="chk"><input type="checkbox" data-tick="' + i + '"' + (ticks.has(i) ? ' checked' : '') + '><span>' + esc(m) + '</span></label>').join('') + '</div>' +
+          '<details><summary>One way to say it</summary>' + ctx.T(b.modelAnswer) + '</details>' + tutorHtml('Copy for Claude') +
+          '<button class="go" data-a="finish">Finish</button>';
+      }
+    }
+    ctx.host.onchange = e => { const t = e.target; if (t.dataset && t.dataset.tick !== undefined) { t.checked ? ticks.add(+t.dataset.tick) : ticks.delete(+t.dataset.tick); } };
+    ctx.host.onclick = e => {
+      const t = e.target.closest('button'); if (!t) return;
+      if (t.dataset.a === 'done') { if (!WA.wordCount(r.text)) { $('tb-empty').classList.remove('hidden'); return; } stage = 'check'; draw(); window.scrollTo(0, 0); }
+      else if (t.dataset.a === 'edit') { stage = 'write'; draw(); }
+      else if (t.dataset.a === 'copy') doCopy(ctx.plain(b.tutor, { response: r.text || '', mustCover: numbered(must) }));
+      else if (t.dataset.a === 'finish') ctx.finish(ticks.size / must.length * 100, '<p>You ticked ' + ticks.size + ' of ' + must.length + ' points. Your explanation is saved on this device.</p>');
+    };
+    draw();
+  },
+
+  capstone(ctx) {
+    const b = ctx.act.body, r = ctx.resp(); let i = -1; const sts = {}, rate = {};
+    b.parts.forEach(p => { if (p.kind === 'calc') sts[p.id] = { tries: 0, done: false, right: false }; });
+    r.checks = r.checks || {};
+    const rubric = b.rubric.map(x => ctx.plain(x.criterion));
+    function memo() {
+      return b.parts.map(p => {
+        if (p.kind === 'calc') return p.title + ': ' + WA.fmt(ctx.env[p.id], p.format);
+        if (p.kind === 'write') return p.title + '\n' + (r[p.id] || '(not written)');
+        return null;
+      }).filter(Boolean).join('\n\n');
+    }
+    function draw(focus) {
+      if (i < 0) {
+        ctx.host.innerHTML = ctx.T(b.brief) + (b.uses && b.uses.length ? '<p class="sub">Builds on earlier activities in this module. You can do it without them, but it is easier after.</p>' : '') +
+          '<div class="card">' + b.parts.map((p, k) => '<div style="padding:4px 0"><b>' + (k + 1) + '.</b> ' + esc(p.title) + '</div>').join('') + '</div><button class="go" data-a="next">Start</button>';
+        return;
+      }
+      if (i >= b.parts.length) {
+        ctx.host.innerHTML = '<div class="sec">Your memo</div><div class="fb">' + WA.md(memo()) + '</div><div class="row"><button data-a="back">Edit parts</button><button data-a="copymemo">Copy memo</button></div>' +
+          '<div class="sec">Score it yourself</div><p class="sub">0 = missing, 1 = partly, 2 = clearly there.</p>' +
+          rubric.map((c, k) => '<div class="set"><div class="k" style="flex:1 1 220px">' + esc(c) + '</div><div class="seg2" data-rate="' + k + '">' + [0, 1, 2].map(v => '<button data-v="' + v + '" class="' + (rate[k] === v ? 'on' : '') + '" aria-pressed="' + (rate[k] === v) + '">' + v + '</button>').join('') + '</div></div>').join('') +
+          tutorHtml('Copy memo and rubric for Claude') + '<p class="warnline hidden" id="cap-rate">Score every line first.</p><button class="go" data-a="finish">Finish</button>';
+        return;
+      }
+      const p = b.parts[i];
+      let h = '<div class="seg">' + b.parts.map((_, k) => '<i class="' + (k < i ? 'on' : '') + '"></i>').join('') + '</div><p class="small" style="margin-top:10px">Part ' + (i + 1) + ' of ' + b.parts.length + '</p><h2 style="margin-bottom:8px">' + esc(p.title) + '</h2>';
+      if (p.kind === 'calc') h += calcStepHtml(ctx, p, sts[p.id]) + (sts[p.id].done ? '<button class="go" data-a="next">Next part</button>' : '');
+      else if (p.kind === 'write') h += ctx.T(p.prompt) + (p.guidance ? '<ul>' + p.guidance.map(g => '<li>' + esc(ctx.plain(g)) + '</li>').join('') + '</ul>' : '') + writeBox('cw', r[p.id]) + '<button class="go" data-a="next">Next part</button>';
+      else h += '<div class="card">' + p.items.map((it, k) => '<label class="chk"><input type="checkbox" data-item="' + p.id + ':' + k + '"' + (r.checks[p.id + ':' + k] ? ' checked' : '') + '><span>' + esc(ctx.plain(it)) + '</span></label>').join('') + '</div><button class="go" data-a="next">Put the memo together</button>';
+      if (i > 0) h += '<button data-a="prev" style="margin-top:8px;width:100%">Previous part</button>';
+      ctx.host.innerHTML = h;
+      const ta = $('cw'); if (ta) { ta.oninput = () => { r[p.id] = ta.value; save(); wordLine('cw', ta.value, p.maxWords); }; wordLine('cw', ta.value, p.maxWords); }
+      const a = $('ans'); if (a) { a.onkeydown = e => { if (e.key === 'Enter') { calcCheck(p, sts[p.id]); draw(true); } }; if (focus) a.focus(); }
+    }
+    ctx.host.onchange = e => { const t = e.target; if (t.dataset && t.dataset.item) { r.checks[t.dataset.item] = t.checked; save(); } };
+    ctx.host.onclick = e => {
+      const t = e.target.closest('button'); if (!t) return;
+      const rg = t.closest('[data-rate]');
+      if (rg) { rate[+rg.dataset.rate] = +t.dataset.v; draw(); return; }
+      if (t.dataset.a === 'check') { const p = b.parts[i]; calcCheck(p, sts[p.id]); draw(true); }
+      else if (t.dataset.a === 'next') { i++; draw(); window.scrollTo(0, 0); }
+      else if (t.dataset.a === 'prev') { i--; draw(); window.scrollTo(0, 0); }
+      else if (t.dataset.a === 'back') { i = 0; draw(); window.scrollTo(0, 0); }
+      else if (t.dataset.a === 'copymemo') doCopy(memo());
+      else if (t.dataset.a === 'copy') doCopy(ctx.plain(b.tutor || '{{response}}', { response: memo(), rubric: numbered(rubric) }));
+      else if (t.dataset.a === 'finish') {
+        if (rubric.some((_, k) => rate[k] === undefined)) { $('cap-rate').classList.remove('hidden'); return; }
+        const max = b.rubric.reduce((s, x) => s + x.weight, 0), got = b.rubric.reduce((s, x, k) => s + x.weight * rate[k] / 2, 0);
+        ctx.finish(got / max * 100, '<p>Scored by your own reading of the rubric. Your memo is saved on this device.</p>');
+      }
+    };
+    draw();
+  }
+};
+
+/* ---------- progress, backup, reference pages ---------- */
+function viewProgress() {
+  const mods = trackModules().filter(x => x.built);
+  let h = '<a class="back" href="#/">◂ Wraparound</a><h1>Progress and backup</h1><p class="sub">Saved on this device only. There are no accounts.</p>';
+  mods.forEach(x => {
+    h += '<div class="sec">' + esc(x.m.title) + '</div><table class="kv"><tr><th>Activity</th><th style="text-align:right">Best</th><th style="text-align:right;padding-left:12px">Next review</th></tr>' + x.acts.map(a => {
+      const r = rec(x.id, a.id), st = statusOf(x.id, a.id);
+      const nextR = !r ? '' : !r.due ? '—' : st.status === 'again' ? 'Try again' : st.status === 'due' ? 'Due now' : niceDate(r.due).replace(/, \d{4}$/, '');
+      return '<tr><td><a href="#/a/' + x.id + '/' + a.id + '" style="color:var(--ink)">' + esc(a.title) + '</a><br><span class="small">' + TYPE[a.type] + (r ? ' · ' + r.attempts + (r.attempts === 1 ? ' run' : ' runs') + ' · last ' + niceDate(r.last).replace(/, \d{4}$/, '') : ' · not started') + '</span></td><td class="n">' + (r ? r.best : '') + '</td><td class="n" style="font-weight:400">' + nextR + '</td></tr>';
+    }).join('') + '</table>';
+  });
+  h += '<div class="sec">Review spacing</div><p class="sub">Calculations, scenarios and gap checks come back after ' + WA.INTERVALS.join(', ').replace(/, (\d+)$/, ' and $1') + ' days. A score of ' + WA.PASS + ' or better moves to the next gap; a lower score starts over.</p>' +
+    '<div class="sec">Back up</div><label class="chk"><input type="checkbox" id="ex-resp"><span>Include my written answers (teach-backs and memos)</span></label>' +
+    '<button class="go" data-go="export">Save a backup file</button>' +
+    '<div class="sec">Restore</div><p class="sub">Restoring replaces the progress on this device with the file’s contents.</p><button data-go="pick" style="width:100%">Restore from a backup file</button><input type="file" id="im-file" accept=".json,application/json" class="hidden">' +
+    '<p class="sub" id="io-msg" aria-live="polite" style="margin-top:10px"></p>' +
+    '<div class="sec">Start over</div><button data-go="erase" style="width:100%">Erase progress on this device</button>';
+  page(h + footer());
+  $('im-file').onchange = importFile;
+}
+function exportData() {
+  const withResp = $('ex-resp').checked;
+  const data = { schema: S.schema, track: S.track, seenFictional: S.seenFictional, done: S.done, responses: withResp ? S.responses : {} };
+  const out = { app: 'wraparound', backup: 1, saved: new Date().toISOString(), includesWrittenAnswers: withResp, data };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }));
+  a.download = 'wraparound-backup-' + today() + '.json';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  $('io-msg').textContent = 'Backup saved' + (withResp ? ', with your written answers.' : ', without your written answers.');
+}
+function readBackup(text) {
+  const o = JSON.parse(text);
+  if (!o || o.app !== 'wraparound' || !o.data || o.data.schema !== 1 || typeof o.data.done !== 'object') throw new Error('not a Wraparound backup');
+  return Object.assign(blank(), { track: o.data.track || 'cfo', seenFictional: !!o.data.seenFictional, done: o.data.done || {}, responses: o.data.responses || {} });
+}
+function importFile(e) {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    try {
+      const next = readBackup(String(fr.result));
+      const n = Object.keys(next.done).length;
+      if (!confirm('Replace the progress on this device with this backup (' + n + (n === 1 ? ' activity' : ' activities') + ')?')) return;
+      S = next; save(); viewProgress(); $('io-msg').textContent = 'Restored ' + n + (n === 1 ? ' activity.' : ' activities.');
+    } catch (err) { $('io-msg').textContent = 'That file could not be restored: it is ' + err.message + '.'; }
+    e.target.value = '';
+  };
+  fr.readAsText(f);
+}
+function viewCase() {
+  const groups = {}; Object.keys(PROFILE.vars).forEach(k => { const top = PROFILE.vars[k].path.split('.')[0]; (groups[top] = groups[top] || []).push(k); });
+  const names = { visits: 'People served', patients: 'People served', revenue: 'Revenue', expenses: 'Expenses and result', operatingMargin: 'Expenses and result', cash: 'Expenses and result', pharmacy: 'Pharmacy' };
+  const merged = {}; Object.keys(groups).forEach(g => { const n = names[g] || g; merged[n] = (merged[n] || []).concat(groups[g]); });
+  const f = PROFILE.facts;
+  page('<a class="back" href="#/">◂ Wraparound</a><h1>' + esc(PROFILE.name) + '</h1><div class="card note"><p>' + esc(PROFILE.disclaimer) + '</p></div>' +
+    '<p>' + f.sites.total + ' sites: ' + f.sites.medical + ' medical, ' + f.sites.dental + ' dental, ' + f.sites.schoolBased + ' school-based. Fiscal year ' + niceDate(PROFILE.fiscalYear.start) + ' to ' + niceDate(PROFILE.fiscalYear.end) + '.</p>' +
+    '<p>Payer mix, as ' + esc(f.payerMix.basis) + ': Medicaid ' + WA.fmt(f.payerMix.medicaid, 'pct0') + ', Medicare ' + WA.fmt(f.payerMix.medicare, 'pct0') + ', commercial ' + WA.fmt(f.payerMix.commercial, 'pct0') + ', self-pay ' + WA.fmt(f.payerMix.selfPay, 'pct0') + '.</p>' +
+    Object.keys(merged).map(g => '<div class="sec">' + esc(g) + '</div><table class="kv">' + merged[g].map(k => '<tr><td>' + esc(PROFILE.vars[k].label) + '</td><td class="n">' + WA.fmt(CASE_ENV[k], PROFILE.vars[k].unit) + '</td></tr>').join('') + '</table>').join('') + footer());
+}
+function viewSources() {
+  page('<a class="back" href="#/">◂ Wraparound</a><h1>Sources</h1><p class="sub">Every activity cites the primary sources it rests on, with the exact section. This is the full list.</p>' +
+    SOURCES.map(s => '<div class="card"><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer"><b>' + esc(s.title) + '</b></a><div class="l">' + esc(s.citation) + ' · ' + esc(s.publisher) + '</div></div>').join('') + footer());
+}
+function viewGlossary() {
+  page('<a class="back" href="#/">◂ Wraparound</a><h1>Glossary</h1>' + GLOSS.slice().sort((a, b) => a.term.localeCompare(b.term)).map(t => '<div class="card"><b class="t" style="font-size:20px">' + esc(t.term) + '</b><p class="l" style="color:var(--ink);font-size:16px">' + esc(t.definition) + '</p>' +
+    (t.sources ? '<div class="small" style="margin-top:6px">' + t.sources.map(c => { const s = SOURCES.find(s => s.id === c.ref) || {}; return esc(s.citation || c.ref) + ', ' + esc(c.locator); }).join('; ') + '</div>' : '') + '</div>').join('') + footer());
+}
+function viewAbout() {
+  page('<a class="back" href="#/">◂ Wraparound</a><h1>About Wraparound</h1>' +
+    '<p>Wraparound is a scenario-based course on the finance and operations of federally qualified health centers. It is built to practice judgment: what to ask, what to calculate, and how to explain it.</p>' +
+    '<p><b>The health center is fictional.</b> ' + esc(PROFILE.disclaimer) + '</p>' +
+    '<p><b>It is not advice.</b> This is education. It is not legal, accounting or compliance advice, and it does not replace your own counsel, auditors or the agencies’ guidance.</p>' +
+    '<p><b>Sources and dates.</b> Each activity lists its primary sources and says whether it is a draft, checked against those sources, or verified. Rules change; check the date before relying on anything here.</p>' +
+    '<p><b>Your work stays on this device.</b> There are no accounts and nothing is sent anywhere. The “Copy for Claude” buttons put text on your clipboard and nothing more.</p>' +
+    '<p><b>Never type real health center data</b> into an answer box. Use Kestrel Bay’s numbers.</p>' +
+    '<p class="sub">Version ' + APP_VERSION + '. Independent; not affiliated with or endorsed by HRSA, CMS or any health center. Fonts: Atkinson Hyperlegible and Saira Condensed, SIL Open Font License.</p>');
+}
+function viewMissing() { page('<a class="back" href="#/">◂ Wraparound</a><h1>Not found</h1><p>That page does not exist.</p>'); }
+
+/* ---------- routing and page-wide clicks ---------- */
+function route() {
+  $('termsheet').classList.add('hidden');
+  const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  if (!p.length) return viewHome();
+  if (p[0] === 'm' && p[1]) return viewModule(p[1]);
+  if (p[0] === 'a' && p[1] && p[2]) return viewActivity(p[1], p[2]);
+  if (p[0] === 'progress') return viewProgress();
+  if (p[0] === 'case') return viewCase();
+  if (p[0] === 'sources') return viewSources();
+  if (p[0] === 'glossary') return viewGlossary();
+  if (p[0] === 'about') return viewAbout();
+  viewMissing();
+}
+document.addEventListener('click', e => {
+  const term = e.target.closest('.term');
+  if (term) { const t = GLOSS.find(g => g.term.toLowerCase() === term.dataset.term.toLowerCase()); if (t) { $('term-t').textContent = t.term; $('term-d').textContent = t.definition; $('termsheet').classList.remove('hidden'); } return; }
+  const go = e.target.closest('[data-go]'); if (!go) return;
+  const a = go.dataset.go;
+  if (a === 'seen') { S.seenFictional = true; save(); viewHome(); }
+  else if (a === 'export') exportData();
+  else if (a === 'pick') $('im-file').click();
+  else if (a === 'erase') { if (confirm('Erase all Wraparound progress and written answers on this device? This cannot be undone.')) { S = blank(); save(); viewProgress(); $('io-msg').textContent = 'Progress erased.'; } }
+});
+$('term-close').onclick = () => $('termsheet').classList.add('hidden');
+window.addEventListener('hashchange', route);
+
+/* ---------- start ---------- */
+(async function boot() {
+  if (hasCore) applySettings();
+  try {
+    const [cat, profile, sources, gloss] = await Promise.all([getJson('content/catalog.json'), getJson('content/case-fqhc/profile.json'), getJson('content/sources.json'), getJson('content/glossary.json')]);
+    CAT = cat; PROFILE = profile; SOURCES = sources.sources; GLOSS = gloss.terms; CASE_ENV = WA.caseEnv(profile);
+  } catch (e) {
+    app.innerHTML = '<div class="brand">WRAPAROUND</div><div class="card note" style="margin-top:16px"><b class="t">The course could not be loaded</b><div class="l">Check your connection and reload. (' + esc(e.message) + ')</div></div>';
+    return;
+  }
+  route();
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('sw.js').then(() => {
+      /* Fetch every activity once so the whole course works offline. */
+      Object.values(CAT.modules).forEach(m => m.units.forEach(u => u.activities.forEach(a => { fetch('content/modules/' + m.id + '/activities/' + a.id + '.json').catch(() => {}); })));
+    }).catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>

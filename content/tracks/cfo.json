@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "cfo",
+  "title": "Chief Financial Officer",
+  "summary": "The full course, in the order a new CFO needs it.",
+  "status": "active",
+  "modules": [
+    { "id": "fqhc-foundations", "activities": "all" },
+    { "id": "reimbursement", "activities": "all" },
+    { "id": "340b", "activities": "all" },
+    { "id": "grants", "activities": "all" },
+    { "id": "cost-reports", "activities": "all" },
+    { "id": "compliance", "activities": "all" },
+    { "id": "capital-debt", "activities": "all" },
+    { "id": "governance", "activities": "all" },
+    { "id": "strategy", "activities": "all" },
+    { "id": "cfo-leadership", "activities": "all" }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "where-the-money-comes-from",
+  "type": "concept",
+  "title": "Where the money comes from",
+  "summary": "340B is a discount on what you buy, not a payment you receive.",
+  "minutes": 6,
+  "difficulty": 1,
+  "objectives": ["o1"],
+  "jurisdiction": ["federal"],
+  "sources": [
+    { "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(1) (price limit); § 256b(a)(4)(A) (health centers as covered entities)" },
+    { "ref": "ssa-1927", "locator": "42 U.S.C. § 1396r-8(a)(1) and (a)(5)(A) (Medicaid coverage tied to a 340B agreement)" }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "watch": ["rebate-models"],
+  "body": {
+    "idea": "340B lowers the price a health center pays for outpatient drugs. Money appears only when a payer reimburses a prescription at more than that lower price. The gap is the spread.",
+    "explain": "For a drug maker's outpatient drugs to be paid for by Medicaid, the maker must also have a 340B agreement with the federal government. Under that agreement it may charge certain safety-net providers no more than a [[ceiling price]] set by a formula in the statute. The law calls such a provider a [[covered entity]], and federally qualified health centers are on its list.\n\nThe statute sets a limit on the purchase price. It does not pay the health center anything. The health center buys at the lower price, dispenses to its own patient, and bills the patient's insurance in the usual way.",
+    "everyday": "A school cafeteria is allowed to buy milk at a special low price. It still sells each carton at the normal price. The cafeteria never receives a milk grant. What it keeps is the difference between the two prices, and only on cartons it actually sells to its own students.",
+    "inPractice": "Kestrel Bay's pharmacies brought in {{pharmacyRevenue|usd}} last year. The drugs behind that revenue cost {{drugCostTotal|usd}} at 340B prices. The difference, before any pharmacy costs or fees, is {{grossSpread|usd}}.",
+    "values": {
+      "drugCostTotal": "inHouseDrugCost + contractDrugCost",
+      "grossSpread": "pharmacyRevenue - (inHouseDrugCost + contractDrugCost)"
+    },
+    "checks": [
+      {
+        "q": "Who funds the 340B discount?",
+        "options": [
+          { "text": "The federal government, through a grant", "correct": false },
+          { "text": "Drug manufacturers, through a lower sale price", "correct": true },
+          { "text": "State Medicaid programs", "correct": false }
+        ],
+        "why": "The statute limits what the manufacturer may charge. No federal or state money changes hands for the discount itself."
+      },
+      {
+        "q": "Kestrel Bay buys a drug at the 340B price but the prescription is never filled. How much revenue did that purchase create?",
+        "options": [
+          { "text": "The full discount", "correct": false },
+          { "text": "None", "correct": true },
+          { "text": "Half the discount", "correct": false }
+        ],
+        "why": "The spread only exists when a prescription is dispensed and reimbursed above the purchase price."
+      },
+      {
+        "q": "A payer cuts what it reimburses for a drug down to Kestrel Bay's 340B purchase price. What happens to the spread on that drug?",
+        "options": [
+          { "text": "Nothing; the discount is set by statute", "correct": false },
+          { "text": "It goes to zero, even though the discount is unchanged", "correct": true },
+          { "text": "The manufacturer makes up the difference", "correct": false }
+        ],
+        "why": "The statute limits the purchase price. It says nothing about what a payer reimburses. The spread has two ends, and this law fixes only one of them."
+      }
+    ]
+  }
+}

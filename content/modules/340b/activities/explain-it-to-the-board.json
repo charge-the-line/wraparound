@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "explain-it-to-the-board",
+  "type": "teach-back",
+  "title": "Explain it to the board",
+  "summary": "Explain the pharmacy and 340B to a new board member in plain words.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": ["o4"],
+  "jurisdiction": ["federal"],
+  "sources": [
+    { "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(1), (a)(5)(A)-(D)" }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "audience": "Dolores, a retired school bus dispatcher and Kestrel Bay patient, in her second month on the board. She is sharp, has no finance background, and will not pretend to follow jargon.",
+    "prompt": "Dolores asks: \"The budget says pharmacy is {{pharmacyRevenue|usd0k}}. Are we a health center or a drugstore? And why does the finance committee keep saying 340B like it's a problem?\" Answer her.",
+    "limits": { "maxWords": 200, "avoid": ["covered entity", "ceiling price", "duplicate discount", "TPA", "carve-in", "carve-out"] },
+    "mustCover": [
+      "340B is a lower purchase price from drug makers, not a grant",
+      "The money is the gap between that price and what insurance pays",
+      "What the pharmacy leaves after its costs is about {{netPharmacyMargin|usd0k}}, more than Kestrel Bay's whole surplus",
+      "It pays for care that does not pay for itself",
+      "It depends on rules and on other parties' decisions, so it can shrink"
+    ],
+    "values": {
+      "netPharmacyMargin": "pharmacyRevenue - (inHouseDrugCost + contractDrugCost) - inHouseOperatingCost - contractFees - tpaFees"
+    },
+    "modelAnswer": "We are a health center that owns a pharmacy program, and the pharmacy is how we afford a lot of the health center. Drug makers are required to sell to places like us at a lower price. When your insurance pays us the normal amount for a prescription, we keep the difference. After paying for the drugs, the pharmacists and the outside pharmacies, the pharmacy left us about {{netPharmacyMargin|usd0k}} last year. Our whole surplus was {{operatingMargin|usd0k}}. So without the pharmacy we would have lost money, and that difference pays for services that do not cover their own costs.\n\nThe committee worries because we do not control it. Drug makers and insurers can each change their side of it, and the rules for which prescriptions count are strict. If we get them wrong, we can be made to pay the discount back.",
+    "tutor": "You are a patient tutor helping a health center finance leader practice explaining 340B to a board member with no finance background.\n\nContext: the health center is fictional (Kestrel Bay Community Health Centers). Its figures: pharmacy revenue {{pharmacyRevenue|usd}}; net pharmacy margin {{netPharmacyMargin|usd}} (this is not the same as 340B savings); operating expenses {{operatingExpenses|usd}}; operating margin {{operatingMargin|usd}}.\n\nMy explanation is below. Please:\n1. Tell me which of these points I covered and which I missed:\n{{mustCover}}\n2. Point out any jargon a non-finance person would not follow.\n3. Point out anything that is factually wrong about 340B, and say which part of 42 U.S.C. § 256b it conflicts with. If you are not sure, say so.\n4. Ask me one follow-up question Dolores might ask.\nDo not rewrite it for me.\n\nMy explanation:\n{{response}}"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "carve-in-or-carve-out",
+  "type": "concept",
+  "title": "Carve in or carve out",
+  "summary": "Medicaid is where two drug discount programs meet. A health center has to choose a side and say so.",
+  "minutes": 8,
+  "difficulty": 2,
+  "objectives": ["o3"],
+  "jurisdiction": ["federal"],
+  "sources": [
+    { "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(5)(A)(i)" },
+    { "ref": "hrsa-duplicate-discount", "locator": "Whole page" },
+    { "ref": "ssa-1927", "locator": "42 U.S.C. § 1396r-8(j)(1)" },
+    { "ref": "cfr-447-518", "locator": "42 CFR § 447.518(a)(1)-(2)" }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "idea": "A manufacturer does not have to give a 340B price and pay a Medicaid rebate on the same drug. So for Medicaid patients a health center must decide whether to use 340B drugs, and must make that decision visible to the state.",
+    "explain": "Medicaid has its own discount program: manufacturers pay states a rebate on drugs Medicaid covers. If a health center fills a Medicaid prescription with a 340B drug and the state also collects its rebate, the manufacturer has been discounted twice. That is a [[duplicate discount]], and the statute prohibits it.\n\nFor Medicaid fee-for-service, HRSA asks each covered entity site to choose when it enrolls:\n\n- [[carve-in]]: use 340B drugs for Medicaid fee-for-service patients, and list the Medicaid billing numbers it will use. Those sites and billing numbers appear on HRSA's [[Medicaid Exclusion File]].\n- [[carve-out]]: buy drugs for those patients outside 340B, and list nothing.\n\nTwo limits matter to a finance leader. First, the Medicaid Exclusion File covers fee-for-service only. HRSA says it does not apply to Medicaid managed care, so managed care claims need some other way of being identified. Second, carving in does not mean keeping a spread on Medicaid fee-for-service: federal rules require a state's payment method for drugs dispensed by covered entities and their contract pharmacies to follow the federal definition of actual acquisition cost.\n\nHow each state handles 340B drugs in managed care, and what it pays, differs from state to state. This activity covers only the federal frame.",
+    "everyday": "A store runs two promotions on the same cereal: a coupon at the register and a mail-in rebate. The maker will honor one or the other, not both. So each box has to be marked at the register as \"coupon used\" or \"no coupon,\" and the list of marked boxes has to reach whoever processes the rebates. The trouble never comes from choosing. It comes from a box that was marked one way and handled the other.",
+    "inPractice": "{{medicaidPatients|int}} of Kestrel Bay's {{totalPatients|int}} patients have Medicaid as their primary insurance. That is {{medicaidShare|pct0}}. Whatever Kestrel Bay decides about Medicaid and 340B, it is deciding for half of the people it serves.",
+    "values": { "medicaidShare": "medicaidPatients / totalPatients" },
+    "checks": [
+      {
+        "q": "Kestrel Bay carves out for Medicaid fee-for-service. What does that mean at the pharmacy?",
+        "options": [
+          { "text": "Medicaid fee-for-service patients cannot use the pharmacy", "correct": false },
+          { "text": "Their prescriptions are filled with drugs bought outside 340B", "correct": true },
+          { "text": "Kestrel Bay gives up its 340B registration", "correct": false }
+        ],
+        "why": "Carve-out is a purchasing choice for one group of patients. HRSA describes it as buying drugs for Medicaid fee-for-service patients through other mechanisms."
+      },
+      {
+        "q": "A vendor says: \"Your managed care Medicaid claims are safe, you are on the Medicaid Exclusion File.\" What is wrong with that?",
+        "options": [
+          { "text": "Nothing; the file covers all Medicaid claims", "correct": false },
+          { "text": "The file applies to fee-for-service only, not managed care", "correct": true },
+          { "text": "The file is for contract pharmacies, not health centers", "correct": false }
+        ],
+        "why": "HRSA states that the data on the file applies to Medicaid fee-for-service only and does not apply to Medicaid managed care organizations."
+      },
+      {
+        "q": "Kestrel Bay carves in, but the billing number on its claims is not the one listed with HRSA. Whose problem is that?",
+        "options": [
+          { "text": "The state's; it should match claims by name", "correct": false },
+          { "text": "HRSA's; it maintains the file", "correct": false },
+          { "text": "Kestrel Bay's; it must keep its listing accurate", "correct": true }
+        ],
+        "why": "HRSA requires covered entities to ensure that their information on the Medicaid Exclusion File is accurate, and to have mechanisms in place to prevent duplicate discounts."
+      }
+    ]
+  }
+}

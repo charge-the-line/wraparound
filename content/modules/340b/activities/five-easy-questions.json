@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "five-easy-questions",
+  "type": "gap-check",
+  "title": "Five easy questions",
+  "summary": "Five questions that sound simple. Each wrong answer points at a specific gap.",
+  "minutes": 8,
+  "difficulty": 1,
+  "objectives": ["o1", "o3"],
+  "jurisdiction": ["federal"],
+  "sources": [
+    { "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(1), (a)(5)(A)(i), (a)(5)(B)" },
+    { "ref": "hrsa-patient-def-1996", "locator": "61 Fed. Reg. 55156, 55157-58, part (C), Definition of a Patient" },
+    { "ref": "phsa-330", "locator": "42 U.S.C. § 254b(e)(5)(D) (use of nongrant funds)" }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "intro": "Answer quickly, from what you already believe. The feedback is about your thinking, not your score.",
+    "questions": [
+      {
+        "q": "340B is federal funding for health centers.",
+        "options": [
+          { "text": "True", "correct": false, "shows": "You are picturing 340B as a grant. The statute limits a price; it does not send money. That matters because nobody appropriates the spread and nobody guarantees it." },
+          { "text": "False", "correct": true, "shows": "You see 340B as a price rule on manufacturers, which is what it is." }
+        ]
+      },
+      {
+        "q": "Kestrel Bay may use 340B drugs for anyone who fills a prescription at its in-house pharmacy.",
+        "options": [
+          { "text": "True", "correct": false, "shows": "You are tying eligibility to the pharmacy. It is tied to the person being Kestrel Bay's patient. Transferring a 340B drug to someone who is not is what the statute prohibits." },
+          { "text": "False", "correct": true, "shows": "You know eligibility follows the patient relationship, not the pharmacy counter." }
+        ]
+      },
+      {
+        "q": "A Kestrel Bay patient sees an outside specialist on her own, with no referral and no record of the visit at Kestrel Bay. The specialist's prescription is filled at a contract pharmacy. Can it be a 340B prescription?",
+        "options": [
+          { "text": "Yes, she is a Kestrel Bay patient", "correct": false, "shows": "You are treating \"patient\" as a permanent status. HRSA's definition looks at the care: Kestrel Bay must keep records of her health care, and the care must come from someone Kestrel Bay employs or has an arrangement with, so that responsibility for it stays with Kestrel Bay." },
+          { "text": "Not on these facts", "correct": true, "shows": "You are testing the care behind the prescription, not just the person. That is the habit an auditor has." }
+        ]
+      },
+      {
+        "q": "The same drug can carry a 340B discount and a Medicaid rebate, as long as both are documented.",
+        "options": [
+          { "text": "True", "correct": false, "shows": "You are treating documentation as the cure. The statute prohibits the duplicate discount itself." },
+          { "text": "False", "correct": true, "shows": "You know the manufacturer cannot be made to give both on one drug." }
+        ]
+      },
+      {
+        "q": "The money Kestrel Bay's pharmacy earns can be spent on anything the CEO chooses.",
+        "options": [
+          { "text": "True", "correct": false, "shows": "You are thinking like a commercial pharmacy. A health center's nongrant income is governed by Section 330: it may go to other purposes only if they are not prohibited and the use furthers the objectives of the health center project." },
+          { "text": "False", "correct": true, "shows": "You connect pharmacy income to the health center's federal award, which is where the limits on its use come from." }
+        ]
+      }
+    ]
+  }
+}

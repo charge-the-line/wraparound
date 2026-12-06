@@ -7,8 +7,10 @@ Read this file first in every session. The full schemas and one worked example o
 ## Status
 
 - **Phase 0: approved by the owner on December 6, 2026.**
-- **Phase 1: not started. Do not start it until the owner says so.**
-- The repo holds documents only. No app code exists yet.
+- **Phase 1: built on the `phase-1` branch, awaiting the owner's review (December 6, 2026). Not merged.**
+- **Phase 2: not started. Do not start it until the owner says so.**
+- What exists: the app shell (version 0.1.0), the 340B module with 10 activities, the validator, the tests, and `docs/VERIFY.md`.
+- All 10 activities are `checked`. None is `verified`. `docs/VERIFY.md` lists every claim and, at the end, what could not be verified.
 
 Update this section at the end of every phase.
 
@@ -17,7 +19,8 @@ Update this section at the end of every phase.
 - Each phase ends with a stop for the owner's review. Do not begin the next phase without a go-ahead.
 - Work on a branch. Merge to `main` only after the owner approves; `main` is what GitHub Pages will publish.
 - Refer to the person this is built for as "the owner." Never write the owner's name, job title, employer or career plans in any file or commit message. The repo is public.
-- Run the validation script before every commit once it exists (Phase 1).
+- Before every commit run `node tools/build-catalog.mjs`, `node tools/validate.mjs` and `node tests/run.mjs`. All three must pass.
+- On every release bump `APP_VERSION` in `index.html` and `CACHE` in `sw.js` together, or phones keep the old version.
 - Small commits with clear messages.
 
 ## Non-negotiables
@@ -41,8 +44,9 @@ A college-level, scenario-based course built on the Preconnect model: modules, a
 Static site on GitHub Pages. No backend, no accounts, no build step, no framework: one `index.html` and plain JavaScript, as every Preconnect module does. Content is loaded from `/content` at runtime.
 
 ```
-/index.html                 app shell
-/preconnect-core.js         shared Preconnect core, copied unchanged (conditional; see Design system)
+/index.html                 app shell: all views and the six activity players
+/wa-lib.js                  shared logic with no DOM: formatting, formulas, tokens, answers, review spacing (used by the app, the validator and the tests)
+/preconnect-core.js         shared Preconnect core, copied byte-for-byte (see Design system)
 /sw.js                      offline helper; cache prefix "wraparound-v"
 /manifest.json              start_url, scope and id all "./"
 /icon-192.png  /icon-512.png
@@ -50,6 +54,7 @@ Static site on GitHub Pages. No backend, no accounts, no build step, no framewor
 
 /content
   catalog.json              GENERATED index of modules and tracks (never hand-edited)
+  curriculum.json           the ten modules: id, subject, display name
   sources.json              every primary source, shared by all modules
   glossary.json             shared terms
   /case-fqhc
@@ -62,9 +67,8 @@ Static site on GitHub Pages. No backend, no accounts, no build step, no framewor
   /tracks
     cfo.json
 
-/schemas                    JSON Schema files, one per content type
 /tools                      dev-only Node scripts: validate.mjs, build-catalog.mjs
-/tests
+/tests                      run.mjs
 /docs                       CONTENT-GUIDE.md, VERIFY.md
 CLAUDE.md  PHASE0.md  CHANGELOG.md  README.md
 ```
@@ -77,7 +81,8 @@ CLAUDE.md  PHASE0.md  CHANGELOG.md  README.md
 - **A module's "Last verified" date** is the oldest date among its activities, computed, never typed.
 - **Tracks** list modules in order and, for each, `"all"`, `{ "only": [...] }` or `{ "except": [...] }`.
 - **Prerequisites are advisory** (`bestAfter`) and never lock a module.
-- **Text fields** accept a small Markdown subset (bold, italic, lists, links). No raw HTML.
+- **Text fields** accept a small Markdown subset (bold, italic, lists, links). No raw HTML. Glossary terms are written `[[term]]`.
+- **Formal JSON Schema files were not written.** The rules live in `tools/validate.mjs`, which checks structure, references, formulas and typed numbers. `PHASE0.md` Section 2 remains the description of each shape, with two additions: `checkedOn` on activities and `unit` on case variables.
 
 ### Activity types
 
@@ -102,9 +107,9 @@ localStorage, one key (`wraparound`), with export and import to a JSON file. Acc
 
 ## Design system and placement
 
-- **Look:** Preconnect's design system ("Station": tokens `--bg --deck --deck2 --line --ink --soft --acc`, Atkinson Hyperlegible and Saira Condensed, 4 px accent bar on cards, 48 px buttons, 15 px text floor) with a **rose accent**, around `#ff6fae`. Pick the exact value in Phase 1 after a contrast check.
+- **Look:** Preconnect's design system ("Station": tokens `--bg --deck --deck2 --line --ink --soft --acc`, Atkinson Hyperlegible and Saira Condensed, 4 px accent bar on cards, 48 px buttons, 15 px text floor) with a **rose accent, `#ff7ab4`** (proposed in Phase 1, awaiting the owner's yes). Contrast: 8.11 to 1 on `--bg`, 7.44 on `--deck`, 6.77 on `--deck2`. Text on a rose button is dark (`#0a0c0f`, 8.11 to 1); white on rose fails at 2.42.
 - **Light reading theme:** Phase 2, not Phase 1.
-- **Shared core:** the first Phase 1 task is to check whether `preconnect-core.js`, loaded unchanged, keeps Drill Night and its other fire-service features hidden when they are not called. If yes, copy the core unchanged and use its settings sheet, look CSS, review spacing and new-version notice. If no, take only the tokens, fonts and CSS. The six activity players are Wraparound's own code either way.
+- **Shared core: copied unchanged (checked December 6, 2026).** With a Drill Night session active and sound on, Wraparound showed no Drill Night bar, no fire-service text and no extra controls; the core only adds its styles and one hidden settings button. Wraparound uses its settings sheet, look CSS, sound and vibration cues, score count-up and new-version notice. Review spacing is Wraparound's own code in `wa-lib.js` with Preconnect's intervals (1, 3, 7, 14, 30 days; pass mark 70). The file must stay byte-for-byte identical to Preconnect's (`.gitattributes` stops Git changing its line endings; a test checks its hash). When Preconnect's core changes, copy the new file here too.
 - **Identity:** its own "WRAPAROUND" wordmark, footer, icon and manifest. No "◂ PRECONNECT" back link while unlisted.
 - **Visibility until Phase 4:** not listed on the Preconnect home page, `<meta name="robots" content="noindex">`, statistics off.
 - **Shared-domain rules (from Preconnect):** no `CNAME` file in this repo; all links relative; never write the host; the service worker deletes only caches starting `wraparound-v`; not added to the hub's backup key list.
@@ -165,7 +170,7 @@ Every module gets a display name, and the plain subject always shows beside it.
 5. Items on a module's `regulatoryWatch` list are rechecked at least quarterly.
 6. The app shows "Last verified: [date]" on every module.
 
-The six example activities in `PHASE0.md` were written from memory and are `draft`. None has been checked against its sources.
+The examples in `PHASE0.md` were written from memory and one of their citations was wrong (the patient definition is 61 Fed. Reg. 55156, not 43549). The files under `content/` are the corrected versions; trust them over `PHASE0.md`.
 
 ## Phases
 
@@ -184,8 +189,9 @@ The six example activities in `PHASE0.md` were written from memory and are `draf
 ## Open items
 
 1. Display names for the seven modules marked "to be proposed." Propose each when its module is built.
-2. Exact rose accent value (Phase 1, after a contrast check).
-3. Result of the shared-core check (first Phase 1 task).
+2. Owner's approval of the rose value `#ff7ab4`.
+3. Owner's review of `docs/VERIFY.md`, including its "Not verified" list, before any activity is marked `verified`.
+4. Research for the two `regulatoryWatch` items (contract pharmacy restrictions, rebate models). Nothing was read for either in Phase 1.
 
 ## Recommended models
 

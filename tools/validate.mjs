@@ -1,0 +1,181 @@
+// Checks every content file. Run before every commit: node tools/validate.mjs
+// Exits 1 on any error. What it enforces is listed in docs/CONTENT-GUIDE.md.
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import { C, readJson, catalogText } from './build-catalog.mjs';
+const WA = createRequire(import.meta.url)('../wa-lib.js');
+
+const errors = [];
+const err = (where, msg) => errors.push(`${where}: ${msg}`);
+const TYPES = ['concept', 'calc', 'scenario', 'gap-check', 'teach-back', 'capstone'];
+const STATUSES = ['draft', 'checked', 'verified', 'needs-recheck'];
+const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const SPECIAL = { response: '', mustCover: '', rubric: '' };
+
+// ---------- shared files
+const sources = new Set(readJson(C('sources.json')).sources.map(s => s.id));
+for (const s of readJson(C('sources.json')).sources) for (const k of ['id', 'kind', 'title', 'citation', 'publisher', 'url']) if (!s[k]) err('sources.json', `${s.id || '?'} is missing ${k}`);
+const glossary = new Set(readJson(C('glossary.json')).terms.map(t => t.term.toLowerCase()));
+for (const t of readJson(C('glossary.json')).terms) for (const c of t.sources || []) if (!sources.has(c.ref)) err('glossary.json', `${t.term}: unknown source ${c.ref}`);
+
+// ---------- case profile
+const profile = readJson(C('case-fqhc/profile.json'));
+let caseEnv = {};
+try { caseEnv = WA.caseEnv(profile); } catch (e) { err('profile.json', e.message); }
+{
+  const f = profile.facts, sum = o => Object.values(o).reduce((a, b) => a + b, 0), near = (a, b) => Math.abs(a - b) < 1e-6;
+  const chk = (ok, msg) => { if (!ok) err('profile.json', msg); };
+  chk(profile.fictional === true, 'must be marked fictional');
+  chk(near(f.payerMix.medicaid + f.payerMix.medicare + f.payerMix.commercial + f.payerMix.selfPay, 1), 'payer mix does not sum to 100%');
+  chk(sum(f.patients.byPrimaryInsurance) === f.patients.total, 'patients by primary insurance do not sum to total patients');
+  for (const k of Object.keys(f.patients.byPrimaryInsurance)) chk(near(f.patients.byPrimaryInsurance[k], f.patients.total * f.payerMix[k]), `patients (${k}) do not match the payer mix`);
+  chk(f.revenue.total === sum(f.revenue) - f.revenue.total, 'revenue lines do not sum to total revenue');
+  chk(f.revenue.total - f.expenses.operating === f.operatingMargin, 'revenue minus operating expenses is not the operating margin');
+  chk(f.pharmacy.inHouse.revenue + f.pharmacy.contract.revenue === f.revenue.pharmacy, 'in-house plus contract revenue is not pharmacy revenue');
+  chk(f.sites.medical + f.sites.dental + f.sites.schoolBased === f.sites.total, 'site counts do not sum to the total');
+  for (const ch of ['inHouse', 'contract']) chk(f.pharmacy[ch].drugCostNon340b > f.pharmacy[ch].drugCost340b, `${ch}: non-340B drug cost must be higher than 340B drug cost`);
+  for (const [k, v] of Object.entries(profile.vars)) { if (!v.label) err('profile.json', `var ${k} has no label`); if (!WA.FORMATS.includes(v.unit)) err('profile.json', `var ${k} has unknown unit ${v.unit}`); }
+}
+
+// ---------- text checks used on every string in an activity
+function walkStrings(o, fn, key) {
+  if (typeof o === 'string') fn(o, key);
+  else if (Array.isArray(o)) o.forEach(x => walkStrings(x, fn, key));
+  else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) walkStrings(v, fn, k);
+}
+const NOT_PROSE = new Set(['expr', 'locator', 'ref', 'id', 'type', 'format', 'next', 'start', 'kind', 'status', 'lastVerified', 'checkedOn']);
+function checkText(where, obj, env) {
+  walkStrings(obj, (s, key) => {
+    if (NOT_PROSE.has(key)) return;
+    if (/<[a-z/][^>]*>/i.test(s)) err(where, `raw HTML is not allowed: "${s.slice(0, 50)}"`);
+    try { WA.fill(s, env, SPECIAL); } catch (e) { err(where, e.message); }
+    for (const t of WA.tokens(s)) if (t.format && !WA.FORMATS.includes(t.format)) err(where, `unknown format in {{${t.name}|${t.format}}}`);
+    // Case numbers must come through tokens, never be typed. Years and citations are the exceptions.
+    const bare = s.replace(/\{\{[^}]*\}\}/g, '').replace(/\b(19|20)\d{2}\b/g, '').match(/\$\s?\d|\d{1,3}(,\d{3})+|\b\d{4,}\b/g);
+    if (bare && key !== 'values') err(where, `typed number ${JSON.stringify(bare)} in "${s.slice(0, 50)}…": use a {{token}}`);
+    for (const m of s.matchAll(/\[\[([^\]]+)\]\]/g)) if (!glossary.has(m[1].toLowerCase())) err(where, `[[${m[1]}]] is not in the glossary`);
+  });
+}
+
+// ---------- modules and activities
+const curriculum = readJson(C('curriculum.json')).modules;
+const moduleIds = new Set(curriculum.map(m => m.id));
+const built = {};
+for (const dir of fs.readdirSync(C('modules')).sort()) {
+  const where = `modules/${dir}`;
+  const m = readJson(C(`${where}/module.json`));
+  if (m.id !== dir) err(where, 'module id does not match its folder');
+  if (!moduleIds.has(m.id)) err(where, 'module is not listed in curriculum.json');
+  const cur = curriculum.find(c => c.id === m.id);
+  if (cur && (cur.title !== m.title || cur.subject !== m.subject)) err(where, 'title or subject differs from curriculum.json');
+  for (const b of m.bestAfter || []) if (!moduleIds.has(b)) err(where, `bestAfter names unknown module ${b}`);
+  const objectives = new Set(m.objectives.map(o => o.id));
+  const listed = m.units.flatMap(u => u.activities);
+  if (new Set(listed).size !== listed.length) err(where, 'an activity is listed twice');
+  const files = fs.readdirSync(C(`${where}/activities`)).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5));
+  for (const f of files) if (!listed.includes(f)) err(where, `activity file ${f}.json is not listed in module.json`);
+  const watchIds = new Set((m.regulatoryWatch || []).map(w => w.id));
+  for (const w of m.regulatoryWatch || []) for (const a of w.affects) if (!listed.includes(a)) err(where, `regulatoryWatch ${w.id} names unknown activity ${a}`);
+  built[m.id] = listed;
+
+  for (const id of listed) {
+    const aw = `${where}/activities/${id}.json`;
+    if (!files.includes(id)) { err(aw, 'listed in module.json but the file does not exist'); continue; }
+    const a = readJson(C(aw));
+    const b = a.body || {};
+    if (a.schema !== 1) err(aw, 'schema must be 1');
+    if (a.id !== id || !ID.test(id)) err(aw, 'id must match the file name and be lowercase-with-hyphens');
+    if (!TYPES.includes(a.type)) err(aw, `unknown type ${a.type}`);
+    for (const k of ['title', 'summary']) if (!a[k]) err(aw, `missing ${k}`);
+    if (!Number.isInteger(a.minutes) || a.minutes < 1) err(aw, 'minutes must be a whole number');
+    if (![1, 2, 3].includes(a.difficulty)) err(aw, 'difficulty must be 1, 2 or 3');
+    for (const o of a.objectives || []) if (!objectives.has(o)) err(aw, `unknown objective ${o}`);
+    if (!(a.objectives || []).length) err(aw, 'needs at least one objective');
+    for (const j of a.jurisdiction || []) if (!m.jurisdiction.includes(j)) err(aw, `jurisdiction ${j} is not in the module's list`);
+    if (!(a.jurisdiction || []).length) err(aw, 'needs a jurisdiction');
+    if (!(a.sources || []).length) err(aw, 'needs at least one source');
+    for (const s of a.sources || []) { if (!sources.has(s.ref)) err(aw, `unknown source ${s.ref}`); if (!s.locator) err(aw, `source ${s.ref} has no locator`); }
+    if (!STATUSES.includes(a.status)) err(aw, `unknown status ${a.status}`);
+    if (a.status === 'verified' ? !DATE.test(a.lastVerified || '') : a.lastVerified !== null) err(aw, 'lastVerified must be a date when status is verified, and null otherwise');
+    if (a.status === 'checked' && !DATE.test(a.checkedOn || '')) err(aw, 'status checked needs a checkedOn date');
+    for (const w of a.watch || []) if (!watchIds.has(w)) err(aw, `unknown watch item ${w}`);
+
+    let env = { ...caseEnv };
+    try { env = WA.activityEnv(profile, a); } catch (e) { err(aw, e.message); }
+    checkText(aw, { title: a.title, summary: a.summary, body: b }, env);
+
+    const calcSteps = [...(b.steps || []), ...(b.parts || []).filter(p => p.kind === 'calc')];
+    for (const s of calcSteps) {
+      if (!WA.FORMATS.includes(s.format)) err(aw, `step ${s.id}: unknown format ${s.format}`);
+      if (typeof s.expected !== 'number' || typeof s.tolerance !== 'number') { err(aw, `step ${s.id}: expected and tolerance must be numbers`); continue; }
+      if (!WA.answerOk(env[s.id], s)) err(aw, `step ${s.id}: formula gives ${env[s.id]} but expected is ${s.expected}`);
+      // the answer as the app would display it must itself be accepted when typed back in
+      if (!WA.answerOk(WA.parseAnswer(WA.fmt(env[s.id], s.format), s.format), s)) err(aw, `step ${s.id}: the displayed answer ${WA.fmt(env[s.id], s.format)} would be marked wrong`);
+      for (const k of ['prompt', 'worked']) if (!s[k]) err(aw, `step ${s.id}: missing ${k}`);
+    }
+    const oneCorrect = (q, label) => { if ((q.options || []).filter(o => o.correct === true).length !== 1) err(aw, `${label}: needs exactly one correct option`); };
+    if (a.type === 'concept') {
+      for (const k of ['idea', 'explain', 'everyday', 'inPractice']) if (!b[k]) err(aw, `missing body.${k}`);
+      if ((b.checks || []).length !== 3) err(aw, 'a concept has exactly 3 checks');
+      (b.checks || []).forEach((q, i) => { oneCorrect(q, `check ${i + 1}`); if (!q.why) err(aw, `check ${i + 1}: missing why`); });
+    }
+    if (a.type === 'calc') {
+      if (!(b.steps || []).length) err(aw, 'a calc needs steps');
+      for (const i of b.inputs || []) if (!(i in caseEnv)) err(aw, `input ${i} is not a case variable`);
+      for (const k of ['setup', 'takeaway']) if (!b[k]) err(aw, `missing body.${k}`);
+    }
+    if (a.type === 'scenario') {
+      const nodes = b.nodes || {};
+      if (!nodes[b.start]) err(aw, 'start does not name a node');
+      const seen = new Set(); let cur = b.start;
+      while (cur && cur !== 'end' && nodes[cur] && !seen.has(cur)) { seen.add(cur); cur = (nodes[cur].choices.find(c => c.best) || {}).next; }
+      if (cur !== 'end') err(aw, 'following the best choices does not reach "end"');
+      for (const [nid, n] of Object.entries(nodes)) {
+        if (!seen.has(nid)) err(aw, `node ${nid} is never reached`);
+        if (n.choices.filter(c => c.best).length !== 1) err(aw, `node ${nid}: needs exactly one best choice`);
+        if (!n.reveal) err(aw, `node ${nid}: missing reveal`);
+        for (const c of n.choices) {
+          if (!c.best && !c.guide) err(aw, `node ${nid} choice ${c.id}: a wrong choice needs a guiding question`);
+          if (c.best && !c.next) err(aw, `node ${nid}: the best choice needs next`);
+          if (c.next && c.next !== 'end' && !nodes[c.next]) err(aw, `node ${nid} choice ${c.id}: next names unknown node`);
+        }
+      }
+      for (const k of ['situation', 'debrief']) if (!b[k]) err(aw, `missing body.${k}`);
+    }
+    if (a.type === 'gap-check') {
+      if ((b.questions || []).length !== 5) err(aw, 'a gap-check has exactly 5 questions');
+      (b.questions || []).forEach((q, i) => { oneCorrect(q, `question ${i + 1}`); for (const o of q.options) if (!o.shows) err(aw, `question ${i + 1}: every option needs "shows"`); });
+    }
+    if (a.type === 'teach-back') {
+      for (const k of ['audience', 'prompt', 'modelAnswer', 'tutor']) if (!b[k]) err(aw, `missing body.${k}`);
+      if (!(b.mustCover || []).length) err(aw, 'needs mustCover');
+      if (!/\{\{response\}\}/.test(b.tutor || '')) err(aw, 'tutor prompt must contain {{response}}');
+    }
+    if (a.type === 'capstone') {
+      if (!(b.parts || []).length || !(b.rubric || []).length) err(aw, 'needs parts and a rubric');
+      for (const u of b.uses || []) if (!listed.includes(u)) err(aw, `uses names unknown activity ${u}`);
+      for (const p of b.parts || []) if (!['calc', 'write', 'checklist'].includes(p.kind)) err(aw, `part ${p.id}: unknown kind ${p.kind}`);
+      if (b.tutor && !/\{\{response\}\}/.test(b.tutor)) err(aw, 'tutor prompt must contain {{response}}');
+    }
+  }
+}
+
+// ---------- tracks
+for (const f of fs.readdirSync(C('tracks')).filter(f => f.endsWith('.json'))) {
+  const t = readJson(C('tracks/' + f));
+  if (t.id + '.json' !== f) err('tracks/' + f, 'id does not match the file name');
+  for (const e of t.modules) {
+    if (!moduleIds.has(e.id)) err('tracks/' + f, `unknown module ${e.id}`);
+    const a = e.activities;
+    if (a !== 'all' && !(a && (Array.isArray(a.only) || Array.isArray(a.except)))) err('tracks/' + f, `${e.id}: activities must be "all", {only:[…]} or {except:[…]}`);
+    for (const id of (a && (a.only || a.except)) || []) if (built[e.id] && !built[e.id].includes(id)) err('tracks/' + f, `${e.id}: unknown activity ${id}`);
+  }
+}
+
+// ---------- the generated index must be current
+if (!fs.existsSync(C('catalog.json')) || fs.readFileSync(C('catalog.json'), 'utf8').replace(/\r\n/g, '\n') !== catalogText()) err('catalog.json', 'out of date: run node tools/build-catalog.mjs');
+
+if (errors.length) { console.error(errors.map(e => '✗ ' + e).join('\n')); console.error(`\n${errors.length} problem(s).`); process.exit(1); }
+const n = Object.values(built).reduce((s, l) => s + l.length, 0);
+console.log(`✓ Content is valid: ${Object.keys(built).length} module(s), ${n} activities, ${sources.size} sources, ${glossary.size} glossary terms.`);

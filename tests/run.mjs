@@ -1,0 +1,105 @@
+// Tests for the shared logic. Run: node tests/run.mjs
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import { C, readJson } from '../tools/build-catalog.mjs';
+const WA = createRequire(import.meta.url)('../wa-lib.js');
+let n = 0, bad = 0;
+const eq = (name, got, want) => { n++; const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) { bad++; console.error(`✗ ${name}\n    got  ${JSON.stringify(got)}\n    want ${JSON.stringify(want)}`); } };
+const throws = (name, fn) => { n++; try { fn(); bad++; console.error(`✗ ${name}: should have refused`); } catch (e) {} };
+
+// formatting standard
+eq('usd has commas', WA.fmt(1250000, 'usd'), '$1,250,000');
+eq('negative usd uses a real minus sign', WA.fmt(-6800000, 'usd'), '\u2212$6,800,000');
+eq('int has commas', WA.fmt(210000, 'int'), '210,000');
+eq('millions', WA.fmt(9300000, 'usd0k'), '$9.3 million');
+eq('under a million stays whole', WA.fmt(700000, 'usd0k'), '$700,000');
+eq('pct1', WA.fmt(0.10941, 'pct1'), '10.9%');
+eq('pct0', WA.fmt(0.5, 'pct0'), '50%');
+eq('dec1', WA.fmt(62.317, 'dec1'), '62.3');
+throws('unknown format', () => WA.fmt(1, 'money'));
+
+// formulas
+eq('precedence', WA.evalExpr('a - b * 0.5', { a: 10, b: 4 }), 8);
+eq('parentheses', WA.evalExpr('(a + b) / c', { a: 1, b: 2, c: 4 }), 0.75);
+eq('unary minus', WA.evalExpr('-a + 3', { a: 1 }), 2);
+throws('unknown name', () => WA.evalExpr('a + zz', { a: 1 }));
+throws('no code allowed', () => WA.evalExpr('alert(1)', {}));
+throws('no property access', () => WA.evalExpr('a.b', { a: 1 }));
+throws('divide by zero', () => WA.evalExpr('a / 0', { a: 1 }));
+
+// tokens
+eq('fill', WA.fill('Revenue {{r|usd}} from {{v}} visits', { r: 30000000, v: 210000 }), 'Revenue $30,000,000 from 210,000 visits');
+eq('special tokens', WA.fill('X {{response}}', {}, { response: 'hi {{r|usd}}' }), 'X hi {{r|usd}}');
+throws('unknown token', () => WA.fill('{{nope|usd}}', {}));
+
+// markdown subset escapes HTML
+eq('escapes html', WA.md('<b>x</b> **y**'), '<p>&lt;b&gt;x&lt;/b&gt; <b>y</b></p>');
+eq('no javascript links', WA.md('[x](javascript:alert(1))').includes('<a '), false);
+eq('list', WA.md('- a\n- b'), '<ul><li>a</li><li>b</li></ul>');
+
+// reading typed answers
+const P = WA.parseAnswer;
+eq('plain', P('9300000', 'usd'), 9300000);
+eq('with $ and commas', P('$9,300,000', 'usd'), 9300000);
+eq('million', P('$9.3 million', 'usd'), 9300000);
+eq('m', P('9.3m', 'usd'), 9300000);
+eq('minus', P('-6,800,000', 'usd'), -6800000);
+eq('real minus sign', P('\u2212$6,800,000', 'usd'), -6800000);
+eq('accounting brackets', P('(6,800,000)', 'usd'), -6800000);
+eq('percent sign', P('10.9%', 'pct1'), 0.109);
+eq('percent without sign', P('10.9', 'pct1'), 0.109);
+eq('percent as a fraction', P('0.109', 'pct1'), 0.109);
+eq('blank', P('  ', 'usd'), null);
+eq('words only', P('lots', 'usd'), null);
+eq('accepts within tolerance', WA.answerOk(0.1094, { expected: 0.109, tolerance: 0.0005, format: 'pct1' }), true);
+eq('rejects outside tolerance', WA.answerOk(0.12, { expected: 0.109, tolerance: 0.0005, format: 'pct1' }), false);
+eq('rejects wrong dollars', WA.answerOk(9300001, { expected: 9300000, tolerance: 0, format: 'usd' }), false);
+
+// review spacing: 1, 3, 7, 14, 30 days; a miss starts over; only calc, scenario, gap-check
+let r = WA.recordRun(null, 'calc', 80, '2026-12-06', '0.1.0');
+eq('first pass is due in 1 day', r.due, '2026-12-07');
+r = WA.recordRun(r, 'calc', 90, '2026-12-07', '0.1.0'); eq('second pass: 3 days', r.due, '2026-12-10');
+r = WA.recordRun(r, 'calc', 90, '2026-12-10', '0.1.0'); eq('third pass: 7 days', r.due, '2026-12-17');
+r = WA.recordRun(r, 'calc', 90, '2026-12-17', '0.1.0'); eq('fourth pass: 14 days', r.due, '2026-12-31');
+r = WA.recordRun(r, 'calc', 90, '2026-12-31', '0.1.0'); eq('fifth pass: 30 days', r.due, '2027-01-30');
+r = WA.recordRun(r, 'calc', 90, '2027-01-30', '0.1.0'); eq('stays at 30 days', r.due, '2027-03-01');
+eq('best and attempts kept', [r.best, r.attempts, r.first], [90, 6, '2026-12-06']);
+r = WA.recordRun(r, 'calc', 50, '2027-03-01', '0.1.0'); eq('a miss starts over', [r.level, r.due], [0, '2027-03-01']);
+eq('miss shows as again', WA.reviewStatus(r, '2027-03-01').status, 'again');
+eq('not due yet', WA.reviewStatus({ due: '2026-12-10', level: 2 }, '2026-12-08').status, 'done');
+eq('due on the day', WA.reviewStatus({ due: '2026-12-10', level: 2 }, '2026-12-10').status, 'due');
+eq('never run', WA.reviewStatus(undefined, '2026-12-10').status, 'new');
+eq('teach-back is not spaced', WA.recordRun(null, 'teach-back', 100, '2026-12-06', '0.1.0').due, undefined);
+eq('concept is not spaced', WA.recordRun(null, 'concept', 100, '2026-12-06', '0.1.0').due, undefined);
+
+// tracks
+eq('all', WA.trackActivities({ activities: 'all' }, ['a', 'b', 'c']), ['a', 'b', 'c']);
+eq('only keeps module order', WA.trackActivities({ activities: { only: ['c', 'a'] } }, ['a', 'b', 'c']), ['a', 'c']);
+eq('except', WA.trackActivities({ activities: { except: ['b'] } }, ['a', 'b', 'c']), ['a', 'c']);
+
+// the two figures the course keeps apart
+const env = WA.caseEnv(readJson(C('case-fqhc/profile.json')));
+const margin = WA.evalExpr('pharmacyRevenue - (inHouseDrugCost + contractDrugCost) - inHouseOperatingCost - contractFees - tpaFees', env);
+const savings = WA.evalExpr('(inHouseDrugCostNon340b + contractDrugCostNon340b) - (inHouseDrugCost + contractDrugCost)', env);
+eq('net pharmacy margin', margin, 9300000);
+eq('340B savings', savings, 7500000);
+eq('savings are lower than the margin', savings < margin, true);
+eq('loses money without the pharmacy', env.operatingMargin - margin < 0, true);
+
+// no activity may call the margin "340B margin" or mark itself verified
+for (const f of fs.readdirSync(C('modules/340b/activities'))) {
+  const t = fs.readFileSync(C('modules/340b/activities/' + f), 'utf8');
+  eq(f + ': no "340B margin"', /340B (net )?margin|net 340B/i.test(t), false);
+  eq(f + ': not self-verified', JSON.parse(t).status === 'verified', false);
+}
+// the shared core must be the unchanged Preconnect file: its header hash must match its body
+{
+  const core = fs.readFileSync(new URL('../preconnect-core.js', import.meta.url), 'utf8');
+  const first = core.split('\n')[0], body = core.slice(first.length + 1);
+  const stamped = (first.match(/sha256:([0-9a-f]{64})/) || [])[1];
+  const { createHash } = await import('node:crypto');
+  eq('core is byte-for-byte the Preconnect file (header hash matches body)', createHash('sha256').update(body, 'utf8').digest('hex'), stamped);
+  eq('core has Unix line endings', core.includes(String.fromCharCode(13)), false);
+}
+console.log(bad ? `\n${bad} of ${n} checks failed.` : `✓ ${n} checks passed.`);
+process.exit(bad ? 1 : 0);

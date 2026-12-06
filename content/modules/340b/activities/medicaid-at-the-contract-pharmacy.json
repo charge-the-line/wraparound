@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "medicaid-at-the-contract-pharmacy",
+  "type": "scenario",
+  "title": "Medicaid at the contract pharmacy",
+  "summary": "A vendor offers Kestrel Bay more pharmacy revenue. Decide what has to be true first.",
+  "minutes": 10,
+  "difficulty": 3,
+  "objectives": ["o3"],
+  "jurisdiction": ["federal"],
+  "sources": [
+    { "ref": "phsa-340b", "locator": "42 U.S.C. § 256b(a)(5)(A)(i) (duplicate discounts)" },
+    { "ref": "hrsa-contract-pharmacy-2010", "locator": "75 Fed. Reg. 10272, section C(3), element (i); section C(4)" },
+    { "ref": "hrsa-duplicate-discount", "locator": "Statement that the Medicaid Exclusion File applies to fee-for-service only" }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "situation": "Kestrel Bay's third-party administrator reviews claims at the {{contractPharmacies|int}} contract pharmacies. Today, Medicaid prescriptions there are filled with regular stock and left out of 340B. The administrator emails you: \"If we include Medicaid managed care claims, we estimate {{upside|usd}} a year in added revenue. We can switch it on next month.\"",
+    "values": { "upside": 900000 },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "What do you do first?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Approve it. The administrator handles compliance, and {{upside|usd}} matters.",
+            "guide": "When the manufacturer has already given Kestrel Bay a discount on a drug, what else might the manufacturer be asked to pay on that same drug once Medicaid covers the prescription?"
+          },
+          {
+            "id": "b",
+            "text": "Decline it. 340B drugs can never be used for Medicaid patients.",
+            "guide": "Is the rule that the two programs can never touch, or that the manufacturer must not be discounted twice on the same drug? What would have to be in place to be sure of that?"
+          },
+          {
+            "id": "c",
+            "text": "Ask how the state Medicaid program will know which claims used 340B drugs, so it does not also collect a rebate on them.",
+            "best": true,
+            "next": "n2"
+          }
+        ],
+        "reveal": "The risk is a duplicate discount: the manufacturer gives the 340B price and then also pays a Medicaid rebate on the same drug. The statute prohibits it. The first question is never \"is there more revenue?\" but \"how is the rebate prevented, and who can prove it?\""
+      },
+      "n2": {
+        "prompt": "The administrator replies: \"You're covered. Kestrel Bay is on HRSA's Medicaid Exclusion File.\" Does that settle it?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Yes. That file is how states know to skip the rebate.",
+            "guide": "Which kind of Medicaid does that file cover? Which kind of claims is the administrator proposing to add?"
+          },
+          {
+            "id": "b",
+            "text": "No. HRSA says that file applies to Medicaid fee-for-service only. These are managed care claims.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "text": "No. The file only matters for hospitals.",
+            "guide": "Kestrel Bay is a covered entity like any other. The limit on the file is about the type of Medicaid claim, not the type of provider. Which type?"
+          }
+        ],
+        "reveal": "HRSA states that the data on the Medicaid Exclusion File applies to Medicaid fee-for-service only and does not apply to Medicaid managed care organizations. Being on the file says nothing about managed care claims."
+      },
+      "n3": {
+        "prompt": "So what has to exist before any Medicaid claim at a contract pharmacy is switched to 340B?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A flag in the administrator's system marking the claims.",
+            "guide": "Who decides whether to bill the manufacturer for a rebate: the administrator, or the state? Can the state see the administrator's flag?"
+          },
+          {
+            "id": "b",
+            "text": "An arrangement among Kestrel Bay, the contract pharmacy and the state Medicaid agency that prevents the duplicate discount, reported to HRSA.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "c",
+            "text": "A signed statement from the contract pharmacies taking responsibility for any duplicate discount.",
+            "guide": "If a duplicate discount happens, who does HRSA's guidance say remains responsible for the drugs bought through a contract pharmacy?"
+          }
+        ],
+        "reveal": "HRSA's contract pharmacy guidance says neither party will use 340B drugs to dispense Medicaid prescriptions unless the covered entity, the contract pharmacy and the state Medicaid agency have established an arrangement to prevent duplicate discounts, and that the covered entity must report any such arrangement to HRSA. The same guidance says the covered entity remains responsible at all times for the drugs it purchases through a contract pharmacy. That responsibility cannot be signed over to a vendor."
+      }
+    },
+    "debrief": "A CFO's job here is not to know every billing rule. It is to refuse to book revenue until someone can show, on paper, how the rule is met and who would catch a failure. How a particular state identifies 340B claims in managed care is a state question, and this module's federal activities do not answer it."
+  }
+}
