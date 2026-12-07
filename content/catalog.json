@@ -919,8 +919,8 @@
               "id": "reserve-request",
               "type": "scenario",
               "title": "Four hundred thousand before the meeting",
-              "summary": "The chief executive wants to use the reserve for an unbudgeted purchase before the board next meets. Decide who decides, and whether this is an emergency.",
-              "minutes": 15,
+              "summary": "The chief executive wants to use the reserve for an unbudgeted purchase before the board next meets. Check the restricted gift first, then decide who decides and whether this is an emergency.",
+              "minutes": 18,
               "difficulty": 3,
               "jurisdiction": [
                 "federal"
@@ -1015,7 +1015,7 @@
       "lastVerified": null,
       "counts": {
         "activities": 10,
-        "minutes": 159,
+        "minutes": 162,
         "draft": 0,
         "checked": 10,
         "verified": 0,

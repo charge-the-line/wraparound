@@ -224,6 +224,8 @@ for (const f of fs.readdirSync(C('modules/strategy/activities'))) {
   eq('reserve: headroom after the request is spent', Math.round(env.unrestrictedCash - env.reserveRequest - env.daysCashMinimum * dailyNew), 3035479);
   eq('reserve: monthly rebuilding', Math.round(env.reserveRequest / env.reserveReplenishMonths), 16667);
   eq('delegation: the request is above the CEO unbudgeted limit', env.reserveRequest > env.doaCeoUnbudgeted, true);
+  eq('gift: restricted cash left if the gift paid for the request', env.donorRestricted - env.reserveRequest, 500000);
+  eq('gift: the request scenario starts at the gift question', readJson(C('modules/governance/activities/reserve-request.json')).body.start, 'g1');
   eq('audit: federal awards expended', env.section330Grant + env.otherFederal, 13000000);
   eq('audit: 40 percent coverage', 0.4 * (env.section330Grant + env.otherFederal), 5200000);
   eq('audit: Section 330 share', WA.fmt(env.section330Grant / (env.section330Grant + env.otherFederal), 'pct1'), '73.1%');

@@ -4,6 +4,7 @@
 
 - Consumer Majority (Governance): first 10 activities, federal only. All ten checked.
 - Kestrel Bay's board, committees, board-designated reserve and reserve policy, delegation-of-authority limits and federal awards, tied to the existing profile. Covenant's days cash figures are unchanged.
+- The $400,000 scenario now starts by asking whether the donor-restricted dental gift can pay for the purchase, and shows both outcomes.
 
 ## 0.5.0 (Phase 2e, released December 6, 2026)
 

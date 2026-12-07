@@ -875,7 +875,7 @@ Short names: **board** = the-board-hrsa-requires, **count** = counting-the-board
 | G16 | No employee, officer, agent or board member with a real or apparent conflict may participate in the selection, award or administration of a contract supported by a federal award; a conflict includes an employer's financial interest; no gratuities or favors. | coi | `cfr2-200-318`; `hrsa-compliance-manual-ch13` | § 200.318(c)(1); "Requirements" | "No employee, officer, agent, or board member with a real or apparent conflict of interest may participate in the selection, award, or administration of a contract supported by the Federal award. A conflict of interest includes when the employee, officer, agent, or board member, any member of their immediate family, their partner, or an organization that employs or is about to employ any of the parties indicated herein, has a financial or other interest in or a tangible personal benefit from an entity considered for a contract. An employee, officer, agent, and board member of the recipient or subrecipient may neither solicit nor accept gratuities, favors, or anything of monetary value from contractors." The regulation lets the organization set standards where "a gift is an unsolicited item of nominal value"; the model answer's "not a lunch" is Kestrel Bay's own stricter line. | Direct |
 | G17 | HRSA expects written disclosure and a record in the procurement file. | coi | `hrsa-compliance-manual-ch13` | "Demonstrating Compliance" a, d; footnote 3 | "Require written disclosure of real or apparent conflicts of interest"; "the health center's procurement records document adherence to its standards of conduct"; footnote 3: "prohibiting board members who are employees of an organization that contracts with the health center from participating in the selection, award, or administration of that contract." That sitting in on the discussion without voting is "participating" is the course's reading. | Direct; reading |
 | G18 | The Form 990 asks whether the organization has a written conflict of interest policy and yearly disclosure; federal tax law generally does not mandate them. | coi | `irs-990-instructions-2025` | Part VI introduction; lines 12a, 12b | "Although federal tax law generally doesn't mandate particular management structures, operational policies, or administrative practices, every organization is required to answer each question in Part VI." Line 12b: "required to disclose or update annually (or more frequently) information regarding their interests and those of their family members that could give rise to conflicts of interest". | Direct |
-| G19 | Donor restrictions may be time or purpose restrictions; funds without donor restrictions are reported as such regardless of board designations. | money, days, cap | `irs-990-instructions-2025` | Part X, lines 27, 28 | "All funds without donor-imposed restrictions must be reported on line 27, regardless of the existence of any board designations or appropriations." "Donors' restrictions may require that resources be used after a specified date (time restrictions), or that resources be used for a specified purpose (purpose restrictions), or both." | Direct |
+| G19 | Donor restrictions may be time or purpose restrictions; funds without donor restrictions are reported as such regardless of board designations. In the scenario, a purpose restriction is as wide or as narrow as the donor's words, and neither the board nor management can redirect the gift; that is the course's reading of "donor-imposed" and is listed below. | money, days, req, cap | `irs-990-instructions-2025` | Part X, lines 27, 28 | "All funds without donor-imposed restrictions must be reported on line 27, regardless of the existence of any board designations or appropriations." "Donors' restrictions may require that resources be used after a specified date (time restrictions), or that resources be used for a specified purpose (purpose restrictions), or both." | Direct |
 | G20 | Federal award funds are drawn to minimize the time between draw and disbursement. | money | `hrsa-compliance-manual-ch15` | "Demonstrating Compliance" c | "Drawing down Federal award funds in a manner that minimizes the time elapsing between the transfer of the Federal award funds from HRSA and the disbursement of these funds by the health center". | Direct |
 | G21 | Non-grant funds may be used for purposes not prohibited under section 330 if the use furthers the project's objectives. | money | `hrsa-compliance-manual-ch15` | "Requirements" | "The health center must use any non-grant funds as permitted under section 330, and may use such funds for such other purposes as are not specifically prohibited under section 330, if such use furthers the objectives of the [health center] project." | Direct |
 | G22 | A Single Audit is required at $1,000,000 or more of federal awards expended in the fiscal year. | audit | `cfr2-200-501`; `hrsa-compliance-manual-ch15` | § 200.501(a), (b); "Requirements" | "A non-Federal entity that expends $1,000,000 or more in Federal awards during the non-Federal entity's fiscal year must have a single audit conducted in accordance with § 200.514 except when it elects to have a program-specific audit". The activity's quotation joins two phrases around a token for the amount and "its fiscal year"; the wording between the quotation marks is the regulation's. | Direct |
@@ -905,6 +905,7 @@ The 2025 Form 990 instructions, Part XII, line 3a, say the Uniform Guidance "req
 8. Boards that write "emergency" into their bylaws usually define it, name who declares it and cap the commitment (req).
 9. Auditors usually present to the audit committee, partly without management (find).
 10. Separating the person who prepares a payment from the person who approves it is a standard control (find).
+11. An organization that wants to use a restricted gift for something else asks the donor in writing to widen the purpose and spends nothing until the donor agrees (req). "Typical practice". No federal source was read for how a restriction is changed; that is state law and is listed under Michigan below.
 
 ## The course's readings, stated as readings on screen
 
@@ -912,10 +913,11 @@ The 2025 Form 990 instructions, Part XII, line 3a, say the Uniform Guidance "req
 2. The full board votes on the annual budget; the manual does not say in so many words whether approval may be handed to a committee (appr). Same wording as M18.
 3. An "emergency" is an event that would harm patients, staff, assets or compliance before the board could meet; the manual does not define the word (req).
 4. Sitting in on a selection without voting is participating in it (coi; stated in the model answer as the rule's effect, and logged here as a reading).
+5. A board cannot lift a restriction it did not set, so only the donor can change a gift's purpose (money, req). The Form 990 instructions say who imposes the restriction ("donor-imposed"); they do not say who may lift it.
 
 ## Kestrel Bay figures
 
-**New, awaiting the owner's approval**
+**New. Approved by the owner on December 6, 2026, except the gift terms row**
 
 | Figure | Amount |
 |---|---|
@@ -923,7 +925,8 @@ The 2025 Form 990 instructions, Part XII, line 3a, say the Uniform Guidance "req
 | Committees | Executive 5, finance 5, audit 3 |
 | Board-designated operating reserve | $6,000,000, part of the existing $14,000,000 of unrestricted cash |
 | Reserve policy | Target 30 days of cash operating expenses; release by the full board; a draw restored within 24 months; for shortfalls and emergencies, not new projects |
-| Donor-restricted cash | $900,000, a foundation gift for dental equipment, outside the $14,000,000 and outside days cash |
+| Donor-restricted cash | $900,000, a foundation gift, outside the $14,000,000 and outside days cash. Approved by the owner on December 6, 2026 as "for dental equipment" |
+| Gift terms (added after the owner's review, awaiting approval) | The gift letter reads "to buy dental equipment for Kestrel Bay's school-based sites"; none of it has been spent. In the scenario the equipment is for one of the three dental clinics, so the purchase does not fit. Labeled on screen as invented |
 | Delegation of authority | CFO $50,000 budgeted; chief executive $250,000 budgeted and $100,000 unbudgeted; anything larger and any use of the reserve to the full board |
 | Other federal awards expended | $3,500,000 of the existing $8,000,000 of other grants and contracts |
 | Audit example | $38,000 of known questioned costs |
@@ -946,6 +949,7 @@ The 2025 Form 990 instructions, Part XII, line 3a, say the Uniform Guidance "req
 | If a lender excluded designated cash | $8,000,000 ÷ $234,767 | 34.1 days, below 45 |
 | After $400,000 is spent | $13,600,000 ÷ $234,767 | 57.9 days; room $3,035,479; reserve $5,600,000, or 24.9 days |
 | Rebuilding the draw | $400,000 ÷ 24 | $16,667 a month |
+| If the gift had paid for the purchase | $900,000 − $400,000 | $500,000 of restricted cash left; unrestricted cash $14,000,000, the reserve $6,000,000, covenant days cash 59.6 and room $3,435,479 all unchanged, because restricted cash is in none of them |
 | Federal awards expended | $9,500,000 + $3,500,000 | $13,000,000; Section 330 is 73.1% |
 | 40 percent coverage | 0.40 × $13,000,000 | $5,200,000; 20 percent is $2,600,000 |
 | Questioned costs over the reporting line | $38,000 − $25,000 | $13,000 |
@@ -960,7 +964,7 @@ The 2025 Form 990 instructions, Part XII, line 3a, say the Uniform Guidance "req
 6. **Major program determination.** Only § 200.518(b)(1) and (f) were read. The low-risk criteria in § 200.520 are cited, not described.
 7. **What a federal agency does with questioned costs** (management decisions, repayment) was not read. The scenario says only that "the federal agency decides what happens to them."
 8. **Special meetings.** Notice, quorum and remote participation for a special meeting are matters of bylaws and state law. Kestrel Bay's five days' notice is invented.
-9. **Whether a donor-restricted gift may be borrowed against temporarily** was answered "no" on the terms of the restriction. State law on restricted gifts was not read (see Michigan, below).
+9. **Whether a donor-restricted gift may be borrowed against temporarily, and how a restriction is changed.** Both were answered on the terms of the restriction: the board cannot redirect the gift, and the donor can widen its purpose. State law on restricted gifts, including what happens when a donor cannot be asked, was not read (see Michigan, below).
 10. **The health center's own definition of "health care industry"** is left to its policies by the manual; the calculation takes the two members' status as given.
 
 ## Phase 3 – Michigan (added in Phase 2f)
@@ -973,4 +977,4 @@ Nothing Michigan-specific was read for this module and nothing is in it. Kestrel
 - the Attorney General's oversight of charitable assets and any registration or reporting that applies to a health center;
 - whether any state funding source sets its own audit or conflict-of-interest requirements.
 
-Each of these could change an answer in `reserve-request` (special meetings, executive committee authority) or `three-kinds-of-money` (donor restrictions). None was assumed.
+Each of these could change an answer in `reserve-request` (special meetings, executive committee authority, changing a gift's purpose) or `three-kinds-of-money` (donor restrictions). None was assumed.

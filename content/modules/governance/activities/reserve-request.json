@@ -3,8 +3,8 @@
   "id": "reserve-request",
   "type": "scenario",
   "title": "Four hundred thousand before the meeting",
-  "summary": "The chief executive wants to use the reserve for an unbudgeted purchase before the board next meets. Decide who decides, and whether this is an emergency.",
-  "minutes": 15,
+  "summary": "The chief executive wants to use the reserve for an unbudgeted purchase before the board next meets. Check the restricted gift first, then decide who decides and whether this is an emergency.",
+  "minutes": 18,
   "difficulty": 3,
   "objectives": [
     "o2",
@@ -22,13 +22,17 @@
     {
       "ref": "cfr-51c-304",
       "locator": "42 CFR § 51c.304(d)(3)(iii) (financial management policy, accountability for resources, approval of the budget)"
+    },
+    {
+      "ref": "irs-990-instructions-2025",
+      "locator": "Part X, line 28 (donor restrictions: time and purpose restrictions)"
     }
   ],
   "status": "checked",
   "checkedOn": "2026-12-06",
   "lastVerified": null,
   "body": {
-    "situation": "It is twelve days before the next board meeting. The chief executive calls the CFO. A dental equipment supplier is offering an imaging unit and four chairs from a cancelled order for {{reserveRequest|usd}}, well under list price, if Kestrel Bay signs within ten days. Nothing like it is in this year's budget.\n\n\"We have {{boardDesignated|usd}} sitting in the reserve,\" the chief executive says. \"Have the executive committee approve it as an emergency and the board can ratify it next month.\"\n\nThree of Kestrel Bay's documents apply. All three are invented for the course.\n\n- **Bylaws:** between meetings the executive committee may act for the board in an emergency, and the full board votes on the action at its next meeting. The chair may call a special meeting on five days' notice, and members may take part by video or telephone.\n- **Delegation of authority:** the CFO may approve a budgeted commitment up to {{doaCfo|usd}} and the chief executive up to {{doaCeo|usd}}. The chief executive may approve an unbudgeted commitment up to {{doaCeoUnbudgeted|usd}} and reports it to the finance committee. Anything larger, and any use of the board-designated reserve, goes to the full board.\n- **Reserve policy:** the reserve exists to keep services running through a shortfall or an emergency. It is not for new projects.\n\n((typical)) Dollar limits like these are each board's choice. No federal rule sets them.",
+    "situation": "It is twelve days before the next board meeting. The chief executive calls the CFO. A dental equipment supplier is offering an imaging unit and four chairs from a cancelled order for {{reserveRequest|usd}}, well under list price, if Kestrel Bay signs within ten days. Nothing like it is in this year's budget.\n\n\"We have {{boardDesignated|usd}} sitting in the reserve,\" the chief executive says. \"Have the executive committee approve it as an emergency and the board can ratify it next month.\"\n\nFour of Kestrel Bay's documents apply. All four are invented for the course, including the terms of the gift.\n\n- **Bylaws:** between meetings the executive committee may act for the board in an emergency, and the full board votes on the action at its next meeting. The chair may call a special meeting on five days' notice, and members may take part by video or telephone.\n- **Delegation of authority:** the CFO may approve a budgeted commitment up to {{doaCfo|usd}} and the chief executive up to {{doaCeo|usd}}. The chief executive may approve an unbudgeted commitment up to {{doaCeoUnbudgeted|usd}} and reports it to the finance committee. Anything larger, and any use of the board-designated reserve, goes to the full board.\n- **Reserve policy:** the reserve exists to keep services running through a shortfall or an emergency. It is not for new projects.\n- **Gift letter:** a local foundation gave Kestrel Bay {{donorRestricted|usd}} \"to buy dental equipment for Kestrel Bay's school-based sites.\" None of it has been spent. It is held apart from the {{unrestrictedCash|usd}} of unrestricted cash.\n\n((typical)) Dollar limits like these are each board's choice. No federal rule sets them.",
     "values": {
       "daily": "(operatingExpenses - depreciation) / 365",
       "dailyNew": "(operatingExpenses - depreciation - interestExpense + newBondInterest + rampCost) / 365",
@@ -46,12 +50,35 @@
       "reserveAfter": "boardDesignated - reserveRequest",
       "reserveDaysAfter": "reserveAfter / daily",
       "monthly": "reserveRequest / reserveReplenishMonths",
-      "perDay": "daily"
+      "perDay": "daily",
+      "restrictedAfter": "donorRestricted - reserveRequest"
     },
-    "start": "n1",
+    "start": "g1",
     "nodes": {
+      "g1": {
+        "prompt": "Before anyone touches the reserve: Kestrel Bay already holds {{donorRestricted|usd}} given for dental equipment. Can that gift pay for this purchase?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Yes. The gift is for dental equipment and this is dental equipment.",
+            "guide": "Read the gift letter again, to the end of the sentence. What does it say besides \"dental equipment\"? Do you know yet where this equipment would go?"
+          },
+          {
+            "id": "b",
+            "text": "Only if the purchase fits the purpose the donor wrote down. Ask where the equipment will be used.",
+            "best": true,
+            "next": "n1"
+          },
+          {
+            "id": "c",
+            "text": "Yes, if the board votes to use it. The board can redirect a gift the same way it can release its own reserve.",
+            "guide": "Who put the limit on the reserve, and who put the limit on the gift? Can a board lift a limit it did not set?"
+          }
+        ],
+        "reveal": "A purpose restriction is the donor's, and it is as wide or as narrow as the donor's words. The Form 990 instructions describe it: donors' restrictions may require \"that resources be used for a specified purpose (purpose restrictions).\" Here the purpose has two parts, dental equipment and school-based sites. The CFO has to ask where the unit and chairs would go.\n\n**If they were for the school-based sites, the purchase would fit.** Kestrel Bay could pay from the gift.\n\n- Restricted cash would fall from {{donorRestricted|usd}} to {{restrictedAfter|usd}}.\n- Unrestricted cash would stay at {{unrestrictedCash|usd}} and the reserve at {{boardDesignated|usd}}.\n- Covenant days cash would stay at {{covenantDays|dec1}} and the room above the minimum at {{cushion|usd}}, because restricted cash was never in either figure.\n- It would still be an unbudgeted commitment above {{doaCeoUnbudgeted|usd}}, so the full board would still approve it. But there would be no draw on the reserve and nothing to call an emergency.\n\n**If they are for anywhere else, the purchase does not fit.** The board cannot redirect the gift, and neither can management, because neither set the limit. Only the donor can change it. ((typical)) An organization that wants to use a gift for something else asks the donor in writing to widen the purpose, and spends nothing until the donor agrees. How a restriction can be changed when the donor cannot be asked is a matter of state law, which this module does not cover.\n\nThe CFO asks. The chief executive answers that the unit and chairs are for one of the three dental clinics, to replace worn equipment. None of it is for a school. The gift cannot pay for this purchase as its letter stands, and the foundation is unlikely to answer inside ten days. The request is back to Kestrel Bay's own money."
+      },
       "n1": {
-        "prompt": "Under Kestrel Bay's own policies, whose decision is this?",
+        "prompt": "The gift is out. Under Kestrel Bay's own policies, whose decision is the purchase now?",
         "choices": [
           {
             "id": "a",
@@ -114,9 +141,9 @@
             "guide": "What is the limit for? What would an auditor call four orders to one supplier in one week?"
           }
         ],
-        "reveal": "The board can decide this in time. Kestrel Bay's bylaws allow a special meeting on five days' notice, and HRSA accepts meetings \"by telephone or other means of electronic communication where all parties can both listen and speak to all other parties.\" How notice and quorum work is set by the bylaws and by state law.\n\nThe one page should separate three questions.\n\n- **Is it a good purchase?** Does dental have the visits and the staff to use it, and what would it cost later at full price?\n- **Where does the money come from?** The reserve policy says the reserve is not for new projects. The honest request is to amend the budget and pay from working cash, or to ask the board to make an exception to its own policy and say so.\n- **What does it do to cash?** Covenant days cash goes from {{covenantDays|dec1}} to {{daysAfter|dec1}}, and room above the minimum from {{cushion|usd}} to {{cushionAfter|usd}}, whichever pocket pays. If the board does use the reserve, it falls to {{reserveDaysAfter|dec1}} days against a target of {{reserveTargetDays|int}}, and restoring it within {{reserveReplenishMonths|int}} months takes {{monthly|usd}} a month.\n\nSplitting the order defeats the limit it pretends to respect."
+        "reveal": "The board can decide this in time. Kestrel Bay's bylaws allow a special meeting on five days' notice, and HRSA accepts meetings \"by telephone or other means of electronic communication where all parties can both listen and speak to all other parties.\" How notice and quorum work is set by the bylaws and by state law.\n\nThe one page should separate three questions.\n\n- **Is it a good purchase?** Does dental have the visits and the staff to use it, and what would it cost later at full price?\n- **Where does the money come from?** Not the foundation's gift, unless the foundation agrees in writing to widen its purpose. That is worth one telephone call before the meeting. The reserve policy says the reserve is not for new projects. The honest request is to amend the budget and pay from working cash, or to ask the board to make an exception to its own policy and say so.\n- **What does it do to cash?** Covenant days cash goes from {{covenantDays|dec1}} to {{daysAfter|dec1}}, and room above the minimum from {{cushion|usd}} to {{cushionAfter|usd}}, whichever pocket pays. If the board does use the reserve, it falls to {{reserveDaysAfter|dec1}} days against a target of {{reserveTargetDays|int}}, and restoring it within {{reserveReplenishMonths|int}} months takes {{monthly|usd}} a month.\n\nSplitting the order defeats the limit it pretends to respect."
       }
     },
-    "debrief": "The chief executive's instinct was about the price. The CFO's job was to move the request into the channel that can say yes.\n\nThree habits carry over.\n\n- **Ask whose decision it is before asking whether it is a good one.** The delegation policy answers the first question in a minute.\n- **Keep the emergency path for emergencies.** Each time it is used for convenience, the limits look more optional and the board's later vote means less.\n- **Keep the reserve's purpose apart from its balance.** The reserve had the money. Its policy did not cover the use.\n\n((typical)) Boards that write \"emergency\" into their bylaws usually define it, name who may declare one, and cap what the executive committee may commit. Kestrel Bay's bylaw does none of these, and the capstone asks you to fix that."
+    "debrief": "The chief executive's instinct was about the price. The CFO's job was to move the request into the channel that can say yes.\n\nFour habits carry over.\n\n- **Look for money already given for the purpose, and read its terms to the end.** A gift for \"dental equipment\" sounded like a match. The letter's last four words said otherwise.\n- **Ask whose decision it is before asking whether it is a good one.** The delegation policy answers the first question in a minute.\n- **Keep the emergency path for emergencies.** Each time it is used for convenience, the limits look more optional and the board's later vote means less.\n- **Keep the reserve's purpose apart from its balance.** The reserve had the money. Its policy did not cover the use.\n\n((typical)) Boards that write \"emergency\" into their bylaws usually define it, name who may declare one, and cap what the executive committee may commit. Kestrel Bay's bylaw does none of these, and the capstone asks you to fix that."
   }
 }
