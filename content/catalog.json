@@ -835,8 +835,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -849,8 +849,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -863,8 +863,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -877,8 +877,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             }
           ]
@@ -897,8 +897,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -911,8 +911,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -925,8 +925,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             }
           ]
@@ -945,8 +945,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -959,8 +959,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -973,8 +973,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             }
           ]
@@ -1012,13 +1012,13 @@
         "mixed": "This activity mixes federal requirements with a board's own choices. Dollar limits, committees and reserve targets are set by each board; anything marked “Typical practice” or “Typical market practice” is not law.",
         "market-practice": "This activity is about a board's own policies and typical practice, not law."
       },
-      "lastVerified": null,
+      "lastVerified": "2026-12-06",
       "counts": {
         "activities": 10,
         "minutes": 164,
         "draft": 0,
-        "checked": 10,
-        "verified": 0,
+        "checked": 0,
+        "verified": 10,
         "needsRecheck": 0
       }
     },

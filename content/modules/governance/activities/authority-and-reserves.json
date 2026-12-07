@@ -34,9 +34,9 @@
       "locator": "Part X, line 27"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "brief": "After the equipment request, the board chair asks the CFO for one page: \"Rewrite our delegation of authority and our reserve policy so that the next request like that has an obvious answer. Keep what is ours with us. Do not make the chief executive ask permission to run the place.\" Build it in seven parts.\n\n((typical)) The dollar limits, the reserve target and the definition of an emergency are Kestrel Bay's to choose. State only HRSA's requirements as requirements.\n\nToday's limits: CFO {{doaCfo|usd}} budgeted; chief executive {{doaCeo|usd}} budgeted and {{doaCeoUnbudgeted|usd}} unbudgeted. The reserve is {{boardDesignated|usd}} against a target of {{reserveTargetDays|int}} days.",
     "uses": [

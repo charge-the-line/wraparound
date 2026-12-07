@@ -28,9 +28,9 @@
       "locator": "Part X, line 28 (donor restrictions: time and purpose restrictions)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "situation": "It is twelve days before the next board meeting. The chief executive calls the CFO. A dental equipment supplier is offering an imaging unit and four chairs from a cancelled order for {{reserveRequest|usd}}, well under list price, if Kestrel Bay signs within ten days. Nothing like it is in this year's budget.\n\n\"We have {{boardDesignated|usd}} sitting in the reserve,\" the chief executive says. \"Have the executive committee approve it as an emergency and the board can ratify it next month.\"\n\nFour of Kestrel Bay's documents apply. All four are invented for the course, including the terms of the gift.\n\n- **Bylaws:** between meetings the executive committee may act for the board in an emergency, and the full board votes on the action at its next meeting. The chair may call a special meeting on five days' notice, and members may take part by video or telephone.\n- **Delegation of authority:** the CFO may approve a budgeted commitment up to {{doaCfo|usd}} and the chief executive up to {{doaCeo|usd}}. The chief executive may approve an unbudgeted commitment up to {{doaCeoUnbudgeted|usd}} and reports it to the finance committee. Anything larger, and any use of the board-designated reserve, goes to the full board.\n- **Reserve policy:** the reserve exists to keep services running through a shortfall or an emergency. It is not for new projects.\n- **Gift letter:** a local foundation gave Kestrel Bay {{donorRestricted|usd}} \"to buy dental equipment for Kestrel Bay's school-based sites.\" None of it has been spent. It is held apart from the {{unrestrictedCash|usd}} of unrestricted cash.\n\n((typical)) Dollar limits like these are each board's choice. No federal rule sets them.",
     "values": {

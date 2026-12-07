@@ -43,9 +43,9 @@
       "locator": "Part XII, line 2c (a committee that oversees the audit)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "situation": "The auditors' draft Single Audit report has one finding in the Health Center Program.\n\n- **A significant deficiency in internal control.** For most of the year, after a supervisor left, the same accountant prepared and approved the draws of federal cash. Nobody reviewed them.\n- **Known questioned costs of {{questionedCosts|usd}}.** Equipment was charged to the grant without the second approval Kestrel Bay's own purchasing policy requires.\n\nThe chief executive says: \"It is one finding and we have already fixed it. A new supervisor signs the draws. There is no need to make a production of it at the board.\"\n\nThe finding and its amounts are invented for the course.",
     "values": {

@@ -43,9 +43,9 @@
       "locator": "\"Demonstrating Compliance\" c (monitoring financial status and reviewing the audit)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "setup": "An organization \"that expends {{auditThreshold|usd}} or more in Federal awards during\" its fiscal year \"must have a single audit conducted\" for that year. A Single Audit covers the financial statements and, for the larger federal programs, whether the money was spent by the rules.\n\nWhat counts as a federal award expended matters. The regulation says \"Medicare payments to a non-Federal entity for providing patient care services to Medicare-eligible individuals are not considered Federal awards expended,\" and the same for Medicaid payments for patient care \"unless a State requires the funds to be treated as Federal awards expended because reimbursement is on a cost-reimbursement basis.\" So Kestrel Bay's patient revenue is outside this count.\n\nKestrel Bay's Section 330 grant is {{section330Grant|usd}}. Of its {{otherGrants|usd}} in other grants and contracts, {{otherFederal|usd}} is federal money, some of it passed through the state. The rest is state, local and private. The split is invented for the course.",
     "inputs": [

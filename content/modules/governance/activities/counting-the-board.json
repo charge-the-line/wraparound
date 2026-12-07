@@ -23,9 +23,9 @@
       "locator": "42 CFR § 51c.304(a), (b)(1), (b)(2)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "setup": "Board composition is arithmetic that changes every time a member joins, leaves or stops being a patient. HRSA's tests are:\n\n- at least 9 and no more than 25 voting members;\n- at least 51 percent of them patients;\n- of the non-patient members, no more than one-half earning more than 10 percent of their income from the health care industry.\n\nHRSA's own example: \"in a 9 member board with 5 patient board members, there could be 4 non-patient board members. In this case, no more than 2 non-patient board members could earn more than 10 percent of their income from the health care industry.\"\n\nKestrel Bay has {{boardMembers|int}} voting members: {{boardPatients|int}} patients and {{boardNonPatients|int}} others, {{boardHealthIncome|int}} of whom earn more than 10 percent of their income from health care.\n\nThis exercise counts the members actually seated. That is the course's reading of \"board members\"; the manual does not discuss vacant seats.",
     "inputs": [

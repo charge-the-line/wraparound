@@ -24,9 +24,9 @@
       "locator": "42 CFR § 51c.304(d)(3)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "intro": "Answer quickly, from what you already believe. The feedback is about your thinking, not your score.\n\n((typical)) HRSA says what the board must hold. How a board organizes the rest, including dollar limits and committees, is its own choice, and the feedback says where that line falls.",
     "questions": [
