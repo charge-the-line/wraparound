@@ -47,9 +47,9 @@
       "locator": "42 U.S.C. § 233(g)(4)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "situation": "HRSA's site visit team spent three days at Kestrel Bay last month, about halfway through the current period of performance. The report has arrived, inside the {{reportDays|int}} days HRSA allows itself.\n\nEvery requirement was met but one. Under the sliding fee discount program, the reviewers found that Kestrel Bay's discount schedule was still built on the federal poverty guidelines from two years ago. The Compliance Manual's element is that the schedule \"has incorporated the most recent\" guidelines.\n\nA new Notice of Award follows the report. It carries a condition.\n\nYou are the CFO. The billing office and the sliding fee schedule report to you. The visit and the finding are invented for the course.",
     "values": {

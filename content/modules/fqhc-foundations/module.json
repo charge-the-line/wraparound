@@ -61,10 +61,10 @@
   "regulatoryWatch": [
     {
       "id": "scope-manual",
-      "topic": "HRSA's Scope of Project Policy Manual and Forms 5A, 5B and 5C",
+      "topic": "HRSA's Scope of Project Policy Manual, Forms 5A and 5B, and the status of Form 5C",
       "lastChecked": "2026-12-06",
       "nextCheck": "2027-03-31",
-      "note": "The manual read is the one last updated August 11, 2026. It does not mention Form 5C, and Form 5B now records \"other sites\"; Form 5C is still posted on HRSA's site with an approval running to June 30, 2029. Check whether HRSA retires the form or the manual takes it up.",
+      "note": "The manual read is the one last updated August 11, 2026. Forms 5A and 5B are the current scope forms. The manual does not mention Form 5C, and Form 5B now records \"other sites\"; Form 5C is still posted on HRSA's site with an approval running to June 30, 2029, and the course does not present it as a current requirement. Check whether HRSA retires the form or the manual takes it up.",
       "affects": [
         "explain-scope-of-project",
         "the-eye-clinic",

@@ -52,9 +52,9 @@
       "locator": "61 Fed. Reg. 55156, 55157-58, part (C), criterion 3"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "situation": "Dr. Anika Rao, Kestrel Bay's medical director, catches you after the leadership meeting. Too many patients with diabetes are missing their yearly eye exam because the nearest optometrist who takes Medicaid is far away and booked for months. An optometrist who is moving to Port Ellis is willing to work two days a week at the largest medical site, and can start in three weeks. A room is free.\n\n\"It's diabetes care,\" she says. \"We already do diabetes care. Can I tell her yes?\"\n\nYou are the CFO. Kestrel Bay's Form 5A does not list optometry. The people and details in this scenario are invented for the course.",
     "values": {},

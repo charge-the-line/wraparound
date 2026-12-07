@@ -31,9 +31,9 @@
       "locator": "Chapter 1.A"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "intro": "Answer quickly, from what you already believe. The feedback is about your thinking, not your score.\n\nHRSA's Health Center Program Compliance Manual is the document HRSA uses to decide whether a health center is meeting the program's requirements. It has an introduction and 21 chapters. Chapters 3 to 20 each take one requirement, from needs assessment to board composition, under four headings: Authority, Requirements, Demonstrating Compliance and Related Considerations.",
     "values": {

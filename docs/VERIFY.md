@@ -1165,7 +1165,7 @@ Each could change an answer in `the-nurse-visits`, `sixty-days`, `the-excluded-e
 
 # Scope of Project (FQHC Foundations): verification log
 
-Phase 2h. All ten activities are `checked`, not `verified`. Nothing in this module is verified until the owner approves it. Every source below was read on 2026-12-06. The Kestrel Bay figures added for this module are invented and **await the owner's approval**; they are listed under "Kestrel Bay figures" with every other invented detail.
+Phase 2h. **All ten Scope of Project activities were marked `verified` by the owner on 2026-12-06**, after the owner's review of this log. The owner approved the Kestrel Bay foundations figures and the invented details on December 6, 2026, with one change, made that day: Forms 5A and 5B are taught as the current scope forms, and Form 5C is described as still posted by HRSA but absent from the August 2026 scope manual, not as a current requirement. Every source below was read on 2026-12-06.
 
 ## Sources read, and how current each is
 
@@ -1230,7 +1230,7 @@ Short names: **hc** = what-a-health-center-is, **grant** = where-the-grant-fits,
 | F23 | HRSA's approval is needed before a change, even with no budget revision; adding or deleting a service or a site takes a formal request; the change counts only after approval and verification. | scope, eye | `hrsa-scope-manual` | Ch. 10.A, 10.B | "Health centers must request prior approval from [HRSA] for a change in the scope or the objective of the project or program (even if there is no associated budget revision requiring prior written approval)." "Formal: A formal change in scope request is required to make any of the following changes ...: Adding or deleting a service or service delivery method; or Adding or deleting a site, including moving a site from one physical address to another." See M6 for the last part. |
 | F24 | A change in scope must need no added award funding and must not shift resources from the current project. | eye | `hrsa-scope-manual` | Ch. 10.A, b and c | See M4. |
 | F25 | The costs of other lines of business must be kept out of the project budget. | scope, eye | `hrsa-scope-manual` | Ch. 1.D | Other lines of business are not part of the scope of project and their costs are excluded from the Health Center Program project budget. Paraphrased. |
-| F26 | Form 5B lists service sites and other sites, with ZIP codes; Form 5C lists other activities and locations. | scope, area | `hrsa-form-5b`; `hrsa-form-5c`; `hrsa-scope-manual` | Pages 1-2; page 1; Ch. 5.B, 5.E | Form 5B: "Site Type: Service Site; Other Site; Transitional Care in Carceral Setting Site"; "Service Area Zip Codes." Form 5C: "Type of Activity (select one): Immunizations; Hospital Admitting; Medical Rounds; Home Visits; Health Fairs; Non-Clinical Outreach; Portable Clinical Care; Health Education; Other." Manual 5.E: directly operated locations that are not service sites, such as administrative offices, are documented on Form 5B. |
+| F26 | Form 5B lists service sites and other sites, with ZIP codes. Form 5C, for other activities and locations, is still posted by HRSA but is not in the August 2026 scope manual. | scope, area | `hrsa-form-5b`; `hrsa-form-5c`; `hrsa-scope-manual` | Pages 1-2; page 1; Ch. 5.B, 5.E | Form 5B: "Site Type: Service Site; Other Site; Transitional Care in Carceral Setting Site"; "Service Area Zip Codes." Form 5C: "Type of Activity (select one): Immunizations; Hospital Admitting; Medical Rounds; Home Visits; Health Fairs; Non-Clinical Outreach; Portable Clinical Care; Health Education; Other." Manual 5.E: directly operated locations that are not service sites, such as administrative offices, are documented on Form 5B. |
 | F27 | Providers are the clinical staff who deliver the services. | scope | `hrsa-scope-manual`; `hrsa-scope-page` | Ch. 8.A | "Health Center providers are clinical staff who deliver required primary or additional health services to patients on behalf of the health center." |
 | F28 | HRSA's change in scope is not the state's change in scope of services for the Medicaid rate; the state agency must be contacted. | eye | `hrsa-scope-manual` | Ch. 10.A, note 126 | See M11. "The State Medicaid Agency must be contacted directly if a health center is requesting a change in scope of services for the purposes of FQHC Medicaid reimbursement." |
 | F29 | Scope changes do not automatically update the 340B database. | eye | `hrsa-scope-other-programs` | "340B Drug Pricing Program" | See M12. |
@@ -1258,7 +1258,7 @@ Short names: **hc** = what-a-health-center-is, **grant** = where-the-grant-fits,
 
 ## A gap between HRSA's manual and HRSA's forms
 
-The owner asked for Forms 5A, 5B and 5C. **The Scope of Project Policy Manual (last updated August 11, 2026) does not mention Form 5C anywhere.** It says locations that are not service sites are documented on Form 5B, and the current Form 5B has an "Other Site" type. Form 5C, "Other Activities/Locations," is still posted on HRSA's site with an approval that runs to June 30, 2029. The course teaches all three, describes Form 5C from the form itself, and puts the question on the module's watch list.
+The owner asked for Forms 5A, 5B and 5C. **The Scope of Project Policy Manual (last updated August 11, 2026) does not mention Form 5C anywhere.** It says locations that are not service sites are documented on Form 5B, and the current Form 5B has an "Other Site" type. Form 5C, "Other Activities/Locations," is still posted on HRSA's site with an approval that runs to June 30, 2029. At the owner's direction (December 6, 2026) the course teaches Forms 5A and 5B as the current scope forms. It describes Form 5C, from the form itself, as still posted by HRSA but absent from the August 2026 scope manual, and does not present it as a current requirement. The question stays on the module's watch list.
 
 ## Statements of practice, labeled on screen
 
@@ -1277,7 +1277,7 @@ No primary source stands behind these; each carries "Typical practice" in the ap
 
 ## Kestrel Bay figures
 
-**New. All invented. Awaiting the owner's approval.**
+**New. All invented. All approved by the owner on December 6, 2026.**
 
 | Figure | Amount | Tied to |
 |---|---|---|
@@ -1308,7 +1308,7 @@ No primary source stands behind these; each carries "Typical practice" in the ap
 | Low-income residents not reached | 90,000 − 37,800 | 52,200 |
 | Visits to reach half of them | 26,100 × 3.5 | 91,350 |
 
-**Invented details that are not numbers. Also awaiting approval.**
+**Invented details that are not numbers. Approved by the owner on December 6, 2026.**
 
 - Kestrel Bay's grant comes under subsection (e) of Section 330 (community health centers), and its service area includes a low-income population designated as a medically underserved population.
 - Kestrel Bay has a Medicare agreement, is registered for 340B and is deemed each year. (Earlier modules already assume all three.)

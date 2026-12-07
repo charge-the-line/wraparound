@@ -36,9 +36,9 @@
       "locator": "Page 2, \"Service Area Zip Codes\""
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "setup": "A health center's [[service area]] is the area it has told HRSA it serves. The statute calls it the catchment area. The Compliance Manual requires a health center to \"define and annually review the boundaries\" of it and to assess the unmet need in it at least once every three years.\n\nThe area is recorded as ZIP codes on Form 5B. HRSA's measure is that those ZIP codes include the ones \"in which at least 75 percent of current health center patients reside,\" using the count of patients by ZIP code in the yearly UDS report.\n\nKestrel Bay's service area is invented for the course.\n\n- ZIP codes on Form 5B: {{areaZips|int}}\n- People living in them: {{areaPopulation|int}}\n- Of those, people at or below 200 percent of the federal poverty guidelines: {{areaLowIncome|int}}\n- Kestrel Bay patients who live in them: {{patientsInArea|int}} of {{totalPatients|int}}\n- Of those, patients at or below 200 percent of the guidelines: {{lowIncomePatientsInArea|int}}\n\nThe area includes a low-income population that the Secretary of Health and Human Services has designated as a [[medically underserved population]].\n\n((typical)) Dividing a health center's patients by the people living in its area gives a [[penetration rate]]. Health centers use figures like it in planning and in grant applications. No federal rule sets a rate a health center must reach.\n\nEnter percentages to one decimal place.",
     "inputs": [

@@ -32,9 +32,9 @@
       "locator": "Description of the Universal Report (all patients \"regardless of funding source\")"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "setup": "A new accountant hears \"federally funded health center\" and assumes Washington pays most of the bills. Kestrel Bay's revenue says otherwise.\n\n- Patient services, what insurers and patients pay for visits: {{patientServicesRevenue|usd}}\n- Pharmacy: {{pharmacyRevenue|usd}}\n- Section 330 grant: {{section330Grant|usd}}\n- Other grants and contracts: {{otherGrants|usd}}, of which {{otherFederal|usd}} is federal\n- Other revenue: {{otherRevenue|usd}}\n- Total: {{totalRevenue|usd}}\n\nKestrel Bay served {{totalPatients|int}} patients and ended the year with an operating margin of {{operatingMargin|usd}}.\n\nEnter percentages to one decimal place.",
     "inputs": [

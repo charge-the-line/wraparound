@@ -23,9 +23,9 @@
       "locator": "\"Demonstrating Compliance\" b (a different definition of patient, for the board)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "setup": "Every health center sends HRSA a yearly report called the [[Uniform Data System]], or UDS. It starts from two counts.\n\n- **A visit.** The UDS Manual says: \"Countable visits are encounters between a patient and a licensed or credentialed provider who exercises independent professional judgment in providing services that are: Documented, Individualized, and In-person or virtual.\" All of the criteria have to be met.\n- **A patient.** \"Patients are people who have at least one countable visit during the calendar year.\" A person is counted once, however many visits they make.\n\nThe report also counts patients inside each kind of service, and there the rule is: \"Report an individual only once as a patient in each service category (e.g., medical, dental) for which they received services, regardless of the number of visits.\"\n\nKestrel Bay's year:\n\n- {{totalPatients|int}} patients and {{totalVisits|int}} visits in all\n- Medical: {{medicalPatients|int}} patients, {{medicalVisits|int}} visits\n- Dental: {{dentalPatients|int}} patients, {{dentalVisits|int}} visits\n- Behavioral health: {{bhPatients|int}} patients, {{bhVisits|int}} visits\n\nTwo simplifications. The UDS covers a calendar year and Kestrel Bay's fiscal year runs October to September; the course uses one set of figures for both. The UDS reports mental health and substance use disorder as separate categories, and has categories for vision, other professional services and patient support; Kestrel Bay's behavioral health line is shown as one.",
     "inputs": [
