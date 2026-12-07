@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "kbchc",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "fictional": true,
   "name": "Kestrel Bay Community Health Centers",
   "shortName": "Kestrel Bay",
@@ -255,6 +255,43 @@
         "perMemberPerMonth": 36,
         "visitReduction": 0.1
       }
+    },
+    "governance": {
+      "board": {
+        "members": 15,
+        "patientMembers": 9,
+        "nonPatientMembers": 6,
+        "nonPatientHealthCareIncome": 2,
+        "financeExpertise": 3,
+        "meetingsPerYear": 12
+      },
+      "committees": {
+        "executive": {
+          "members": 5
+        },
+        "finance": {
+          "members": 5
+        },
+        "audit": {
+          "members": 3
+        }
+      },
+      "reserve": {
+        "boardDesignated": 6000000,
+        "targetDays": 30,
+        "replenishMonths": 24,
+        "donorRestrictedCash": 900000
+      },
+      "delegation": {
+        "cfoBudgeted": 50000,
+        "ceoBudgeted": 250000,
+        "ceoUnbudgeted": 100000
+      },
+      "audit": {
+        "otherFederalAwards": 3500000,
+        "questionedCosts": 38000
+      },
+      "reserveRequest": 400000
     }
   },
   "vars": {
@@ -942,6 +979,101 @@
       "path": "valueBased.capitation.visitReduction",
       "label": "Fall in visits if care is managed differently",
       "unit": "pct0"
+    },
+    "boardMembers": {
+      "path": "governance.board.members",
+      "label": "Board: voting members",
+      "unit": "int"
+    },
+    "boardPatients": {
+      "path": "governance.board.patientMembers",
+      "label": "Board: patient members",
+      "unit": "int"
+    },
+    "boardNonPatients": {
+      "path": "governance.board.nonPatientMembers",
+      "label": "Board: non-patient members",
+      "unit": "int"
+    },
+    "boardHealthIncome": {
+      "path": "governance.board.nonPatientHealthCareIncome",
+      "label": "Board: non-patient members earning more than 10 percent of income from health care",
+      "unit": "int"
+    },
+    "boardFinance": {
+      "path": "governance.board.financeExpertise",
+      "label": "Board: members with a finance background",
+      "unit": "int"
+    },
+    "boardMeetings": {
+      "path": "governance.board.meetingsPerYear",
+      "label": "Board: meetings a year",
+      "unit": "int"
+    },
+    "execMembers": {
+      "path": "governance.committees.executive.members",
+      "label": "Executive committee: members",
+      "unit": "int"
+    },
+    "financeCommittee": {
+      "path": "governance.committees.finance.members",
+      "label": "Finance committee: members",
+      "unit": "int"
+    },
+    "auditCommittee": {
+      "path": "governance.committees.audit.members",
+      "label": "Audit committee: members",
+      "unit": "int"
+    },
+    "boardDesignated": {
+      "path": "governance.reserve.boardDesignated",
+      "label": "Board-designated operating reserve (part of unrestricted cash)",
+      "unit": "usd"
+    },
+    "reserveTargetDays": {
+      "path": "governance.reserve.targetDays",
+      "label": "Reserve policy: target for the designated reserve, in days of cash expenses",
+      "unit": "int"
+    },
+    "reserveReplenishMonths": {
+      "path": "governance.reserve.replenishMonths",
+      "label": "Reserve policy: months allowed to restore a draw",
+      "unit": "int"
+    },
+    "donorRestricted": {
+      "path": "governance.reserve.donorRestrictedCash",
+      "label": "Donor-restricted cash (a gift for dental equipment; not part of unrestricted cash)",
+      "unit": "usd"
+    },
+    "doaCfo": {
+      "path": "governance.delegation.cfoBudgeted",
+      "label": "Delegation: CFO may approve a budgeted commitment up to",
+      "unit": "usd"
+    },
+    "doaCeo": {
+      "path": "governance.delegation.ceoBudgeted",
+      "label": "Delegation: CEO may approve a budgeted commitment up to",
+      "unit": "usd"
+    },
+    "doaCeoUnbudgeted": {
+      "path": "governance.delegation.ceoUnbudgeted",
+      "label": "Delegation: CEO may approve an unbudgeted commitment up to",
+      "unit": "usd"
+    },
+    "otherFederal": {
+      "path": "governance.audit.otherFederalAwards",
+      "label": "Other federal awards expended (part of other grants and contracts)",
+      "unit": "usd"
+    },
+    "questionedCosts": {
+      "path": "governance.audit.questionedCosts",
+      "label": "Audit example: known questioned costs",
+      "unit": "usd"
+    },
+    "reserveRequest": {
+      "path": "governance.reserveRequest",
+      "label": "Scenario: unbudgeted request against the reserve",
+      "unit": "usd"
     }
   }
 }

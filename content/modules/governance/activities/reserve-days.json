@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "id": "reserve-days",
+  "type": "calc",
+  "title": "The reserve in days",
+  "summary": "Turn Kestrel Bay's reserve policy into days of cash, and see what designating a reserve does, and does not do, to the loan covenant.",
+  "minutes": 18,
+  "difficulty": 2,
+  "objectives": [
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "market-practice",
+  "sources": [
+    {
+      "ref": "fasb-asu-2016-14",
+      "locator": "Master Glossary (\"Board-Designated Net Assets\"); paragraphs 958-210-45-11, 958-210-50-1A(b) and 50-3(f); illustrative Note G at 958-205-55-21"
+    },
+    {
+      "ref": "irs-990-instructions-2025",
+      "locator": "Part X, line 27 (board designations stay in net assets without donor restrictions)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch19",
+      "locator": "\"Requirements\" (the board adopts financial management policies and a three-year financial plan)"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "setup": "((typical)) No federal rule tells a health center how large a reserve to hold. A reserve policy is the board's own, and it usually says four things: what the reserve is for, how large it should be, who may release it, and how it is rebuilt.\n\nKestrel Bay's policy, invented for the course:\n\n- **Purpose:** to keep services running through a shortfall or an emergency. It is not for new projects.\n- **Target:** {{reserveTargetDays|int}} days of cash operating expenses, meaning operating expenses less depreciation.\n- **Release:** by vote of the full board.\n- **Rebuilding:** any draw is restored within {{reserveReplenishMonths|int}} months.\n\nThe board has designated {{boardDesignated|usd}} of Kestrel Bay's {{unrestrictedCash|usd}} of unrestricted cash.\n\nFor accounting, the designated cash is still unrestricted: FASB puts board-designated net assets inside net assets without donor restrictions. But the notes to the financial statements must give the \"amounts and purposes of board designations,\" and the liquidity disclosure counts a governing board's decisions as an internal limit on what is available for general spending within one year. So the same cash is unrestricted, and disclosed as less available.\n\n((practice)) The loan covenant from Covenant is a separate test with its own definition. Kestrel Bay's draft agreement counts all unrestricted cash, including what the board has designated, and leaves out the trustee-held reserve fund. Agreements usually count board-designated money. Some do not, and the last steps show why the wording matters.",
+    "inputs": [
+      "operatingExpenses",
+      "depreciation",
+      "unrestrictedCash",
+      "boardDesignated",
+      "reserveTargetDays",
+      "interestExpense",
+      "newBondInterest",
+      "rampCost",
+      "daysCashMinimum",
+      "reserveRequest"
+    ],
+    "values": {
+      "daily": "(operatingExpenses - depreciation) / 365",
+      "dailyNew": "(operatingExpenses - depreciation - interestExpense + newBondInterest + rampCost) / 365",
+      "undesignated": "unrestrictedCash - boardDesignated",
+      "daysToday": "unrestrictedCash / daily",
+      "target": "reserveTargetDays * daily",
+      "reserveGap": "target - boardDesignated",
+      "designatedDays": "boardDesignated / daily",
+      "covenantDays": "unrestrictedCash / dailyNew",
+      "floor": "daysCashMinimum * dailyNew",
+      "cushion": "unrestrictedCash - floor",
+      "cashAfter": "unrestrictedCash - reserveRequest",
+      "daysAfter": "cashAfter / dailyNew",
+      "cushionAfter": "cashAfter - floor",
+      "reserveAfter": "boardDesignated - reserveRequest",
+      "reserveDaysAfter": "reserveAfter / daily",
+      "monthly": "reserveRequest / reserveReplenishMonths",
+      "workingDays": "(unrestrictedCash - boardDesignated) / daily"
+    },
+    "steps": [
+      {
+        "id": "perDay",
+        "prompt": "Operating expenses are {{operatingExpenses|usd}}, including {{depreciation|usd}} of depreciation. What does Kestrel Bay spend in cash on an average day?",
+        "expr": "(operatingExpenses - depreciation) / 365",
+        "expected": 224658,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "({{operatingExpenses|usd}} − {{depreciation|usd}}) ÷ 365 = {{perDay|usd}} a day."
+      },
+      {
+        "id": "total",
+        "prompt": "How many days of cash is {{unrestrictedCash|usd}}?",
+        "expr": "unrestrictedCash / daily",
+        "expected": 62.3,
+        "format": "dec1",
+        "tolerance": 0.05,
+        "worked": "{{unrestrictedCash|usd}} ÷ {{perDay|usd}} = {{total|dec1}} days, the figure Covenant started from."
+      },
+      {
+        "id": "targetDollars",
+        "prompt": "The policy's target is {{reserveTargetDays|int}} days. How many dollars is that?",
+        "expr": "reserveTargetDays * daily",
+        "expected": 6739726,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{reserveTargetDays|int}} × {{perDay|usd}} = {{targetDollars|usd}}."
+      },
+      {
+        "id": "gap",
+        "prompt": "The board has designated {{boardDesignated|usd}}. How far is the reserve below its target?",
+        "expr": "reserveTargetDays * daily - boardDesignated",
+        "expected": 739726,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{targetDollars|usd}} − {{boardDesignated|usd}} = {{gap|usd}}. The reserve holds {{designatedDays|dec1}} days against a target of {{reserveTargetDays|int}}."
+      },
+      {
+        "id": "working",
+        "prompt": "How many days of cash is left for management to run on, outside the reserve?",
+        "expr": "(unrestrictedCash - boardDesignated) / daily",
+        "expected": 35.6,
+        "format": "dec1",
+        "tolerance": 0.05,
+        "worked": "{{undesignated|usd}} ÷ {{perDay|usd}} = {{working|dec1}} days. Reserve and working cash together are still {{total|dec1}} days."
+      },
+      {
+        "id": "covenant",
+        "prompt": "After the new bond, cash expenses run {{dailyNew|usd}} a day. Kestrel Bay's agreement counts all unrestricted cash. What is days cash for the covenant?",
+        "expr": "unrestrictedCash / dailyNew",
+        "expected": 59.6,
+        "format": "dec1",
+        "tolerance": 0.05,
+        "worked": "{{unrestrictedCash|usd}} ÷ {{dailyNew|usd}} = {{covenant|dec1}} days, with {{cushion|usd}} of room above the {{daysCashMinimum|int}}-day minimum. These are Covenant's figures. **Designating the reserve changed neither.**"
+      },
+      {
+        "id": "excluded",
+        "prompt": "Suppose a lender's draft counted only cash the board had not designated. What would days cash be?",
+        "expr": "(unrestrictedCash - boardDesignated) / dailyNew",
+        "expected": 34.1,
+        "format": "dec1",
+        "tolerance": 0.05,
+        "worked": "{{undesignated|usd}} ÷ {{dailyNew|usd}} = {{excluded|dec1}} days, below the {{daysCashMinimum|int}}-day minimum. **Under that wording the board's own prudence would put Kestrel Bay in breach.** This is why the CFO reads the definition before the board designates anything, and why the agreement should say in words that board-designated funds count."
+      },
+      {
+        "id": "spent",
+        "prompt": "Now spend {{reserveRequest|usd}} from the reserve. What is days cash for the covenant?",
+        "expr": "(unrestrictedCash - reserveRequest) / dailyNew",
+        "expected": 57.9,
+        "format": "dec1",
+        "tolerance": 0.05,
+        "worked": "{{cashAfter|usd}} ÷ {{dailyNew|usd}} = {{spent|dec1}} days. Room above the minimum falls from {{cushion|usd}} to {{cushionAfter|usd}}. The reserve itself falls to {{reserveAfter|usd}}, or {{reserveDaysAfter|dec1}} days against its target of {{reserveTargetDays|int}}."
+      }
+    ],
+    "takeaway": "Two different things happened in this exercise, and they are often confused.\n\n- **Designating** moved no cash. Total days cash stayed at {{daysToday|dec1}} and covenant days at {{covenantDays|dec1}}. What changed is who must say yes before the money is spent.\n- **Spending** moved cash. It lowered the covenant figure dollar for dollar, whichever pocket it came from.\n\nBy the end you had three figures for one pile of cash, and each answers a different reader.\n\n- **The balance sheet:** {{unrestrictedCash|usd}}, all of it without donor restrictions, or {{daysToday|dec1}} days.\n- **The liquidity note:** {{undesignated|usd}} available for general spending without a board vote, or {{workingDays|dec1}} days. The other {{boardDesignated|usd}} is disclosed as the board's reserve, with its purpose.\n- **The covenant:** whatever the loan agreement counts. Kestrel Bay's counts all {{unrestrictedCash|usd}}.\n\nSo a reserve policy is a decision about authority. It protects liquidity only because it puts a board vote between the cash and a request for it.\n\nThree things the CFO owes the board each year:\n\n- the reserve against its target, in days and in dollars: {{designatedDays|dec1}} days of {{reserveTargetDays|int}}, short by {{reserveGap|usd}};\n- working cash outside the reserve, in days, which should agree with the liquidity note in the audit;\n- the covenant figure and the wording behind it.\n\nAs in Covenant, cash is held at {{unrestrictedCash|usd}} for the year after the financing, which is a simplification."
+  }
+}

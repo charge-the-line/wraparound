@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "id": "the-board-hrsa-requires",
+  "type": "concept",
+  "title": "The board the law requires",
+  "summary": "Who may sit on a health center board, and the short list of decisions that belong to it and to no one else.",
+  "minutes": 10,
+  "difficulty": 1,
+  "objectives": [
+    "o1"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "phsa-330",
+      "locator": "42 U.S.C. § 254b(k)(3)(H)(i), (ii)"
+    },
+    {
+      "ref": "cfr-51c-304",
+      "locator": "42 CFR § 51c.304(a), (b), (d)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch20",
+      "locator": "\"Requirements\"; \"Demonstrating Compliance\" b; footnotes 9 and 13"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch19",
+      "locator": "\"Requirements\"; \"Demonstrating Compliance\" a and c; \"Related Considerations\""
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "idea": "A health center's board is set by federal law. Most of its members are patients, and a short list of decisions belongs to the board itself.",
+    "explain": "The statute says a health center has a governing board that \"is composed of individuals, a majority of whom are being served by the center and who, as a group, represent the individuals being served by the center.\" The same sentence gives the board its work: it \"meets at least once a month, selects the services to be provided by the center, schedules the hours during which such services will be provided, approves the center's annual budget, approves the selection of a director for the center,\" and \"establishes general policies for the center.\"\n\nHRSA's Compliance Manual turns that into requirements.\n\n**Who sits on it**\n\n- \"at least 9 and no more than 25 members.\" HRSA counts only voting members.\n- \"The majority [at least 51 percent] of the health center board members must be patients served by the health center.\" For this purpose a patient is someone \"who has received at least one service in the past 24 months that generated a health center visit,\" in scope.\n- Non-patient members \"must be selected for their expertise in relevant subject areas, such as community affairs, local government, finance and banking, legal affairs.\"\n- \"Of the non-patient health center board members, no more than one-half may derive more than 10 percent of their annual income from the health care industry.\"\n- \"A health center board member may not be an employee of the center, or spouse or child, parent, brother or sister by blood or marriage of such an employee.\" The chief executive \"may be a non-voting, ex-officio member.\"\n\n**What it holds**\n\nThe board must hold monthly meetings, approve \"the selection and termination/dismissal\" of the chief executive, \"review and approve the annual Health Center Program project budget,\" adopt the policies for financial management, personnel, eligibility for services and quality of care, decide the services, the site locations and the hours, and direct long-range planning.\n\nThe health center's documents must not allow \"any other individual, entity or committee (including, but not limited to, an executive committee authorized by the board) to reserve approval authority or have veto power over the health center board with regard to the required authorities and functions.\"\n\n**What HRSA leaves to the board**\n\n((typical)) HRSA requires no committee. The manual lists \"whether to establish standing committees, including the number and type of such committees (for example, executive, finance, quality improvement, personnel, planning)\" among the things each board decides. Boards of this size usually have an executive committee and a finance committee, and larger organizations often add a separate audit committee.",
+    "everyday": "Think of a housing co-operative. The people who live in the building hold most of the seats on its board. The board hires the manager, approves the budget and sets the house rules. The manager runs the building day to day. Nobody would let the manager's brother sit on the board that decides the manager's pay.",
+    "inPractice": "Kestrel Bay's board has {{boardMembers|int}} voting members. {{boardPatients|int}} are patients, which is {{patientShare|pct0}}. The other {{boardNonPatients|int}} are not patients, and {{boardHealthIncome|int}} of those earn more than 10 percent of their income from health care; the limit is half, or {{healthLimit|int}}.\n\n{{boardFinance|int}} members have a finance background: a retired commercial lender and an accountant among the non-patient members, and a patient member who keeps the books for a family business. The chief executive attends without a vote.\n\nThe board has chosen three committees: an executive committee of {{execMembers|int}}, a finance committee of {{financeCommittee|int}} and an audit committee of {{auditCommittee|int}}. All of this is invented for the course.",
+    "values": {
+      "patientShare": "boardPatients / boardMembers",
+      "healthLimit": "boardNonPatients / 2"
+    },
+    "checks": [
+      {
+        "q": "For board composition, who counts as a patient member?",
+        "options": [
+          {
+            "text": "Anyone who lives in the service area",
+            "correct": false
+          },
+          {
+            "text": "Someone with at least one in-scope visit in the past 24 months",
+            "correct": true
+          },
+          {
+            "text": "Anyone who has ever registered at the health center",
+            "correct": false
+          }
+        ],
+        "why": "HRSA defines a patient, for this purpose, as a person who received at least one service in the past 24 months that generated a visit within the approved scope of project."
+      },
+      {
+        "q": "The CFO's wife is a respected local banker. Can she join the board as a voting member with finance expertise?",
+        "options": [
+          {
+            "text": "Yes. Finance and banking is one of the listed areas of expertise",
+            "correct": false
+          },
+          {
+            "text": "No. She is the spouse of an employee",
+            "correct": true
+          },
+          {
+            "text": "Yes, if she steps out when the CFO's pay is discussed",
+            "correct": false
+          }
+        ],
+        "why": "The expertise is wanted, but no board member may be an employee or the spouse, child, parent, brother or sister of an employee. Stepping out of one discussion does not change that."
+      },
+      {
+        "q": "Kestrel Bay's finance committee votes to approve next year's budget. Is the budget approved?",
+        "options": [
+          {
+            "text": "Yes. The board gave the committee that job",
+            "correct": false
+          },
+          {
+            "text": "No. The committee recommends; the board reviews and approves",
+            "correct": true
+          },
+          {
+            "text": "Yes, unless a board member objects",
+            "correct": false
+          }
+        ],
+        "why": "The manual says the governing board must review and approve the annual budget. Committees exist because the board chose to have them, and their work comes back to the board."
+      }
+    ]
+  }
+}

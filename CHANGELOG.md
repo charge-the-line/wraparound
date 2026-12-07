@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 (Phase 2f, released December 6, 2026)
+
+- Consumer Majority (Governance): first 10 activities, federal only. All ten verified by the owner on December 6, 2026.
+- Kestrel Bay's board, committees, board-designated reserve and reserve policy, delegation-of-authority limits and federal awards, tied to the existing profile. Covenant's days cash figures are unchanged.
+- The $400,000 scenario now starts by asking whether the donor-restricted dental gift can pay for the purchase, and shows both outcomes.
+- "Three kinds of money" and the reserve calculation now cite FASB's ASU 2016-14: board-designated money is unrestricted for accounting, and disclosed in the notes as less available.
+- PDF files are ignored by Git, so source documents cannot be committed.
+
 ## 0.5.0 (Phase 2e, released December 6, 2026)
 
 - Margin & Mission (Strategy): first 10 activities, federal only. All ten verified by the owner on December 6, 2026.

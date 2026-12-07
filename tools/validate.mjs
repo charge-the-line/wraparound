@@ -71,6 +71,16 @@ try { caseEnv = WA.caseEnv(profile); } catch (e) { err('profile.json', e.message
   chk(Math.abs(bld.mature.revenue * ns.visitsByYear.y1 / siteV - bld.rampYear.revenue) < 0.01, 'new site year 1 visits do not give the first-year revenue');
   chk(ns.operatingCostByYear.y1 === bld.rampYear.operatingCost && ns.operatingCostByYear.y4 === bld.mature.operatingCost && ns.operatingCostByYear.y5 === bld.mature.operatingCost, 'new site costs by year do not match the first-year and established-year costs');
   chk(ns.visitsByYear.y1 < ns.visitsByYear.y2 && ns.visitsByYear.y2 < ns.visitsByYear.y3 && ns.visitsByYear.y3 < siteV, 'new site visits must rise each year until established');
+  // governance: board composition, reserves and limits must be consistent with the rest of the profile
+  const gv = f.governance, bd = gv.board;
+  chk(bd.patientMembers + bd.nonPatientMembers === bd.members, 'board members do not sum');
+  chk(bd.members >= 9 && bd.members <= 25, 'board size is outside 9 to 25');
+  chk(bd.patientMembers / bd.members >= 0.51, 'the board has no patient majority');
+  chk(bd.nonPatientHealthCareIncome <= bd.nonPatientMembers / 2, 'too many non-patient members earn their income from health care');
+  chk(gv.reserve.boardDesignated < f.cash.unrestricted, 'the board-designated reserve must be part of unrestricted cash');
+  chk(gv.audit.otherFederalAwards <= f.revenue.otherGrantsAndContracts, 'other federal awards exceed other grants and contracts');
+  chk(gv.delegation.cfoBudgeted < gv.delegation.ceoBudgeted && gv.delegation.ceoUnbudgeted < gv.delegation.ceoBudgeted, 'delegation limits are out of order');
+  chk(gv.reserveRequest > gv.delegation.ceoUnbudgeted && gv.reserveRequest < gv.reserve.boardDesignated, 'the reserve request must exceed the CEO limit and fit inside the reserve');
   // debt: every derived figure must tie to its inputs
   const dx = f.debt.existing, dp = f.debt.proposed;
   chk(near(dx.bond.outstanding * dx.bond.rate, dx.bond.annualInterest), 'existing bond interest is not balance times rate');

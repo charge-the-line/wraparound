@@ -365,6 +365,86 @@
           "locator": "42 U.S.C. § 1396a(bb)(6)"
         }
       ]
+    },
+    {
+      "term": "patient majority",
+      "definition": "The rule that at least 51 percent of a health center's voting board members must be patients of the health center.",
+      "sources": [
+        {
+          "ref": "hrsa-compliance-manual-ch20",
+          "locator": "\"Requirements\""
+        }
+      ]
+    },
+    {
+      "term": "board-designated reserve",
+      "definition": "Money the board has set aside by its own vote for a stated purpose. No donor or lender requires it, so it stays part of net assets without donor restrictions.",
+      "sources": [
+        {
+          "ref": "irs-990-instructions-2025",
+          "locator": "Part X, line 27"
+        }
+      ]
+    },
+    {
+      "term": "donor-restricted",
+      "definition": "Given by a donor for a stated purpose or time. The organization may use it only as the donor said.",
+      "sources": [
+        {
+          "ref": "irs-990-instructions-2025",
+          "locator": "Part X, line 28"
+        }
+      ]
+    },
+    {
+      "term": "delegation of authority",
+      "definition": "A board policy that says who may commit the organization to what, usually by dollar amount, and what must come back to the board.",
+      "sources": [
+        {
+          "ref": "hrsa-compliance-manual-ch19",
+          "locator": "Footnote 13 (the board sets policy; staff carry it out)"
+        }
+      ]
+    },
+    {
+      "term": "Single Audit",
+      "definition": "The yearly audit required of an organization that spends a set amount or more in federal awards. It covers the financial statements and compliance with the major federal programs.",
+      "sources": [
+        {
+          "ref": "cfr2-200-501",
+          "locator": "2 CFR § 200.501(a), (b)"
+        }
+      ]
+    },
+    {
+      "term": "corrective action plan",
+      "definition": "The document an audited organization prepares for each audit finding: who is responsible, what will be done and by when.",
+      "sources": [
+        {
+          "ref": "cfr2-200-511",
+          "locator": "2 CFR § 200.511(c)"
+        }
+      ]
+    },
+    {
+      "term": "conflict of interest",
+      "definition": "A situation in which a person who helps make a decision, or someone close to that person, stands to gain from it.",
+      "sources": [
+        {
+          "ref": "cfr2-200-318",
+          "locator": "2 CFR § 200.318(c)(1)"
+        }
+      ]
+    },
+    {
+      "term": "internal control",
+      "definition": "The checks an organization builds into its work so that money is used as intended and rules are followed.",
+      "sources": [
+        {
+          "ref": "cfr2-200-303",
+          "locator": "2 CFR § 200.303(a)"
+        }
+      ]
     }
   ]
 }

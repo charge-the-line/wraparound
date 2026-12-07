@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "id": "the-finding",
+  "type": "scenario",
+  "title": "The finding",
+  "summary": "The auditors report a weakness in how federal cash was drawn, and questioned costs. Decide what the board has to see and what a real fix looks like.",
+  "minutes": 15,
+  "difficulty": 3,
+  "objectives": [
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr2-200-303",
+      "locator": "2 CFR § 200.303(a), (c), (d)"
+    },
+    {
+      "ref": "cfr2-200-508",
+      "locator": "2 CFR § 200.508(c)"
+    },
+    {
+      "ref": "cfr2-200-511",
+      "locator": "2 CFR § 200.511(a), (b), (c)"
+    },
+    {
+      "ref": "cfr2-200-516",
+      "locator": "2 CFR § 200.516(a)(1), (a)(3), (b)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch15",
+      "locator": "\"Requirements\"; \"Demonstrating Compliance\" a and d"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch19",
+      "locator": "\"Requirements\" (results of the annual audit); \"Demonstrating Compliance\" c"
+    },
+    {
+      "ref": "irs-990-instructions-2025",
+      "locator": "Part XII, line 2c (a committee that oversees the audit)"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "situation": "The auditors' draft Single Audit report has one finding in the Health Center Program.\n\n- **A significant deficiency in internal control.** For most of the year, after a supervisor left, the same accountant prepared and approved the draws of federal cash. Nobody reviewed them.\n- **Known questioned costs of {{questionedCosts|usd}}.** Equipment was charged to the grant without the second approval Kestrel Bay's own purchasing policy requires.\n\nThe chief executive says: \"It is one finding and we have already fixed it. A new supervisor signs the draws. There is no need to make a production of it at the board.\"\n\nThe finding and its amounts are invented for the course.",
+    "values": {
+      "qcThreshold": 25000
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "Who needs to see this finding?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Nobody beyond management. It is fixed.",
+            "guide": "Whose job does HRSA say it is to review the results of the annual audit and see that follow-up happens?"
+          },
+          {
+            "id": "b",
+            "text": "The audit committee hears it from the auditors, and the full board reviews the results and the plan.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "The board, but only if HRSA asks about it.",
+            "guide": "The report goes to a public federal database. Would the board rather hear about it there?"
+          }
+        ],
+        "reveal": "The board's financial management authority includes \"periodically reviewing the financial status of the health center and the results of the annual audit to ensure appropriate follow-up actions are taken.\" HRSA looks for that in the minutes. The report itself is public: the regulation makes a federal clearinghouse \"the repository of record,\" so the board should not learn of a finding from outside.\n\n((typical)) Where there is an audit committee, the auditors usually present to it directly, with part of the meeting held without management in the room, and the committee reports to the board. HRSA does not require an audit committee. The Form 990 asks only whether a committee oversees the audit and the choice of auditor."
+      },
+      "n2": {
+        "prompt": "The controller believes the {{questionedCosts|usd}} was allowable and wants to leave it out of Kestrel Bay's response. What must the corrective action plan contain?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Only the items management agrees with.",
+            "guide": "What does the regulation tell an organization to do when it disagrees with a finding?"
+          },
+          {
+            "id": "b",
+            "text": "Every finding: who is responsible, what will be done and by when. Where Kestrel Bay disagrees, its reasons in detail.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "text": "A reply written into the auditors' finding.",
+            "guide": "Is the plan part of the auditors' document, or the organization's own?"
+          }
+        ],
+        "reveal": "The regulation: \"the auditee must prepare a corrective action plan to address each audit finding included in the auditor's report for the current year. The corrective action plan must be a document separate from the auditor's findings.\" It \"must also provide the name(s) of the contact person(s) responsible for the corrective action, the corrective action to be taken, and the anticipated completion date. When the auditee does not agree with the audit findings or believes corrective action is not required, the corrective action plan must include a detailed explanation of the reasons.\"\n\nDisagreeing is allowed. Leaving a finding unanswered is not. Questioned costs above {{qcThreshold|usd}} are reported whether or not the organization agrees, and the federal agency decides what happens to them."
+      },
+      "n3": {
+        "prompt": "What is the fix?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The new supervisor's signature on each draw. That closes it.",
+            "guide": "Why did one person end up doing both jobs? What would stop it the next time someone leaves? And how would anyone know the signature is really happening?"
+          },
+          {
+            "id": "b",
+            "text": "Restore the second review, write down who covers when someone is out, test it each quarter, and report to the audit committee until the next audit.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "c",
+            "text": "Discipline the accountant.",
+            "guide": "Did a person break a rule, or did a vacancy leave the design with no second person in it?"
+          }
+        ],
+        "reveal": "The Uniform Guidance asks for more than a rule on paper. A recipient must \"establish, document, and maintain effective internal control over the Federal award,\" must \"evaluate and monitor\" its own compliance, and must \"take prompt action when instances of noncompliance are identified.\"\n\n((typical)) Keeping the person who prepares a payment apart from the person who approves it is a standard control. The weakness here was that the control depended on one supervisor being in the job.\n\nThe finding also has a second year. The next audit must include \"a summary schedule of prior audit findings\" reporting the status of this one, and HRSA expects that \"subsequent audits demonstrate corrective actions have been taken.\" A fix that is tested and reported each quarter gives the board something to show. A signature nobody checks may not."
+      }
+    },
+    "debrief": "A finding tells the board where a control failed. What the board does with it is the measure of governance.\n\nWhat the board should have in hand:\n\n- the finding in the auditors' words, heard from the auditors;\n- the corrective action plan, with a name and a date on each line;\n- a report each quarter until the next audit shows it closed.\n\nThe chief executive was right that it was one finding. The mistake was treating \"fixed\" and \"shown to be fixed\" as the same thing. The regulation, HRSA and next year's auditors all ask for the second."
+  }
+}

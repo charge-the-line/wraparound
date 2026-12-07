@@ -47,8 +47,8 @@
     {
       "id": "governance",
       "subject": "Governance",
-      "title": null,
-      "built": false
+      "title": "Consumer Majority",
+      "built": true
     },
     {
       "id": "strategy",
@@ -783,6 +783,239 @@
       "counts": {
         "activities": 10,
         "minutes": 165,
+        "draft": 0,
+        "checked": 0,
+        "verified": 10,
+        "needsRecheck": 0
+      }
+    },
+    "governance": {
+      "id": "governance",
+      "title": "Consumer Majority",
+      "subject": "Governance",
+      "summary": "Who sits on a health center board, what it must decide itself and what it can hand to management, how reserves and spending limits are set, and what the board owes the audit.",
+      "version": "0.1.0",
+      "jurisdiction": [
+        "federal"
+      ],
+      "bestAfter": [
+        "capital-debt",
+        "strategy"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "text": "State who may sit on a health center board and which decisions federal rules give to the board itself."
+        },
+        {
+          "id": "o2",
+          "text": "Separate what the board must approve from what it may delegate, and write dollar limits and an emergency path that respect the difference."
+        },
+        {
+          "id": "o3",
+          "text": "Tell undesignated, board-designated and donor-restricted money apart, and work out what a reserve policy does to days cash and covenant headroom."
+        },
+        {
+          "id": "o4",
+          "text": "Explain the board's part in internal control, conflicts of interest and the Single Audit."
+        }
+      ],
+      "units": [
+        {
+          "id": "u1",
+          "title": "The board",
+          "activities": [
+            {
+              "id": "the-board-hrsa-requires",
+              "type": "concept",
+              "title": "The board the law requires",
+              "summary": "Who may sit on a health center board, and the short list of decisions that belong to it and to no one else.",
+              "minutes": 10,
+              "difficulty": 1,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "counting-the-board",
+              "type": "calc",
+              "title": "Counting the board",
+              "summary": "Work out how close Kestrel Bay's board is to each composition limit, and what a few resignations would do.",
+              "minutes": 14,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "approve-or-delegate",
+              "type": "gap-check",
+              "title": "Approve or delegate",
+              "summary": "Five quick questions on what the board must decide itself and what it can hand to a committee or to management.",
+              "minutes": 8,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "explain-the-conflict",
+              "type": "teach-back",
+              "title": "Explain the conflict",
+              "summary": "A new board member wants to help choose a supplier that happens to be her employer. Explain why she cannot, without making it an accusation.",
+              "minutes": 15,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "id": "u2",
+          "title": "Reserves and authority",
+          "activities": [
+            {
+              "id": "three-kinds-of-money",
+              "type": "concept",
+              "title": "Three kinds of money",
+              "summary": "Undesignated, board-designated and donor-restricted: who put the limit on each, who can lift it, what the financial statements must say, and which ones a lender counts.",
+              "minutes": 12,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "reserve-days",
+              "type": "calc",
+              "title": "The reserve in days",
+              "summary": "Turn Kestrel Bay's reserve policy into days of cash, and see what designating a reserve does, and does not do, to the loan covenant.",
+              "minutes": 18,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "reserve-request",
+              "type": "scenario",
+              "title": "Four hundred thousand before the meeting",
+              "summary": "The chief executive wants to use the reserve for an unbudgeted purchase before the board next meets. Check the restricted gift first, then decide who decides and whether this is an emergency.",
+              "minutes": 18,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "id": "u3",
+          "title": "Controls and the audit",
+          "activities": [
+            {
+              "id": "single-audit-numbers",
+              "type": "calc",
+              "title": "The Single Audit in numbers",
+              "summary": "Work out whether Kestrel Bay needs a Single Audit, how much of its federal money the auditor must test, and when the report is due.",
+              "minutes": 14,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "the-finding",
+              "type": "scenario",
+              "title": "The finding",
+              "summary": "The auditors report a weakness in how federal cash was drawn, and questioned costs. Decide what the board has to see and what a real fix looks like.",
+              "minutes": 15,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "authority-and-reserves",
+              "type": "capstone",
+              "title": "Authority and reserves",
+              "summary": "One page for the Kestrel Bay board: who may commit how much, what always comes to the board, what counts as an emergency, and how the reserve is sized, released and rebuilt.",
+              "minutes": 40,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        }
+      ],
+      "regulatoryWatch": [
+        {
+          "id": "governance-chapters",
+          "topic": "HRSA Compliance Manual chapters on the board, conflicts of interest and financial management",
+          "lastChecked": "2026-12-06",
+          "nextCheck": "2027-06-30",
+          "note": "Chapters 19 and 20 were read as last reviewed November 2025; Chapters 13 and 15 as last reviewed December 2025.",
+          "affects": [
+            "the-board-hrsa-requires",
+            "counting-the-board",
+            "approve-or-delegate",
+            "explain-the-conflict",
+            "reserve-request",
+            "the-finding"
+          ]
+        },
+        {
+          "id": "single-audit-threshold",
+          "topic": "The Single Audit threshold and the Uniform Guidance",
+          "lastChecked": "2026-12-06",
+          "nextCheck": "2027-06-30",
+          "note": "2 CFR Part 200 was read on ecfr.gov as up to date on December 3, 2026. The threshold in § 200.501 is the current one; the 2025 Form 990 instructions still describe the earlier, lower figure in Part XII, line 3a.",
+          "affects": [
+            "single-audit-numbers",
+            "the-finding"
+          ]
+        }
+      ],
+      "basisNotes": {
+        "mixed": "This activity mixes federal requirements with a board's own choices. Dollar limits, committees and reserve targets are set by each board; anything marked “Typical practice” or “Typical market practice” is not law.",
+        "market-practice": "This activity is about a board's own policies and typical practice, not law."
+      },
+      "lastVerified": "2026-12-06",
+      "counts": {
+        "activities": 10,
+        "minutes": 164,
         "draft": 0,
         "checked": 0,
         "verified": 10,

@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "id": "authority-and-reserves",
+  "type": "capstone",
+  "title": "Authority and reserves",
+  "summary": "One page for the Kestrel Bay board: who may commit how much, what always comes to the board, what counts as an emergency, and how the reserve is sized, released and rebuilt.",
+  "minutes": 40,
+  "difficulty": 3,
+  "objectives": [
+    "o1",
+    "o2",
+    "o3",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "hrsa-compliance-manual-ch19",
+      "locator": "\"Requirements\"; \"Demonstrating Compliance\" a, c, d and e; footnotes 11 and 13"
+    },
+    {
+      "ref": "cfr-51c-304",
+      "locator": "42 CFR § 51c.304(d)"
+    },
+    {
+      "ref": "cfr2-200-303",
+      "locator": "2 CFR § 200.303(a), (c)"
+    },
+    {
+      "ref": "irs-990-instructions-2025",
+      "locator": "Part X, line 27"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "brief": "After the equipment request, the board chair asks the CFO for one page: \"Rewrite our delegation of authority and our reserve policy so that the next request like that has an obvious answer. Keep what is ours with us. Do not make the chief executive ask permission to run the place.\" Build it in seven parts.\n\n((typical)) The dollar limits, the reserve target and the definition of an emergency are Kestrel Bay's to choose. State only HRSA's requirements as requirements.\n\nToday's limits: CFO {{doaCfo|usd}} budgeted; chief executive {{doaCeo|usd}} budgeted and {{doaCeoUnbudgeted|usd}} unbudgeted. The reserve is {{boardDesignated|usd}} against a target of {{reserveTargetDays|int}} days.",
+    "uses": [
+      "the-board-hrsa-requires",
+      "approve-or-delegate",
+      "three-kinds-of-money",
+      "reserve-days",
+      "reserve-request",
+      "the-finding"
+    ],
+    "values": {
+      "daily": "(operatingExpenses - depreciation) / 365",
+      "dailyNew": "(operatingExpenses - depreciation - interestExpense + newBondInterest + rampCost) / 365",
+      "undesignated": "unrestrictedCash - boardDesignated",
+      "daysToday": "unrestrictedCash / daily",
+      "target": "reserveTargetDays * daily",
+      "reserveGap": "target - boardDesignated",
+      "designatedDays": "boardDesignated / daily",
+      "covenantDays": "unrestrictedCash / dailyNew",
+      "floor": "daysCashMinimum * dailyNew",
+      "cushion": "unrestrictedCash - floor",
+      "cashAfter": "unrestrictedCash - reserveRequest",
+      "daysAfter": "cashAfter / dailyNew",
+      "cushionAfter": "cashAfter - floor",
+      "reserveAfter": "boardDesignated - reserveRequest",
+      "reserveDaysAfter": "reserveAfter / daily",
+      "monthly": "reserveRequest / reserveReplenishMonths"
+    },
+    "parts": [
+      {
+        "id": "p1",
+        "kind": "calc",
+        "title": "The reserve target in dollars",
+        "prompt": "Cash operating expenses run {{daily|usd}} a day. What is a target of {{reserveTargetDays|int}} days in dollars?",
+        "expr": "reserveTargetDays * daily",
+        "expected": 6739726,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{reserveTargetDays|int}} × {{daily|usd}} = {{p1|usd}}."
+      },
+      {
+        "id": "p2",
+        "kind": "calc",
+        "title": "The gap",
+        "prompt": "The board has designated {{boardDesignated|usd}}. How far below target is the reserve?",
+        "expr": "reserveTargetDays * daily - boardDesignated",
+        "expected": 739726,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{p1|usd}} − {{boardDesignated|usd}} = {{p2|usd}}."
+      },
+      {
+        "id": "p3",
+        "kind": "calc",
+        "title": "A draw and the covenant",
+        "prompt": "After the bond, the covenant minimum of {{daysCashMinimum|int}} days is {{floor|usd}} of cash. If the board releases {{reserveRequest|usd}} from the reserve and it is spent, how much room is left above the minimum?",
+        "expr": "unrestrictedCash - reserveRequest - floor",
+        "expected": 3035479,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{unrestrictedCash|usd}} − {{reserveRequest|usd}} − {{floor|usd}} = {{p3|usd}}, down from {{cushion|usd}}."
+      },
+      {
+        "id": "p4",
+        "kind": "calc",
+        "title": "Rebuilding",
+        "prompt": "The policy restores a draw within {{reserveReplenishMonths|int}} months. What does a {{reserveRequest|usd}} draw cost each month to rebuild?",
+        "expr": "reserveRequest / reserveReplenishMonths",
+        "expected": 16667,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{reserveRequest|usd}} ÷ {{reserveReplenishMonths|int}} = {{p4|usd}} a month."
+      },
+      {
+        "id": "p5",
+        "kind": "write",
+        "title": "Who may commit what",
+        "prompt": "Set out the delegation of authority: what the CFO and the chief executive may approve, what always comes to the board, and what the executive committee may do between meetings.",
+        "guidance": [
+          "Start with what HRSA gives the board and cannot be delegated away: the budget, the chief executive, policies, services, sites and hours",
+          "Give separate limits for budgeted and unbudgeted commitments, and say that splitting a purchase to fit a limit is not allowed",
+          "Define an emergency, say who may declare one, cap what the executive committee may commit, and require the full board's vote at the next meeting",
+          "Say what is reported to the finance committee, and how often"
+        ],
+        "maxWords": 180
+      },
+      {
+        "id": "p6",
+        "kind": "write",
+        "title": "The reserve policy",
+        "prompt": "Write the reserve policy in plain words: what it is for, how large, who releases it, how it is rebuilt, and what the board sees.",
+        "guidance": [
+          "Purpose, and what the reserve is not for",
+          "The target in days and in dollars, and the plan to close the gap",
+          "Release by vote of the full board, with the emergency path spelled out",
+          "That the reserve is board-designated and still counts in the loan covenant, and that spending it lowers the covenant figure"
+        ],
+        "maxWords": 160
+      },
+      {
+        "id": "p7",
+        "kind": "checklist",
+        "title": "Before you send it",
+        "items": [
+          "Nothing on HRSA's list of board authorities is delegated to a committee or to management",
+          "Every limit says whether it applies to budgeted or unbudgeted commitments",
+          "\"Emergency\" is defined, and the full board votes afterwards",
+          "The reserve target is stated in days and in dollars",
+          "HRSA's requirements and Kestrel Bay's own choices are told apart",
+          "A new board member could read it in three minutes"
+        ]
+      }
+    ],
+    "rubric": [
+      {
+        "criterion": "Keeps the board's required authorities with the board and delegates the rest clearly",
+        "weight": 2
+      },
+      {
+        "criterion": "Sets workable limits, separates budgeted from unbudgeted, and closes the splitting gap",
+        "weight": 2
+      },
+      {
+        "criterion": "Defines an emergency and the executive committee's limits, with a full-board vote afterwards",
+        "weight": 2
+      },
+      {
+        "criterion": "States the reserve's purpose, target, release and rebuilding, with the numbers",
+        "weight": 2
+      },
+      {
+        "criterion": "Shows how the reserve and the loan covenant relate, and tells requirements from choices",
+        "weight": 2
+      }
+    ],
+    "tutor": "You are reviewing a one-page governance proposal written as a training exercise by a health center finance leader. The health center is fictional (Kestrel Bay Community Health Centers). HRSA requires its board to approve the annual budget, the selection and dismissal of the chief executive, policies, services, sites and hours; no committee may reserve approval authority or veto power over the board, except that an executive committee may act for the board in emergencies with a later vote of the full board. HRSA sets no dollar limits and no reserve target; those are the board's choices. Kestrel Bay has {{unrestrictedCash|usd}} of unrestricted cash, of which {{boardDesignated|usd}} is a board-designated reserve. The reserve target of {{reserveTargetDays|int}} days is {{p1|usd}}, so the reserve is {{p2|usd}} short. Its loan covenant counts board-designated cash; after a {{reserveRequest|usd}} draw the room above the covenant minimum would be {{p3|usd}}, and rebuilding the draw over {{reserveReplenishMonths|int}} months takes {{p4|usd}} a month.\n\nScore the page against each rubric line from 0 to 2 and give one sentence of reason per line:\n{{rubric}}\nThen name the single change that would most improve it. Flag anything on HRSA's list that the page delegates away, any choice presented as a federal requirement, and any number that does not match the figures above.\n\nThe page:\n{{response}}"
+  }
+}
