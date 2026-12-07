@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 (Phase 2g, awaiting the owner's review; not merged)
+
+- Covered Entity (Compliance): first 10 activities, federal only. All ten are `checked`; none is verified.
+- Kestrel Bay's compliance examples: nurse-only appointments billed to Medicare as visits, an outsider in a billing employee's mailbox, and an excluded clerk missed by monthly screening, all tied to the rates Encounter already uses. The figures await the owner's approval.
+- The validator and the tests recompute the overpayment, the exclusion estimate and the breach deadlines.
+
 ## 0.6.0 (Phase 2f, released December 6, 2026)
 
 - Consumer Majority (Governance): first 10 activities, federal only. All ten verified by the owner on December 6, 2026.

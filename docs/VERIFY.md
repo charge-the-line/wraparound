@@ -984,3 +984,173 @@ Nothing Michigan-specific was read for this module and nothing is in it. Kestrel
 - whether any state funding source sets its own audit or conflict-of-interest requirements.
 
 Each of these could change an answer in `reserve-request` (special meetings, executive committee authority, changing a gift's purpose) or `three-kinds-of-money` (donor restrictions). None was assumed.
+
+# Covered Entity (Compliance): verification log
+
+Phase 2g. All ten Covered Entity activities are `checked`, dated 2026-12-06. None is `verified`; that waits for the owner's review of this log and approval of the Kestrel Bay compliance figures listed below. The module is federal only.
+
+## Sources read, and how current each is
+
+| Source | What it is | Read where | Current through |
+|---|---|---|---|
+| `usc-1320a-7k` | 42 U.S.C. § 1320a-7k(d) (report and return overpayments) | govinfo.gov | United States Code, 2024 Edition |
+| `usc-1320a-7b` | 42 U.S.C. § 1320a-7b(b), (g), (h) (Anti-Kickback Statute) | govinfo.gov | 2024 Edition |
+| `usc-1320a-7a` | 42 U.S.C. § 1320a-7a(a)(5), (a)(6), (a)(7), (i)(6) (civil monetary penalties) | govinfo.gov | 2024 Edition |
+| `usc-1320a-7` | 42 U.S.C. § 1320a-7 (exclusion) | govinfo.gov | 2024 Edition |
+| `usc-31-3729` | 31 U.S.C. § 3729 (False Claims Act) | govinfo.gov | 2024 Edition |
+| `usc-233` | 42 U.S.C. § 233(a), (g), (h) | govinfo.gov | 2024 Edition |
+| `cfr-401-305`, `cfr-405-2463`, `cfr-6-6`, `cfr-411-351`, `-353`, `-357`, `cfr-1001-952`, `-1901`, `cfr-1003-110`, `-200`, `-210`, `-1000` | 42 CFR, the sections named | ecfr.gov | Up to date as of December 3, 2026; Title 42 last amended November 30, 2026 |
+| `cfr45-102-3`, `cfr45-160-103`, `cfr45-164-308`, `-402`, `-404`, `-406`, `-408`, `-410`, `-502` | 45 CFR, the sections named | ecfr.gov | Up to date as of December 3, 2026; Title 45 last amended November 30, 2026 |
+| `cfr28-85-5` | 28 CFR § 85.5 (inflation-adjusted civil penalties) | ecfr.gov | Up to date as of December 3, 2026; Title 28 last amended November 27, 2026 |
+| `oig-gcpg-2023` | HHS-OIG, General Compliance Program Guidance (November 2023) | oig.hhs.gov: the landing page as displayed, and the PDF's text extracted in the page | As issued November 2023 |
+| `oig-exclusion-bulletin-2013` | HHS-OIG, Special Advisory Bulletin on the Effect of Exclusion (May 8, 2013) | oig.hhs.gov, PDF text extracted in the page | As issued |
+| `oig-sdp` | HHS-OIG, Health Care Fraud Self-Disclosure Protocol | oig.hhs.gov, PDF text extracted in the page | As posted on December 6, 2026. The edition date was not recorded |
+| `oig-nominal-value-2016` | HHS-OIG, policy statement on gifts of nominal value (December 2016) | oig.hhs.gov | As issued |
+| `hhs-ocr-breach` | HHS Office for Civil Rights, "Breach Notification Rule" page | hhs.gov | As displayed on December 6, 2026. The page's review date was not recorded |
+| `cms-mbpm-ch13` | CMS, Medicare Benefit Policy Manual, Chapter 13 | cms.gov, PDF text extracted in the page | Rev. 13600, issued February 20, 2026 |
+| `hrsa-compliance-manual-ch21` | Compliance Manual, Chapter 21: Federal Tort Claims Act Deeming Requirements | bphc.hrsa.gov, in the browser | Page last reviewed December 2025 |
+| `hrsa-ftca-policy-manual` | HRSA, Federal Tort Claims Act Health Center Policy Manual | bphc.hrsa.gov, PDF text extracted in the page | Updated July 21, 2014 |
+
+**Quotations from PDFs were re-spaced by hand.** Text extracted from the OIG, CMS and HRSA PDFs loses its word spacing, so each quoted passage was found in the unspaced text and its spaces restored. The wording and order of letters are the source's; the spacing is the course's. This applies to every quotation in this log from `oig-gcpg-2023`, `oig-exclusion-bulletin-2013`, `oig-sdp`, `cms-mbpm-ch13` and `hrsa-ftca-policy-manual`.
+
+**The validator does not allow four-digit numbers in activity text**, so section numbers such as 42 CFR § 1001.952 appear in each activity's source list and not in its sentences.
+
+## Claims stated as rules
+
+Short names: **prog** = the-compliance-program, **sixty** = sixty-days, **false** = error-or-false-claim, **nurse** = the-nurse-visits, **free** = free-for-referrals, **five** = five-compliance-beliefs, **excl** = the-excluded-employee, **breach** = breach-clock, **ftca** = explain-ftca, **cap** = risk-on-one-page. All were read **Direct** on 2026-12-06.
+
+| # | Claim as the course states it | Used in | Source | Section | What the source says |
+|---|---|---|---|---|---|
+| K1 | OIG's compliance program guidance is voluntary and nonbinding. | prog, cap | `oig-gcpg-2023` | Landing page; introduction | The guidance uses "should" to present "voluntary, nonbinding guidance." |
+| K2 | OIG names seven elements of a compliance program. | prog | `oig-gcpg-2023` | Section III | 1 Written Policies and Procedures; 2 Compliance Leadership and Oversight; 3 Training and Education; 4 Effective Lines of Communication with the Compliance Officer and Disclosure Programs; 5 Enforcing Standards: Consequences and Incentives; 6 Risk Assessment, Auditing, and Monitoring; 7 Responding to Detected Offenses and Developing Corrective Action Initiatives. |
+| K3 | The compliance officer should report to the chief executive with direct access to the board, or to the board, and should not lead or report to legal or finance. | prog, nurse, cap | `oig-gcpg-2023` | Element 2, "Compliance Officer" | Should report "either to the CEO with direct and independent access to the board or to the board directly"; "should not lead or report to the entity's legal or financial functions"; should not be responsible for billing, coding or claim submission. |
+| K4 | The board must know the program and oversee it. | prog | `oig-gcpg-2023` | Element 2, "Board Compliance Oversight" | Quoting the federal sentencing guidelines: the governing authority "shall be knowledgeable about the content and operation of the compliance and ethics program and shall exercise reasonable oversight." |
+| K5 | A provider that has received an overpayment must report and return it and say in writing why it arose. | sixty, nurse, cap | `usc-1320a-7k` | (d)(1) | "report and return the overpayment" and notify "in writing of the reason for the overpayment." |
+| K6 | The deadline is the later of 60 days after the overpayment was identified or the date a corresponding cost report is due. | sixty, nurse, cap | `usc-1320a-7k`; `cfr-401-305` | (d)(2); § 401.305(b)(1) | As stated. |
+| K7 | An overpayment is identified when the person "knowingly receives or retains" it; "knowingly" has the False Claims Act's meaning. | sixty, nurse | `cfr-401-305`; `usc-31-3729` | § 401.305(a)(2); § 3729(b)(1)(A) | As amended at 89 FR 98553 (December 9, 2024): identified when the person "knowingly receives or retains an overpayment." |
+| K8 | The deadline is suspended during a timely, good-faith investigation of related overpayments, until the investigation concludes and the total is calculated or 180 days after the first identification, whichever is earlier. | sixty, nurse | `cfr-401-305` | (b)(3) | "conducts a timely, good-faith investigation to determine whether related overpayments exist"; related means arising from "the same or similar cause or reason"; ends at the earlier of the two dates. |
+| K9 | The duty reaches overpayments identified within 6 years of receipt. | sixty, nurse, cap | `cfr-401-305` | (f) | "within 6 years of the date the overpayment was received." |
+| K10 | The money is returned through the Medicare contractor's process, and a sampling method must be described if one was used. | nurse | `cfr-401-305` | (d)(1) | "an applicable claims adjustment, credit balance, self-reported refund, or other reporting process set forth by the applicable Medicare contractor"; "describe the statistically valid sampling and extrapolation methodology in the report." |
+| K11 | A Medicare health center visit is a face-to-face encounter with a listed practitioner; nursing services alone do not make a billable visit. | sixty, nurse | `cfr-405-2463`; `cms-mbpm-ch13` | § 405.2463(a), (b); § 120.3 | Manual: services such as "blood pressure checks, allergy injections, prescriptions, nursing services, etc." are incident to; the cost may be on the cost report "but the provision of these services does not generate a billable visit." The regulation's "visiting registered professional or licensed practical nurse" is the visiting nurse service under its own conditions, not a clinic nurse appointment. |
+| K12 | The False Claims Act reaches a person who knowingly presents a false claim; "knowingly" includes deliberate ignorance and reckless disregard and needs no intent to defraud. | false, five | `usc-31-3729` | (a)(1)(A); (b)(1) | Quoted as in the activity; "require no proof of specific intent to defraud." |
+| K13 | It also reaches knowingly avoiding an obligation to pay the government, and a retained overpayment is such an obligation. | false | `usc-31-3729`; `usc-1320a-7k`; `cfr-401-305` | (a)(1)(G), (b)(3); (d)(3); § 401.305(e) | "knowingly conceals or knowingly and improperly avoids or decreases an obligation"; obligation includes "the retention of any overpayment"; a retained overpayment "is an obligation for purposes of 31 U.S.C. 3729." |
+| K14 | Liability is three times the government's damages plus a penalty, $14,308 to $28,619 for penalties assessed after July 3, 2025. | false | `usc-31-3729`; `cfr28-85-5` | (a)(1); § 85.5 table | "3 times the amount of damages which the Government sustains"; table row for § 3729(a): minimum 14,308, maximum 28,619. |
+| K15 | OIG may penalize each item or service related to an overpayment not reported and returned, up to $20,000 before inflation adjustment. | false | `cfr-1003-210` | (a)(8) | As stated. |
+| K16 | An innocent billing mistake still has to be repaid. | false | `oig-gcpg-2023` | Section II | "Even if an entity makes an innocent billing mistake, that entity still has an obligation to repay the money to the Government." |
+| K17 | OIG's self-disclosure protocol is not for matters that are only overpayments or errors; those go to the contractor. | nurse, excl, cap | `oig-sdp` | Eligibility | "not available for a matter that does not involve potential violations of Federal law for which CMPs are authorized, such as one exclusively involving overpayments or errors"; such matters go "directly to the appropriate CMS or other responsible contractor." |
+| K18 | Under the protocol OIG's general practice is a minimum multiplier of 1.5 times single damages, with a minimum settlement of $20,000 ($100,000 for kickback matters). | nurse, excl, cap | `oig-sdp` | Settlement sections | As stated. The course calls it OIG's stated practice, not a rule. |
+| K19 | The Anti-Kickback Statute makes it a felony to offer, pay, solicit or receive remuneration to induce referrals of federal program business. | free, five | `usc-1320a-7b` | (b)(1), (b)(2) | "any remuneration (including any kickback, bribe, or rebate) directly or indirectly, overtly or covertly, in cash or in kind"; fine up to $100,000, up to 10 years. |
+| K20 | No actual knowledge of the statute or specific intent to violate it is needed. | free, five | `usc-1320a-7b` | (h) | "a person need not have actual knowledge of this section or specific intent to commit a violation of this section." |
+| K21 | A claim that includes items or services resulting from a kickback violation is a false claim. | false, free | `usc-1320a-7b` | (g) | As stated. |
+| K22 | The health center safe harbor protects goods, services, donations and loans to a health center if nine standards are met. | free | `usc-1320a-7b`; `cfr-1001-952` | (b)(3)(I); § 1001.952(w)(1)-(9) | The nine standards as listed in the scenario: written signed agreement covering everything, amount not conditioned on federal program business; medical or clinical or related to Section 330 services; documented reasonable expectation; yearly re-evaluation; no requirement or restriction on referrals; all qualifying patients served regardless of payor status or ability to pay; freedom to contract with others and a reasonable, documented selection method; patient notice of freedom to choose and disclosure on request; optional reduced-rate terms. |
+| K23 | Reducing Medicare Part B coinsurance for a patient who qualifies for the sliding fee is excepted from the kickback law. | five | `usc-1320a-7b`; `cfr-1001-952` | (b)(3)(D); § 1001.952(k)(2) | Waiver "by a Federally qualified health care center with respect to an individual who qualifies for subsidized services" under the Public Health Service Act. |
+| K24 | Giving a Medicare or Medicaid patient something likely to influence the choice of provider can bring a civil penalty; preventive care incentives are excepted but not cash. | five | `usc-1320a-7a`; `cfr-1003-110`; `cfr-1003-1000` | (a)(5), (i)(6); "Remuneration"; (a) | "knows or should know is likely to influence"; incentives may not include "cash or instruments convertible to cash." |
+| K25 | OIG treats gifts of no more than $15 an item or $75 a year per patient as nominal, and never cash or cash equivalents. | five | `oig-nominal-value-2016` | Whole statement | "no more than $15 per item or $75 in the aggregate per patient on an annual basis." |
+| K26 | The physician self-referral law covers compensation as well as ownership; laboratory services and outpatient prescription drugs are designated health services; employment is excepted on conditions. | five, free | `cfr-411-353`; `cfr-411-351`; `cfr-411-357` | (a); definitions; (c) | Employment exception: identifiable services, fair market value, not determined by the volume or value of referrals, commercially reasonable even if no referrals were made. |
+| K27 | No federal program payment may be made for anything furnished by an excluded person or at that person's direction. | excl | `cfr-1001-1901` | (b)(1) | As stated. |
+| K28 | An organization that arranges or contracts with a person it knows or should know is excluded faces a penalty per item or service and an assessment of up to three times the amount claimed or the person's total cost. | excl, cap | `usc-1320a-7a`; `cfr-1003-200`; `cfr-1003-210` | (a)(6); (b)(4); (a)(4), (b)(2) | "arranges or contracts (by employment or otherwise)"; "knows, or should know, is excluded"; up to $20,000 per item or service; three times "total costs (including salary, benefits, taxes, and other money or items of value)" where items are not separately billed. |
+| K29 | The inflation-adjusted penalty for employing or contracting with an excluded person is $25,595. | excl | `cfr45-102-3` | Table, 2025 column | 25,595 (2024 column: 24,947). See "Still not confirmed" 4. |
+| K30 | No rule sets how often to screen; OIG recommends monthly. The ban reaches payment made indirectly. | prog, excl, cap | `oig-exclusion-bulletin-2013`; `oig-gcpg-2023` | "How Often To Screen"; "Scope and Effect"; Element 6 | "OIG updates the LEIE monthly, so screening employees and contractors each month best minimizes potential overpayment and CMP liability." |
+| K31 | Where an excluded person's work is not separately billed, the protocol measures damages as the person's total cost times the federal program share of revenue. | excl, cap | `oig-sdp` | Excluded persons | Total cost of employment or contracting times the revenue-based federal health care program payor mix, with a separate calculation for each program. |
+| K32 | A health center that bills electronically is a covered entity; a vendor handling its information is a business associate and needs a contract; uses and disclosures are limited to what the Privacy Rule permits and to the minimum necessary. | breach | `cfr45-160-103`; `cfr45-164-502` | Definitions; (a), (b), (e) | As stated. |
+| K33 | A risk analysis is a required first step under the Security Rule. | breach | `cfr45-164-308` | (a)(1)(ii)(A) | "an accurate and thorough assessment of the potential risks and vulnerabilities." |
+| K34 | A breach is any acquisition, access, use or disclosure the Privacy Rule does not permit, presumed unless a risk assessment shows a low probability of compromise; encrypted information is not "unsecured." | breach, five | `cfr45-164-402`; `hhs-ocr-breach` | Definitions | "acquisition, access, use, or disclosure"; "low probability that the protected health information has been compromised"; workforce exception only if "in good faith and within the scope of authority." |
+| K35 | Each person is told in writing without unreasonable delay and within 60 calendar days of discovery; discovery is the first day any workforce member knew or reasonable diligence would have shown it. | breach, five, cap | `cfr45-164-404` | (a)(2), (b), (c), (d) | "without unreasonable delay and in no case later than 60 calendar days after discovery." |
+| K36 | Media notice is required for more than 500 residents of one state; the Secretary is told at the same time for 500 or more people, and within 60 days after the calendar year for fewer. | breach, cap | `cfr45-164-406`; `cfr45-164-408` | (a), (b); (a)-(c) | "more than 500 residents of a State or jurisdiction"; "not later than 60 days after the end of each calendar year." |
+| K37 | A business associate tells the covered entity without unreasonable delay and within 60 days. | breach | `cfr45-164-410` | (a), (b) | As stated. |
+| K38 | A deemed health center and its officers, board members, employees and certain contractors are treated as Public Health Service employees for malpractice claims; deeming is by application for a calendar year. | ftca | `usc-233` | (a), (g)(1)(A), (D), (E) | As stated. |
+| K39 | A contractor is covered only at an average of 32½ hours a week or in family practice, general internal medicine, general pediatrics or obstetrics and gynecology. | ftca | `usc-233` | (g)(5) | As stated. |
+| K40 | Coverage is for injury from medical, surgical, dental or related functions, within the scope of employment and the approved project. | ftca | `cfr-6-6` | (a), (c), (d) | "resulting from the performance of medical, surgical, dental, or related functions." The same section Margin & Mission cites. |
+| K41 | Deeming requires credentialing and privileging, a risk management program with training, quarterly assessments and a yearly report to the board, and claims management; deemed status "does not imply FTCA coverage in all cases." | ftca, cap | `hrsa-compliance-manual-ch21`; `usc-233` | "Demonstrating Compliance" a-d; (h) | As stated. |
+| K42 | The coverage does not reach outside work or other kinds of liability; the health center decides what else to buy. | ftca | `hrsa-ftca-policy-manual`; `hrsa-compliance-manual-ch21` | Covered activities; other insurance; "Related Considerations" | Moonlighting is not covered; the health center decides on "gap" or "tail" insurance, directors and officers and general liability coverage. |
+
+## Statements of practice, labeled on screen
+
+No primary source stands behind these; each carries "Typical practice" in the app.
+
+1. Health centers of Kestrel Bay's size usually give the compliance officer a line to the chief executive and a place on a board committee's agenda (prog).
+2. Organizations usually return an overpayment through the contractor's refund or adjustment process as soon as the total is known, with a short written explanation (sixty, nurse).
+3. False Claims Act penalties are usually counted claim by claim (false).
+4. Organizations bring in counsel before choosing between the contractor and OIG (nurse).
+5. Sliding fee and patient incentive policies are usually written down so that staff do not decide case by case (five).
+6. Monthly screening of staff and vendors is what most health centers do; staffing and billing contracts usually require the vendor to screen and to repay (excl).
+7. Health centers usually buy general liability, directors' and officers', employment, property, vehicle and cyber coverage, and often a gap policy (ftca).
+8. A board risk summary usually ranks risks and names owners (cap).
+
+## The course's readings, stated as readings on screen
+
+1. **The CFO's part in compliance** (prog). OIG's guidance lists no CFO duties. The four the course gives are its own.
+2. **The breach clock started when the employee told the help desk** (breach, cap). The rule counts what any workforce member knew and what reasonable diligence would have found; the course takes the earlier day and says so.
+3. **Curiosity is not good-faith access within the scope of authority** (five).
+4. **Refunding coinsurance billed on non-billable visits** is presented as Kestrel Bay's own policy. No federal rule was cited for it.
+5. **The penalty illustration** ($16,589,440: three times $188,160 plus 1,120 minimum penalties) is labeled an illustration of the statute's arithmetic, not a prediction.
+6. **A scenario in which a supervisor knew** would make the nurse-visit matter eligible for OIG's protocol (nurse). This follows from the protocol's eligibility wording; OIG gives no such example.
+
+## Kestrel Bay figures
+
+**New. All invented, and all awaiting the owner's approval**
+
+| Figure | Amount |
+|---|---|
+| Nurse-only claims billed to Medicare as visits | About 40 a month for 28 months |
+| Share of the Medicare rate paid by Medicare on each claim | 80% (ties to the existing $2,041,200 of coinsurance, which is 20% of Medicare revenue) |
+| Audit sample | 60 claims over 3 months at two sites, 9 errors |
+| Length of the investigation | 75 days |
+| A longer pattern, for the lookback step | 96 months |
+| Breach | A billing employee's mailbox open to an outsider for 19 days; reported to the help desk 6 days before the access was confirmed; risk assessment 21 days; 2,180 residents of the home state, 70 and 50 in two neighboring states |
+| Small breach | A misdirected fax, 14 patients, discovered on day 250 of the year |
+| Exclusion screening | 640 people and 420 vendors a month |
+| The excluded clerk | Placed by a staffing agency for 14 months at $4,800 a month, never on the screening list |
+| Kestrel Bay's compliance arrangements | Compliance officer reports to the chief executive and meets the 3-member audit committee quarterly; a monthly compliance committee; a reporting line; a yearly work plan |
+| People in the stories | Marcus, the new treasurer; an unnamed imaging company offering a referral coordinator and a van |
+
+**Derived. Recomputed by the validator and the tests**
+
+| Figure | How | Amount |
+|---|---|---|
+| Claims | 40 × 28 | 1,120 |
+| Medicare paid per claim | 80% × $210 | $168 |
+| Overpayment | 1,120 × $168 | $188,160 |
+| Coinsurance billed on those claims | 1,120 × $42 | $47,040 |
+| Lookback | 6 × 12 | 72 months |
+| Reachable from a 96-month pattern | 72 × 40 × $168 | $483,840; the older 24 months are $161,280 |
+| Unused suspension | 180 − 75 | 105 days |
+| Sample-only refund | 3 × 40 × $168 | $20,160 |
+| Penalty illustration | 3 × $188,160 + 1,120 × $14,308 | $564,480 + $16,024,960 = $16,589,440 |
+| Names screened | 640 + 420; × 12 | 1,060; 12,720 |
+| Cost of the clerk | 14 × $4,800 | $67,200 |
+| Federal share | ($10,206,000 + $20,520,000) ÷ $38,000,000 | 80.9% |
+| Single damages | $67,200 × 80.9% | $54,337 |
+| Settlement estimate | 1.5 × | $81,505 |
+| Assessment ceiling | 3 × $67,200 | $201,600 |
+| People affected by the breach | 2,180 + 70 + 50 | 2,300 |
+| Days used and left | 6 + 21; 60 − 27 | 27; 33 |
+| Over the media line, home state | 2,180 − 500 | 1,680 |
+| Small breach report to the Secretary | (365 − 250) + 60 | 175 days after discovery |
+| Known cost in the capstone | $188,160 + $47,040 + $81,505 | $316,705 |
+
+## Still not confirmed (Covered Entity)
+
+1. **How the remaining days run once a suspension ends.** The preamble at 89 FR 98553 was not read. The activities say to pay when the total is known.
+2. **How False Claims Act penalties are counted for a retained overpayment.** No cases were read. The per-claim figure is an illustration.
+3. **The amendment to 45 CFR § 164.502 published at 91 FR 74963 (November 19, 2026)** is noted in the eCFR and was not read. The module uses only paragraphs (a), (b) and (e) in general terms. An amendment to 42 CFR § 405.2463 at 91 FR 71685 (November 9, 2026) is also noted and was not read. Both are on the module's watch list.
+4. **The row of the 45 CFR § 102.3 table.** The $25,595 figure was read from the row described as the penalty for employing or contracting with an excluded individual. The table is long and the row should be checked by eye before it is relied on.
+5. **The federal payor mix** in the exclusion estimate uses patient services revenue only and combines Medicare and Medicaid. OIG's protocol asks for a separate calculation for each program and does not say which revenue to use for a health center with a pharmacy.
+6. **Whether a store gift card is a cash equivalent.** OIG has addressed this in documents not read for this module. The gap check says so and uses cash as its example.
+7. **The physician self-referral law and Medicare's health center payment.** The definition of designated health services leaves out services paid in a composite rate. Whether laboratory services inside the Medicare encounter rate count was not settled; the gap check says so.
+8. **The FTCA policy manual dates from 2014.** It predates coverage for volunteers under 42 U.S.C. § 233(q), which was not read; the teach-back does not mention volunteers. HRSA's yearly deeming application instructions were not read.
+9. **Whether an excluded person's administrative work is reached** rests on OIG's 2013 bulletin, not on a regulation that names billing clerks.
+10. **The edition dates** of OIG's self-disclosure protocol and of the HHS breach page were not recorded.
+11. **HIPAA penalties and enforcement** are not covered. The breach activity is about notification only.
+12. **OIG's notice to authorities.** The guidance says to notify authorities no more than 60 days after finding credible evidence of a violation. That is guidance, and the module does not state it as a rule.
+
+## Phase 3 – Michigan (added in Phase 2g)
+
+Nothing Michigan-specific was read for this module and nothing is in it. The breach activity says "Kestrel Bay's home state" and does not name it. For Phase 3 read, on legislature.mi.gov and michigan.gov:
+
+- **State privacy law.** Michigan's breach notification law (the Identity Theft Protection Act): who is told, the deadline, and whether a HIPAA-compliant notice satisfies it. The Medical Records Access Act. The Mental Health Code's confidentiality rules, which bear on behavioral health records. Whether notice to the Attorney General is required. Federal 42 CFR Part 2 on substance use disorder records is not Michigan law but belongs in the same activity and was not read.
+- **Medicaid program integrity.** The Medicaid False Claim Act and the Health Care False Claim Act; the state's rules for reporting and returning Medicaid overpayments and how they sit beside 42 U.S.C. § 1320a-7k(d); the Michigan Office of Inspector General's audits, self-disclosure process and sanctioned provider list, which would be screened monthly beside the federal list; Medicaid managed care plans' own overpayment and screening terms.
+- **The Medicaid visit definition.** What the Medicaid Provider Manual counts as a billable health center encounter, and whether a nurse-only appointment qualifies. The nurse-visit example is Medicare only until this is read.
+- **State kickback and self-referral law,** if any applies to a health center.
+
+Each could change an answer in `the-nurse-visits`, `sixty-days`, `the-excluded-employee` or `breach-clock`. None was assumed.

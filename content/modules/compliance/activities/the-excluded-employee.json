@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "id": "the-excluded-employee",
+  "type": "calc",
+  "title": "The excluded employee",
+  "summary": "Why Kestrel Bay checks the exclusion list every month, and what fourteen months of an unscreened temporary clerk could cost.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": [
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "usc-1320a-7a",
+      "locator": "42 U.S.C. § 1320a-7a(a)(6)"
+    },
+    {
+      "ref": "cfr-1001-1901",
+      "locator": "42 CFR § 1001.1901(b)(1)"
+    },
+    {
+      "ref": "cfr-1003-200",
+      "locator": "42 CFR § 1003.200(b)(4)"
+    },
+    {
+      "ref": "cfr-1003-210",
+      "locator": "42 CFR § 1003.210(a)(4), (b)(2)"
+    },
+    {
+      "ref": "cfr45-102-3",
+      "locator": "45 CFR § 102.3, table, row for 42 U.S.C. § 1320a-7a(a)(6) (2025 column)"
+    },
+    {
+      "ref": "oig-exclusion-bulletin-2013",
+      "locator": "\"Scope and Effect of Exclusion\"; \"How Often To Screen\"; \"Whom To Screen\""
+    },
+    {
+      "ref": "oig-sdp",
+      "locator": "Section on conduct involving excluded persons (damages for items or services not separately billed; multiplier; minimum settlement amounts)"
+    },
+    {
+      "ref": "oig-gcpg-2023",
+      "locator": "Element 6 (routine monitoring)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "setup": "OIG can exclude a person or a company from Medicare, Medicaid and every other federal health care program. The names are on a public list, the List of Excluded Individuals and Entities.\n\nThe effect on an employer is in the regulation: no federal program payment may be made for any item or service furnished by an excluded person, or at that person's direction. OIG's bulletin says this reaches payment made indirectly, through a cost report or a prospective rate, so it covers people who never see a patient. A health center that \"arranges or contracts (by employment or otherwise)\" with a person it \"knows, or should know, is excluded\" faces a penalty for each item or service, plus an assessment.\n\n**How often to check.** No rule sets a frequency. OIG's bulletin says so, and then says: \"OIG updates the LEIE monthly, so screening employees and contractors each month best minimizes potential overpayment and CMP liability.\" ((typical)) Monthly screening of staff and vendors is what most health centers do, and OIG's program guidance lists it as routine monitoring.\n\n**What happened at Kestrel Bay.** These facts are invented for the course. Kestrel Bay screens everyone on its payroll and every vendor in its payables file each month. A billing clerk came from a staffing agency and worked for {{excludedMonths|int}} months. She was never on the payroll, so she was never on the screening list, and Kestrel Bay had not asked the agency for proof of its own screening. When Kestrel Bay offered her a permanent job, the pre-hire check found her on the list. Kestrel Bay had paid the agency {{excludedMonthlyCost|usd}} a month for her.\n\nA billing clerk's work is not billed separately to anyone. For that case OIG's self-disclosure protocol gives a stand-in for damages: the total cost of the person, times the share of the organization's revenue that comes from federal health care programs.",
+    "inputs": [
+      "screenedPeople",
+      "screenedVendors",
+      "excludedMonths",
+      "excludedMonthlyCost",
+      "medicareRevenue",
+      "medicaidRevenue",
+      "patientServicesRevenue"
+    ],
+    "values": {
+      "sdpMultiplier": 1.5,
+      "sdpMinimum": 20000,
+      "assessmentMultiple": 3,
+      "cmpPerItem": 20000,
+      "cmpAdjusted": 25595,
+      "fedRevenue": "medicareRevenue + medicaidRevenue"
+    },
+    "steps": [
+      {
+        "id": "namesMonth",
+        "prompt": "Each month Kestrel Bay screens {{screenedPeople|int}} people and {{screenedVendors|int}} vendors. How many names is that?",
+        "expr": "screenedPeople + screenedVendors",
+        "expected": 1060,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{screenedPeople|int}} + {{screenedVendors|int}} = {{namesMonth|int}} names. The people are employees, contracted clinicians, board members, volunteers and students. The clerk was in none of those files."
+      },
+      {
+        "id": "namesYear",
+        "prompt": "How many name checks is that in a year?",
+        "expr": "(screenedPeople + screenedVendors) * 12",
+        "expected": 12720,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{namesMonth|int}} × 12 = {{namesYear|int}} checks. Nobody does this by hand. Screening services compare the whole file against the list each month, and the work that remains is ruling out people who share a name with someone excluded."
+      },
+      {
+        "id": "cost",
+        "prompt": "Kestrel Bay paid {{excludedMonthlyCost|usd}} a month for the clerk for {{excludedMonths|int}} months. What did she cost in total?",
+        "expr": "excludedMonths * excludedMonthlyCost",
+        "expected": 67200,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{excludedMonths|int}} × {{excludedMonthlyCost|usd}} = {{cost|usd}}. For an employee the figure would be salary, benefits and payroll taxes together."
+      },
+      {
+        "id": "fedShare",
+        "prompt": "Medicare revenue is {{medicareRevenue|usd}} and Medicaid revenue is {{medicaidRevenue|usd}}, out of {{patientServicesRevenue|usd}} of patient services revenue. What share comes from the two federal programs?",
+        "expr": "(medicareRevenue + medicaidRevenue) / patientServicesRevenue",
+        "expected": 0.8086,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{fedRevenue|usd}} ÷ {{patientServicesRevenue|usd}} = {{fedShare|pct1}}. Two simplifications: the protocol asks for a separate figure for each program, and this one uses patient services revenue and leaves the pharmacy out. A real disclosure would settle both with counsel."
+      },
+      {
+        "id": "damages",
+        "prompt": "Using OIG's stand-in, what are the single damages: her total cost times the federal share?",
+        "expr": "excludedMonths * excludedMonthlyCost * (medicareRevenue + medicaidRevenue) / patientServicesRevenue",
+        "expected": 54337,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{cost|usd}} × {{fedShare|pct1}} = {{damages|usd}}."
+      },
+      {
+        "id": "settlement",
+        "prompt": "OIG's protocol says its general practice is to settle for at least {{sdpMultiplier|dec1}} times single damages. What is that here?",
+        "expr": "sdpMultiplier * excludedMonths * excludedMonthlyCost * (medicareRevenue + medicaidRevenue) / patientServicesRevenue",
+        "expected": 81505,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{sdpMultiplier|dec1}} × {{damages|usd}} = {{settlement|usd}}. That is above the protocol's minimum settlement of {{sdpMinimum|usd}}, so the minimum does not come into it. This is OIG's stated practice for those who come forward, not a rule, and OIG decides each case."
+      },
+      {
+        "id": "maxAssessment",
+        "prompt": "Without a disclosure, the regulation allows an assessment of up to {{assessmentMultiple|int}} times her total cost, on top of penalties. What is that ceiling?",
+        "expr": "assessmentMultiple * excludedMonths * excludedMonthlyCost",
+        "expected": 201600,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{assessmentMultiple|int}} × {{cost|usd}} = {{maxAssessment|usd}}. The penalty is separate: up to {{cmpPerItem|usd}} for each item or service in the regulation, which the yearly inflation table has raised to {{cmpAdjusted|usd}}. For a clerk who touched thousands of claims, nobody can say in advance how items would be counted."
+      }
+    ],
+    "takeaway": "The clerk cost {{cost|usd}}. Coming forward turns that into a settlement near {{settlement|usd}}. Waiting to be found leaves an assessment of up to {{maxAssessment|usd}} and a penalty for each item on the table.\n\nThree things to take from it.\n\n- **The list is only as good as the file you screen.** Kestrel Bay ran {{namesYear|int}} checks a year and missed the one person who was not in payroll. Temporary staff, students, volunteers and contracted billing companies have to be on the list or covered by the other party's screening, in writing.\n- **\"Should know\" is the standard.** The list is public and free to search. Not checking is not a defense.\n- **Monthly is a practice with a reason.** No rule sets the interval. OIG updates the list every month, so a month is the longest a new exclusion can sit unseen.\n\n((typical)) Health centers usually put two lines in every staffing and billing contract: the vendor screens its people monthly and gives proof on request, and it repays what an excluded person costs. Kestrel Bay has now added both.\n\nThis matter belongs in OIG's self-disclosure protocol, because employing an excluded person is conduct OIG can penalize. The nurse visit overpayment did not belong there, and the scenario on those visits explains why."
+  }
+}

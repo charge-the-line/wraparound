@@ -640,6 +640,270 @@
       "citation": "FASB Accounting Standards Update No. 2016-14 (August 2016)",
       "publisher": "Financial Accounting Standards Board",
       "url": "https://www.fasb.org/projects/recently-completed-projects/statements-notforprofit"
+    },
+    {
+      "id": "usc-1320a-7k",
+      "kind": "statute",
+      "title": "Social Security Act, Section 1128J: Medicare and Medicaid program integrity provisions",
+      "citation": "42 U.S.C. § 1320a-7k",
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXI-partA-sec1320a-7k.htm"
+    },
+    {
+      "id": "usc-1320a-7b",
+      "kind": "statute",
+      "title": "Social Security Act, Section 1128B: Criminal penalties for acts involving Federal health care programs (the Anti-Kickback Statute)",
+      "citation": "42 U.S.C. § 1320a-7b",
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXI-partA-sec1320a-7b.htm"
+    },
+    {
+      "id": "usc-1320a-7a",
+      "kind": "statute",
+      "title": "Social Security Act, Section 1128A: Civil monetary penalties",
+      "citation": "42 U.S.C. § 1320a-7a",
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXI-partA-sec1320a-7a.htm"
+    },
+    {
+      "id": "usc-1320a-7",
+      "kind": "statute",
+      "title": "Social Security Act, Section 1128: Exclusion of certain individuals and entities from participation in Medicare and State health care programs",
+      "citation": "42 U.S.C. § 1320a-7",
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXI-partA-sec1320a-7.htm"
+    },
+    {
+      "id": "usc-31-3729",
+      "kind": "statute",
+      "title": "False Claims Act: False claims",
+      "citation": "31 U.S.C. § 3729",
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title31/html/USCODE-2024-title31-subtitleIII-chap37-subchapIII-sec3729.htm"
+    },
+    {
+      "id": "usc-233",
+      "kind": "statute",
+      "title": "Public Health Service Act, Section 224: Civil actions or proceedings against commissioned officers or employees",
+      "citation": "42 U.S.C. § 233",
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap6A-subchapI-partA-sec233.htm"
+    },
+    {
+      "id": "cfr-401-305",
+      "kind": "regulation",
+      "title": "Medicare: Requirements for reporting and returning of overpayments",
+      "citation": "42 CFR § 401.305",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-401.305"
+    },
+    {
+      "id": "cfr28-85-5",
+      "kind": "regulation",
+      "title": "Department of Justice: Adjustments to penalties for violations occurring after November 2, 2015",
+      "citation": "28 CFR § 85.5",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-28/section-85.5"
+    },
+    {
+      "id": "cfr-1001-952",
+      "kind": "regulation",
+      "title": "OIG: Exceptions (Anti-Kickback Statute safe harbors)",
+      "citation": "42 CFR § 1001.952",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-1001.952"
+    },
+    {
+      "id": "cfr-1001-1901",
+      "kind": "regulation",
+      "title": "OIG: Scope and effect of exclusion",
+      "citation": "42 CFR § 1001.1901",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-1001.1901"
+    },
+    {
+      "id": "cfr-1003-110",
+      "kind": "regulation",
+      "title": "OIG civil money penalties: Definitions",
+      "citation": "42 CFR § 1003.110",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-1003.110"
+    },
+    {
+      "id": "cfr-1003-200",
+      "kind": "regulation",
+      "title": "OIG civil money penalties: Basis for civil money penalties, assessments, and exclusions",
+      "citation": "42 CFR § 1003.200",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-1003.200"
+    },
+    {
+      "id": "cfr-1003-210",
+      "kind": "regulation",
+      "title": "OIG civil money penalties: Amount of penalties and assessments",
+      "citation": "42 CFR § 1003.210",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-1003.210"
+    },
+    {
+      "id": "cfr-1003-1000",
+      "kind": "regulation",
+      "title": "OIG civil money penalties: Beneficiary inducement violations",
+      "citation": "42 CFR §§ 1003.1000, 1003.1010",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-1003.1000"
+    },
+    {
+      "id": "cfr45-102-3",
+      "kind": "regulation",
+      "title": "HHS: Civil monetary penalty adjustment and table",
+      "citation": "45 CFR § 102.3",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-45/section-102.3"
+    },
+    {
+      "id": "cfr-411-351",
+      "kind": "regulation",
+      "title": "Physician self-referral: Definitions",
+      "citation": "42 CFR § 411.351",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-411.351"
+    },
+    {
+      "id": "cfr-411-353",
+      "kind": "regulation",
+      "title": "Physician self-referral: Prohibition on certain referrals by physicians and limitations on billing",
+      "citation": "42 CFR § 411.353",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-411.353"
+    },
+    {
+      "id": "cfr-411-357",
+      "kind": "regulation",
+      "title": "Physician self-referral: Exceptions related to compensation arrangements",
+      "citation": "42 CFR § 411.357",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-42/section-411.357"
+    },
+    {
+      "id": "cfr45-160-103",
+      "kind": "regulation",
+      "title": "HIPAA: Definitions",
+      "citation": "45 CFR § 160.103",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-45/section-160.103"
+    },
+    {
+      "id": "cfr45-164-308",
+      "kind": "regulation",
+      "title": "HIPAA Security Rule: Administrative safeguards",
+      "citation": "45 CFR § 164.308",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-45/section-164.308"
+    },
+    {
+      "id": "cfr45-164-402",
+      "kind": "regulation",
+      "title": "HIPAA Breach Notification Rule: Definitions",
+      "citation": "45 CFR § 164.402",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-45/section-164.402"
+    },
+    {
+      "id": "cfr45-164-404",
+      "kind": "regulation",
+      "title": "HIPAA Breach Notification Rule: Notification to individuals",
+      "citation": "45 CFR § 164.404",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-45/section-164.404"
+    },
+    {
+      "id": "cfr45-164-406",
+      "kind": "regulation",
+      "title": "HIPAA Breach Notification Rule: Notification to the media",
+      "citation": "45 CFR § 164.406",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-45/section-164.406"
+    },
+    {
+      "id": "cfr45-164-408",
+      "kind": "regulation",
+      "title": "HIPAA Breach Notification Rule: Notification to the Secretary",
+      "citation": "45 CFR § 164.408",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-45/section-164.408"
+    },
+    {
+      "id": "cfr45-164-410",
+      "kind": "regulation",
+      "title": "HIPAA Breach Notification Rule: Notification by a business associate",
+      "citation": "45 CFR § 164.410",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-45/section-164.410"
+    },
+    {
+      "id": "cfr45-164-502",
+      "kind": "regulation",
+      "title": "HIPAA Privacy Rule: Uses and disclosures of protected health information, general rules",
+      "citation": "45 CFR § 164.502",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-45/section-164.502"
+    },
+    {
+      "id": "hhs-ocr-breach",
+      "kind": "agency-guidance",
+      "title": "Breach Notification Rule",
+      "citation": "HHS Office for Civil Rights, HIPAA for Professionals",
+      "publisher": "U.S. Department of Health and Human Services, Office for Civil Rights",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html"
+    },
+    {
+      "id": "oig-gcpg-2023",
+      "kind": "agency-guidance",
+      "title": "General Compliance Program Guidance",
+      "citation": "HHS Office of Inspector General, General Compliance Program Guidance (November 2023)",
+      "publisher": "U.S. Department of Health and Human Services, Office of Inspector General",
+      "url": "https://oig.hhs.gov/compliance/general-compliance-program-guidance/"
+    },
+    {
+      "id": "oig-exclusion-bulletin-2013",
+      "kind": "agency-guidance",
+      "title": "Updated Special Advisory Bulletin on the Effect of Exclusion From Participation in Federal Health Care Programs",
+      "citation": "HHS Office of Inspector General, Special Advisory Bulletin (May 8, 2013)",
+      "publisher": "U.S. Department of Health and Human Services, Office of Inspector General",
+      "url": "https://oig.hhs.gov/exclusions/special-advisory-bulletin-and-other-guidance/the-effect-of-exclusion-from-participation-in-federal-health-care-programs/"
+    },
+    {
+      "id": "oig-sdp",
+      "kind": "agency-guidance",
+      "title": "Health Care Fraud Self-Disclosure Protocol",
+      "citation": "HHS Office of Inspector General, Health Care Fraud Self-Disclosure Protocol (as amended November 8, 2021, with later clarifying changes)",
+      "publisher": "U.S. Department of Health and Human Services, Office of Inspector General",
+      "url": "https://oig.hhs.gov/compliance/self-disclosure-info/self-disclosure-protocol/"
+    },
+    {
+      "id": "oig-nominal-value-2016",
+      "kind": "agency-guidance",
+      "title": "Office of Inspector General Policy Statement Regarding Gifts of Nominal Value To Medicare and Medicaid Beneficiaries",
+      "citation": "HHS Office of Inspector General, Policy Statement (December 2016)",
+      "publisher": "U.S. Department of Health and Human Services, Office of Inspector General",
+      "url": "https://oig.hhs.gov/documents/special-advisory-bulletins/887/OIG-Policy-Statement-Gifts-of-Nominal-Value.pdf"
+    },
+    {
+      "id": "cms-mbpm-ch13",
+      "kind": "agency-manual",
+      "title": "Medicare Benefit Policy Manual, Chapter 13: Rural Health Clinic (RHC) and Federally Qualified Health Center (FQHC) Services",
+      "citation": "CMS Pub. 100-02, Chapter 13 (Rev. 13600, issued February 20, 2026)",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/bp102c13.pdf"
+    },
+    {
+      "id": "hrsa-ftca-policy-manual",
+      "kind": "agency-manual",
+      "title": "Federal Tort Claims Act Health Center Policy Manual",
+      "citation": "HRSA, FTCA Health Center Policy Manual (updated July 21, 2014)",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/sites/default/files/bphc/technical-assistance/ftcahc-policy-manual.pdf"
     }
   ]
 }

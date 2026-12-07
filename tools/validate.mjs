@@ -81,6 +81,15 @@ try { caseEnv = WA.caseEnv(profile); } catch (e) { err('profile.json', e.message
   chk(gv.audit.otherFederalAwards <= f.revenue.otherGrantsAndContracts, 'other federal awards exceed other grants and contracts');
   chk(gv.delegation.cfoBudgeted < gv.delegation.ceoBudgeted && gv.delegation.ceoUnbudgeted < gv.delegation.ceoBudgeted, 'delegation limits are out of order');
   chk(gv.reserveRequest > gv.delegation.ceoUnbudgeted && gv.reserveRequest < gv.reserve.boardDesignated, 'the reserve request must exceed the CEO limit and fit inside the reserve');
+  // compliance: the overpayment, breach and screening examples must fit the rules they illustrate and the rest of the profile
+  const cp = f.compliance, nv = cp.nurseVisits, br = cp.breach, sc = cp.screening;
+  chk(near((1 - nv.medicarePaidShare) * rb.medicare.revenue, mc.maximum), 'the Medicare paid share does not match the coinsurance already in the profile');
+  chk(nv.months <= 72 && nv.claimsPerMonth * nv.months < vp.byPayer.medicare, 'the nurse-visit claims must fall inside the six-year lookback and be fewer than a year of Medicare visits');
+  chk(nv.sampleErrors < nv.sampleSize && nv.investigationDays <= 180, 'the audit sample or the investigation length is out of range');
+  chk(br.homeStateResidents > 500 && br.otherStateA <= 500 && br.otherStateB <= 500, 'the breach must pass the media line in the home state only');
+  chk(br.smallBreachRecords < 500 && br.smallBreachDayOfYear <= 365, 'the small breach must be under 500 records and inside the year');
+  chk(br.earlyNoticeDays + br.assessmentDays < 60, 'the breach example must still be inside the 60-day notice period');
+  chk(sc.people > f.governance.board.members && sc.excludedMonths > 0 && sc.excludedMonthlyCost > 0, 'the screening figures are out of range');
   // debt: every derived figure must tie to its inputs
   const dx = f.debt.existing, dp = f.debt.proposed;
   chk(near(dx.bond.outstanding * dx.bond.rate, dx.bond.annualInterest), 'existing bond interest is not balance times rate');

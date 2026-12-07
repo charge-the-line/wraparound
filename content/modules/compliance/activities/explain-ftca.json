@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "explain-ftca",
+  "type": "teach-back",
+  "title": "Explain the coverage",
+  "summary": "The new treasurer notices there is no malpractice premium in the budget. Explain what stands in its place and what it leaves uncovered.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": [
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "usc-233",
+      "locator": "42 U.S.C. § 233(a), (g)(1)(A), (g)(1)(D), (g)(5), (h)"
+    },
+    {
+      "ref": "cfr-6-6",
+      "locator": "42 CFR § 6.6(a), (c), (d), (e)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch21",
+      "locator": "\"Requirements\"; \"Demonstrating Compliance\" a through d; \"Related Considerations\""
+    },
+    {
+      "ref": "hrsa-ftca-policy-manual",
+      "locator": "Sections on covered individuals, covered activities (moonlighting) and other insurance"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "audience": "Marcus, a patient member elected treasurer last month. He owns a small trucking company and buys a great deal of insurance.",
+    "prompt": "Marcus has read the budget line by line. He says: \"I pay more for liability insurance on twelve trucks than you show for a whole health system. There is no malpractice premium anywhere. Are we uninsured? And if the government has us covered, why are we buying any insurance at all?\" Answer him.\n\nBackground, from the statute and HRSA. A health center that HRSA has deemed, and its officers, board members, employees and certain contractors, are treated as employees of the Public Health Service for claims of injury \"resulting from the performance of medical, surgical, dental, or related functions.\" The remedy against the United States takes the place of a suit against them. Deeming lasts a calendar year and needs an application each time. A contractor is included only when working an average of at least 32½ hours a week for the health center, or when providing family practice, general internal medicine, general pediatrics or obstetrics and gynecology. Coverage applies to work within the scope of employment and the approved project. HRSA's manual says deemed status \"does not imply FTCA coverage in all cases.\" This is the same coverage that Margin & Mission tied to scope when Kestrel Bay planned its new site.\n\n((typical)) Health centers usually buy general liability, directors' and officers', employment practices, property, vehicle and cyber coverage, and often a \"gap\" policy for clinical work the federal coverage might not reach. HRSA leaves that decision to the health center. Kestrel Bay's own policies are invented for the course.",
+    "limits": {
+      "maxWords": 220,
+      "avoid": [
+        "deemed",
+        "FTCA",
+        "tort",
+        "scope of project",
+        "indemnify",
+        "occurrence"
+      ]
+    },
+    "mustCover": [
+      "A federal law treats Kestrel Bay and its staff as federal employees for malpractice claims, so a patient's claim is brought against the United States and not against the health center or the clinician",
+      "It is not automatic: Kestrel Bay applies to HRSA and is approved (\"deemed\") one calendar year at a time",
+      "It covers medical, dental and related care given within a person's job at Kestrel Bay and within the health center's approved scope",
+      "It does not cover other risks such as property, vehicles, employment claims, data breaches or the board's own decisions, or a clinician's work outside the health center",
+      "Staying approved depends on doing the work: checking clinicians' credentials, running a risk management program and reporting on it to the board",
+      "So Kestrel Bay still buys other insurance, and that is a choice it makes, not something the coverage replaces"
+    ],
+    "values": {},
+    "modelAnswer": "Marcus, we are covered for malpractice, and the reason there is no premium is that the insurer is the federal government.\n\nA federal law treats a health center like ours, and the people who work for it, as federal employees when a patient claims that medical or dental care harmed them. The patient's claim goes against the United States. Government lawyers defend it and the government pays. The patient is not left without a remedy, and our doctors are not sued personally.\n\nIt is not automatic. We apply every year, and we have to show that we check every clinician's license and training, run a program to catch and reduce risks to patients, and report on it to this board. If we let that slip, we could lose the approval.\n\nIt is also narrow. It covers care given by our people, in their jobs here, in the services and sites we are approved for. It does not cover a doctor's weekend work somewhere else. It does not cover a fall in the parking lot, a van accident, an employee's lawsuit, a data breach or a claim against this board for a decision it made.\n\nSo we still buy insurance for all of those. You will see those premiums in the budget, and it is fair to ask each year whether the limits are right.",
+    "tutor": "You are a patient tutor helping a health center finance leader practice explaining Federal Tort Claims Act coverage to a new board treasurer with a business background and no legal training.\n\nContext: the health center is fictional (Kestrel Bay Community Health Centers). Under 42 U.S.C. 233(g) and 42 CFR 6.6, a health center that HRSA has deemed, and its officers, board members, employees and certain contractors, are treated as Public Health Service employees for claims of personal injury resulting from medical, surgical, dental or related functions, within the scope of employment and the approved project; the remedy against the United States is exclusive. Deeming is for one calendar year and needs an annual application. HRSA's Compliance Manual (Chapter 21) requires credentialing and privileging, a risk management program with training, quarterly assessments and an annual report to the board, and a claims management process. Deemed status does not mean coverage in every case, and the coverage does not reach general liability, directors' and officers' liability, employment, property, vehicle or cyber risks, or a clinician's outside work. Buying other insurance is the health center's own decision.\n\nMy explanation is below. Please:\n1. Tell me which of these points I covered and which I missed:\n{{mustCover}}\n2. Point out any jargon a business owner would not follow.\n3. Point out anything I overstated, especially any suggestion that the coverage is automatic or covers everything, and anything I stated as a federal requirement that is only this health center's choice.\n4. Ask me one follow-up question Marcus might ask.\nDo not rewrite it for me.\n\nMy explanation:\n{{response}}"
+  }
+}

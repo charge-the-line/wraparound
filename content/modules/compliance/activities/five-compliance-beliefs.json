@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "id": "five-compliance-beliefs",
+  "type": "gap-check",
+  "title": "Five compliance beliefs",
+  "summary": "Five quick questions on patient discounts and gifts, employed physicians, a curious look at a chart, and not knowing the law.",
+  "minutes": 8,
+  "difficulty": 2,
+  "objectives": [
+    "o3",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "usc-1320a-7b",
+      "locator": "42 U.S.C. § 1320a-7b(b)(1), (b)(2), (b)(3)(D), (h)"
+    },
+    {
+      "ref": "cfr-1001-952",
+      "locator": "42 CFR § 1001.952(k)(2)"
+    },
+    {
+      "ref": "usc-1320a-7a",
+      "locator": "42 U.S.C. § 1320a-7a(a)(5), (i)(6)"
+    },
+    {
+      "ref": "cfr-1003-110",
+      "locator": "42 CFR § 1003.110, definition of \"Remuneration\", paragraph (4) (preventive care incentives)"
+    },
+    {
+      "ref": "cfr-1003-1000",
+      "locator": "42 CFR § 1003.1000(a)"
+    },
+    {
+      "ref": "oig-nominal-value-2016",
+      "locator": "Policy statement on gifts of nominal value (December 2016)"
+    },
+    {
+      "ref": "cfr-411-353",
+      "locator": "42 CFR § 411.353(a)"
+    },
+    {
+      "ref": "cfr-411-351",
+      "locator": "42 CFR § 411.351, definitions of \"Designated health services\" and \"Outpatient prescription drugs\""
+    },
+    {
+      "ref": "cfr-411-357",
+      "locator": "42 CFR § 411.357(c)"
+    },
+    {
+      "ref": "cfr45-164-402",
+      "locator": "45 CFR § 164.402, definition of \"Breach\", paragraphs (1)(i) and (2)"
+    },
+    {
+      "ref": "cfr45-164-404",
+      "locator": "45 CFR § 164.404(a), (b)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "intro": "Answer quickly, from what you already believe. The feedback is about your thinking, not your score.\n\n((typical)) Health centers usually write the answers to the first two questions into a sliding fee policy and a patient incentive policy, so that front-desk staff are not deciding them one patient at a time.",
+    "values": {
+      "nominalItem": 15,
+      "nominalYear": 75
+    },
+    "questions": [
+      {
+        "q": "Kestrel Bay breaks the kickback law when it reduces a Medicare patient's coinsurance under its sliding fee scale.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You know that waiving a patient's share can be a kickback, and that is right as a general rule. But the statute carves this case out by name. It does not apply to a waiver of Medicare Part B coinsurance \"by a Federally qualified health care center with respect to an individual who qualifies for subsidized services\" under the Public Health Service Act. The sliding fee is what the health center law requires of Kestrel Bay. What the exception does not cover is waiving coinsurance for everyone, whatever their income."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know the statute protects this by name. Note its limit: the patient has to qualify for the discount. A blanket waiver for every Medicare patient is not what the exception describes."
+          }
+        ]
+      },
+      {
+        "q": "A yearly checkup is preventive care, so Kestrel Bay may hand each Medicare or Medicaid patient cash for coming to one.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You found the right exception and missed its limit. A separate law penalizes giving a Medicare or Medicaid patient something the giver \"knows or should know is likely to influence\" the patient's choice of provider. Incentives that promote preventive care are excepted, but the regulation says they may not include \"cash or instruments convertible to cash.\" OIG's policy on small gifts has the same limit: items worth no more than {{nominalItem|usd}} each or {{nominalYear|usd}} a year for each patient, and never cash or cash equivalents. Whether a particular store gift card counts as a cash equivalent depends on OIG statements this course did not read, so ask counsel before using one."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know the preventive care exception stops at cash. What Kestrel Bay can give without a closer look is small and not cash: OIG's policy allows items worth no more than {{nominalItem|usd}} each or {{nominalYear|usd}} a year for each patient. Other exceptions exist, for example for help that promotes access to care and carries a low risk of harm, and each has its own conditions."
+          }
+        ]
+      },
+      {
+        "q": "The physician self-referral law (the Stark law) is about private practices. It cannot reach a health center whose physicians are all employees.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are thinking of ownership, and the law also covers pay. A physician may not refer a Medicare patient for a designated health service to an entity the physician has a financial relationship with, and a salary is one. The list of designated services includes clinical laboratory services and outpatient prescription drugs, and Kestrel Bay has a laboratory and a pharmacy. What keeps employed physicians inside the law is the employment exception: pay for identifiable services, at fair market value, not set by the volume or value of the physician's referrals, under an arrangement that would make commercial sense with no referrals at all. So the question for a CFO is how physicians are paid. A bonus that rises with prescriptions sent to the in-house pharmacy would fail. One open point: the regulation leaves out services paid inside a composite rate, and this course did not settle how that applies to Medicare's health center payment. Drugs dispensed by the pharmacy are billed separately in any case."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know a salary is a financial relationship. The employment exception is what Kestrel Bay relies on, and it fails if pay follows the volume or value of referrals, for example a bonus tied to prescriptions filled at the in-house pharmacy."
+          }
+        ]
+      },
+      {
+        "q": "A nurse opens her neighbor's chart out of curiosity and tells no one. The information never left the building, so there has been no breach.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are treating a breach as information leaving. The rule's definition starts earlier: a breach is the \"acquisition, access, use, or disclosure\" of protected health information in a way the Privacy Rule does not permit. Access is enough. It is presumed to be a breach unless Kestrel Bay shows a \"low probability that the protected health information has been compromised\" through a documented risk assessment. There is an exception for a staff member's unintentional access, but only if it was \"in good faith and within the scope of authority.\" The course's reading is that curiosity about a neighbor is neither. If the assessment does not come out low, the neighbor is told in writing within 60 days of discovery."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know access alone can be a breach. The next step is a documented risk assessment, not an assumption either way: the rule presumes a breach unless the assessment shows a low probability that the information was compromised."
+          }
+        ]
+      },
+      {
+        "q": "A manager who had never heard of the Anti-Kickback Statute cannot be guilty of violating it.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are reading \"knowingly and willfully\" as knowing the statute. Congress closed that door in the statute itself: a person \"need not have actual knowledge of this section or specific intent to commit a violation of this section.\" What has to be knowing and willful is the conduct, paying or taking something of value to bring in federal program business. This is why training is one of the seven elements: the law does not excuse a manager who was never told."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know the statute says a person \"need not have actual knowledge of this section.\" The conduct has to be knowing and willful. Knowledge of the citation does not."
+          }
+        ]
+      }
+    ]
+  }
+}

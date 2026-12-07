@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "kbchc",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "fictional": true,
   "name": "Kestrel Bay Community Health Centers",
   "shortName": "Kestrel Bay",
@@ -292,6 +292,32 @@
         "questionedCosts": 38000
       },
       "reserveRequest": 400000
+    },
+    "compliance": {
+      "nurseVisits": {
+        "claimsPerMonth": 40,
+        "months": 28,
+        "medicarePaidShare": 0.8,
+        "sampleSize": 60,
+        "sampleErrors": 9,
+        "investigationDays": 75
+      },
+      "breach": {
+        "homeStateResidents": 2180,
+        "otherStateA": 70,
+        "otherStateB": 50,
+        "daysUndetected": 19,
+        "earlyNoticeDays": 6,
+        "assessmentDays": 21,
+        "smallBreachRecords": 14,
+        "smallBreachDayOfYear": 250
+      },
+      "screening": {
+        "people": 640,
+        "vendors": 420,
+        "excludedMonths": 14,
+        "excludedMonthlyCost": 4800
+      }
     }
   },
   "vars": {
@@ -1073,6 +1099,96 @@
     "reserveRequest": {
       "path": "governance.reserveRequest",
       "label": "Scenario: unbudgeted request against the reserve",
+      "unit": "usd"
+    },
+    "nurseClaimsPerMonth": {
+      "path": "compliance.nurseVisits.claimsPerMonth",
+      "label": "Overpayment example: nurse-only Medicare claims a month",
+      "unit": "int"
+    },
+    "nurseMonths": {
+      "path": "compliance.nurseVisits.months",
+      "label": "Overpayment example: months the pattern ran",
+      "unit": "int"
+    },
+    "medicarePaidShare": {
+      "path": "compliance.nurseVisits.medicarePaidShare",
+      "label": "Share of the Medicare rate paid by Medicare (the rest is coinsurance)",
+      "unit": "pct0"
+    },
+    "auditSample": {
+      "path": "compliance.nurseVisits.sampleSize",
+      "label": "Overpayment example: claims in the internal audit sample",
+      "unit": "int"
+    },
+    "auditSampleErrors": {
+      "path": "compliance.nurseVisits.sampleErrors",
+      "label": "Overpayment example: nurse-only claims found in the sample",
+      "unit": "int"
+    },
+    "investigationDays": {
+      "path": "compliance.nurseVisits.investigationDays",
+      "label": "Overpayment example: days the investigation took",
+      "unit": "int"
+    },
+    "breachHomeState": {
+      "path": "compliance.breach.homeStateResidents",
+      "label": "Breach example: affected residents of the home state",
+      "unit": "int"
+    },
+    "breachOtherA": {
+      "path": "compliance.breach.otherStateA",
+      "label": "Breach example: affected residents of a second state",
+      "unit": "int"
+    },
+    "breachOtherB": {
+      "path": "compliance.breach.otherStateB",
+      "label": "Breach example: affected residents of a third state",
+      "unit": "int"
+    },
+    "breachUndetectedDays": {
+      "path": "compliance.breach.daysUndetected",
+      "label": "Breach example: days from first access to confirmation",
+      "unit": "int"
+    },
+    "breachEarlyNoticeDays": {
+      "path": "compliance.breach.earlyNoticeDays",
+      "label": "Breach example: days between the first staff report and confirmation",
+      "unit": "int"
+    },
+    "breachAssessmentDays": {
+      "path": "compliance.breach.assessmentDays",
+      "label": "Breach example: days from confirmation to a finished risk assessment",
+      "unit": "int"
+    },
+    "smallBreachRecords": {
+      "path": "compliance.breach.smallBreachRecords",
+      "label": "Small breach example: individuals affected",
+      "unit": "int"
+    },
+    "smallBreachDay": {
+      "path": "compliance.breach.smallBreachDayOfYear",
+      "label": "Small breach example: day of the calendar year it was discovered",
+      "unit": "int"
+    },
+    "screenedPeople": {
+      "path": "compliance.screening.people",
+      "label": "Exclusion screening: people screened each month",
+      "unit": "int"
+    },
+    "screenedVendors": {
+      "path": "compliance.screening.vendors",
+      "label": "Exclusion screening: vendors screened each month",
+      "unit": "int"
+    },
+    "excludedMonths": {
+      "path": "compliance.screening.excludedMonths",
+      "label": "Exclusion example: months an excluded clerk was placed at Kestrel Bay",
+      "unit": "int"
+    },
+    "excludedMonthlyCost": {
+      "path": "compliance.screening.excludedMonthlyCost",
+      "label": "Exclusion example: monthly cost paid for the clerk",
       "unit": "usd"
     }
   }

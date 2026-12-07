@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "id": "the-nurse-visits",
+  "type": "scenario",
+  "title": "The nurse visits",
+  "summary": "The internal auditor finds nurse-only appointments billed to Medicare as encounters. Decide how to investigate, how far back to go, how to repay and whom to tell.",
+  "minutes": 18,
+  "difficulty": 3,
+  "objectives": [
+    "o1",
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr-401-305",
+      "locator": "42 CFR § 401.305(a)(2), (b)(1), (b)(3), (d), (f)"
+    },
+    {
+      "ref": "usc-1320a-7k",
+      "locator": "42 U.S.C. § 1320a-7k(d)(1)"
+    },
+    {
+      "ref": "cms-mbpm-ch13",
+      "locator": "Section 120.3"
+    },
+    {
+      "ref": "usc-31-3729",
+      "locator": "31 U.S.C. § 3729(b)(1)"
+    },
+    {
+      "ref": "oig-sdp",
+      "locator": "Section on conduct ineligible for the protocol; section on minimum settlement amounts"
+    },
+    {
+      "ref": "oig-gcpg-2023",
+      "locator": "Element 7, investigations and corrective action; Element 2, compliance officer and board"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "situation": "It is a Thursday. Kestrel Bay's internal auditor brings the compliance officer and the CFO a one-page memo. Of {{auditSample|int}} Medicare claims sampled from the last {{sampleMonths|int}} months at two sites, {{auditSampleErrors|int}} were appointments where the patient saw only a nurse. All were billed and paid as encounters.\n\nThe billing manager is in the room. \"It's a template problem,\" she says. \"Somebody changed the nurse visit type a while back. I can fix the template this afternoon. We don't need to make this into a production.\"\n\nNobody yet knows when the template was changed.\n\nCMS's manual says nursing services like these are incident to a practitioner's care and that providing them \"does not generate a billable visit.\"",
+    "values": {
+      "claims": "nurseClaimsPerMonth * nurseMonths",
+      "paidPerClaim": "medicarePaidShare * medicarePpsRate",
+      "coinsPerClaim": "(1 - medicarePaidShare) * medicarePpsRate",
+      "overpaid": "nurseClaimsPerMonth * nurseMonths * medicarePaidShare * medicarePpsRate",
+      "coinsOwed": "nurseClaimsPerMonth * nurseMonths * (1 - medicarePaidShare) * medicarePpsRate",
+      "suspensionMax": 180,
+      "lookbackYears": 6,
+      "sampleMonths": 3,
+      "sampleOnly": "sampleMonths * nurseClaimsPerMonth * medicarePaidShare * medicarePpsRate",
+      "sdpMinimum": 20000
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "The template can be fixed today. What else has to start today?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Nothing. Fix the template and review the numbers again next quarter.",
+            "guide": "After this meeting, what does Kestrel Bay know about money it has already been paid? What does the rule say about a person who knowingly retains an overpayment?"
+          },
+          {
+            "id": "b",
+            "text": "Fix the template, hold any unbilled nurse appointments, and open an investigation into when it started and how many claims were paid.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "Refund the {{auditSampleErrors|int}} sampled claims and close the matter.",
+            "guide": "The sample was {{auditSample|int}} claims from two sites. What caused the errors, and would that cause stop at the edge of the sample?"
+          }
+        ],
+        "reveal": "Kestrel Bay has now identified an overpayment. The rule says a person has identified one when the person \"knowingly receives or retains\" it, and the auditor's memo is actual knowledge of at least {{auditSampleErrors|int}} claims.\n\nThe same rule gives time to find the rest, on conditions. The deadline is suspended while the organization \"conducts a timely, good-faith investigation to determine whether related overpayments exist,\" meaning overpayments from \"the same or similar cause or reason.\" A template is exactly that kind of cause. The suspension ends when the investigation concludes and the total is calculated, and in any case {{suspensionMax|int}} days after the first identification.\n\nFixing the template stops new errors. It does nothing about the money already received. Refunding only the sample would return a small part of a debt Kestrel Bay has reason to know is larger."
+      },
+      "n2": {
+        "prompt": "The information technology team finds the change: the template was altered {{nurseMonths|int}} months ago. How far back should the review go?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The {{sampleMonths|int}} months the auditor sampled. That is what the audit covered.",
+            "guide": "Is the overpayment defined by what the auditor happened to sample, or by what Medicare paid that it should not have?"
+          },
+          {
+            "id": "b",
+            "text": "All {{nurseMonths|int}} months, since every one is inside the {{lookbackYears|int}}-year lookback period.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "text": "The current fiscal year. Earlier years are closed.",
+            "guide": "Does the overpayment rule mention fiscal years or closed books? What period does it name?"
+          }
+        ],
+        "reveal": "The duty applies to an overpayment identified \"within 6 years of the date the overpayment was received.\" Closing the books does not shorten it.\n\nThe full review finds about {{nurseClaimsPerMonth|int}} claims a month: {{claims|int}} claims, and {{overpaid|usd}} paid by Medicare. Had Kestrel Bay stopped at the sampled months it would have returned about {{sampleOnly|usd}} and kept the rest knowing it was there.\n\nThe review also has to say how the total was reached. If an organization uses a statistical sample and extrapolates, the rule requires it to \"describe the statistically valid sampling and extrapolation methodology in the report.\" Kestrel Bay could list every claim, so it did."
+      },
+      "n3": {
+        "prompt": "The total is known on day {{investigationDays|int}}. How should Kestrel Bay return the money?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Bill fewer visits over the next few months until it evens out.",
+            "guide": "The law says to report the overpayment and give the reason in writing. Who would know what had happened if future claims were simply held back?"
+          },
+          {
+            "id": "b",
+            "text": "Report and return {{overpaid|usd}} through the Medicare contractor's refund or claim adjustment process, with a written explanation of the cause, and refund the coinsurance that was collected.",
+            "best": true,
+            "next": "n4"
+          },
+          {
+            "id": "c",
+            "text": "Wait for the next Medicare audit and settle it then.",
+            "guide": "Whose duty is it to report and return under the statute? What happens to an overpayment kept past the deadline?"
+          }
+        ],
+        "reveal": "The statute puts the duty on the provider: \"report and return the overpayment\" and notify the payer \"in writing of the reason for the overpayment.\" The regulation says to use \"an applicable claims adjustment, credit balance, self-reported refund, or other reporting process set forth by the applicable Medicare contractor.\"\n\nQuietly under-billing is not a return. Nothing is reported, no reason is given, and the claims on file stay wrong.\n\nThe {{coinsOwed|usd}} of coinsurance billed on those claims is outside the Medicare overpayment. Kestrel Bay's policy is to refund what patients and second insurers actually paid, because it was charged for a visit that was not billable.\n\n((typical)) Organizations usually send the refund with a short letter: what happened, the period, how the claims were found, the total, and what was changed so it does not recur."
+      },
+      "n4": {
+        "prompt": "Does this need to go to the Office of Inspector General under its Self-Disclosure Protocol, and who inside Kestrel Bay hears about it?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Self-disclose to OIG to be safe, and tell the board once it is settled.",
+            "guide": "What does OIG say the protocol is for? Does it take a matter that involves only an error and an overpayment? And who is the board waiting to hear from?"
+          },
+          {
+            "id": "b",
+            "text": "On these facts it is an error, so the refund goes to the Medicare contractor. The compliance officer reports it to the audit committee now, and counsel is asked to confirm nobody knew earlier.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "c",
+            "text": "No disclosure to anyone outside billing. It has been repaid.",
+            "guide": "Whose job is it to tell the board what the compliance program found? What would the board conclude if it learned of this a year later from someone else?"
+          }
+        ],
+        "reveal": "OIG says its protocol \"is not available for a matter that does not involve potential violations of Federal law for which CMPs are authorized, such as one exclusively involving overpayments or errors,\" and that such a matter \"should be disclosed directly to the appropriate CMS or other responsible contractor.\" A template error found and repaid inside the rule's timetable is that kind of matter.\n\nThe answer changes if the investigation turns up knowledge. Suppose an email shows a supervisor was told a year ago and decided to leave it. Then part of the money was knowingly retained, a penalty is possible, and the protocol is the place for it. OIG's general practice there is a settlement of at least one and a half times the amount paid, with a minimum of {{sdpMinimum|usd}}. ((typical)) That is why organizations bring in counsel before they decide which door to use.\n\nInside Kestrel Bay, the compliance officer takes it to the audit committee at its next meeting: what was found, the amount, the cause, the repayment and the fix. OIG's guidance has the officer reporting to the board directly. The CFO's department made the error, so the CFO should not decide whether the board hears of it."
+      }
+    },
+    "debrief": "The billing manager was right about the cause and wrong about what it meant. A template problem is still {{claims|int}} claims and {{overpaid|usd}}.\n\nFour habits carry over.\n\n- **Stopping the error and repaying the past are two jobs.** The first takes an afternoon. The second is the one with a deadline.\n- **Follow the cause, not the sample.** An audit sample tells you where to look. The cause tells you how far.\n- **Return the money in the open.** Report it, give the reason, and use the contractor's process.\n- **Send errors and misconduct to different places.** An error goes back to the contractor. Evidence that someone knew goes to counsel, and may go to OIG.\n\nThe Medicaid side is still open. What counts as a Medicaid visit is set by each state, so the same appointments need their own review under the state's rules. That belongs to a later phase of this course."
+  }
+}
