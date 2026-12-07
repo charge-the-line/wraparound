@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "id": "the-site-visit-finding",
+  "type": "scenario",
+  "title": "The site visit finding",
+  "summary": "HRSA's site visit report finds one requirement not met, and a condition lands on Kestrel Bay's award. Work out what it is, what to do, and what is at risk.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": [
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "rule",
+  "sources": [
+    {
+      "ref": "hrsa-compliance-manual-ch2",
+      "locator": "\"Progressive action process\"; \"Immediate enforcement actions\"; \"Program compliance and application review selection\""
+    },
+    {
+      "ref": "hrsa-svp-intro",
+      "locator": "\"Purpose\"; \"Site visit report and compliance determinations\""
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch9",
+      "locator": "\"Demonstrating Compliance\" a-d"
+    },
+    {
+      "ref": "hrsa-compliance-manual-intro",
+      "locator": "\"Structure of the Health Center Program Compliance Manual\""
+    },
+    {
+      "ref": "usc-1396d",
+      "locator": "42 U.S.C. § 1396d(l)(2)(B)"
+    },
+    {
+      "ref": "usc-1395x",
+      "locator": "42 U.S.C. § 1395x(aa)(4)"
+    },
+    {
+      "ref": "phsa-340b",
+      "locator": "42 U.S.C. § 256b(a)(4)(A)"
+    },
+    {
+      "ref": "usc-233",
+      "locator": "42 U.S.C. § 233(g)(4)"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "situation": "HRSA's site visit team spent three days at Kestrel Bay last month, about halfway through the current period of performance. The report has arrived, inside the {{reportDays|int}} days HRSA allows itself.\n\nEvery requirement was met but one. Under the sliding fee discount program, the reviewers found that Kestrel Bay's discount schedule was still built on the federal poverty guidelines from two years ago. The Compliance Manual's element is that the schedule \"has incorporated the most recent\" guidelines.\n\nA new Notice of Award follows the report. It carries a condition.\n\nYou are the CFO. The billing office and the sliding fee schedule report to you. The visit and the finding are invented for the course.",
+    "values": {
+      "phaseOne": 90,
+      "phaseTwo": 60,
+      "phaseThree": 30,
+      "implement": 120,
+      "reportDays": 45,
+      "allPhases": "phaseOne + phaseTwo + phaseThree",
+      "statusRevenue": "patientServicesRevenue + pharmacyRevenue"
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "The chief executive reads the notice and asks: \"Is this a fine? Do we owe money back?\"",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Yes. A finding means the grant money spent on sliding fee patients has to be repaid, so we should record a liability.",
+            "guide": "Read what the condition asks for. Does it name an amount, or does it name something to be done and a date?"
+          },
+          {
+            "id": "b",
+            "text": "No. It is a condition on the award: it says what HRSA found, what Kestrel Bay must do, and how long it has. The first deadline is {{phaseOne|int}} days.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "No. It is advice for next time, and nothing is due until the next site visit.",
+            "guide": "A condition is written into the Notice of Award. What does HRSA say happens if a condition is not answered in the time allowed?"
+          }
+        ],
+        "reveal": "A [[condition]] is neither a fine nor a suggestion. HRSA's manual says a health center that fails to demonstrate compliance \"will receive a condition of award/designation,\" and that each condition describes the finding and the requirement, the reason for it, the action needed, the time allowed and how to ask HRSA to reconsider.\n\nThe process is called progressive action, and it has phases. \"Phase One provides ninety (90) days for the health center to submit appropriate documentation that demonstrates compliance\" or, where that applies, an adequate plan to get there. No money is taken at this stage. What has started is a clock."
+      },
+      "n2": {
+        "prompt": "What should Kestrel Bay do with its {{phaseOne|int}} days?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Write an action plan promising to update the schedule at the start of the next fiscal year.",
+            "guide": "How long would it take to rebuild a discount schedule on this year's guidelines? Is there any reason this cannot be finished well inside the first phase?"
+          },
+          {
+            "id": "b",
+            "text": "Ask HRSA to reconsider, since no patient complained and the difference in the guidelines is small.",
+            "guide": "Reconsideration is for a finding that is wrong. Is this one wrong on the facts? Does the manual's element ask whether patients complained?"
+          },
+          {
+            "id": "c",
+            "text": "Rebuild the schedule on the current guidelines now, put it into use, send HRSA the documentation, and find out why the update was missed.",
+            "best": true,
+            "next": "n3"
+          }
+        ],
+        "reveal": "This finding can be fixed in days, so fix it and send the proof. HRSA is asking for documentation that the element is now met: a schedule that \"has incorporated the most recent\" guidelines and is in use. A plan to do it later is for problems that cannot be solved inside the phase.\n\nThen look at the two things the condition does not ask about.\n\n- **Why it was missed.** Nobody at Kestrel Bay owned the job of picking up new guidelines when they are published. Put a name and a date on it. HRSA says health centers \"should use the Compliance Manual, the SVP, and other site visit resources\" to \"regularly assess and ensure ongoing compliance,\" which means reading the elements between visits and not just before one. (SVP is the Site Visit Protocol the reviewers follow.)\n- **Who was affected.** If the guidelines rose in those two years, some patients were placed in a smaller discount than the current guidelines would have given them. The manual does not say what to do about that. Working out who they are and whether to refund them is Kestrel Bay's own decision, and the course's view is that the question should be asked."
+      },
+      "n3": {
+        "prompt": "A board member asks at the next meeting: \"Suppose we had ignored it. What would HRSA have done?\"",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Sent more letters. Conditions are common and HRSA does not act on them.",
+            "guide": "What does the manual say happens when a condition is still open at the end of the third phase?"
+          },
+          {
+            "id": "b",
+            "text": "Taken back this year's grant as soon as the {{phaseOne|int}} days ran out.",
+            "guide": "How many phases does progressive action have, and how many days in each? What comes at the end of the last one?"
+          },
+          {
+            "id": "c",
+            "text": "Given {{phaseTwo|int}} more days, then {{phaseThree|int}} more. After that HRSA can find that Kestrel Bay has failed to comply and end all or part of the award. Even short of that, failing to show compliance can cost Kestrel Bay a full-length award at its next competition.",
+            "best": true,
+            "next": "n4"
+          }
+        ],
+        "reveal": "After Phase One come Phase Two, with \"an additional sixty (60) days,\" and Phase Three, with \"an additional thirty (30) days\": {{allPhases|int}} days in all. Where a plan is needed, there are also {{implement|int}} days to carry it out. If the condition is still open after Phase Three, \"the organization will be determined to have failed to comply with the terms and conditions of the Health Center Program award or designation,\" and its period of performance \"may be shortened through the termination of all or part of the Federal award.\" HRSA may then hold a competition to find another organization to serve the area.\n\nThere is a quieter cost before that. A health center that has not demonstrated compliance when it competes for its next award \"may only be awarded\" funding \"for a one-year period of performance,\" and HRSA \"will not fund a third consecutive one-year period.\"\n\nHRSA can also move faster than this in a few serious situations, such as misrepresentation, a documented threat to public health or welfare, or a health center that can no longer operate. A stale discount schedule is not one of them."
+      },
+      "n4": {
+        "prompt": "The same board member asks: \"So at the very worst, what would we have lost?\"",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The grant: {{section330Grant|usd}}, about a ninth of revenue.",
+            "guide": "What is attached to being an organization that receives the grant? Look back at \"What a health center is.\""
+          },
+          {
+            "id": "b",
+            "text": "Nothing beyond some embarrassment. Medicare, Medicaid and 340B are separate programs with their own rules.",
+            "guide": "They are separate programs. What do their definitions of an eligible health center point back to?"
+          },
+          {
+            "id": "c",
+            "text": "The grant, and with it the standing that the health center payment rates, the 340B discount and the malpractice coverage depend on.",
+            "best": true,
+            "next": "end"
+          }
+        ],
+        "reveal": "The grant is {{section330Grant|usd}}. What rests on it is larger. Medicare and Medicaid define a Federally Qualified Health Center as an organization receiving a Section 330 grant, or one HRSA finds meets the requirements for one. The 340B statute borrows that definition. The malpractice coverage is for an entity \"receiving Federal funds under section 254b.\"\n\nThe course's reading is that an organization that lost its award for not meeting the requirements would put all three in question, and at Kestrel Bay patient services and pharmacy together are {{statusRevenue|usd}} of {{totalRevenue|usd}}. HRSA's manual does not spell out that chain, and each program would make its own decision.\n\nThat is the far end of a long road with many exits, and Kestrel Bay took the first one. It is still the reason a one-line finding about a discount schedule belongs on the board's agenda."
+      }
+    },
+    "debrief": "A condition is HRSA saying: show us this is fixed, by this date.\n\n- **It is not a fine.** No money moves when a condition is placed.\n- **It has a clock:** {{phaseOne|int}}, {{phaseTwo|int}} and {{phaseThree|int}} days, with {{implement|int}} more to carry out a plan where one is needed.\n- **Fix what can be fixed and send the proof.** Plans are for what cannot be done in time.\n- **Look behind the finding:** why it happened, and whether any patient paid for it.\n- **The stake is the status, not only the grant.** Payment rates, drug pricing and malpractice coverage all lean on the award.\n\nOne more link is worth knowing. HRSA's malpractice program reads the same site visit report, and open conditions on clinical staffing or quality improvement \"may impact FTCA deeming\" if they are not resolved before the yearly deeming decision. Covered Entity picks that up. The finance requirements a site visit tests, on billing, budgets and financial systems, come back in Encounter, Step-Down and Consumer Majority."
+  }
+}

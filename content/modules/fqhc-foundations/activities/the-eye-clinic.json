@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "id": "the-eye-clinic",
+  "type": "scenario",
+  "title": "The eye clinic",
+  "summary": "The medical director has an optometrist ready to start in three weeks. Optometry is not on Kestrel Bay's list of approved services. Decide what happens next.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": [
+    "o1",
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "rule",
+  "sources": [
+    {
+      "ref": "hrsa-scope-manual",
+      "locator": "Chapter 1.A, 1.B, 1.D, 1.E; Chapter 3.B, 3.D; Chapter 10.A (and note 126), 10.B"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch4",
+      "locator": "Footnote 1"
+    },
+    {
+      "ref": "hrsa-form-5a",
+      "locator": "Page 2 (\"Optometry\")"
+    },
+    {
+      "ref": "cfr2-200-308",
+      "locator": "2 CFR § 200.308(f)(1)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch19",
+      "locator": "\"Requirements\""
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch21",
+      "locator": "Note under \"Requirements\""
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch9",
+      "locator": "\"Demonstrating Compliance\" a"
+    },
+    {
+      "ref": "hrsa-scope-other-programs",
+      "locator": "\"340B Drug Pricing Program\""
+    },
+    {
+      "ref": "hrsa-patient-def-1996",
+      "locator": "61 Fed. Reg. 55156, 55157-58, part (C), criterion 3"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "situation": "Dr. Anika Rao, Kestrel Bay's medical director, catches you after the leadership meeting. Too many patients with diabetes are missing their yearly eye exam because the nearest optometrist who takes Medicaid is far away and booked for months. An optometrist who is moving to Port Ellis is willing to work two days a week at the largest medical site, and can start in three weeks. A room is free.\n\n\"It's diabetes care,\" she says. \"We already do diabetes care. Can I tell her yes?\"\n\nYou are the CFO. Kestrel Bay's Form 5A does not list optometry. The people and details in this scenario are invented for the course.",
+    "values": {},
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "Can Dr. Rao tell the optometrist yes today?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Yes. Eye exams for patients with diabetes are part of primary medical care, which is already approved.",
+            "guide": "Look at how Form 5A lists services. Is optometry part of the line for general primary medical care, or does it have a line of its own?"
+          },
+          {
+            "id": "b",
+            "text": "Not yet. Optometry is a separate additional service, and it is not in Kestrel Bay's approved project until the board and HRSA approve it.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "Yes. Start now and add optometry to the forms in next year's application.",
+            "guide": "When does HRSA say a change becomes part of the approved project: when the health center starts doing it, or at some other point?"
+          }
+        ],
+        "reveal": "Optometry has its own line on Form 5A, among the additional services. Kestrel Bay has never had it approved, so offering it means adding a service, and HRSA's scope manual says \"Adding or deleting a service or service delivery method\" takes a formal change in scope request. The approval has to come first: a health center must ask for prior approval \"even if there is no associated budget revision,\" and the change counts \"only after the change is approved by HRSA and verified as implemented and operational.\"\n\nDr. Rao's clinical point is sound. Her timing is the problem."
+      },
+      "n2": {
+        "prompt": "Dr. Rao asks who has to sign off, and in what order.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The chief executive, under the delegation of authority. The cost is well inside her limit.",
+            "guide": "The delegation of authority is about spending. Whose authority does HRSA say covers the list of services, whatever they cost?"
+          },
+          {
+            "id": "b",
+            "text": "The board approves adding the service. Then Kestrel Bay sends HRSA a formal request showing the need and how it will be paid for without more grant money. The optometrist starts after HRSA approves.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "text": "Nobody at HRSA. Kestrel Bay tells its project officer by email once the service is running.",
+            "guide": "Is HRSA asking to be told, or asking to approve? Which word does the scope manual use?"
+          }
+        ],
+        "reveal": "The board comes first. HRSA lists approving the health center's services, and any proposed change to the scope, among the board's required authorities, and that the \"governing board has approved the service\" is one of the things HRSA checks before it approves anything. A small price tag does not move the decision to management. Consumer Majority covers what else the board cannot hand off.\n\nThen comes the request to HRSA. For an additional service Kestrel Bay must show that it supports a required service Kestrel Bay already provides, which diabetes care does, and that there is \"a demonstrated need\" for it among the people Kestrel Bay serves. Every change in scope must also be done \"without additional Health Center Program federal award funding\" and must \"not shift resources away from carrying out the current HRSA-approved scope of project.\" That last part is the CFO's to show: where the optometrist's pay and equipment come from, and what the visits are expected to bring in."
+      },
+      "n3": {
+        "prompt": "The optometrist says she will take another job if she cannot start in three weeks. The chief executive asks you: \"What exactly do we risk if she starts before HRSA answers?\"",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Nothing, provided no grant dollars are spent on her. Scope only limits what the grant pays for.",
+            "guide": "How does HRSA define the project: as what the grant pays for, or as something wider? What did \"Where the grant fits\" show about the rules and the other eight-ninths of revenue?"
+          },
+          {
+            "id": "b",
+            "text": "Until it is approved the eye clinic is a separate line of business. Its costs must stay out of the health center's budget, and Kestrel Bay cannot count on the malpractice coverage, the 340B discount or the health center payment rates for it.",
+            "best": true,
+            "next": "n4"
+          },
+          {
+            "id": "c",
+            "text": "The whole grant. HRSA ends the award of a health center that acts outside its scope.",
+            "guide": "That is the end of a long road, not its first step. What does HRSA do first when a health center has not met a requirement? \"The site visit finding\" walks through it."
+          }
+        ],
+        "reveal": "The approved project is not just what the grant buys. HRSA says it is \"supported by Health Center Program award funds and other sources of revenue,\" and that it \"does not include any other lines of business.\" An eye clinic that starts early is one of those other lines. Here is what follows.\n\n- **Its costs are kept apart.** The costs of another line of business must be excluded from the project's budget. It has to carry itself, including a fair share of the room and the front desk. Step-Down shows how shared costs are divided.\n- **Malpractice coverage.** The federal coverage is tied to the approved project. HRSA's manual warns that deemed status \"does not imply FTCA coverage in all cases.\" Kestrel Bay would need to buy a policy for her, or she would be working without one. Covered Entity covers this.\n- **340B.** HRSA's patient definition asks that the care be \"consistent with the service or range of services for which grant funding or Federally-qualified health center look-alike status has been provided to the entity.\" Prescriptions from an unapproved service are the kind The Spread teaches you to keep out.\n- **Payment and the sliding fee.** The sliding fee program is required for services in the approved project. Outside it, Kestrel Bay would be running an ordinary optometry practice, with its own fees and its own contracts with insurers. That Medicare and Medicaid would not pay their health center rates for it is the course's reading; the payers' own rules decide, and Encounter covers them.\n\nNone of this is a penalty. It is what being outside the project means. The honest answer to the chief executive is that starting early is possible only as a separate business with its own insurance and its own books. The course's view is that asking the optometrist for a later start date and filing the request this week is the simpler path."
+      },
+      "n4": {
+        "prompt": "The board votes yes, and some weeks later HRSA approves. The optometrist starts. Dr. Rao asks: \"So Medicaid will raise our rate to cover what she costs?\"",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Yes. HRSA's approval changes the scope, and the Medicaid rate follows the scope.",
+            "guide": "Two different things are both called a change in scope. Which agency approved this one, and which agency sets the Medicaid rate?"
+          },
+          {
+            "id": "b",
+            "text": "Not by itself. A change in the Medicaid rate is a separate request to the state Medicaid agency, under the state's own rules. The 340B records and the Medicare enrollment are separate too.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "c",
+            "text": "No. A health center's Medicaid rate can never change once it is set.",
+            "guide": "Encounter describes a way the rate can be adjusted when the services a health center offers change. Who would Kestrel Bay ask?"
+          }
+        ],
+        "reveal": "HRSA says so directly: a change in scope of project under the Health Center Program \"is not the same as a state-approved change in the scope of services which may result in an increase or decrease in Federally Qualified Health Center (FQHC) Medicaid reimbursement,\" and the state Medicaid agency \"must be contacted directly.\" Each state writes its own rules for that request. Encounter introduces it.\n\nThe same goes for the other programs. HRSA says changes to the scope \"do not automatically update\" in the 340B database, and benefits of other programs \"are not guaranteed solely by\" having a service in scope. The approval letter from HRSA starts a checklist. It does not finish one."
+      }
+    },
+    "debrief": "Dr. Rao was right about the patients and wrong about the paperwork, and the paperwork is not a formality.\n\n- **The list of services is closed.** A health center offers what is on Form 5A. Anything else, however sensible, is added by the board and approved by HRSA before it starts.\n- **The board decides, whatever the cost.** A spending limit in the delegation of authority does not reach this decision.\n- **The CFO has a part in the request.** HRSA wants to see that the service needs no new grant money and takes nothing from the existing project. That is a budget.\n- **Outside the project means on your own:** separate costs, separate insurance, and no leaning on the health center's rates or drug discount.\n- **HRSA's yes is one of several.** The state Medicaid agency, the 340B database and Medicare each need their own update.\n\nA request filed the week the idea came up costs Kestrel Bay some waiting. Starting first could have cost it an uninsured clinician and a set of books to untangle."
+  }
+}

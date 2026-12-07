@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "id": "service-area-and-need",
+  "type": "calc",
+  "title": "Service area and need",
+  "summary": "Test Kestrel Bay's service area against HRSA's 75 percent measure, then work out how much of the area's need Kestrel Bay is meeting.",
+  "minutes": 14,
+  "difficulty": 2,
+  "objectives": [
+    "o2",
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "phsa-330",
+      "locator": "42 U.S.C. § 254b(a)(1), (b)(3)(A), (k)(3)(J)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch3",
+      "locator": "\"Requirements\"; \"Demonstrating Compliance\" a, b"
+    },
+    {
+      "ref": "hrsa-scope-manual",
+      "locator": "Chapter 2.B"
+    },
+    {
+      "ref": "hrsa-uds-manual-2026",
+      "locator": "Instructions for the Patients by ZIP Code Table"
+    },
+    {
+      "ref": "hrsa-form-5b",
+      "locator": "Page 2, \"Service Area Zip Codes\""
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "setup": "A health center's [[service area]] is the area it has told HRSA it serves. The statute calls it the catchment area. The Compliance Manual requires a health center to \"define and annually review the boundaries\" of it and to assess the unmet need in it at least once every three years.\n\nThe area is recorded as ZIP codes on Form 5B. HRSA's measure is that those ZIP codes include the ones \"in which at least 75 percent of current health center patients reside,\" using the count of patients by ZIP code in the yearly UDS report.\n\nKestrel Bay's service area is invented for the course.\n\n- ZIP codes on Form 5B: {{areaZips|int}}\n- People living in them: {{areaPopulation|int}}\n- Of those, people at or below 200 percent of the federal poverty guidelines: {{areaLowIncome|int}}\n- Kestrel Bay patients who live in them: {{patientsInArea|int}} of {{totalPatients|int}}\n- Of those, patients at or below 200 percent of the guidelines: {{lowIncomePatientsInArea|int}}\n\nThe area includes a low-income population that the Secretary of Health and Human Services has designated as a [[medically underserved population]].\n\n((typical)) Dividing a health center's patients by the people living in its area gives a [[penetration rate]]. Health centers use figures like it in planning and in grant applications. No federal rule sets a rate a health center must reach.\n\nEnter percentages to one decimal place.",
+    "inputs": [
+      "areaZips",
+      "areaPopulation",
+      "areaLowIncome",
+      "totalPatients",
+      "patientsInArea",
+      "lowIncomePatientsInArea",
+      "totalVisits"
+    ],
+    "values": {
+      "outside": "totalPatients - patientsInArea",
+      "halfUnserved": "(areaLowIncome - lowIncomePatientsInArea) / 2",
+      "perPatient": "totalVisits / totalPatients",
+      "floor": 0.75
+    },
+    "steps": [
+      {
+        "id": "inAreaShare",
+        "prompt": "What share of Kestrel Bay's patients live in the ZIP codes on Form 5B?",
+        "expr": "patientsInArea / totalPatients",
+        "expected": 0.85,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{patientsInArea|int}} ÷ {{totalPatients|int}} = {{inAreaShare|pct1}}, above HRSA's {{floor|pct0}} measure. The other {{outside|int}} patients come from outside the area, and Kestrel Bay serves them all the same."
+      },
+      {
+        "id": "penetrationAll",
+        "prompt": "What share of everyone living in the service area is a Kestrel Bay patient?",
+        "expr": "patientsInArea / areaPopulation",
+        "expected": 0.204,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{patientsInArea|int}} ÷ {{areaPopulation|int}} = {{penetrationAll|pct1}}. About one resident in five."
+      },
+      {
+        "id": "penetrationLow",
+        "prompt": "What share of the area's low-income residents is a Kestrel Bay patient?",
+        "expr": "lowIncomePatientsInArea / areaLowIncome",
+        "expected": 0.42,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{lowIncomePatientsInArea|int}} ÷ {{areaLowIncome|int}} = {{penetrationLow|pct1}}. This is the figure that speaks to the people the program exists for."
+      },
+      {
+        "id": "notReached",
+        "prompt": "How many low-income residents of the area are not Kestrel Bay patients?",
+        "expr": "areaLowIncome - lowIncomePatientsInArea",
+        "expected": 52200,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{areaLowIncome|int}} − {{lowIncomePatientsInArea|int}} = {{notReached|int}} people."
+      },
+      {
+        "id": "visitsForHalf",
+        "prompt": "Suppose Kestrel Bay reached half of them, and each came as often as today's average patient. How many more visits a year would that be?",
+        "expr": "(areaLowIncome - lowIncomePatientsInArea) / 2 * totalVisits / totalPatients",
+        "expected": 91350,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{halfUnserved|int}} people × {{perPatient|dec1}} visits = {{visitsForHalf|int}} visits, on top of today's {{totalVisits|int}}. Need on that scale takes new clinicians and new rooms to meet."
+      }
+    ],
+    "takeaway": "Kestrel Bay reaches {{penetrationLow|pct1}} of the low-income residents of its area. Read that figure with care.\n\n- **\"Not a Kestrel Bay patient\" does not mean \"without care.\"** Some of the {{notReached|int}} see other clinics and private practices. That is why the Compliance Manual asks for more than a ratio: a needs assessment must look at available health resources, health measures such as infant mortality, the share of people below the poverty level, and the makeup of the population.\n- **The gap is the case for growing.** Reaching half of them would add {{visitsForHalf|int}} visits. Margin & Mission tests whether a new site can pay for itself, and Covenant asks what the borrowing does to the balance sheet.\n- **The area is part of the approved project.** The ZIP codes sit on Form 5B, and changing them means going back to HRSA. A health center cannot simply decide one morning to serve somewhere else.\n- **Serving people from outside the area is not a failure.** The {{outside|int}} patients who live elsewhere are Kestrel Bay patients in every sense. HRSA's measure asks that the listed ZIP codes hold at least {{floor|pct0}} of patients, and Kestrel Bay is at {{inAreaShare|pct1}}."
+  }
+}

@@ -545,6 +545,146 @@
           "locator": "42 U.S.C. § 233(g)(1)(A)"
         }
       ]
+    },
+    {
+      "term": "health center",
+      "definition": "An organization that serves a medically underserved population by providing required primary health services, and additional services where appropriate, to all residents of its area. Section 330 of the Public Health Service Act defines it and funds it.",
+      "sources": [
+        {
+          "ref": "phsa-330",
+          "locator": "42 U.S.C. § 254b(a)(1)"
+        }
+      ]
+    },
+    {
+      "term": "look-alike",
+      "definition": "An organization HRSA has found to meet the Health Center Program requirements but that receives no Section 330 grant. It can be a Federally Qualified Health Center and can join 340B, but it cannot be deemed for federal malpractice coverage.",
+      "sources": [
+        {
+          "ref": "hrsa-compliance-manual-intro",
+          "locator": "\"Applicability\""
+        },
+        {
+          "ref": "usc-1396d",
+          "locator": "42 U.S.C. § 1396d(l)(2)(B)(iii)"
+        }
+      ]
+    },
+    {
+      "term": "Federally Qualified Health Center",
+      "definition": "A payment status in Medicare and Medicaid law. It covers Section 330 award recipients, their subrecipients, look-alikes and certain tribal programs, and it is what a per-visit payment rate attaches to.",
+      "sources": [
+        {
+          "ref": "usc-1396d",
+          "locator": "42 U.S.C. § 1396d(l)(2)(B)"
+        },
+        {
+          "ref": "usc-1395x",
+          "locator": "42 U.S.C. § 1395x(aa)(4)"
+        }
+      ]
+    },
+    {
+      "term": "required primary health services",
+      "definition": "The list of services every health center must provide, directly or through contracts or arrangements: basic medical care, laboratory and radiology, preventive care including preventive dental, emergency care, pharmacy as appropriate, referrals, case management, enabling services and health education.",
+      "sources": [
+        {
+          "ref": "phsa-330",
+          "locator": "42 U.S.C. § 254b(b)(1)(A)"
+        }
+      ]
+    },
+    {
+      "term": "additional health services",
+      "definition": "Services beyond the required list that fit the needs of the population served, such as mental health, substance use disorder care, optometry and more dental care. HRSA must approve each one.",
+      "sources": [
+        {
+          "ref": "phsa-330",
+          "locator": "42 U.S.C. § 254b(b)(2)"
+        },
+        {
+          "ref": "hrsa-form-5a",
+          "locator": "Page 2"
+        }
+      ]
+    },
+    {
+      "term": "service area",
+      "definition": "The area a health center serves, called the catchment area in the statute. It is recorded as the ZIP codes on Form 5B and reviewed every year.",
+      "sources": [
+        {
+          "ref": "hrsa-compliance-manual-ch3",
+          "locator": "\"Requirements\" and \"Demonstrating Compliance\" a"
+        },
+        {
+          "ref": "hrsa-scope-manual",
+          "locator": "Chapter 2.B"
+        }
+      ]
+    },
+    {
+      "term": "medically underserved population",
+      "definition": "The population of an area, or a population group, that the Secretary of Health and Human Services has designated as having a shortage of personal health services.",
+      "sources": [
+        {
+          "ref": "phsa-330",
+          "locator": "42 U.S.C. § 254b(b)(3)(A)"
+        }
+      ]
+    },
+    {
+      "term": "Form 5A",
+      "definition": "The HRSA form that lists each service in a health center's scope of project and how it is delivered: directly, by written contract, or by formal written referral.",
+      "sources": [
+        {
+          "ref": "hrsa-form-5a",
+          "locator": "Pages 1-2"
+        },
+        {
+          "ref": "hrsa-scope-manual",
+          "locator": "Chapter 3.A, 3.C"
+        }
+      ]
+    },
+    {
+      "term": "Uniform Data System",
+      "definition": "The yearly report every health center sends HRSA, covering patients, visits, staff, quality measures, costs and revenue for the whole scope of project for the calendar year. Usually called UDS.",
+      "sources": [
+        {
+          "ref": "hrsa-uds-manual-2026",
+          "locator": "Introduction"
+        }
+      ]
+    },
+    {
+      "term": "Operational Site Visit",
+      "definition": "HRSA's review of whether a health center meets the Health Center Program requirements, carried out about halfway through each period of performance using the Site Visit Protocol.",
+      "sources": [
+        {
+          "ref": "hrsa-svp-intro",
+          "locator": "\"Purpose\""
+        }
+      ]
+    },
+    {
+      "term": "condition",
+      "definition": "A term HRSA adds to a health center's award or look-alike designation when the health center has not shown it meets a requirement. It names the finding, the action needed and the time allowed.",
+      "sources": [
+        {
+          "ref": "hrsa-compliance-manual-ch2",
+          "locator": "\"Progressive action overview\" and \"Progressive action process\""
+        }
+      ]
+    },
+    {
+      "term": "penetration rate",
+      "definition": "The share of a population that a health center serves: its patients from a group divided by everyone in that group living in the service area. A planning measure, not a federal test.",
+      "sources": [
+        {
+          "ref": "hrsa-compliance-manual-ch3",
+          "locator": "\"Requirements\" (the factors a needs assessment must use)"
+        }
+      ]
     }
   ]
 }

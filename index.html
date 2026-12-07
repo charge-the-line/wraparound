@@ -101,7 +101,7 @@ html[data-contrast="day"] .card{border-left-color:var(--acc)}
 
 <script>
 'use strict';
-const APP_VERSION = '0.7.0';
+const APP_VERSION = '0.8.0';
 const KEY = 'wraparound';
 const $ = id => document.getElementById(id);
 const esc = WA.esc;
@@ -582,7 +582,7 @@ function importFile(e) {
 }
 function viewCase() {
   const groups = {}; Object.keys(PROFILE.vars).forEach(k => { const top = PROFILE.vars[k].path.split('.')[0]; (groups[top] = groups[top] || []).push(k); });
-  const names = { visits: 'People served', patients: 'People served', revenue: 'Revenue', expenses: 'Expenses and result', operatingMargin: 'Expenses and result', cash: 'Expenses and result', pharmacy: 'Pharmacy', reimbursement: 'Payment by payer', costs: 'Cost centers and allocation statistics', newSite: 'The new site', valueBased: 'Value-based contract examples', governance: 'Board, reserves and authority', compliance: 'Compliance examples', medicareCoinsurance: 'Medicare coinsurance' };
+  const names = { visits: 'People served', patients: 'People served', revenue: 'Revenue', expenses: 'Expenses and result', operatingMargin: 'Expenses and result', cash: 'Expenses and result', pharmacy: 'Pharmacy', reimbursement: 'Payment by payer', costs: 'Cost centers and allocation statistics', newSite: 'The new site', valueBased: 'Value-based contract examples', governance: 'Board, reserves and authority', compliance: 'Compliance examples', foundations: 'Service area and patients by service', sites: 'Sites', medicareCoinsurance: 'Medicare coinsurance' };
   const merged = {}; Object.keys(PROFILE.vars).forEach(k => { const path = PROFILE.vars[k].path, g = path.split('.')[0];
     const n = g !== 'debt' ? (names[g] || g) : path.indexOf('debt.existing') === 0 ? 'Debt today' : path.indexOf('covenants') > 0 ? 'Proposed bond: covenants' : path.indexOf('building') > 0 ? 'Proposed bond: the new site' : 'Proposed bond';
     (merged[n] = merged[n] || []).push(k); });

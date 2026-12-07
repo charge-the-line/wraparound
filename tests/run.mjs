@@ -264,6 +264,33 @@ for (const f of fs.readdirSync(C('modules/compliance/activities'))) {
   if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical|judgment)\)\)/.test(JSON.stringify(act.body)), true);
   eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
 }
+// foundations: the revenue mix, the patient and visit counts and the service area must tie to the profile
+{
+  eq('foundations: grant share', WA.fmt(env.section330Grant / env.totalRevenue, 'pct1'), '10.9%');
+  eq('foundations: earned share', WA.fmt((env.patientServicesRevenue + env.pharmacyRevenue) / env.totalRevenue, 'pct1'), '77.7%');
+  eq('foundations: grant per patient', WA.fmt(env.section330Grant / env.totalPatients, 'usd2'), '$158.33');
+  eq('foundations: loss without the grant', env.section330Grant - env.operatingMargin, 7000000);
+  eq('foundations: federal share', WA.fmt((env.section330Grant + env.otherFederal) / env.totalRevenue, 'pct1'), '14.9%');
+  eq('foundations: loss without the pharmacy matches The Spread', env.pharmacyRevenue - env.inHouseDrugCost - env.contractDrugCost - env.inHouseOperatingCost - env.contractFees - env.tpaFees - env.operatingMargin, 6800000);
+  eq('foundations: revenue lines add up', env.patientServicesRevenue + env.pharmacyRevenue + env.section330Grant + env.otherGrants + env.otherRevenue, env.totalRevenue);
+  eq('foundations: visits per patient', env.totalVisits / env.totalPatients, 3.5);
+  eq('foundations: patients by category', env.medicalPatients + env.dentalPatients + env.bhPatients, 72400);
+  eq('foundations: overlap', env.medicalPatients + env.dentalPatients + env.bhPatients - env.totalPatients, 12400);
+  eq('foundations: dental visits per dental patient', env.dentalVisits / env.dentalPatients, 2.5);
+  eq('foundations: medical share of patients', WA.fmt(env.medicalPatients / env.totalPatients, 'pct1'), '86.7%');
+  eq('foundations: patients living in the area', env.patientsInArea / env.totalPatients, 0.85);
+  eq('foundations: share of all residents', WA.fmt(env.patientsInArea / env.areaPopulation, 'pct1'), '20.4%');
+  eq('foundations: share of low-income residents', env.lowIncomePatientsInArea / env.areaLowIncome, 0.42);
+  eq('foundations: low-income residents not reached', env.areaLowIncome - env.lowIncomePatientsInArea, 52200);
+  eq('foundations: visits to reach half of them', (env.areaLowIncome - env.lowIncomePatientsInArea) / 2 * env.totalVisits / env.totalPatients, 91350);
+  eq('foundations: sites', env.medicalSites + env.dentalSites + env.schoolSites, env.totalSites);
+}
+for (const f of fs.readdirSync(C('modules/fqhc-foundations/activities'))) {
+  const act = JSON.parse(fs.readFileSync(C('modules/fqhc-foundations/activities/' + f), 'utf8'));
+  eq(f + ': declares a basis', ['rule', 'market-practice', 'mixed'].includes(act.basis), true);
+  if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical|judgment)\)\)/.test(JSON.stringify(act.body)), true);
+  eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
+}
 // every Covenant activity declares its basis, and market practice is always labeled
 for (const f of fs.readdirSync(C('modules/capital-debt/activities'))) {
   const act = JSON.parse(fs.readFileSync(C('modules/capital-debt/activities/' + f), 'utf8'));

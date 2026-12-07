@@ -5,8 +5,8 @@
     {
       "id": "fqhc-foundations",
       "subject": "FQHC Foundations",
-      "title": null,
-      "built": false
+      "title": "Scope of Project",
+      "built": true
     },
     {
       "id": "reimbursement",
@@ -1048,6 +1048,241 @@
       "counts": {
         "activities": 10,
         "minutes": 165,
+        "draft": 0,
+        "checked": 0,
+        "verified": 10,
+        "needsRecheck": 0
+      }
+    },
+    "fqhc-foundations": {
+      "id": "fqhc-foundations",
+      "title": "Scope of Project",
+      "subject": "FQHC Foundations",
+      "summary": "What a health center is, what the law requires it to offer and to whom, what its approved project covers, how its people and visits are counted, and how HRSA checks that it is keeping its side of the award.",
+      "version": "0.1.0",
+      "jurisdiction": [
+        "federal"
+      ],
+      "bestAfter": [],
+      "objectives": [
+        {
+          "id": "o1",
+          "text": "Tell a Section 330 award recipient, a look-alike and a Federally Qualified Health Center apart, and say what each status unlocks."
+        },
+        {
+          "id": "o2",
+          "text": "Describe what a health center must offer, to whom, and what its approved scope of project contains."
+        },
+        {
+          "id": "o3",
+          "text": "Read Kestrel Bay's revenue, patient, visit and service area figures the way HRSA's reports count them."
+        },
+        {
+          "id": "o4",
+          "text": "Explain how HRSA checks compliance, what a condition on the award is, and what is at risk if one is not resolved."
+        }
+      ],
+      "units": [
+        {
+          "id": "u1",
+          "title": "What a health center is",
+          "activities": [
+            {
+              "id": "what-a-health-center-is",
+              "type": "concept",
+              "title": "What a health center is",
+              "summary": "Three labels that get used as if they were one: Section 330 health center, look-alike and Federally Qualified Health Center. What each means and what each unlocks.",
+              "minutes": 12,
+              "difficulty": 1,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "where-the-grant-fits",
+              "type": "calc",
+              "title": "Where the grant fits",
+              "summary": "Read Kestrel Bay's revenue to see how large the Section 330 grant is, and why its size understates what it does.",
+              "minutes": 12,
+              "difficulty": 1,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "required-and-additional",
+              "type": "concept",
+              "title": "Required and additional services",
+              "summary": "What every health center must offer, what it may add, the three ways it can deliver a service, and what \"regardless of ability to pay\" asks of the billing office.",
+              "minutes": 12,
+              "difficulty": 1,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "id": "u2",
+          "title": "The approved project",
+          "activities": [
+            {
+              "id": "explain-scope-of-project",
+              "type": "teach-back",
+              "title": "Explain scope of project",
+              "summary": "A new board member sees \"change in scope\" on the agenda and asks what the scope is. Explain it in plain words, and why the board votes on it.",
+              "minutes": 15,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "patients-and-visits",
+              "type": "calc",
+              "title": "Patients and visits",
+              "summary": "The two counts every health center report starts from, how HRSA's yearly data report defines each, and how Kestrel Bay's figures would appear in it.",
+              "minutes": 12,
+              "difficulty": 1,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "service-area-and-need",
+              "type": "calc",
+              "title": "Service area and need",
+              "summary": "Test Kestrel Bay's service area against HRSA's 75 percent measure, then work out how much of the area's need Kestrel Bay is meeting.",
+              "minutes": 14,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "the-eye-clinic",
+              "type": "scenario",
+              "title": "The eye clinic",
+              "summary": "The medical director has an optometrist ready to start in three weeks. Optometry is not on Kestrel Bay's list of approved services. Decide what happens next.",
+              "minutes": 15,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "id": "u3",
+          "title": "How HRSA checks",
+          "activities": [
+            {
+              "id": "five-oversight-beliefs",
+              "type": "gap-check",
+              "title": "Five beliefs about oversight",
+              "summary": "Five quick questions on HRSA's Compliance Manual: what it is, whom it covers, and what happens when HRSA finds a health center out of compliance.",
+              "minutes": 8,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "the-site-visit-finding",
+              "type": "scenario",
+              "title": "The site visit finding",
+              "summary": "HRSA's site visit report finds one requirement not met, and a condition lands on Kestrel Bay's award. Work out what it is, what to do, and what is at risk.",
+              "minutes": 15,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "kestrel-bay-on-one-page",
+              "type": "capstone",
+              "title": "Kestrel Bay on one page",
+              "summary": "Write the one-page orientation a new finance hire reads on day one: what Kestrel Bay is, where its money comes from, whom it serves, and which rules come with it.",
+              "minutes": 40,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "verified",
+              "lastVerified": "2026-12-06",
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        }
+      ],
+      "regulatoryWatch": [
+        {
+          "id": "scope-manual",
+          "topic": "HRSA's Scope of Project Policy Manual, Forms 5A and 5B, and the status of Form 5C",
+          "lastChecked": "2026-12-06",
+          "nextCheck": "2027-03-31",
+          "note": "The manual read is the one last updated August 11, 2026. Forms 5A and 5B are the current scope forms. The manual does not mention Form 5C, and Form 5B now records \"other sites\"; Form 5C is still posted on HRSA's site with an approval running to June 30, 2029, and the course does not present it as a current requirement. Check whether HRSA retires the form or the manual takes it up.",
+          "affects": [
+            "explain-scope-of-project",
+            "the-eye-clinic",
+            "required-and-additional"
+          ]
+        },
+        {
+          "id": "compliance-manual-oversight",
+          "topic": "HRSA's Compliance Manual (oversight and progressive action) and Site Visit Protocol",
+          "lastChecked": "2026-12-06",
+          "nextCheck": "2027-03-31",
+          "note": "Compliance Manual Chapter 2 was read as last reviewed November 2025 and the Site Visit Protocol as last updated December 16, 2025. HRSA revises the protocol most years; the condition phases (90, 60 and 30 days, and 120 days to carry out a plan) and the 45-day report are the figures to recheck.",
+          "affects": [
+            "five-oversight-beliefs",
+            "the-site-visit-finding"
+          ]
+        },
+        {
+          "id": "uds-manual",
+          "topic": "The UDS Manual's definitions of patient and countable visit",
+          "lastChecked": "2026-12-06",
+          "nextCheck": "2027-06-30",
+          "note": "Read in the 2026 UDS Manual. HRSA issues a new manual for each reporting year.",
+          "affects": [
+            "patients-and-visits",
+            "service-area-and-need"
+          ]
+        }
+      ],
+      "basisNotes": "Most of this module states federal rules: Section 330 of the Public Health Service Act, the Medicare and Medicaid definitions of a Federally Qualified Health Center, and HRSA's Compliance Manual, Scope of Project Policy Manual, Site Visit Protocol and UDS Manual. Where an activity describes what health centers usually do, or draws a conclusion the sources do not state, it says so on screen.",
+      "lastVerified": "2026-12-06",
+      "counts": {
+        "activities": 10,
+        "minutes": 155,
         "draft": 0,
         "checked": 0,
         "verified": 10,

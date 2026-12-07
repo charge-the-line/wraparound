@@ -920,6 +920,110 @@
       "citation": "HHS-OIG, FAQ, question 5 (page updated April 23, 2026)",
       "publisher": "HHS Office of Inspector General",
       "url": "https://oig.hhs.gov/faqs/general-questions-regarding-certain-fraud-and-abuse-authorities/"
+    },
+    {
+      "id": "usc-1396d",
+      "kind": "statute",
+      "title": "Social Security Act, Section 1905: Definitions (Medicaid), including \"Federally-qualified health center\"",
+      "citation": "42 U.S.C. § 1396d",
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXIX-sec1396d.htm"
+    },
+    {
+      "id": "usc-1395x",
+      "kind": "statute",
+      "title": "Social Security Act, Section 1861: Definitions (Medicare), including \"Federally qualified health center\"",
+      "citation": "42 U.S.C. § 1395x",
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXVIII-partE-sec1395x.htm"
+    },
+    {
+      "id": "cfr-405-2430",
+      "kind": "regulation",
+      "title": "Basic requirements (Federally qualified health center agreements with Medicare)",
+      "citation": "42 CFR § 405.2430",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "url": "https://www.ecfr.gov/current/title-42/section-405.2430"
+    },
+    {
+      "id": "hrsa-compliance-manual-intro",
+      "kind": "agency-manual",
+      "title": "Health Center Program Compliance Manual, Introduction",
+      "citation": "HRSA Bureau of Primary Health Care, page last reviewed November 2025",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/compliance/compliance-manual/introduction"
+    },
+    {
+      "id": "hrsa-compliance-manual-ch1",
+      "kind": "agency-manual",
+      "title": "Health Center Program Compliance Manual, Chapter 1: Health Center Program Eligibility",
+      "citation": "HRSA Bureau of Primary Health Care, page last reviewed November 2025",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/compliance/compliance-manual/chapter1"
+    },
+    {
+      "id": "hrsa-compliance-manual-ch2",
+      "kind": "agency-manual",
+      "title": "Health Center Program Compliance Manual, Chapter 2: Health Center Program Oversight",
+      "citation": "HRSA Bureau of Primary Health Care, page last reviewed November 2025",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/compliance/compliance-manual/chapter2"
+    },
+    {
+      "id": "hrsa-compliance-manual-ch3",
+      "kind": "agency-manual",
+      "title": "Health Center Program Compliance Manual, Chapter 3: Needs Assessment",
+      "citation": "HRSA Bureau of Primary Health Care, page last reviewed January 2018",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/compliance/compliance-manual/chapter3"
+    },
+    {
+      "id": "hrsa-compliance-manual-ch4",
+      "kind": "agency-manual",
+      "title": "Health Center Program Compliance Manual, Chapter 4: Required and Additional Health Services",
+      "citation": "HRSA Bureau of Primary Health Care, page last reviewed November 2025",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/compliance/compliance-manual/chapter4"
+    },
+    {
+      "id": "hrsa-svp-intro",
+      "kind": "agency-guidance",
+      "title": "Health Center Program Site Visit Protocol, Introduction",
+      "citation": "HRSA Bureau of Primary Health Care, protocol last updated December 16, 2025",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/compliance/site-visits/site-visit-protocol/introduction"
+    },
+    {
+      "id": "hrsa-scope-page",
+      "kind": "agency-guidance",
+      "title": "Scope of Project (web page)",
+      "citation": "HRSA Bureau of Primary Health Care, page last reviewed August 2026",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/compliance/scope-project"
+    },
+    {
+      "id": "hrsa-form-5a",
+      "kind": "agency-guidance",
+      "title": "Form 5A: Services Provided",
+      "citation": "HRSA, OMB No. 0915-0285, expiration date June 30, 2029",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/sites/default/files/bphc/about/form5a.pdf"
+    },
+    {
+      "id": "hrsa-form-5b",
+      "kind": "agency-guidance",
+      "title": "Form 5B: Sites",
+      "citation": "HRSA, OMB No. 0915-0285, expiration date June 30, 2029",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/sites/default/files/bphc/funding/form-5b.pdf"
+    },
+    {
+      "id": "hrsa-form-5c",
+      "kind": "agency-guidance",
+      "title": "Form 5C: Other Activities/Locations",
+      "citation": "HRSA, OMB No. 0915-0285, expiration date June 30, 2029",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/sites/default/files/bphc/about/form5c.pdf"
     }
   ]
 }
