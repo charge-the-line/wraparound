@@ -64,9 +64,9 @@
       "locator": "Question 5 (cash, cash equivalents and in-kind gift cards)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "intro": "Answer quickly, from what you already believe. The feedback is about your thinking, not your score.\n\n((typical)) Health centers usually write the answers to the first two questions into a sliding fee policy and a patient incentive policy, so that front-desk staff are not deciding them one patient at a time.",
     "values": {

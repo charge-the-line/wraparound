@@ -47,9 +47,9 @@
       "locator": "Element 6 (routine monitoring)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "setup": "OIG can exclude a person or a company from Medicare, Medicaid and every other federal health care program. The names are on a public list, the List of Excluded Individuals and Entities.\n\nThe effect on an employer is in the regulation: no federal program payment may be made for any item or service furnished by an excluded person, or at that person's direction. OIG's bulletin says this reaches payment made indirectly, through a cost report or a prospective rate, so it covers people who never see a patient. A health center that \"arranges or contracts (by employment or otherwise)\" with a person it \"knows, or should know, is excluded\" faces a penalty for each item or service, plus an assessment.\n\n**How often to check.** No rule sets a frequency. OIG's bulletin says so, and then says: \"OIG updates the LEIE monthly, so screening employees and contractors each month best minimizes potential overpayment and CMP liability.\" ((typical)) Monthly screening of staff and vendors is what most health centers do, and OIG's program guidance lists it as routine monitoring.\n\n**What happened at Kestrel Bay.** These facts are invented for the course. Kestrel Bay screens everyone on its payroll and every vendor in its payables file each month. A billing clerk came from a staffing agency and worked for {{excludedMonths|int}} months. She was never on the payroll, so she was never on the screening list, and Kestrel Bay had not asked the agency for proof of its own screening. When Kestrel Bay offered her a permanent job, the pre-hire check found her on the list. Kestrel Bay had paid the agency {{excludedMonthlyCost|usd}} a month for her.\n\nA billing clerk's work is not billed separately to anyone. For that case OIG's self-disclosure protocol gives a stand-in for damages: the total cost of the person, times the share of the organization's revenue that comes from federal health care programs.",
     "inputs": [

@@ -31,9 +31,9 @@
       "locator": "Section II, Federal anti-kickback statute (questions to ask about an arrangement)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "situation": "A regional imaging company asks to meet Kestrel Bay's chief operating officer and CFO. Its offer, all at no charge:\n\n- a full-time referral coordinator, employed by the imaging company, placed at Kestrel Bay's largest medical site to schedule imaging and chase results;\n- a van to take Kestrel Bay patients to the company's imaging centers.\n\n\"All we ask,\" the representative says, \"is that your providers send their imaging to us. We can put that in a side letter or just shake on it.\"\n\nKestrel Bay's providers order a great deal of imaging, and much of it is paid for by Medicare and Medicaid. Patients miss imaging appointments mostly because they cannot get there. The chief operating officer likes the offer.\n\nThe company and its offer are invented for the course.",
     "values": {},

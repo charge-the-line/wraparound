@@ -593,8 +593,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -607,8 +607,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -621,8 +621,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -635,8 +635,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             }
           ]
@@ -655,8 +655,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -669,8 +669,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -683,8 +683,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             }
           ]
@@ -703,8 +703,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -717,8 +717,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             },
             {
@@ -731,8 +731,8 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "checked",
-              "lastVerified": null,
+              "status": "verified",
+              "lastVerified": "2026-12-06",
               "checkedOn": "2026-12-06"
             }
           ]
@@ -802,13 +802,13 @@
         "mixed": "This activity mixes federal law with guidance and an organization's own choices. HHS-OIG's compliance guidance is voluntary, and anything marked “Typical practice” is not law.",
         "market-practice": "This activity is about typical practice and an organization's own policies, not law."
       },
-      "lastVerified": null,
+      "lastVerified": "2026-12-06",
       "counts": {
         "activities": 10,
         "minutes": 162,
         "draft": 0,
-        "checked": 10,
-        "verified": 0,
+        "checked": 0,
+        "verified": 10,
         "needsRecheck": 0
       }
     },

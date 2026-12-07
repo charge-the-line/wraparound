@@ -54,9 +54,9 @@
       "locator": "42 CFR § 405.2434(d)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "brief": "The audit committee meets next week. Its chair asks the CFO and the compliance officer for one page the full board can read in five minutes: \"Three things went wrong this year. Tell us what each one was, what it cost or could cost, what you have done, and what you need from us. No acronyms.\" Build it in eight parts.\n\nThe three matters are the ones from this module: nurse-only appointments billed to Medicare as visits, an excluded clerk placed by a staffing agency, and an outsider in a billing employee's mailbox.\n\n((typical)) A board risk summary usually ranks risks by how likely and how costly they are, and says who owns each one. The ranking is Kestrel Bay's judgment. State only what the law requires as a requirement.",
     "uses": [

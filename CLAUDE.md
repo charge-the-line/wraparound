@@ -13,10 +13,10 @@ Read this file first in every session. The full schemas and one worked example o
 - **Phase 2d (Step-Down, the Cost Reports module): approved and merged to `main` on December 6, 2026.** App version 0.4.0. All ten activities were marked `verified` by the owner that day, and its Kestrel Bay cost figures were approved.
 - **Phase 2e (Margin & Mission, the Strategy module): approved and merged to `main` on December 6, 2026.** App version 0.5.0. All ten activities were marked `verified` by the owner that day, and its new-site and value-based figures and both capital-cost judgments were approved.
 - **Phase 2f (Consumer Majority, the Governance module): approved and merged to `main` on December 6, 2026.** App version 0.6.0. All ten activities were marked `verified` by the owner that day, and its Kestrel Bay governance figures, including the wording of the gift letter, were approved.
-- **Phase 2g (Covered Entity, the Compliance module): built on branch `phase-2g`, awaiting the owner's review.** App version 0.7.0. All ten activities are `checked`, not `verified`. Its Kestrel Bay compliance figures and judgment calls were approved by the owner on December 6, 2026. Do not merge until the owner says so.
+- **Phase 2g (Covered Entity, the Compliance module): approved and merged to `main` on December 6, 2026.** App version 0.7.0. All ten activities were marked `verified` by the owner that day, and its Kestrel Bay compliance figures and judgment calls were approved.
 - **Phase 2b and the rest of Phase 2 (tax-exempt post-issuance compliance, finishing 340B and Covenant to 20, Michigan rules, Reimbursement, the light theme): not started. Do not start any of it until the owner says so.**
-- What exists: the app shell, seven modules of 10 activities each (Encounter, The Spread, Step-Down, Covenant, Margin & Mission, Consumer Majority and, on its branch, Covered Entity), the validator, the tests, and `docs/VERIFY.md`.
-- The 60 activities of the first six modules were marked `verified` by the owner on December 6, 2026, after spot-checks. `docs/VERIFY.md` lists every claim and, at the end, what is still not confirmed.
+- What exists: the app shell, seven modules of 10 activities each (Encounter, The Spread, Step-Down, Covenant, Margin & Mission, Consumer Majority and Covered Entity), the validator, the tests, and `docs/VERIFY.md`.
+- All 70 activities were marked `verified` by the owner on December 6, 2026, after spot-checks. `docs/VERIFY.md` lists every claim and, at the end, what is still not confirmed.
 - A second source pass on December 6, 2026 re-read every claim in official sources, added the rebate pilot activity and the Genesis ruling, and logged Michigan research for Phase 2.
 
 Update this section at the end of every phase.
@@ -204,7 +204,7 @@ The examples in `PHASE0.md` were written from memory and one of their citations 
 - **Phase 2d (done):** Cost Reports ("Step-Down"), first 10 activities, federal only.
 - **Phase 2e (done):** Strategy ("Margin & Mission"), first 10 activities, federal only.
 - **Phase 2f (done):** Governance ("Consumer Majority"), first 10 activities, federal only.
-- **Phase 2g (awaiting review):** Compliance ("Covered Entity"), first 10 activities, federal only. State privacy law, Medicaid program integrity and the Medicaid visit definition are listed in `docs/VERIFY.md` under "Phase 3 – Michigan (added in Phase 2g)".
+- **Phase 2g (done):** Compliance ("Covered Entity"), first 10 activities, federal only. State privacy law, Medicaid program integrity and the Medicaid visit definition are listed in `docs/VERIFY.md` under "Phase 3 – Michigan (added in Phase 2g)".
 - **Phase 2b:** tax-exempt post-issuance compliance (private business use, arbitrage) for Covenant. It is on that module's watch list as not yet covered.
 - **Rest of Phase 2:** finish 340B and Covenant to 20 activities each, including Michigan-specific rules after verification; light reading theme; Reimbursement. No fixed date.
 - **Phase 3:** remaining modules; first role track beyond CFO.

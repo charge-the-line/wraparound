@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.7.0 (Phase 2g, awaiting the owner's review; not merged)
+## 0.7.0 (Phase 2g, released December 6, 2026)
 
-- Covered Entity (Compliance): first 10 activities, federal only. All ten are `checked`; none is verified.
+- Covered Entity (Compliance): first 10 activities, federal only. All ten verified by the owner on December 6, 2026.
 - Kestrel Bay's compliance examples: nurse-only appointments billed to Medicare as visits, an outsider in a billing employee's mailbox, and an excluded clerk missed by monthly screening, all tied to the rates Encounter already uses. The owner approved the figures on December 6, 2026.
 - After the owner's review: coinsurance collected on a non-billable visit must be refunded under the health center's Medicare agreement (42 CFR § 405.2434(d)); the inducement question uses a big-box gift card, which OIG treats as a cash equivalent; the two November 2026 rule amendments were read and change nothing in the module; the exclusion penalty was confirmed against its table row.
 - The validator and the tests recompute the overpayment, the exclusion estimate and the breach deadlines.

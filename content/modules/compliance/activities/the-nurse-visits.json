@@ -44,9 +44,9 @@
       "locator": "42 CFR § 405.2434(c)(3), (d)(1), (d)(2)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "situation": "It is a Thursday. Kestrel Bay's internal auditor brings the compliance officer and the CFO a one-page memo. Of {{auditSample|int}} Medicare claims sampled from the last {{sampleMonths|int}} months at two sites, {{auditSampleErrors|int}} were appointments where the patient saw only a nurse. All were billed and paid as encounters.\n\nThe billing manager is in the room. \"It's a template problem,\" she says. \"Somebody changed the nurse visit type a while back. I can fix the template this afternoon. We don't need to make this into a production.\"\n\nNobody yet knows when the template was changed.\n\nCMS's manual says nursing services like these are incident to a practitioner's care and that providing them \"does not generate a billable visit.\"",
     "values": {

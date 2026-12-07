@@ -31,9 +31,9 @@
       "locator": "Sections on covered individuals, covered activities (moonlighting) and other insurance"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "audience": "Marcus, a patient member elected treasurer last month. He owns a small trucking company and buys a great deal of insurance.",
     "prompt": "Marcus has read the budget line by line. He says: \"I pay more for liability insurance on twelve trucks than you show for a whole health system. There is no malpractice premium anywhere. Are we uninsured? And if the government has us covered, why are we buying any insurance at all?\" Answer him.\n\nBackground, from the statute and HRSA. A health center that HRSA has deemed, and its officers, board members, employees and certain contractors, are treated as employees of the Public Health Service for claims of injury \"resulting from the performance of medical, surgical, dental, or related functions.\" The remedy against the United States takes the place of a suit against them. Deeming lasts a calendar year and needs an application each time. A contractor is included only when working an average of at least 32½ hours a week for the health center, or when providing family practice, general internal medicine, general pediatrics or obstetrics and gynecology. Coverage applies to work within the scope of employment and the approved project. HRSA's manual says deemed status \"does not imply FTCA coverage in all cases.\" This is the same coverage that Margin & Mission tied to scope when Kestrel Bay planned its new site.\n\n((typical)) Health centers usually buy general liability, directors' and officers', employment practices, property, vehicle and cyber coverage, and often a \"gap\" policy for clinical work the federal coverage might not reach. HRSA leaves that decision to the health center. Kestrel Bay's own policies are invented for the course.",

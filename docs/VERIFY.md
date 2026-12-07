@@ -987,7 +987,7 @@ Each of these could change an answer in `reserve-request` (special meetings, exe
 
 # Covered Entity (Compliance): verification log
 
-Phase 2g. All ten Covered Entity activities are `checked`, dated 2026-12-06. None is `verified`; that waits for the owner's spot-check of this log. The owner approved the Kestrel Bay compliance figures and the module's judgment calls on December 6, 2026, subject to five follow-up checks, all done that day and recorded here: the two November 2026 amendments (K45 and "Still not confirmed" 3), the coinsurance refund rule (K44), OIG on gift cards (K43), and the penalty table row (K29). The module is federal only.
+Phase 2g. **All ten Covered Entity activities were marked `verified` by the owner on 2026-12-06**, after the owner's spot-check of this log. The owner approved the Kestrel Bay compliance figures and the module's judgment calls on December 6, 2026, subject to five follow-up checks, all done that day and recorded here: the two November 2026 amendments (K45 and "Still not confirmed" 3), the coinsurance refund rule (K44), OIG on gift cards (K43), and the penalty table row (K29). The module is federal only.
 
 ## Sources read, and how current each is
 
@@ -1095,7 +1095,7 @@ No primary source stands behind these; each carries "Typical practice" in the ap
 
 ## Kestrel Bay figures
 
-**New. All invented. Approved by the owner on December 6, 2026, except the gift card amount, which was added afterwards**
+**New. All invented. All approved by the owner on December 6, 2026, including the gift card amount**
 
 | Figure | Amount |
 |---|---|
@@ -1109,7 +1109,7 @@ No primary source stands behind these; each carries "Typical practice" in the ap
 | Exclusion screening | 640 people and 420 vendors a month |
 | The excluded clerk | Placed by a staffing agency for 14 months at $4,800 a month, never on the screening list |
 | Kestrel Bay's compliance arrangements | Compliance officer reports to the chief executive and meets the 3-member audit committee quarterly; a monthly compliance committee; a reporting line; a yearly work plan |
-| Gift card in the gap check (added after the approval; awaiting it) | $10, to a big-box store |
+| Gift card in the gap check | $10, to a big-box store |
 | People in the stories | Marcus, the new treasurer; an unnamed imaging company offering a referral coordinator and a van |
 
 **Derived. Recomputed by the validator and the tests**
