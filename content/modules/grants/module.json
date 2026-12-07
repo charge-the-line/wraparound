@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "id": "grants",
+  "title": "Drawdown",
+  "subject": "Grants",
+  "summary": "What a federal award will pay for, how one cost is shared among several awards, how indirect costs, cash draws and program income work, what the Ryan White program adds, and what to do when a charge lands on the wrong award.",
+  "version": "0.1.0",
+  "jurisdiction": [
+    "federal"
+  ],
+  "requireBasis": true,
+  "basisNotes": "Most of this module states federal rules: the Uniform Guidance at 2 CFR part 200 as revised in 2024, which HHS adopted at 2 CFR part 300, the Ryan White statute, the HHS Grants Policy Statement, HRSA's general terms and conditions and HRSA's Ryan White policy notices. Where an activity describes what health centers usually do, makes a choice between acceptable methods, or draws a conclusion the sources do not state, it says so on screen.",
+  "bestAfter": [
+    "fqhc-foundations",
+    "governance"
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Apply the federal cost principles to decide whether a cost can be charged to an award and how a shared cost is divided."
+    },
+    {
+      "id": "o2",
+      "text": "Work out indirect costs, cash draws and program income for Kestrel Bay's awards."
+    },
+    {
+      "id": "o3",
+      "text": "Explain what the Ryan White program adds: payer of last resort and the limit on administrative costs."
+    },
+    {
+      "id": "o4",
+      "text": "Correct a charge to the wrong award, and tell a subrecipient from a contractor and oversee each."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "What an award will pay for",
+      "activities": [
+        "four-tests-for-a-cost",
+        "one-cost-several-awards",
+        "the-indirect-rate"
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Cash and income",
+      "activities": [
+        "draw-only-what-you-need",
+        "income-the-award-earns",
+        "explain-payer-of-last-resort"
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "When it goes wrong",
+      "activities": [
+        "five-grant-beliefs",
+        "the-wrong-award",
+        "partner-or-vendor",
+        "the-funding-map"
+      ]
+    }
+  ],
+  "regulatoryWatch": [
+    {
+      "id": "hhs-uniform-guidance",
+      "topic": "HHS's adoption of 2 CFR part 200 at 2 CFR part 300, the HHS Grants Policy Statement and HRSA's general terms and conditions",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-03-31",
+      "note": "HHS adopted 2 CFR part 200 by an interim final rule (89 Fed. Reg. 80055), in full from October 1, 2025; 45 CFR part 75 is no longer in the Code of Federal Regulations. Check for a final rule or amendments to part 300. The Grants Policy Statement read is Version 2.0, effective October 1, 2025. HRSA reissues its general terms and conditions several times a year; the set read is dated October 30, 2026 and is where the additive method for program income is stated.",
+      "affects": [
+        "four-tests-for-a-cost",
+        "the-indirect-rate",
+        "income-the-award-earns",
+        "five-grant-beliefs"
+      ]
+    },
+    {
+      "id": "mtdc-patient-care",
+      "topic": "How \"charges for patient care\" in the definition of modified total direct costs applies to a health center",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-03-31",
+      "note": "The definition leaves \"charges for patient care\" out of the base for the de minimis rate. No official source read says how that phrase applies to a health center's own clinical salaries. The course says so and keeps Kestrel Bay's clinical salaries in the base, as a labeled reading. Check for guidance from HHS or HRSA.",
+      "affects": [
+        "the-indirect-rate",
+        "the-funding-map"
+      ]
+    },
+    {
+      "id": "payment-management",
+      "topic": "Payment Management System instructions and the three-working-day rule for cash on hand",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-03-31",
+      "note": "The three working days comes from the HHS Grants Policy Statement, Section 3.2.1. The Payment Management Services pages read do not state a number of days. Since October 1, 2026 funds and interest can be returned only electronically.",
+      "affects": [
+        "draw-only-what-you-need",
+        "the-wrong-award"
+      ]
+    },
+    {
+      "id": "ryan-white-notices",
+      "topic": "HRSA's Ryan White policy clarification notices on the administrative cap, program income and payer of last resort",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-06-30",
+      "note": "Notices 15-01, 15-03 and 21-02 were read as posted on HRSA's Policy Notices page, last reviewed January 2026. HRSA revises and archives notices from time to time.",
+      "affects": [
+        "explain-payer-of-last-resort",
+        "the-indirect-rate",
+        "income-the-award-earns",
+        "partner-or-vendor"
+      ]
+    }
+  ]
+}

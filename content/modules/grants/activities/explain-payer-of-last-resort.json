@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "explain-payer-of-last-resort",
+  "type": "teach-back",
+  "title": "Explain payer of last resort",
+  "summary": "Explain to a board member why Kestrel Bay bills insurance for patients a grant already supports, and why only a tenth of that grant can go to administration.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": [
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "usc-300ff-64",
+      "locator": "42 U.S.C. § 300ff-64(f)(1), (g)(3)"
+    },
+    {
+      "ref": "usc-300ff-51",
+      "locator": "42 U.S.C. § 300ff-51(b)(1), (c)(1)"
+    },
+    {
+      "ref": "hab-pcn-21-02",
+      "locator": "\"Payor of Last Resort\", \"Guidance on Complying with the Payor of Last Resort Requirement\" and \"Coverage of Services by the Ryan White HIV/AIDS Program\""
+    },
+    {
+      "ref": "hab-pcn-15-01",
+      "locator": "\"Non-allocable Costs\" and \"Clarifications\""
+    },
+    {
+      "ref": "hab-pcn-15-03",
+      "locator": "\"Use of Program Income\""
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "audience": "Marisol Vega, a Kestrel Bay patient in her first year on the board's finance committee. She runs a small bakery and reads the grants schedule line by line.",
+    "prompt": "Ms. Vega has seen that the HIV program both receives a federal award and bills insurance. She asks: \"If the Ryan White grant pays for HIV care, why are we billing those patients' insurance too? Isn't that getting paid twice? And why does the report say only a tenth of the grant can go to administration?\" Answer her in plain words.\n\nBackground. Kestrel Bay's Ryan White award is {{rwAward|usd}}, under Part C of the program, which funds outpatient early intervention services. The HIV program serves {{rwClients|int}} clients; {{rwClientsCovered|int}} of them, {{coveredShare|pct0}}, have Medicaid, Medicare or other insurance. Billing for their care brought in {{rwProgramIncome|usd}} last year. Administrative expenses on the award are limited to {{cap|usd}}.\n\n((typical)) Health centers commonly check each client's coverage at intake and again at set intervals, and help clients without coverage apply for it. HRSA's notice requires policies and documented effort; it leaves the schedule to the recipient.",
+    "limits": {
+      "maxWords": 220,
+      "avoid": [
+        "payer of last resort without explaining it",
+        "PCN",
+        "allowable",
+        "program income without explaining it"
+      ]
+    },
+    "mustCover": [
+      "The grant is not insurance for the patient. By law it cannot pay for a service to the extent that insurance or another health benefits program has paid or can reasonably be expected to pay",
+      "So billing insurance first is required, not double payment: the grant pays for what coverage does not, such as care for clients without coverage and services insurers do not cover",
+      "Kestrel Bay has to make and document real efforts to get clients into coverage they are eligible for, and can keep serving a client who is still without it",
+      "The insurance payments stay with the HIV program and are spent on it",
+      "No more than 10 percent of the grant may go to administrative expenses, so that the money goes to care; quality management does not count against the limit"
+    ],
+    "values": {
+      "coveredShare": "rwClientsCovered / rwClients",
+      "cap": "0.10 * rwAward",
+      "uncovered": "rwClients - rwClientsCovered"
+    },
+    "modelAnswer": "It would be double payment if both paid for the same thing. They don't. The Ryan White grant is the payer of last resort, which means it comes last in line. By law we cannot use it for a service that insurance or a program like Medicaid has paid for, or could be expected to pay for. So for the {{rwClientsCovered|int}} of our {{rwClients|int}} clients who have coverage, we must bill that coverage first. The grant then pays for what is left: care for the {{uncovered|int}} clients with no coverage, and services insurers don't pay for, like some case management and outreach.\n\nWe also have to help clients get any coverage they qualify for, and keep a record that we tried. A client who still has none keeps getting care.\n\nThe {{rwProgramIncome|usd}} the insurers paid stays in the HIV program. It makes the program larger; it does not go into general funds.\n\nThe one-tenth rule is in the same law. Of the {{rwAward|usd}}, no more than {{cap|usd}} can go to running the grant: accounting, reports, oversight. The rest has to reach patients. Work on quality of care doesn't count against that limit.",
+    "tutor": "You are helping a learner practice explaining a grants rule to a board member of a fictional health center, Kestrel Bay Community Health Centers. The board member, Marisol Vega, is a patient with no finance background. She asked why the health center bills insurance for patients its Ryan White grant supports, and why only a tenth of the grant can go to administration.\n\nA good answer covers these points:\n{{mustCover}}\n\nFacts: the award is {{rwAward|usd}} under Ryan White Part C; {{rwClientsCovered|int}} of {{rwClients|int}} clients have coverage; insurance payments were {{rwProgramIncome|usd}}; the administrative limit is {{cap|usd}}. The federal sources are 42 U.S.C. 300ff-64(f)(1) and (g)(3) and HRSA HIV/AIDS Bureau Policy Clarification Notices 21-02, 15-01 and 15-03. Use only federal rules; do not bring in any state's Medicaid rules.\n\nThe learner wrote:\n{{response}}\n\nTell the learner which points they covered and which they missed. Point out any jargon a patient board member would not follow, and anything that is wrong. Then ask one follow-up question Ms. Vega might ask next. Do not rewrite the answer for them."
+  }
+}

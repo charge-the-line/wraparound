@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "id": "one-cost-several-awards",
+  "type": "concept",
+  "title": "One cost, several awards",
+  "summary": "How to pay for one person or one program from several awards at once without charging any award for work it did not get, and what records make that stand up.",
+  "minutes": 12,
+  "difficulty": 2,
+  "objectives": [
+    "o1"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr2-200-405",
+      "locator": "2 CFR § 200.405(a), (d)"
+    },
+    {
+      "ref": "cfr2-200-403",
+      "locator": "2 CFR § 200.403(f)"
+    },
+    {
+      "ref": "cfr2-200-430",
+      "locator": "2 CFR § 200.430(g)(1)(i)-(vii)"
+    },
+    {
+      "ref": "cfr2-200-302",
+      "locator": "2 CFR § 200.302(b)(1), (3), (5)"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "idea": "When several awards pay for one program, each cost is split by who benefited, the split is backed by records made after the work was done, and the pieces never add up to more than the cost.",
+    "explain": "((typical)) Health centers commonly call this [[braided funding]]: several awards woven into one program, each strand still traceable. The regulation does not use the term. It gives the rules that make braiding work.\n\n**Split by benefit.** \"If a cost benefits two or more projects or activities in proportions that can be determined without undue effort or cost, the cost must be allocated to the projects based on the proportional benefit.\" Only when the work is so intertwined that proportions cannot be determined may a cost be spread \"on any reasonable documented basis.\"\n\n**Never charge it twice.** A cost charged to one federal award must \"not be included as a cost or used to meet cost sharing requirements of any other federally-financed program.\" The shares of one salary add up to 100 percent of it and no more.\n\n**Keep each strand visible.** The accounting system has to identify every federal award, keep records of where each award's money went, and compare spending with the budget award by award.\n\n**For salaries, the record is what happened, not what was planned.** \"Charges to Federal awards for salaries and wages must be based on records that accurately reflect the work performed.\" The records must cover all of a person's paid work, federal and not, and must support how the salary is divided when someone works on more than one award. The budget is not such a record: \"Budget estimates (meaning, estimates determined before the services are performed) alone do not qualify as support for charges to Federal awards, but may be used for interim accounting purposes,\" provided the organization reviews the interim charges after the fact and makes \"all necessary adjustments.\"\n\n((typical)) Health centers commonly meet this standard with time records, or with a statement each month or quarter, confirmed by the employee or a supervisor who knows the work, of how the time was actually spent. The regulation asks for records backed by internal control. It does not prescribe a form.",
+    "everyday": "Three roommates share a car and agree to split the fuel by miles driven. At the start of the month they guess: half, a third, a sixth. That guess is fine for chipping in as they go. At the end of the month they read the trip log and settle up by what each one actually drove. Nobody pays for a tank twice, and the three shares always add up to the fuel bill. The guess is the budget. The log is the record.",
+    "inPractice": "Kestrel Bay's school-based program manager costs {{sharedSalary|usd}} a year in salary and fringe benefits. Three funding sources pay for her: the school-based health award, a state award for behavioral health in schools, and the health center project itself.\n\n**The budget** split her {{budgetShareSchool|pct0}}, {{budgetShareState|pct0}} and {{budgetShareCenter|pct0}}. Payroll has charged her that way all year: {{budgetSchool|usd}}, {{budgetState|usd}} and {{budgetCenter|usd}}.\n\n**Her time records** for the year show {{actualShareSchool|pct0}}, {{actualShareState|pct0}} and {{actualShareCenter|pct0}}, because she spent more time than planned on work for the health center as a whole.\n\n**The after-the-fact adjustment** brings the charges to what the records show: {{actualSchool|usd}}, {{actualState|usd}} and {{actualCenter|usd}}. That moves {{shift|usd}} off the school-based award and onto the health center project. The three shares still total {{sharedSalary|usd}}.\n\nTwo things are worth noticing. The adjustment went against the federal award's budget, and it was still required: the budget split was only ever an estimate. And the state award is not federal, yet her records have to cover it too, because the standard applies to all of a person's paid work \"on an integrated basis.\"",
+    "values": {
+      "budgetSchool": "sharedSalary * budgetShareSchool",
+      "budgetState": "sharedSalary * budgetShareState",
+      "budgetCenter": "sharedSalary * budgetShareCenter",
+      "actualSchool": "sharedSalary * actualShareSchool",
+      "actualState": "sharedSalary * actualShareState",
+      "actualCenter": "sharedSalary * actualShareCenter",
+      "shift": "sharedSalary * (budgetShareSchool - actualShareSchool)"
+    },
+    "checks": [
+      {
+        "q": "A nurse is budgeted half to one award and half to another. Her supervisor says the budget was approved by both funders, so payroll can charge her half and half without further records. Is that right?",
+        "options": [
+          {
+            "text": "Yes. Approval of the budget settles how her salary is charged.",
+            "correct": false
+          },
+          {
+            "text": "No. The budget can be used for interim charges, but the final charge must rest on records of the work she actually did.",
+            "correct": true
+          },
+          {
+            "text": "No. A salary can never be split between two awards.",
+            "correct": false
+          }
+        ],
+        "why": "Budget estimates \"alone do not qualify as support.\" They are allowed as a working method through the year, on condition that someone compares them with what happened and adjusts."
+      },
+      {
+        "q": "Time records show the program manager spent more time on the health center project and less on the school-based award than budgeted. The school-based award still has unspent funds. What should happen?",
+        "options": [
+          {
+            "text": "Leave the charges alone. The award has the money and the funder approved the split.",
+            "correct": false
+          },
+          {
+            "text": "Move the difference off the school-based award to the health center project, to match the records.",
+            "correct": true
+          },
+          {
+            "text": "Charge the difference to both, to be safe.",
+            "correct": false
+          }
+        ],
+        "why": "A cost is split by benefit. Unspent funds do not change who benefited. Charging the difference to both would break the other rule: one cost, charged once."
+      },
+      {
+        "q": "The state award is paid entirely from state funds. Do the manager's records need to show the time she spends on it?",
+        "options": [
+          {
+            "text": "No. Federal rules reach only federal awards.",
+            "correct": false
+          },
+          {
+            "text": "Yes. The records must cover all of her paid work, federal and not, or they cannot show that the federal share is right.",
+            "correct": true
+          },
+          {
+            "text": "Only if the state asks.",
+            "correct": false
+          }
+        ],
+        "why": "The federal share of a salary is whatever is left after everything else is accounted for. Records that cover only the federal part cannot show that the parts add up to one whole job."
+      }
+    ]
+  }
+}

@@ -1348,3 +1348,219 @@ Nothing Michigan-specific was read for this module and nothing is in it. For Pha
 - **Any state definition of a patient or a visit** used in state reports that differs from the UDS.
 
 Each could change an answer in `the-eye-clinic`, `what-a-health-center-is` or `patients-and-visits`. None was assumed.
+
+# Drawdown (Grants): verification log
+
+Phase 2i. **All ten Drawdown activities were marked `verified` by the owner on 2026-12-06**, after the owner's review of this log. The owner approved the Kestrel Bay grants figures, the invented details and all five judgment calls on December 6, 2026, with two improvements made that day: `the-indirect-rate` names contracted laboratory services as the item most likely to be "charges for patient care" and shows that leaving them out does not change the result; `the-wrong-award` rests "no disclosure for an innocent, corrected error" on the scope of 2 CFR § 200.113 and still tells the learner to correct affected financial reports and check the award terms. Every source below was read on 2026-12-06.
+
+## Which HHS grants regulation is in force
+
+**2 CFR part 300, which adopts 2 CFR part 200. 45 CFR part 75 is gone.**
+
+- 2 CFR § 300.106, read on ecfr.gov: "The Department of Health and Human Services adopts the Office of Management and Budget (OMB) guidance in 2 CFR part 200, with the additions included in this part and part 376 of this chapter." Part 300's source note is 89 FR 80061, Oct. 2, 2024.
+- 89 Fed. Reg. 80055 (October 2, 2024), an interim final rule: "The rule is effective October 1, 2025, except for amendatory instruction 2, which is effective October 1, 2024." HHS applied eight provisions of the revised 2 CFR part 200 to its awards from October 1, 2024 (the definition of modified total direct cost, the equipment and supplies thresholds, the de minimis rate, the audit threshold, the micro-purchase threshold, fixed amount subawards and closeout reports) and adopted the rest, and repealed 45 CFR part 75, from October 1, 2025.
+- 45 CFR part 75 is no longer in the current eCFR: the part does not appear in Title 45's table of contents and a request for it returns "not found."
+- HRSA Grants Policy Bulletin 2025-03E says the same and lists the eight early provisions in its Appendix 1. HRSA's FY 2027 General Terms and Conditions (dated October 30, 2026) apply the HHS Grants Policy Statement "revised with an effective date of October 01, 2025."
+- **The rule is an interim final rule.** Whether HHS has since finalized or amended it was not searched beyond the current text of part 300. It is on the module's watch list.
+
+## Sources read, and how current each is
+
+| Source | What it is | Read where | Current through |
+|---|---|---|---|
+| `cfr2-200-1`, `-113`, `-302`, `-303`, `-305`, `-307`, `-313`, `-314`, `-331`, `-332`, `-403`, `-404`, `-405`, `-410`, `-413`, `-414`, `-430`, `-439`, `-501` | 2 CFR part 200, the sections named | ecfr.gov, in the browser pane | Title 2 up to date as of December 3, 2026; last amended August 17, 2026 |
+| `cfr2-300-106` | HHS's adoption of 2 CFR part 200. Sections 300.218, 300.219, 300.305 and 300.414 were also read and are not cited: they cover for-profit recipients, federal agencies, states and training grants | ecfr.gov | Same |
+| `fr-89-80055` | HHS interim final rule | federalregister.gov | Published October 2, 2024 |
+| `phsa-330` | 42 U.S.C. § 254b(e)(5)(A), (C), (D) | govinfo.gov | United States Code, 2024 Edition |
+| `usc-300ff-51` | 42 U.S.C. § 300ff-51(a), (b), (c)(1) | govinfo.gov | United States Code, 2024 Edition |
+| `usc-300ff-64` | 42 U.S.C. § 300ff-64(f), (g) | govinfo.gov | United States Code, 2024 Edition |
+| `usc-31-3729` | 31 U.S.C. § 3729 | Not re-read for this module; see claims K-series in the Covered Entity log | As logged there |
+| `hhs-gps-2025` | HHS Grants Policy Statement, Version 2.0, Sections 2.3.4, 3.2.1 to 3.2.6 and 3.2.11 | hhs.gov, the web page version, in the browser pane | "Effective date: October 1, 2025" |
+| `hrsa-general-terms-fy27` | FY 2027 HRSA General Terms and Conditions | hrsa.gov, PDF text extracted in the browser pane | Dated October 30, 2026 |
+| `hrsa-gpb-2025-03e` | HRSA Grants Policy Bulletin 2025-03E | hrsa.gov, PDF text extracted | Undated in the extracted text; describes October 1, 2025 as coming |
+| `hab-pcn-15-01`, `hab-pcn-15-03`, `hab-pcn-21-02` | HRSA HIV/AIDS Bureau policy clarification notices | ryanwhite.hrsa.gov, PDF text extracted | Listed as current on the Policy Notices page, "Date Last Reviewed: January 2026." The extraction lost most of each notice's first page, so the issue dates were not read |
+| `pms-returning-funds` | Payment Management Services, "Returning Funds/Interest" | pms.psc.gov, in the browser pane | Page as posted December 6, 2026 |
+| `hrsa-compliance-manual-ch12`, `-ch15` | Compliance Manual, Chapters 12 and 15 | bphc.hrsa.gov | Pages last reviewed December 2025 |
+
+**Extracted text.** The three policy notices, the general terms and the bulletin are PDFs read by extracting their text in the browser. Word spacing is lost in places ("HRSA awards use t he additive method"). Quotations from them are re-spaced by hand, and the activity says so where the quotation is on screen. The Grants Policy Statement web page runs sentences together without spaces at paragraph breaks; quotations from it are single sentences.
+
+**Every quotation from 2 CFR in the activities was checked by machine** against the text of the section on ecfr.gov after the activities were written (39 strings; one was corrected, a period placed inside a quotation that the regulation continues past).
+
+**The validator does not allow four-digit numbers in activity text**, so dollar thresholds in rules are held as activity values and shown through tokens, and long citations are in the source lists.
+
+## Claims stated as rules
+
+Short names: **four** = four-tests-for-a-cost, **braid** = one-cost-several-awards, **ind** = the-indirect-rate, **draw** = draw-only-what-you-need, **inc** = income-the-award-earns, **polr** = explain-payer-of-last-resort, **five** = five-grant-beliefs, **wrong** = the-wrong-award, **part** = partner-or-vendor, **map** = the-funding-map.
+
+| # | Claim as the course states it | Used in | Source | Section | What the source says |
+|---|---|---|---|---|---|
+| D1 | HHS awards follow 2 CFR part 200 through 2 CFR part 300; 45 CFR part 75 is repealed. | four, map | `cfr2-300-106`; `fr-89-80055` | § 300.106; "Dates" and Section II | See "Which HHS grants regulation is in force." |
+| D2 | A cost must be necessary and reasonable and allocable, fit the principles and the award's terms, be treated consistently, and be adequately documented. | four | `cfr2-200-403` | (a)-(d), (g) | "(a) Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles. (b) Conform to any limitations or exclusions set forth in these principles or in the Federal award ... (d) Be accorded consistent treatment. ... (g) Be adequately documented." |
+| D3 | Reasonable means what a prudent person would pay; market prices for the area are a factor. | four | `cfr2-200-404` | Opening sentence; (c) | "A cost is reasonable if it does not exceed an amount that a prudent person would incur under the circumstances prevailing when the decision was made to incur the cost." "(c) Market prices for comparable costs for the geographic area." |
+| D4 | Allocable means assignable by relative benefit. | four, braid, wrong | `cfr2-200-405` | (a) | "A cost is allocable to a Federal award or other cost objective if the cost is assignable to that Federal award or other cost objective in accordance with the relative benefits received." |
+| D5 | A cost allocable to one federal award may not be moved to another to cover a shortfall. | four, wrong, map | `cfr2-200-405` | (c) | "A cost allocable to a particular Federal award may not be charged to other Federal awards (for example, to overcome fund deficiencies or to avoid restrictions imposed by Federal statutes, regulations, or the terms and conditions of the Federal awards)." The paragraph goes on to allow shifting costs that are allowable under two or more awards. |
+| D6 | A cost benefiting several projects is split by proportional benefit; if proportions cannot be determined, on any reasonable documented basis. | braid | `cfr2-200-405` | (d) | Quoted in the activity. |
+| D7 | A cost may not be charged to, or used as cost sharing for, another federal program. | braid | `cfr2-200-403` | (f) | "Not be included as a cost or used to meet cost sharing requirements of any other federally-financed program in either the current or a prior period." |
+| D8 | Administrative salaries may be charged directly only if integral, specifically identified and not also recovered as indirect costs. | four | `cfr2-200-413` | (c) | "(1) The administrative or clerical services are integral to a Federal award; (2) Individuals involved can be specifically identified with a Federal award; and (3) The costs are not also recovered as indirect costs." |
+| D9 | The accounting system must identify each federal award, keep records of source and use, and compare spending with budget by award; it needs written procedures for payments. | braid, draw | `cfr2-200-302` | (b)(1), (3), (5), (6) | Paraphrased. (b)(6): "Written procedures to implement the requirements of § 200.305." |
+| D10 | Salary charges must rest on records of work performed, covering all of a person's paid work, and supporting the split between awards. | braid, five, wrong | `cfr2-200-430` | (g)(1), (g)(1)(i), (iii), (iv), (vi) | "Charges to Federal awards for salaries and wages must be based on records that accurately reflect the work performed." (iv): the records must cover federally assisted and all other compensated activities "on an integrated basis." |
+| D11 | Budget estimates alone are not support; they may be used for interim charges if reviewed after the fact and adjusted. | braid, five, wrong | `cfr2-200-430` | (g)(1)(vii) | "Budget estimates (meaning, estimates determined before the services are performed) alone do not qualify as support for charges to Federal awards, but may be used for interim accounting purposes, provided that ..." (C): "All necessary adjustments must be made so that the final amount charged to the Federal award is accurate, allowable, and properly allocated." |
+| D12 | Indirect costs are joint costs not readily assignable to what they benefit. | ind | `cfr2-200-1` | "Indirect cost" | "those costs incurred for a common or joint purpose benefitting more than one cost objective and not readily assignable to the cost objectives specifically benefitted, without effort disproportionate to the results achieved." |
+| D13 | The base for the de minimis rate: what is in it and what is left out, including the first $50,000 of each subaward. | ind, part, map | `cfr2-200-1` | "Modified Total Direct Cost (MTDC)" | "all direct salaries and wages, applicable fringe benefits, materials and supplies, services, travel, and up to the first $50,000 of each subaward ... MTDC excludes equipment, capital expenditures, charges for patient care, rental costs, tuition remission, scholarships and fellowships, participant support costs, and the portion of each subaward in excess of $50,000." |
+| D14 | Without a negotiated rate an organization may charge a de minimis rate of up to 15 percent, needs no documentation of the rate, must treat costs consistently, and must use it on all federal awards. | ind, five, part, map | `cfr2-200-414` | (f) | "may elect to charge a de minimis rate of up to 15 percent of modified total direct costs (MTDC)." "The de minimis rate does not require documentation to justify its use and may be used indefinitely. Once elected, the recipient or subrecipient must use the de minimis rate for all Federal awards until the recipient or subrecipient chooses to receive a negotiated rate." |
+| D15 | The rate rose from 10 to 15 percent and the subaward amount from $25,000 to $50,000 for HHS awards on October 1, 2024. | ind | `hrsa-gpb-2025-03e`; `fr-89-80055` | Appendix 1; Section II | "Increased exclusion threshold of subawards from $25,000 to $50,000 for modified total direct cost calculations"; "Increased indirect cost de minimis rate from 10 to 15 percent." |
+| D16 | Agencies must accept a negotiated rate except where statute or regulation requires otherwise (or a deviation is approved). | ind | `cfr2-200-414` | (c)(1) | "Negotiated indirect cost rates must be accepted by all Federal agencies. A Federal agency may use a rate different from the negotiated rate ... only when required by Federal statute or regulation, or when approved by the awarding Federal agency." |
+| D17 | Equipment cannot be an indirect cost; equipment purchases need prior approval. | ind, five | `cfr2-200-439` | (b)(1), (2), (7) | "(7) Equipment and other capital expenditures are unallowable as indirect costs." The prior approval rule is cited and not stated on screen. |
+| D18 | Equipment is tangible property with a useful life over a year and a unit cost at or above the lesser of the organization's capitalization level or $10,000. Anything else is a supply. | ind, five | `cfr2-200-1` | "Equipment"; "Supply" | "a per-unit acquisition cost that equals or exceeds the lesser of the capitalization level established by the recipient or subrecipient for financial statement purposes, or $10,000." "Supply means all tangible personal property other than those described in the equipment definition." |
+| D19 | The equipment and supplies thresholds rose from $5,000 to $10,000 for HHS awards on October 1, 2024. | five | `hrsa-gpb-2025-03e`; `cfr2-200-313`; `cfr2-200-314` | Appendix 1; (e); (a) | "Increased threshold for equipment from $5,000 to $10,000 ... (2 CFR § 200.313(e))"; "Increased threshold for supplies from $5,000 to $10,000 (2 CFR § 200.314(a))." The disposition rules in those two sections are cited and not taught. |
+| D20 | Advances must be limited to immediate needs, with written procedures to minimize the time between drawing and paying out. | draw, wrong | `cfr2-200-305` | (b), (b)(1) | "Advance payments ... must be limited to the minimum amounts needed and be timed with actual, immediate cash requirements of the recipient or subrecipient in carrying out the purpose of the approved program or project." |
+| D21 | At drawdown the recipient certifies it will not hold cash beyond three working days; draws are for immediate needs; HHS pays through the Payment Management System, generally in advance; SMARTLINK funds arrive the day after the request. | draw, wrong, map | `hhs-gps-2025` | 3.2.1, 3.2.2 | "In accordance with Department of Treasury regulations, you must draw federal cash only for your immediate needs. At time of draw down, you will certify you will not hold cash beyond three working days." "Do not request cash to cover unliquidated encumbrances, obligations, or accrued expenditures until payment is pending." |
+| D22 | HRSA grant funds are drawn through the Payment Management System. | draw | `hrsa-general-terms-fy27` | 2.b | "Grant funds must be drawn and Federal Financial Reports (FFR) filed using the HHS Payment Management System (PMS)." (re-spaced) |
+| D23 | A health center needs written procedures for drawing down funds so as to minimize the time before they are paid out. | draw | `hrsa-compliance-manual-ch15` | "Requirements"; "Demonstrating Compliance" | "Written procedures that minimize the time elapsing between the transfer of Federal award funds from HHS and the disbursement of these funds by the health center (refer to 2 CFR 200.305)." |
+| D24 | Advances are kept in interest-bearing accounts with exceptions; up to $500 of interest a year may be kept; the rest is returned yearly through the Payment Management System. | draw, five | `cfr2-200-305`; `hhs-gps-2025` | (b)(11), (12); 3.2.3 | "(12) The recipient or subrecipient may retain up to $500 per year of interest earned on Federal funds to use for administrative expenses ... Any additional interest earned on Federal funds must be returned annually to the Department of Health and Human Services Payment Management System (PMS)." |
+| D25 | Since October 1, 2026 the Payment Management System accepts returns only electronically; returns of principal are identified by account and award. | draw, wrong | `pms-returning-funds` | "Phase-Out of Paper Checks"; "Returning Principal" | "Beginning October 1, 2026, Payment Management Services will no longer accept paper checks." |
+| D26 | Reimbursement can replace advances when the conditions for advances are not met; the agency pays within 30 calendar days. | draw | `cfr2-200-305` | (b)(3) | Paraphrased. "within 30 calendar days" is in the text. |
+| D27 | Program income, rebates, refunds and audit recoveries on hand are spent before more federal cash is requested. | draw, inc | `cfr2-200-305` | (b)(5) | "must disburse funds available from program income (including repayments to a revolving fund), rebates, refunds, contract settlements, audit recoveries, and interest earned on Federal funds before requesting additional cash payments." |
+| D28 | The definition of program income; interest on advances is not program income; rebates, credits and discounts are not, unless the award says otherwise. | inc, five | `cfr2-200-1` | "Program income" | Quoted in the activity. "Interest earned on advances of Federal funds is not program income. Except as otherwise provided in Federal statutes, regulations, or the terms and conditions of the Federal award, program income does not include rebates, credits, discounts, and interest earned on any of them." |
+| D29 | Three methods: deduction, addition, cost sharing; deduction applies if the agency names none; program income is used for the award's purpose. | inc | `cfr2-200-307` | (a), (b) | "There are three methods of applying program income: deduction; addition; and cost-sharing." "The deduction method will be used if the Federal agency does not specify a method." |
+| D30 | HRSA awards use the additive method. | inc, map | `hrsa-general-terms-fy27` | 2.c | "Per 2 CFR 200.307, HRSA awards use the additive method for program income earned from your award." (re-spaced) The Grants Policy Statement, 3.2.11.2, describes the alternatives and says the notice of award governs. |
+| D31 | A Section 330 grant may not exceed costs of operation less other funding and expected fees and reimbursements; nongrant funds, including any beyond what was expected, must be used as the section permits or to further the project's objectives. | inc | `phsa-330` | § 254b(e)(5)(A), (D) | Quoted in the activity. |
+| D32 | A health center must be able to show that nongrant funds beyond the approved budget were used to benefit its patients and not for anything prohibited. | inc | `hrsa-compliance-manual-ch15` | "Demonstrating Compliance" | "were utilized to further the objectives of the project by benefiting the current or proposed patient population and were not utilized for purposes that are specifically prohibited by the Health Center Program." |
+| D33 | Ryan White program income is additive, is reported on the federal financial report, and may pay for program elements otherwise limited by statutory caps. | inc, polr | `hab-pcn-15-03` | "Use of Program Income"; "Documentation and Reporting" | "Program income may be utilized for elements of the program that are otherwise limited by statutory provisions, such as administrative and clinical quality management activities that might exceed statutory caps." (re-spaced) |
+| D34 | Part C grants go to public and nonprofit entities for core medical services, support services and administrative expenses; Part C is "Early Intervention Services." | polr, map | `usc-300ff-51` | (a), (b)(1) | Paraphrased. The 50 percent and 75 percent spending requirements in (b)(2) and (c)(1) were read and are not taught. |
+| D35 | Ryan White funds may not pay for a service to the extent another payer has paid or can reasonably be expected to pay; Indian Health Service programs are excepted. | polr, five, map | `usc-300ff-64` | (f)(1) | "the grant will not be expended ... to make payment for any such service to the extent that payment has been made, or can reasonably be expected to be made, with respect to such service— (A) under any State compensation program, under an insurance policy, or under any Federal or State health benefits program (except for a program administered by or providing the services of the Indian Health Service); or (B) by an entity that provides health services on a prepaid basis." |
+| D36 | Recipients must make and document reasonable efforts to use other resources and to help clients pursue coverage, and may keep serving a client who remains without it; the grant may pay for services coverage does not pay for or pays for only in part. | polr | `hab-pcn-21-02` | "Guidance on Complying with the Payor of Last Resort Requirement"; "Coverage of Services" | "RWHAP recipients and subrecipients must ensure that reasonable efforts are made to use non-RWHAP resources whenever possible." "RWHAP funds may be used for core medical and support services if those services are not covered or are only partially covered by another payer." (re-spaced) The notice says of itself that it "does not have the force and effect of law." |
+| D37 | No more than 10 percent of a Part C grant may go to administrative expenses, including planning and evaluation; clinical quality management does not count. | four, ind, polr, map | `usc-300ff-64` | (g)(3) | "the applicant will not expend more than 10 percent of the grant for administrative expenses with respect to the grant, including planning and evaluation, except that the costs of a clinical quality management program under paragraph (5) may not be considered administrative expenses for purposes of such limitation." |
+| D38 | A Part C recipient need not count the facilities part of indirect costs for service space in the cap; routine grant administration counts. | ind | `hab-pcn-15-01` | "Treatment of 'Rent' and Other Facilities Costs"; "Non-allocable Costs" | "The portion of indirect and/or direct facilities expenses such as rent, maintenance, and utilities for areas primarily utilized to provide core medical and support services for eligible RWHAP clients ... are not required to be included in the 10% administrative cost cap." |
+| D39 | The 10 percent limit does not apply to Part C subrecipients; the recipient must ensure their administrative costs are allowable, reasonable and allocable. | part | `hab-pcn-15-01` | "RWHAP Parts C and D Subrecipients" | "The 10% limit on administrative costs does not apply to subrecipients under Parts C and D. RWHAP Parts C and D recipients are responsible for ensuring that subrecipient administrative costs are allowable, reasonable, and allocable to the RWHAP." |
+| D40 | Subrecipients keep their program income for additive use; the recipient tracks it. | part | `hab-pcn-15-03` | "Use of Program Income" (page 4) | "it is the responsibility of the recipient to monitor and track program income earned by subrecipients. Subrecipients should retain program income for 'additive' use within their own programs." (re-spaced) |
+| D41 | Subrecipient or contractor is a case-by-case judgment in which substance outweighs form; the characteristics of each. | part | `cfr2-200-331` | Opening; (a), (b) | "the substance of the relationship is more important than the form of the agreement." The two lists are paraphrased item by item. |
+| D42 | A subaward can take any legal form, including one the pass-through entity calls a contract. | part | `cfr2-200-1` | "Subaward" | "including an agreement the pass-through entity considers a contract." |
+| D43 | A pass-through entity must check exclusion, identify the subaward and its required information, state an indirect rate, assess risk, monitor, and verify audits. | part, map | `cfr2-200-332` | (a), (b), (b)(4), (c), (e), (g) | "(a) Verify that the subrecipient is not excluded or disqualified." "(b) Ensure that every subaward is clearly identified to the subrecipient as a subaward." "(c) Evaluate each subrecipient's fraud risk and risk of noncompliance." "(e) Monitor the activities of a subrecipient as necessary to ensure that the subrecipient complies with Federal statutes, regulations, and the terms and conditions of the subaward." |
+| D44 | A subrecipient's federally negotiated rate must be accepted; otherwise the rate is negotiated between the two or is the de minimis rate. | part | `cfr2-200-332`; `cfr2-200-414` | (b)(4); (d) | "(A) An indirect cost rate negotiated between the pass-through entity and the subrecipient ... or (B) The de minimis indirect cost rate." |
+| D45 | Under the health center award, HRSA must approve a subaward, and the health center must document its subrecipient determination. | part | `hrsa-compliance-manual-ch12` | "Requirements": "Subawards: Monitoring and Management" | "The Health Center Program award recipient must request and receive approval from HRSA to make a subaward under the Federal award." The activity applies this to the health center award only and tells the learner to check the Ryan White award's own terms. |
+| D46 | Mandatory disclosure is triggered by credible evidence of certain federal crimes or a civil False Claims Act violation, made in writing to the agency and its Inspector General. | wrong | `cfr2-200-113` | Whole section | "must promptly disclose whenever, in connection with the Federal award ..., it has credible evidence of the commission of a violation of Federal criminal law involving fraud, conflict of interest, bribery, or gratuity violations found in Title 18 of the United States Code or a violation of the civil False Claims Act (31 U.S.C. 3729-3733)." |
+| D47 | A recipient must maintain effective internal control over its federal awards. | wrong | `cfr2-200-303` | (a) | See the Consumer Majority log. |
+| D48 | Knowingly keeping federal money one is not entitled to is conduct the False Claims Act reaches. | wrong | `usc-31-3729` | (a)(1)(G), (b)(1) | See the Covered Entity log. Stated in one sentence; that module teaches it. |
+| D49 | A Single Audit is required at $1,000,000 of federal awards expended. | map | `cfr2-200-501` | (a) | See the Consumer Majority log. |
+
+`cfr2-200-410` (unallowable costs are refunded with interest) and `cfr2-200-511` are cited in `the-wrong-award` as background and no sentence on screen depends on them alone.
+
+## Statements of practice, labeled on screen
+
+No primary source stands behind these; each carries "Typical practice" in the app.
+
+1. "Braided funding" is a working term health centers use; the regulation does not use it (braid).
+2. Health centers commonly meet the salary documentation standard with time records or a periodic confirmation of actual effort; the regulation prescribes no form (braid).
+3. Organizations with few federal awards commonly stay on the de minimis rate; larger recipients more often negotiate (ind).
+4. Health centers commonly time each draw to a payroll or payment run (draw).
+5. Health centers commonly check each Ryan White client's coverage at intake and at intervals, and help clients apply (polr).
+6. When a program needs more than its award, health centers commonly ask the funder for a budget change (wrong).
+7. A small excess draw is commonly cleared by drawing less the next time; otherwise the cash is returned (wrong).
+8. Health centers commonly tell their auditors, audit committee and grants contacts about a corrected error (wrong).
+9. Small nonprofits without a negotiated rate commonly take the de minimis rate (part).
+10. A funding map is a common management tool that no rule requires (map).
+
+## Accounting judgments, labeled on screen
+
+1. **Kestrel Bay counts its whole indirect charge on the Ryan White award as administrative** (ind). PCN 15-01 would let a Part C recipient leave the facilities part out. A flat rate has no facilities part to identify, so Kestrel Bay does not split it. This makes the cap bind harder than it must.
+2. **Kestrel Bay keeps its own clinical salaries in the base for the de minimis rate** (ind). See "Still not confirmed," item 1.
+
+## The course's readings, stated as readings on screen
+
+1. **No formal disclosure is owed for an innocent, corrected charging error** (wrong). Approved by the owner on December 6, 2026, on this footing: 2 CFR § 200.113 reaches only credible evidence of fraud, conflict of interest, bribery or gratuity violations under Title 18 and violations of the civil False Claims Act (claim D46). An innocent error that has been corrected is outside that scope. The activity cites the section, and still tells the learner to correct any affected financial reports and to check the award's own terms.
+2. **The statutory cap outranks the rate** (ind). § 200.414(c)(1) allows a different rate "when required by Federal statute or regulation"; applying that to the Ryan White cap, and to the de minimis rate as well as a negotiated one, is the course's reading.
+3. **Program income can carry the overhead the cap shuts out** (inc). PCN 15-03 says program income may pay for administrative activities "that might exceed statutory caps." Applying it to unrecovered indirect cost is the course's reading.
+4. **If the auditors had found the error it would likely have been a questioned cost and a control finding** (wrong). A judgment about what auditors do, stated as likely.
+5. **Deduction would leave a program no reason to bill** (inc). The course's comment on the arithmetic.
+
+## Kestrel Bay figures
+
+**New. All invented. All approved by the owner on December 6, 2026.**
+
+| Figure | Amount | Tied to |
+|---|---|---|
+| Ryan White HIV/AIDS Program Part C award, direct from HRSA | $1,500,000 | Federal |
+| School-based health award, federal funds passed through the state | $2,000,000 | Federal. With Ryan White, the existing $3,500,000 of other federal awards |
+| State awards, state funds | $2,000,000 | |
+| Local government awards and contracts | $1,000,000 | |
+| Foundation grants | $1,500,000 | The five add up to the existing $8,000,000 |
+| Ryan White budget: salaries and fringe | $890,000 | Includes $30,000 of administrative salaries charged directly |
+| Ryan White budget: supplies, travel, contracted laboratory services | $85,000, $15,000, $60,000 | |
+| Ryan White budget: subaward to the outreach partner | $200,000 | First $50,000 in the base |
+| Ryan White budget: equipment (one item), rent | $50,000, $80,000 | Outside the base |
+| Ryan White budget: indirect costs charged | $120,000 | Direct $1,380,000 + $120,000 = the $1,500,000 award |
+| School-based budget: direct costs, base, indirect | $1,760,000, $1,600,000, $240,000 | 15% of the base; adds up to the $2,000,000 award |
+| Indirect cost approach | De minimis rate, 15% of modified total direct costs; no negotiated rate | |
+| Illustrative negotiated rate | 22% | Labeled an illustration on screen |
+| Capitalization level | $5,000 | Below the federal $10,000 on purpose: it makes the $7,500 sterilizer equipment |
+| Sterilizer | $7,500 | |
+| Days between a draw and its payments | 10 | |
+| Interest rate on the operating account | 3.0% | |
+| Days to be repaid under reimbursement | 30 | The regulation's 30 calendar days, used as a working figure |
+| Ryan White clients; with coverage | 450; 360 (80%) | |
+| Ryan White program income | $420,000 | |
+| Shared position: salary and fringe | $120,000 | Budget 50/30/20; time records 45/30/25 (school-based award, state award, health center project) |
+| Wrong-award example | $12,000 a month for 7 months; $50,000 of budget left on the school-based award | |
+
+**Derived, recomputed by the validator and the tests**
+
+| Figure | Math | Result |
+|---|---|---|
+| Federal awards expended (unchanged) | $9,500,000 + $1,500,000 + $2,000,000 | $13,000,000 |
+| Federal share of other grants | $3,500,000 ÷ $8,000,000 | 43.8% |
+| Ryan White modified total direct costs | $890,000 + $85,000 + $15,000 + $60,000 + $50,000 | $1,100,000 |
+| De minimis amount | 15% × $1,100,000 | $165,000 |
+| At the illustrative rate | 22% × $1,100,000 | $242,000 |
+| Administrative cap | 10% × $1,500,000 | $150,000 |
+| Room for the indirect charge | $150,000 − $30,000 | $120,000 |
+| Unrecovered | $165,000 − $120,000 | $45,000 |
+| Base if contracted laboratory services are left out as charges for patient care | $1,100,000 − $60,000 | $1,040,000; 15% is $156,000, still above $120,000, so the cap still binds and $36,000 goes unrecovered |
+| School-based award at the illustrative rate | 22% × $1,600,000 | $352,000 |
+| Federal spending per day | $13,000,000 ÷ 365 | $35,616 |
+| Federal cash held early | × 10 days | $356,164 |
+| Interest on it | × 3.0% | $10,685 |
+| Interest to return | − $500 | $10,185 |
+| Cash tied up under reimbursement | $35,616 × 30 | $1,068,493 |
+| In days cash on hand | ÷ $224,658 a day | 4.8 days (62.3 becomes 57.6) |
+| Ryan White program under addition | $1,500,000 + $420,000 | $1,920,000 |
+| Federal share under deduction (illustration) | $1,500,000 − $420,000 | $1,080,000 |
+| Nongrant funds | $87,500,000 − $9,500,000 | $78,000,000 (89.1%) |
+| Earned revenue against the grant | $68,000,000 ÷ $9,500,000 | 7.16x |
+| Shared position by budget | 50/30/20 of $120,000 | $60,000, $36,000, $24,000 |
+| Shared position by records | 45/30/25 | $54,000, $36,000, $30,000 ($6,000 moves) |
+| Wrong-award total; from own funds | $12,000 × 7; − $50,000 | $84,000; $34,000 |
+
+**Invented details that are not numbers. Approved by the owner on December 6, 2026.**
+
+- **Ryan White Part C** was chosen because it is the part HRSA awards directly to clinics for outpatient early intervention services. At $1,500,000 the award is large for that part; it was sized so the two federal awards reach the existing $3,500,000.
+- **The school-based health award is federal money passed through the state.** The owner's brief did not say which awards are federal. Only two named awards could be, and the existing $3,500,000 had to be met. The course does not name the federal program behind it or the state agency. In `draw-only-what-you-need` all $13,000,000 is treated as drawn through the Payment Management System, and the activity says that is a simplification.
+- **Kestrel Bay has no negotiated indirect cost rate and has elected the de minimis rate.** Under § 200.414(f) that election applies to all its federal awards, the Section 330 grant included. The course does not work out an indirect charge on the Section 330 grant.
+- **The whole of Kestrel Bay is treated as inside the Section 330 project** when its revenue is called nongrant funds.
+- Second Tide Outreach, a small nonprofit in Port Ellis, the outreach subrecipient; a commercial laboratory as the contractor; Second Tide's request for 25 percent overhead.
+- Tomás Rivera, grants accountant; a behavioral health clinician who moved from the HIV program to the school-based sites in March; the error found in the second week of October before any report was filed.
+- Marisol Vega, patient and finance committee member, who runs a bakery; the school-based program manager paid from three sources; the finance committee chair's request.
+- A state award "for behavioral health in schools" as one of the three sources for the shared position.
+
+**Simplifications, labeled on screen:** federal spending is even through the year and a year has 365 days; the 30 days to be repaid is a working figure; the comparison rate of 22 percent is applied to the same base as the de minimis rate, though a real agreement names its own base.
+
+## Still not confirmed (Drawdown)
+
+1. **"Charges for patient care" in the definition of modified total direct costs.** The definition leaves them out of the base. No source read says whether that reaches a health center's own clinical salaries or only payments made for patients' care. The course keeps Kestrel Bay's clinical salaries in the base, labels that an accounting judgment and the course's reading, and has it on the watch list. **The owner approved this treatment on December 6, 2026.** The activity now names the contracted laboratory services ($60,000) as the item most likely to be "charges for patient care" if the phrase means purchased services, and shows that leaving them out lowers the base to $1,040,000 without changing the charge, because the cap still binds. The reading that would exclude Kestrel Bay's own clinical salaries is still not confirmed either way.
+2. **Whether the Ryan White cap limits a de minimis indirect charge in the way the calculation assumes.** The statute caps administrative expenses and PCN 15-01 lists what counts. Neither says in terms that a Part C recipient's indirect charge counts in full. The course treats it as counting in full, as Kestrel Bay's own choice.
+3. **Issue dates of the three Ryan White notices,** and whether any has been revised since. They are listed as current on HRSA's page.
+4. **Whether HHS has finalized the interim final rule** or amended part 300 since October 2024.
+5. **A rule requiring notice to HRSA of a corrected charging error** was not found; absence in the sources read is not proof there is none in a particular award's terms.
+6. **Payment Management System pages state no number of days** for holding cash. The three working days is from the HHS Grants Policy Statement. The system's user guide was not read.
+7. **2 CFR § 200.430(g)** was read on ecfr.gov; OMB's 2024 preamble and any HHS guidance on what records satisfy it were not.
+8. **31 U.S.C. § 3729** was not re-read for this module.
+
+## Phase 3 – Michigan (added in Phase 2i)
+
+Nothing Michigan-specific was read for this module and nothing is in it. For Phase 3 read, on michigan.gov and legislature.mi.gov:
+
+- **State grant rules.** What terms the state attaches to its own grants to health centers: allowable costs, indirect cost limits, cash advances or reimbursement, reporting, audit and record retention, and whether the state adopts 2 CFR part 200 for state-funded grants or applies its own rules.
+- **Federal funds passed through the state.** How the state's health department identifies subawards, what indirect rate it accepts, how it pays (advance or reimbursement, and through which system), and how it monitors subrecipients. `draw-only-what-you-need` treats the passed-through award as if it were drawn like a direct one.
+- **School-based health funding.** How the state funds school-based and school-linked health centers, from which state and federal sources, with what service, staffing, reporting and billing conditions, and whether those funds are federal awards for audit purposes. The course's school-based award is invented and generic.
+- **Ryan White Part B in the state,** which flows through the state and has its own subrecipient cap on administrative costs, if Kestrel Bay is ever given a Part B subaward.
+- **State rules on billing Medicaid for services to Ryan White clients,** which decide what "can reasonably be expected to be paid" means in practice.
+- **State single audit or grant audit requirements** that apply in addition to the federal Single Audit.

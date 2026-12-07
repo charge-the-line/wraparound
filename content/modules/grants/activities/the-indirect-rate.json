@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "id": "the-indirect-rate",
+  "type": "calc",
+  "title": "The indirect rate",
+  "summary": "Work out what Kestrel Bay may charge the Ryan White award for indirect costs: the base, the de minimis rate, a negotiated rate for comparison, and the limit that actually binds.",
+  "minutes": 18,
+  "difficulty": 3,
+  "objectives": [
+    "o2",
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr2-200-1",
+      "locator": "2 CFR § 200.1, \"Modified Total Direct Cost (MTDC)\", \"Equipment\", \"Indirect cost\""
+    },
+    {
+      "ref": "cfr2-200-414",
+      "locator": "2 CFR § 200.414(c)(1), (f)"
+    },
+    {
+      "ref": "cfr2-200-439",
+      "locator": "2 CFR § 200.439(b)(7)"
+    },
+    {
+      "ref": "usc-300ff-64",
+      "locator": "42 U.S.C. § 300ff-64(g)(3)"
+    },
+    {
+      "ref": "hab-pcn-15-01",
+      "locator": "\"Treatment of 'Rent' and Other Facilities Costs\" and \"Non-allocable Costs\""
+    },
+    {
+      "ref": "hhs-gps-2025",
+      "locator": "Section 2.3.4, \"Application Budgets\" (the de minimis rate)"
+    },
+    {
+      "ref": "hrsa-gpb-2025-03e",
+      "locator": "Appendix 1"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "setup": "Finance, human resources and the executive office serve every program at Kestrel Bay. Their cost cannot be traced to one award, so it reaches awards as an [[indirect cost]] charge: a rate times a base.\n\nKestrel Bay has no indirect cost rate negotiated with the federal government. It has elected the [[de minimis rate]]: up to 15 percent of [[modified total direct costs]]. The base counts salaries and wages, fringe benefits, materials and supplies, services, travel and the first {{firstSubaward|usd}} of each subaward. It leaves out equipment, capital spending, charges for patient care, rent and the rest of each subaward.\n\nThe Ryan White award is {{rwAward|usd}}. Its direct cost budget:\n\n- Salaries and fringe benefits: {{rwSalaries|usd}}, including {{rwDirectAdmin|usd}} of administrative salaries\n- Materials and supplies: {{rwSupplies|usd}}\n- Travel: {{rwTravel|usd}}\n- Contracted laboratory services: {{rwServices|usd}}\n- Subaward to an outreach partner: {{rwSubaward|usd}}\n- Equipment, one item: {{rwEquipment|usd}}\n- Rent for leased clinic space: {{rwRent|usd}}\n\nThe Ryan White statute limits administrative expenses to 10 percent of the grant.\n\n((judgment)) Kestrel Bay counts its whole indirect charge on this award as an administrative expense. HRSA's policy notice lets a Part C recipient leave the facilities part of its indirect costs out of the limit. A flat rate has no facilities part to point to, so Kestrel Bay does not try to split it.\n\n((judgment)) Kestrel Bay keeps the salaries of its own clinical staff in the base. No official source read for this course says how \"charges for patient care\" applies to a health center's own clinicians; this is the course's reading and is on the module's watch list. If the phrase means care bought from someone else for patients, the item in this budget most likely to fall under it is the contracted laboratory services of {{rwServices|usd}}. The takeaway shows what happens if they are left out.",
+    "inputs": [
+      "rwAward",
+      "rwSalaries",
+      "rwSupplies",
+      "rwTravel",
+      "rwServices",
+      "rwSubaward",
+      "rwEquipment",
+      "rwRent",
+      "rwDirectAdmin",
+      "illustrativeRate",
+      "schoolMtdc",
+      "schoolIndirect"
+    ],
+    "values": {
+      "firstSubaward": 50000,
+      "equipThreshold": 10000,
+      "rwDirect": "rwSalaries + rwSupplies + rwTravel + rwServices + rwSubaward + rwEquipment + rwRent",
+      "leftOut": "rwEquipment + rwRent + rwSubaward - firstSubaward",
+      "rateGap": "(illustrativeRate - 0.15) * (rwSalaries + rwSupplies + rwTravel + rwServices + firstSubaward)",
+      "schoolAtRate": "illustrativeRate * schoolMtdc",
+      "baseNoLab": "rwSalaries + rwSupplies + rwTravel + firstSubaward",
+      "deMinNoLab": "0.15 * (rwSalaries + rwSupplies + rwTravel + firstSubaward)",
+      "roomV": "0.10 * rwAward - rwDirectAdmin",
+      "unrecNoLab": "0.15 * (rwSalaries + rwSupplies + rwTravel + firstSubaward) - (0.10 * rwAward - rwDirectAdmin)"
+    },
+    "steps": [
+      {
+        "id": "mtdc",
+        "prompt": "What are the award's modified total direct costs?",
+        "expr": "rwSalaries + rwSupplies + rwTravel + rwServices + 50000",
+        "expected": 1100000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{rwSalaries|usd}} + {{rwSupplies|usd}} + {{rwTravel|usd}} + {{rwServices|usd}} + the first {{firstSubaward|usd}} of the subaward = {{mtdc|usd}}. Direct costs total {{rwDirect|usd}}; the {{leftOut|usd}} left out is the equipment, the rent and the rest of the subaward. The equipment is out because it is a single item costing {{rwEquipment|usd}}, above the {{equipThreshold|usd}} line that separates equipment from supplies."
+      },
+      {
+        "id": "deMinimis",
+        "prompt": "At the full de minimis rate of 15 percent, how much indirect cost could Kestrel Bay charge?",
+        "expr": "0.15 * mtdc",
+        "expected": 165000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "15 percent × {{mtdc|usd}} = {{deMinimis|usd}}. Kestrel Bay does not have to show how it arrived at the rate. In exchange it must use the rate on all its federal awards and must charge each kind of cost the same way everywhere, direct or indirect, never both."
+      },
+      {
+        "id": "negotiated",
+        "prompt": "For comparison, suppose Kestrel Bay had negotiated a rate of {{illustrativeRate|pct0}} on the same base. How much would that be?",
+        "expr": "illustrativeRate * mtdc",
+        "expected": 242000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{illustrativeRate|pct0}} × {{mtdc|usd}} = {{negotiated|usd}}, or {{rateGap|usd}} more than the de minimis rate. The {{illustrativeRate|pct0}} is an illustration. A real negotiated rate comes from a cost proposal reviewed by the federal government, and the agreement names its own base, which may not be this one."
+      },
+      {
+        "id": "cap",
+        "prompt": "What is the most the award can spend on administrative expenses?",
+        "expr": "0.10 * rwAward",
+        "expected": 150000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "10 percent × {{rwAward|usd}} = {{cap|usd}}. The limit is in the Ryan White statute, so it outranks the rate. Federal agencies must accept a negotiated rate except where a statute or regulation requires otherwise, and this is such a case."
+      },
+      {
+        "id": "room",
+        "prompt": "The budget already charges {{rwDirectAdmin|usd}} of administrative salaries directly. How much room does that leave for the indirect charge?",
+        "expr": "cap - rwDirectAdmin",
+        "expected": 120000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{cap|usd}} − {{rwDirectAdmin|usd}} = {{room|usd}}. Direct costs of {{rwDirect|usd}} plus an indirect charge of {{room|usd}} come to exactly the {{rwAward|usd}} award."
+      },
+      {
+        "id": "unrecovered",
+        "prompt": "How much of the de minimis amount goes unrecovered on this award? Enter it as a positive number.",
+        "expr": "deMinimis - room",
+        "expected": 45000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{deMinimis|usd}} − {{room|usd}} = {{unrecovered|usd}}. The overhead was still incurred. Kestrel Bay pays for it from its own funds."
+      }
+    ],
+    "takeaway": "Three numbers, three different jobs.\n\n- **The base** decides what the rate is multiplied by. Equipment, rent and all but the first {{firstSubaward|usd}} of a subaward are outside it, so an award heavy in those earns less overhead than its size suggests. Equipment also cannot be put into the indirect pool itself.\n- **The rate** is what the rules let Kestrel Bay ask for. The de minimis rate rose from 10 to 15 percent, and the subaward amount in the base from the first 25 thousand dollars to the first {{firstSubaward|usd}}, for HHS awards on October 1, 2024.\n- **The award's own limit** is what it will actually pay. On this award the cap, not the rate, sets the charge: {{room|usd}} whether the rate is 15 percent or {{illustrativeRate|pct0}}.\n\n**The patient care question does not change this answer.** Suppose the contracted laboratory services of {{rwServices|usd}} were treated as charges for patient care and left out. The base would fall from {{mtdc|usd}} to {{baseNoLab|usd}}, and 15 percent of that is {{deMinNoLab|usd}}. That is still more than the {{room|usd}} the cap leaves, so the cap still binds and the charge is still {{room|usd}}. Only the unrecovered amount changes, from {{unrecovered|usd}} to {{unrecNoLab|usd}}. On an award without a cap the reading would matter, which is why it stays on the watch list.\n\nSo a negotiated rate would not help here. It would help on awards with no such limit. On the school-based award, with a base of {{schoolMtdc|usd}}, the de minimis rate yields {{schoolIndirect|usd}}; {{illustrativeRate|pct0}} would yield {{schoolAtRate|usd}}. But an award is a fixed sum. A higher indirect charge inside the same award leaves less for direct services, and a funder may hold the rate down. Whether negotiating a rate is worth the work is a question for the whole portfolio, not one award.\n\n((typical)) Organizations with a few federal awards and limits like this one commonly stay on the de minimis rate, because a negotiated rate means preparing a cost proposal and keeping it current. Larger recipients more often negotiate."
+  }
+}

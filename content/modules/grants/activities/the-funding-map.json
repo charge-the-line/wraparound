@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "id": "the-funding-map",
+  "type": "capstone",
+  "title": "The funding map",
+  "summary": "Build a one-page grants risk and funding map for Kestrel Bay's finance committee: every award, what it adds up to, and where the risks are.",
+  "minutes": 40,
+  "difficulty": 3,
+  "objectives": [
+    "o1",
+    "o2",
+    "o3",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr2-200-405",
+      "locator": "2 CFR § 200.405"
+    },
+    {
+      "ref": "cfr2-200-414",
+      "locator": "2 CFR § 200.414(f)"
+    },
+    {
+      "ref": "cfr2-200-305",
+      "locator": "2 CFR § 200.305(b)"
+    },
+    {
+      "ref": "cfr2-200-307",
+      "locator": "2 CFR § 200.307"
+    },
+    {
+      "ref": "cfr2-200-430",
+      "locator": "2 CFR § 200.430(g)"
+    },
+    {
+      "ref": "cfr2-200-332",
+      "locator": "2 CFR § 200.332"
+    },
+    {
+      "ref": "cfr2-200-501",
+      "locator": "2 CFR § 200.501(a)"
+    },
+    {
+      "ref": "usc-300ff-64",
+      "locator": "42 U.S.C. § 300ff-64(f)(1), (g)(3)"
+    },
+    {
+      "ref": "hhs-gps-2025",
+      "locator": "Section 3.2.1, \"Payment\""
+    },
+    {
+      "ref": "hrsa-general-terms-fy27",
+      "locator": "Section 2.c, \"Program income\""
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "brief": "The finance committee chair has asked for one page before the next meeting: \"We approve a budget with eight million dollars of grants in it and I could not tell you what they are, which are federal, or what could go wrong with them. Give me a map.\"\n\nKestrel Bay's grants and contracts, apart from the Section 330 grant of {{section330Grant|usd}}:\n\n- Ryan White HIV/AIDS Program Part C award, direct from HRSA: {{rwAward|usd}}\n- School-based health award, federal funds passed through the state: {{schoolAward|usd}}\n- State awards, state funds: {{stateAward|usd}}\n- Local government awards and contracts: {{localAward|usd}}\n- Foundation grants: {{foundationAward|usd}}\n\nWork out the figures first, then write the page, then check it. Use only Kestrel Bay's figures.\n\n((typical)) A funding map of this kind is a common management tool. No rule requires one. What the rules require is the system underneath it: accounts that identify each award, written procedures, and records.",
+    "uses": [
+      "four-tests-for-a-cost",
+      "one-cost-several-awards",
+      "the-indirect-rate",
+      "draw-only-what-you-need",
+      "income-the-award-earns",
+      "the-wrong-award",
+      "partner-or-vendor"
+    ],
+    "values": {
+      "otherTotal": "rwAward + schoolAward + stateAward + localAward + foundationAward",
+      "nonFederal": "stateAward + localAward + foundationAward",
+      "firstSubaward": 50000,
+      "threshold": 1000000,
+      "cap": "0.10 * rwAward",
+      "mtdc": "rwSalaries + rwSupplies + rwTravel + rwServices + firstSubaward",
+      "float": "(section330Grant + rwAward + schoolAward) / 365 * reimbursementLagDays"
+    },
+    "parts": [
+      {
+        "id": "p1",
+        "kind": "calc",
+        "title": "Federal awards",
+        "prompt": "Count the Section 330 grant and the two federal awards on the list. How much federal award money does Kestrel Bay spend in a year?",
+        "expr": "section330Grant + rwAward + schoolAward",
+        "expected": 13000000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{section330Grant|usd}} + {{rwAward|usd}} + {{schoolAward|usd}} = {{p1|usd}}. The school-based award counts even though the state writes the checks: federal money keeps its federal rules when it is passed through. This is the total the yearly audit of federal awards is built on, far above the {{threshold|usd}} at which that audit is required."
+      },
+      {
+        "id": "p2",
+        "kind": "calc",
+        "title": "The federal share of other grants",
+        "prompt": "Of the {{otherTotal|usd}} of grants and contracts other than the Section 330 grant, what share is federal? Answer to one decimal place.",
+        "expr": "(rwAward + schoolAward) / (rwAward + schoolAward + stateAward + localAward + foundationAward)",
+        "expected": 0.4375,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "({{rwAward|usd}} + {{schoolAward|usd}}) ÷ {{otherTotal|usd}} = {{p2|pct1}}. The other {{nonFederal|usd}} follows each funder's own agreement, not the Uniform Guidance, though time records still have to cover the work it pays for."
+      },
+      {
+        "id": "p3",
+        "kind": "calc",
+        "title": "Overhead the Ryan White award cannot pay",
+        "prompt": "The Ryan White award's modified total direct costs are {{mtdc|usd}}. Administrative expenses are capped at 10 percent of the {{rwAward|usd}} award, and {{rwDirectAdmin|usd}} of administrative salaries is charged directly. How much of a 15 percent de minimis charge goes unrecovered?",
+        "expr": "0.15 * (rwSalaries + rwSupplies + rwTravel + rwServices + 50000) - (0.10 * rwAward - rwDirectAdmin)",
+        "expected": 45000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "15 percent × {{mtdc|usd}} = the amount the rate allows. The cap leaves {{cap|usd}} − {{rwDirectAdmin|usd}} for the indirect charge. The difference is {{p3|usd}}, paid from Kestrel Bay's own funds or from the HIV program's program income."
+      },
+      {
+        "id": "p4",
+        "kind": "calc",
+        "title": "The cost of losing advance payment",
+        "prompt": "If Kestrel Bay were moved to reimbursement on all its federal awards and repayment took {{reimbursementLagDays|int}} days, how many days cash on hand would be tied up? Cash operating expenses are {{operatingExpenses|usd}} less {{depreciation|usd}} of depreciation. Use a 365-day year and answer to one decimal place.",
+        "expr": "((section330Grant + rwAward + schoolAward) / 365 * reimbursementLagDays) / ((operatingExpenses - depreciation) / 365)",
+        "expected": 4.76,
+        "format": "dec1",
+        "tolerance": 0.05,
+        "worked": "{{p1|usd}} ÷ 365 × {{reimbursementLagDays|int}} days = {{float|usd}} tied up. Divided by cash expenses per day, that is {{p4|dec1}} days cash on hand."
+      },
+      {
+        "id": "p5",
+        "kind": "write",
+        "title": "The map",
+        "prompt": "Write the one-page map for the finance committee. List the awards, say which are federal and why that matters, and name the three or four risks the committee should ask about, each with the figure that sizes it and the control that manages it.",
+        "guidance": [
+          "Open with the total and the split: federal direct, federal passed through, state, local, foundation",
+          "Say in one sentence what makes federal money different: the cost principles, the audit, and rules that follow the money to partners",
+          "Shared staff: several awards pay for the same people, so charges must follow records of actual work",
+          "Ryan White: the grant pays last, administration is capped, and program income stays in the program",
+          "Cash: draws are for immediate needs, and what losing advance payment would cost in days cash",
+          "Partners: Kestrel Bay answers for its subrecipient",
+          "For each risk name who owns the control and how often it is checked",
+          "Say what you are asking the committee to do, if anything"
+        ],
+        "maxWords": 400
+      },
+      {
+        "id": "p6",
+        "kind": "checklist",
+        "title": "Before you send it",
+        "items": [
+          "The five awards add up to the grants and contracts line in the budget",
+          "Federal awards are stated as one total that includes the Section 330 grant and the passed-through award",
+          "Nothing suggests that unspent room on one award can pay for another award's costs",
+          "The indirect charge is described as limited by the Ryan White cap, not as a rate Kestrel Bay is free to set",
+          "Interest on federal cash is not described as program income",
+          "Practice and Kestrel Bay's own choices are told apart from federal requirements",
+          "Every abbreviation is spelled out the first time",
+          "It fits on one page and a committee member with no grants background could follow it"
+        ]
+      }
+    ],
+    "rubric": [
+      {
+        "criterion": "Lists every award correctly, with the federal total and the passed-through award treated as federal",
+        "weight": 2
+      },
+      {
+        "criterion": "Explains what federal status changes: cost principles, time records, cash rules, the audit, oversight of partners",
+        "weight": 2
+      },
+      {
+        "criterion": "Names real risks, sizes each with a Kestrel Bay figure, and attaches a control and an owner",
+        "weight": 3
+      },
+      {
+        "criterion": "Gets the Ryan White rules right: payer of last resort, the administrative cap, program income",
+        "weight": 2
+      },
+      {
+        "criterion": "Reads as a page for a board committee: plain words, no unexplained jargon, a clear ask",
+        "weight": 1
+      }
+    ],
+    "tutor": "You are reviewing a one-page grants risk and funding map written as a training exercise by a health center finance leader for a board finance committee. The health center is fictional (Kestrel Bay Community Health Centers) and all figures are invented.\n\nFacts to check against. Section 330 grant {{section330Grant|usd}}. Other grants and contracts {{otherTotal|usd}}: Ryan White Part C, direct from HRSA, {{rwAward|usd}}; school-based health award, federal funds passed through the state, {{schoolAward|usd}}; state {{stateAward|usd}}; local {{localAward|usd}}; foundation {{foundationAward|usd}}. Federal awards total {{p1|usd}}. Kestrel Bay has no negotiated indirect rate and uses the de minimis rate of up to 15 percent of modified total direct costs; on the Ryan White award the statute's 10 percent administrative cap ({{cap|usd}}) limits the indirect charge and {{p3|usd}} goes unrecovered. Federal cash may not be held beyond three working days (HHS Grants Policy Statement); reimbursement with a {{reimbursementLagDays|int}}-day wait would tie up {{float|usd}}, {{p4|dec1}} days cash on hand. HRSA awards use the additive method for program income; the HIV program earned {{rwProgramIncome|usd}}. Ryan White funds are the payer of last resort. A subaward of {{rwSubaward|usd}} goes to an outreach partner that Kestrel Bay must monitor. The governing rules are 2 CFR part 200 as adopted by HHS at 2 CFR part 300; 45 CFR part 75 has been repealed. Use federal rules only; do not bring in any state's grant rules.\n\nScore the page against this rubric, giving each criterion 0, 1 or 2 and one sentence of reasons:\n{{rubric}}\n\nThe page:\n{{response}}\n\nAfter the scores, name the one change that would most improve the page. Do not rewrite it."
+  }
+}
