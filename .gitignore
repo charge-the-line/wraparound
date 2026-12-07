@@ -1,2 +1,4 @@
 .claude/
 node_modules/
+# Source documents are read, never committed.
+*.pdf
