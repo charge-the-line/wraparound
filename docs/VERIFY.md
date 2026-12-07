@@ -987,7 +987,7 @@ Each of these could change an answer in `reserve-request` (special meetings, exe
 
 # Covered Entity (Compliance): verification log
 
-Phase 2g. All ten Covered Entity activities are `checked`, dated 2026-12-06. None is `verified`; that waits for the owner's review of this log and approval of the Kestrel Bay compliance figures listed below. The module is federal only.
+Phase 2g. All ten Covered Entity activities are `checked`, dated 2026-12-06. None is `verified`; that waits for the owner's spot-check of this log. The owner approved the Kestrel Bay compliance figures and the module's judgment calls on December 6, 2026, subject to five follow-up checks, all done that day and recorded here: the two November 2026 amendments (K45 and "Still not confirmed" 3), the coinsurance refund rule (K44), OIG on gift cards (K43), and the penalty table row (K29). The module is federal only.
 
 ## Sources read, and how current each is
 
@@ -1004,10 +1004,14 @@ Phase 2g. All ten Covered Entity activities are `checked`, dated 2026-12-06. Non
 | `cfr28-85-5` | 28 CFR § 85.5 (inflation-adjusted civil penalties) | ecfr.gov | Up to date as of December 3, 2026; Title 28 last amended November 27, 2026 |
 | `oig-gcpg-2023` | HHS-OIG, General Compliance Program Guidance (November 2023) | oig.hhs.gov: the landing page as displayed, and the PDF's text extracted in the page | As issued November 2023 |
 | `oig-exclusion-bulletin-2013` | HHS-OIG, Special Advisory Bulletin on the Effect of Exclusion (May 8, 2013) | oig.hhs.gov, PDF text extracted in the page | As issued |
-| `oig-sdp` | HHS-OIG, Health Care Fraud Self-Disclosure Protocol | oig.hhs.gov, PDF text extracted in the page | As posted on December 6, 2026. The edition date was not recorded |
+| `oig-sdp` | HHS-OIG, Health Care Fraud Self-Disclosure Protocol | oig.hhs.gov, PDF text extracted in the page | As amended November 8, 2021, with later clarifying changes, as posted on December 6, 2026 |
 | `oig-nominal-value-2016` | HHS-OIG, policy statement on gifts of nominal value (December 2016) | oig.hhs.gov | As issued |
 | `hhs-ocr-breach` | HHS Office for Civil Rights, "Breach Notification Rule" page | hhs.gov | As displayed on December 6, 2026. The page's review date was not recorded |
 | `cms-mbpm-ch13` | CMS, Medicare Benefit Policy Manual, Chapter 13 | cms.gov, PDF text extracted in the page | Rev. 13600, issued February 20, 2026 |
+| `cfr-405-2434` | 42 CFR § 405.2434 (the health center's agreement with Medicare) | ecfr.gov | Up to date as of December 3, 2026 |
+| `cms-pfs-2027` | CY 2027 Physician Fee Schedule final rule, 91 Fed. Reg. 70992 (November 9, 2026) | federalregister.gov | As published; effective January 1, 2027 |
+| HIPAA Privacy Rule final rule, 91 Fed. Reg. 74963 (November 19, 2026) | Read to see whether it changes the module; not cited in an activity | federalregister.gov | As published; effective January 19, 2027, compliance by July 19, 2027 |
+| `oig-faq-fraud-abuse` | HHS-OIG, "General Questions Regarding Certain Fraud and Abuse Authorities", question 5 | oig.hhs.gov | Page marked "Updated 4/23/2026" |
 | `hrsa-compliance-manual-ch21` | Compliance Manual, Chapter 21: Federal Tort Claims Act Deeming Requirements | bphc.hrsa.gov, in the browser | Page last reviewed December 2025 |
 | `hrsa-ftca-policy-manual` | HRSA, Federal Tort Claims Act Health Center Policy Manual | bphc.hrsa.gov, PDF text extracted in the page | Updated July 21, 2014 |
 
@@ -1045,11 +1049,14 @@ Short names: **prog** = the-compliance-program, **sixty** = sixty-days, **false*
 | K22 | The health center safe harbor protects goods, services, donations and loans to a health center if nine standards are met. | free | `usc-1320a-7b`; `cfr-1001-952` | (b)(3)(I); § 1001.952(w)(1)-(9) | The nine standards as listed in the scenario: written signed agreement covering everything, amount not conditioned on federal program business; medical or clinical or related to Section 330 services; documented reasonable expectation; yearly re-evaluation; no requirement or restriction on referrals; all qualifying patients served regardless of payor status or ability to pay; freedom to contract with others and a reasonable, documented selection method; patient notice of freedom to choose and disclosure on request; optional reduced-rate terms. |
 | K23 | Reducing Medicare Part B coinsurance for a patient who qualifies for the sliding fee is excepted from the kickback law. | five | `usc-1320a-7b`; `cfr-1001-952` | (b)(3)(D); § 1001.952(k)(2) | Waiver "by a Federally qualified health care center with respect to an individual who qualifies for subsidized services" under the Public Health Service Act. |
 | K24 | Giving a Medicare or Medicaid patient something likely to influence the choice of provider can bring a civil penalty; preventive care incentives are excepted but not cash. | five | `usc-1320a-7a`; `cfr-1003-110`; `cfr-1003-1000` | (a)(5), (i)(6); "Remuneration"; (a) | "knows or should know is likely to influence"; incentives may not include "cash or instruments convertible to cash." |
-| K25 | OIG treats gifts of no more than $15 an item or $75 a year per patient as nominal, and never cash or cash equivalents. | five | `oig-nominal-value-2016` | Whole statement | "no more than $15 per item or $75 in the aggregate per patient on an annual basis." |
+| K25 | OIG treats gifts of no more than $15 an item or $75 a year per patient as nominal, and never cash or cash equivalents. | five | `oig-nominal-value-2016` | Whole statement | "no more than $15 per item or $75 in the aggregate per patient on an annual basis. As with our previous interpretation, the items may not be cash or cash equivalents." The statement does not mention gift cards. |
+| K43 | OIG considers a gift card to a large retailer that sells a wide variety of items a cash equivalent; a card redeemable only for a category of items is in-kind. "Instruments convertible to cash" in the preventive care exception is a narrower phrase. | five | `oig-faq-fraud-abuse` | Question 5 | "Gift cards offered by large retailers or online vendors that sell a wide variety of items (e.g., big-box stores) could easily be diverted from their intended purpose or converted to cash. Consequently, OIG considers such gift cards to be cash equivalents." In-kind: "gift cards that can be redeemed only for certain categories of services or items (e.g., a meal delivery service or gasoline)", and a big-box card limited by its terms to fresh food. "The phrase 'instruments convertible to cash' refers to a subset of 'cash equivalents.'" |
+| K44 | A health center must refund promptly any money incorrectly collected from Medicare patients or from someone on their behalf; money is incorrectly collected when it exceeds the patient's coinsurance liability. | sixty, nurse, cap | `cfr-405-2434` | (c)(3), (d)(1), (d)(2) | "(1) The FQHC must agree to refund as promptly as possible any money incorrectly collected from Medicare beneficiaries or from someone on their behalf. (2) As used in this section, 'money incorrectly collected' means any amount for covered services that is greater than the amount for which the beneficiary was liable because of the coinsurance requirements specified in part 410, subpart E." |
+| K45 | CMS restated in November 2026 that a billable health center visit needs a face-to-face, one-on-one encounter with a practitioner; the amendment to the visit regulation does not change nurse appointments. | sixty | `cms-pfs-2027` | 91 Fed. Reg. at 71110; amendatory text at 71685 | "A billable RHC or FQHC visit requires a medically necessary, face-to-face, one-on-one encounter between a beneficiary and an RHC or FQHC practitioner (§ 405.2463)." The amendment adds paragraph (a)(1)(iii) (nutrition therapy and diabetes training visits in rural health clinics), extends (b)(2) to rural health clinics and changes "Not before October 1, 2025" to "Not before January 1, 2028" in (b)(3). |
 | K26 | The physician self-referral law covers compensation as well as ownership; laboratory services and outpatient prescription drugs are designated health services; employment is excepted on conditions. | five, free | `cfr-411-353`; `cfr-411-351`; `cfr-411-357` | (a); definitions; (c) | Employment exception: identifiable services, fair market value, not determined by the volume or value of referrals, commercially reasonable even if no referrals were made. |
 | K27 | No federal program payment may be made for anything furnished by an excluded person or at that person's direction. | excl | `cfr-1001-1901` | (b)(1) | As stated. |
 | K28 | An organization that arranges or contracts with a person it knows or should know is excluded faces a penalty per item or service and an assessment of up to three times the amount claimed or the person's total cost. | excl, cap | `usc-1320a-7a`; `cfr-1003-200`; `cfr-1003-210` | (a)(6); (b)(4); (a)(4), (b)(2) | "arranges or contracts (by employment or otherwise)"; "knows, or should know, is excluded"; up to $20,000 per item or service; three times "total costs (including salary, benefits, taxes, and other money or items of value)" where items are not separately billed. |
-| K29 | The inflation-adjusted penalty for employing or contracting with an excluded person is $25,595. | excl | `cfr45-102-3` | Table, 2025 column | 25,595 (2024 column: 24,947). See "Still not confirmed" 4. |
+| K29 | The inflation-adjusted penalty for employing or contracting with an excluded person is $25,595, and the same for an overpayment not reported and returned. | excl, false | `cfr45-102-3` | Table, 2025 column | Confirmed row by row on December 6, 2026. Under 1320a-7a(a), the row "42 CFR 1003.210(a)(4) / OIG / Penalty for employing or contracting with an excluded individual / 2024" reads 24,947 (2024) and 25,595 (2025). The row for 42 CFR 1003.210(a)(8), "Penalty for knowing of an overpayment and failing to report and return", reads the same. |
 | K30 | No rule sets how often to screen; OIG recommends monthly. The ban reaches payment made indirectly. | prog, excl, cap | `oig-exclusion-bulletin-2013`; `oig-gcpg-2023` | "How Often To Screen"; "Scope and Effect"; Element 6 | "OIG updates the LEIE monthly, so screening employees and contractors each month best minimizes potential overpayment and CMP liability." |
 | K31 | Where an excluded person's work is not separately billed, the protocol measures damages as the person's total cost times the federal program share of revenue. | excl, cap | `oig-sdp` | Excluded persons | Total cost of employment or contracting times the revenue-based federal health care program payor mix, with a separate calculation for each program. |
 | K32 | A health center that bills electronically is a covered entity; a vendor handling its information is a business associate and needs a contract; uses and disclosures are limited to what the Privacy Rule permits and to the minimum necessary. | breach | `cfr45-160-103`; `cfr45-164-502` | Definitions; (a), (b), (e) | As stated. |
@@ -1082,13 +1089,13 @@ No primary source stands behind these; each carries "Typical practice" in the ap
 1. **The CFO's part in compliance** (prog). OIG's guidance lists no CFO duties. The four the course gives are its own.
 2. **The breach clock started when the employee told the help desk** (breach, cap). The rule counts what any workforce member knew and what reasonable diligence would have found; the course takes the earlier day and says so.
 3. **Curiosity is not good-faith access within the scope of authority** (five).
-4. **Refunding coinsurance billed on non-billable visits** is presented as Kestrel Bay's own policy. No federal rule was cited for it.
+4. **No coinsurance was due on a nurse-only appointment** (sixty, nurse). The refund duty itself is a rule (K44). Applying it here takes one step the regulation does not spell out: the nurse's service is a covered health center service that is not a billable visit, so the patient's coinsurance liability for it was nothing and anything collected was "incorrectly collected." The activities label that step as the course's reading. Two other rules the owner asked about were read and do not apply. The limitation on liability at 42 U.S.C. § 1395pp covers denials under 42 U.S.C. § 1395y(a)(1) or (9) and certain home health and hospice denials, with indemnification of the patient under 42 CFR § 411.402; a nurse appointment billed as a visit is not that kind of denial. 42 CFR part 489 has a refund rule for incorrect collections (§§ 489.20(b), 489.40 to 489.42), but § 489.2(b) lists the providers it covers and health centers are not among them; their agreement is § 405.2434.
 5. **The penalty illustration** ($16,589,440: three times $188,160 plus 1,120 minimum penalties) is labeled an illustration of the statute's arithmetic, not a prediction.
 6. **A scenario in which a supervisor knew** would make the nurse-visit matter eligible for OIG's protocol (nurse). This follows from the protocol's eligibility wording; OIG gives no such example.
 
 ## Kestrel Bay figures
 
-**New. All invented, and all awaiting the owner's approval**
+**New. All invented. Approved by the owner on December 6, 2026, except the gift card amount, which was added afterwards**
 
 | Figure | Amount |
 |---|---|
@@ -1102,6 +1109,7 @@ No primary source stands behind these; each carries "Typical practice" in the ap
 | Exclusion screening | 640 people and 420 vendors a month |
 | The excluded clerk | Placed by a staffing agency for 14 months at $4,800 a month, never on the screening list |
 | Kestrel Bay's compliance arrangements | Compliance officer reports to the chief executive and meets the 3-member audit committee quarterly; a monthly compliance committee; a reporting line; a yearly work plan |
+| Gift card in the gap check (added after the approval; awaiting it) | $10, to a big-box store |
 | People in the stories | Marcus, the new treasurer; an unnamed imaging company offering a referral coordinator and a van |
 
 **Derived. Recomputed by the validator and the tests**
@@ -1111,7 +1119,7 @@ No primary source stands behind these; each carries "Typical practice" in the ap
 | Claims | 40 × 28 | 1,120 |
 | Medicare paid per claim | 80% × $210 | $168 |
 | Overpayment | 1,120 × $168 | $188,160 |
-| Coinsurance billed on those claims | 1,120 × $42 | $47,040 |
+| Coinsurance billed on those claims | 1,120 × $42 | $47,040, the most that could have to be refunded |
 | Lookback | 6 × 12 | 72 months |
 | Reachable from a 96-month pattern | 72 × 40 × $168 | $483,840; the older 24 months are $161,280 |
 | Unused suspension | 180 − 75 | 105 days |
@@ -1133,14 +1141,14 @@ No primary source stands behind these; each carries "Typical practice" in the ap
 
 1. **How the remaining days run once a suspension ends.** The preamble at 89 FR 98553 was not read. The activities say to pay when the total is known.
 2. **How False Claims Act penalties are counted for a retained overpayment.** No cases were read. The per-claim figure is an illustration.
-3. **The amendment to 45 CFR § 164.502 published at 91 FR 74963 (November 19, 2026)** is noted in the eCFR and was not read. The module uses only paragraphs (a), (b) and (e) in general terms. An amendment to 42 CFR § 405.2463 at 91 FR 71685 (November 9, 2026) is also noted and was not read. Both are on the module's watch list.
-4. **The row of the 45 CFR § 102.3 table.** The $25,595 figure was read from the row described as the penalty for employing or contracting with an excluded individual. The table is long and the row should be checked by eye before it is relied on.
+3. **Resolved on December 6, 2026: the two November 2026 amendments were read.** The Privacy Rule amendment (91 FR 74963) changes § 164.502(a)(2), (a)(4)(ii) and (a)(5) only and does not mention the breach notification sections; nothing in the module changes. The amendment to 42 CFR § 405.2463 (91 FR 71685) does not change nurse appointments (K45). The Medicare manual chapter may be revised after January 1, 2027 and is on the watch list.
+4. **Resolved on December 6, 2026: the row of the 45 CFR § 102.3 table** was confirmed (K29).
 5. **The federal payor mix** in the exclusion estimate uses patient services revenue only and combines Medicare and Medicaid. OIG's protocol asks for a separate calculation for each program and does not say which revenue to use for a health center with a pharmacy.
-6. **Whether a store gift card is a cash equivalent.** OIG has addressed this in documents not read for this module. The gap check says so and uses cash as its example.
+6. **Gift cards.** Resolved in part on December 6, 2026: OIG's published answers treat a big-box gift card as a cash equivalent (K43), and the gap check now uses one. Still open: whether such a card is also an "instrument convertible to cash" under the preventive care exception. OIG says that phrase is narrower and does not say. The gap check says so. The two Federal Register passages OIG's answer points to (81 Fed. Reg. 88368, 88393 and 85 Fed. Reg. 77684, 77790) were not read.
 7. **The physician self-referral law and Medicare's health center payment.** The definition of designated health services leaves out services paid in a composite rate. Whether laboratory services inside the Medicare encounter rate count was not settled; the gap check says so.
 8. **The FTCA policy manual dates from 2014.** It predates coverage for volunteers under 42 U.S.C. § 233(q), which was not read; the teach-back does not mention volunteers. HRSA's yearly deeming application instructions were not read.
 9. **Whether an excluded person's administrative work is reached** rests on OIG's 2013 bulletin, not on a regulation that names billing clerks.
-10. **The edition dates** of OIG's self-disclosure protocol and of the HHS breach page were not recorded.
+10. **The review date** of the HHS breach page was not recorded.
 11. **HIPAA penalties and enforcement** are not covered. The breach activity is about notification only.
 12. **OIG's notice to authorities.** The guidance says to notify authorities no more than 60 days after finding credible evidence of a violation. That is guidance, and the module does not state it as a rule.
 

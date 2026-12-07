@@ -58,6 +58,10 @@
     {
       "ref": "cfr45-164-404",
       "locator": "45 CFR § 164.404(a), (b)"
+    },
+    {
+      "ref": "oig-faq-fraud-abuse",
+      "locator": "Question 5 (cash, cash equivalents and in-kind gift cards)"
     }
   ],
   "status": "checked",
@@ -67,36 +71,37 @@
     "intro": "Answer quickly, from what you already believe. The feedback is about your thinking, not your score.\n\n((typical)) Health centers usually write the answers to the first two questions into a sliding fee policy and a patient incentive policy, so that front-desk staff are not deciding them one patient at a time.",
     "values": {
       "nominalItem": 15,
-      "nominalYear": 75
+      "nominalYear": 75,
+      "giftCard": 10
     },
     "questions": [
       {
-        "q": "Kestrel Bay breaks the kickback law when it reduces a Medicare patient's coinsurance under its sliding fee scale.",
+        "q": "Kestrel Bay may reduce a Medicare patient's coinsurance under its sliding fee scale without breaking the kickback law.",
         "options": [
           {
             "text": "True",
-            "correct": false,
-            "shows": "You know that waiving a patient's share can be a kickback, and that is right as a general rule. But the statute carves this case out by name. It does not apply to a waiver of Medicare Part B coinsurance \"by a Federally qualified health care center with respect to an individual who qualifies for subsidized services\" under the Public Health Service Act. The sliding fee is what the health center law requires of Kestrel Bay. What the exception does not cover is waiving coinsurance for everyone, whatever their income."
+            "correct": true,
+            "shows": "You know the statute protects this by name: it does not apply to a waiver of Medicare Part B coinsurance \"by a Federally qualified health care center with respect to an individual who qualifies for subsidized services\" under the Public Health Service Act. Note its limit. The patient has to qualify for the discount. A blanket waiver for every Medicare patient, whatever their income, is not what the exception describes."
           },
           {
             "text": "False",
-            "correct": true,
-            "shows": "You know the statute protects this by name. Note its limit: the patient has to qualify for the discount. A blanket waiver for every Medicare patient is not what the exception describes."
+            "correct": false,
+            "shows": "You know that waiving a patient's share can be a kickback, and that is right as a general rule. But the statute carves this case out by name. It does not apply to a waiver of Medicare Part B coinsurance \"by a Federally qualified health care center with respect to an individual who qualifies for subsidized services\" under the Public Health Service Act. The sliding fee is what the health center law requires of Kestrel Bay. What the exception does not cover is waiving coinsurance for everyone, whatever their income."
           }
         ]
       },
       {
-        "q": "A yearly checkup is preventive care, so Kestrel Bay may hand each Medicare or Medicaid patient cash for coming to one.",
+        "q": "OIG allows small gifts to patients, so Kestrel Bay may give each Medicare or Medicaid patient a {{giftCard|usd}} gift card to a big-box store for coming to a yearly checkup.",
         "options": [
           {
             "text": "True",
             "correct": false,
-            "shows": "You found the right exception and missed its limit. A separate law penalizes giving a Medicare or Medicaid patient something the giver \"knows or should know is likely to influence\" the patient's choice of provider. Incentives that promote preventive care are excepted, but the regulation says they may not include \"cash or instruments convertible to cash.\" OIG's policy on small gifts has the same limit: items worth no more than {{nominalItem|usd}} each or {{nominalYear|usd}} a year for each patient, and never cash or cash equivalents. Whether a particular store gift card counts as a cash equivalent depends on OIG statements this course did not read, so ask counsel before using one."
+            "shows": "You have the dollar limit right and missed the form of the gift. A separate law penalizes giving a Medicare or Medicaid patient something the giver \"knows or should know is likely to influence\" the patient's choice of provider. OIG's policy treats gifts worth no more than {{nominalItem|usd}} each or {{nominalYear|usd}} a year for each patient as nominal, but \"the items may not be cash or cash equivalents.\" OIG's published answers say gift cards from large retailers that sell a wide variety of items \"could easily be diverted from their intended purpose or converted to cash,\" so \"OIG considers such gift cards to be cash equivalents.\" A small amount on the card does not change that. The exception for preventive care incentives uses different words, \"cash or instruments convertible to cash,\" and OIG says that phrase is narrower. OIG does not say which side of it a big-box card falls on, and the exception has other conditions, so that route is a question for counsel."
           },
           {
             "text": "False",
             "correct": true,
-            "shows": "You know the preventive care exception stops at cash. What Kestrel Bay can give without a closer look is small and not cash: OIG's policy allows items worth no more than {{nominalItem|usd}} each or {{nominalYear|usd}} a year for each patient. Other exceptions exist, for example for help that promotes access to care and carries a low risk of harm, and each has its own conditions."
+            "shows": "You know the form of the gift matters as well as its value. OIG considers a gift card to a large retailer that sells a wide variety of items a cash equivalent, and its small gift policy excludes cash equivalents. What fits the policy is an item, or a card OIG treats as in-kind because it can be redeemed only for a category of things, such as gasoline or fresh food, worth no more than {{nominalItem|usd}}, within {{nominalYear|usd}} a year for each patient."
           }
         ]
       },
@@ -116,17 +121,17 @@
         ]
       },
       {
-        "q": "A nurse opens her neighbor's chart out of curiosity and tells no one. The information never left the building, so there has been no breach.",
+        "q": "A nurse opens her neighbor's chart out of curiosity and tells no one. Kestrel Bay may have a breach to report, even though the information never left the building.",
         "options": [
           {
             "text": "True",
-            "correct": false,
-            "shows": "You are treating a breach as information leaving. The rule's definition starts earlier: a breach is the \"acquisition, access, use, or disclosure\" of protected health information in a way the Privacy Rule does not permit. Access is enough. It is presumed to be a breach unless Kestrel Bay shows a \"low probability that the protected health information has been compromised\" through a documented risk assessment. There is an exception for a staff member's unintentional access, but only if it was \"in good faith and within the scope of authority.\" The course's reading is that curiosity about a neighbor is neither. If the assessment does not come out low, the neighbor is told in writing within 60 days of discovery."
+            "correct": true,
+            "shows": "You know access alone can be a breach. The next step is a documented risk assessment, not an assumption either way: the rule presumes a breach unless the assessment shows a low probability that the information was compromised."
           },
           {
             "text": "False",
-            "correct": true,
-            "shows": "You know access alone can be a breach. The next step is a documented risk assessment, not an assumption either way: the rule presumes a breach unless the assessment shows a low probability that the information was compromised."
+            "correct": false,
+            "shows": "You are treating a breach as information leaving. The rule's definition starts earlier: a breach is the \"acquisition, access, use, or disclosure\" of protected health information in a way the Privacy Rule does not permit. Access is enough. It is presumed to be a breach unless Kestrel Bay shows a \"low probability that the protected health information has been compromised\" through a documented risk assessment. There is an exception for a staff member's unintentional access, but only if it was \"in good faith and within the scope of authority.\" The course's reading is that curiosity about a neighbor is neither. If the assessment does not come out low, the neighbor is told in writing within 60 days of discovery."
           }
         ]
       },

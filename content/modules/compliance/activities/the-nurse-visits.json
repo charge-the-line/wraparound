@@ -38,6 +38,10 @@
     {
       "ref": "oig-gcpg-2023",
       "locator": "Element 7, investigations and corrective action; Element 2, compliance officer and board"
+    },
+    {
+      "ref": "cfr-405-2434",
+      "locator": "42 CFR § 405.2434(c)(3), (d)(1), (d)(2)"
     }
   ],
   "status": "checked",
@@ -123,7 +127,7 @@
             "guide": "Whose duty is it to report and return under the statute? What happens to an overpayment kept past the deadline?"
           }
         ],
-        "reveal": "The statute puts the duty on the provider: \"report and return the overpayment\" and notify the payer \"in writing of the reason for the overpayment.\" The regulation says to use \"an applicable claims adjustment, credit balance, self-reported refund, or other reporting process set forth by the applicable Medicare contractor.\"\n\nQuietly under-billing is not a return. Nothing is reported, no reason is given, and the claims on file stay wrong.\n\nThe {{coinsOwed|usd}} of coinsurance billed on those claims is outside the Medicare overpayment. Kestrel Bay's policy is to refund what patients and second insurers actually paid, because it was charged for a visit that was not billable.\n\n((typical)) Organizations usually send the refund with a short letter: what happened, the period, how the claims were found, the total, and what was changed so it does not recur."
+        "reveal": "The statute puts the duty on the provider: \"report and return the overpayment\" and notify the payer \"in writing of the reason for the overpayment.\" The regulation says to use \"an applicable claims adjustment, credit balance, self-reported refund, or other reporting process set forth by the applicable Medicare contractor.\"\n\nQuietly under-billing is not a return. Nothing is reported, no reason is given, and the claims on file stay wrong.\n\nThe {{coinsOwed|usd}} of coinsurance billed on those claims is outside the Medicare overpayment, but refunding it is not a choice. In its agreement with Medicare a health center promises \"to refund as promptly as possible any money incorrectly collected from Medicare beneficiaries or from someone on their behalf.\" Money is incorrectly collected when it is more than the coinsurance the patient was liable for. A nurse-only appointment is not a billable visit, so the course's reading is that no coinsurance was due on it. Whatever patients and second insurers actually paid goes back to them, promptly. What a state Medicaid program paid as the second insurer is Medicaid money, which the overpayment law also covers, and it goes back through the state.\n\n((typical)) Organizations usually send the refund with a short letter: what happened, the period, how the claims were found, the total, and what was changed so it does not recur."
       },
       "n4": {
         "prompt": "Does this need to go to the Office of Inspector General under its Self-Disclosure Protocol, and who inside Kestrel Bay hears about it?",

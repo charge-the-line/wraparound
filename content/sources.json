@@ -904,6 +904,22 @@
       "citation": "HRSA, FTCA Health Center Policy Manual (updated July 21, 2014)",
       "publisher": "Health Resources and Services Administration",
       "url": "https://bphc.hrsa.gov/sites/default/files/bphc/technical-assistance/ftcahc-policy-manual.pdf"
+    },
+    {
+      "id": "cfr-405-2434",
+      "kind": "regulation",
+      "title": "Content and terms of the agreement (Federally qualified health centers)",
+      "citation": "42 CFR § 405.2434",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "url": "https://www.ecfr.gov/current/title-42/section-405.2434"
+    },
+    {
+      "id": "oig-faq-fraud-abuse",
+      "kind": "agency-guidance",
+      "title": "General Questions Regarding Certain Fraud and Abuse Authorities (frequently asked questions)",
+      "citation": "HHS-OIG, FAQ, question 5 (page updated April 23, 2026)",
+      "publisher": "HHS Office of Inspector General",
+      "url": "https://oig.hhs.gov/faqs/general-questions-regarding-certain-fraud-and-abuse-authorities/"
     }
   ]
 }

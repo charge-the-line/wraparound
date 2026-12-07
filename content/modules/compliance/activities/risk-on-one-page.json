@@ -48,6 +48,10 @@
     {
       "ref": "hrsa-compliance-manual-ch21",
       "locator": "\"Demonstrating Compliance\" a through d"
+    },
+    {
+      "ref": "cfr-405-2434",
+      "locator": "42 CFR § 405.2434(d)"
     }
   ],
   "status": "checked",
@@ -92,7 +96,7 @@
         "id": "p2",
         "kind": "calc",
         "title": "The coinsurance",
-        "prompt": "How much coinsurance was billed on the same claims, which Kestrel Bay's policy is to refund where it was paid?",
+        "prompt": "How much coinsurance was billed on the same claims? Whatever part of it was collected has to be refunded.",
         "expr": "nurseClaimsPerMonth * nurseMonths * (1 - medicarePaidShare) * medicarePpsRate",
         "expected": 47040,
         "format": "usd",
@@ -165,7 +169,7 @@
         "items": [
           "Every dollar figure matches the calculations, and estimates are labeled as estimates",
           "No acronym appears without its meaning, and a board member with no health care background could follow it",
-          "Legal requirements (returning the overpayment, notifying patients) are told apart from Kestrel Bay's choices (refunding coinsurance, monthly screening)",
+          "Legal requirements (returning the overpayment, refunding coinsurance that was collected, notifying patients) are told apart from Kestrel Bay's choices (monthly screening, how the risks are ranked)",
           "Nothing blames a named person, and no patient could be identified",
           "The compliance officer wrote or agreed to the page, and it does not read as finance grading itself",
           "Each open item has an owner and a date, and each request to the board is a decision it can make"
@@ -194,6 +198,6 @@
         "weight": 2
       }
     ],
-    "tutor": "You are reviewing a one-page compliance risk summary for a board, written as a training exercise by a health center finance leader. The health center is fictional (Kestrel Bay Community Health Centers), and every figure is invented. Three matters arose this year. (1) About {{nurseClaimsPerMonth|int}} nurse-only appointments a month were billed to Medicare as visits for {{nurseMonths|int}} months; the overpayment was {{p1|usd}}, returned through the Medicare contractor, with up to {{p2|usd}} of coinsurance to refund under the health center's own policy. Federal law requires an overpayment to be reported and returned within 60 days of being identified, looking back 6 years. An overpayment alone is not eligible for OIG's self-disclosure protocol. (2) A billing clerk placed by a staffing agency for {{excludedMonths|int}} months was on OIG's exclusion list; she cost {{clerkCost|usd}}, and the estimated settlement under OIG's self-disclosure protocol is {{p3|usd}}. No rule sets how often to screen; monthly is OIG's recommendation and common practice. (3) An outsider had access to a billing employee's mailbox holding information on {{breachTotal|int}} people; each must be notified within 60 days of discovery, with {{p5|int}} days left, along with media in the one state with more than 500 affected residents and the Secretary of Health and Human Services. The known cost of the first two matters is {{p4|usd}} against an operating margin of {{operatingMargin|usd}}. OIG's compliance program guidance is voluntary; it says the board should oversee the program and the compliance officer should not report to finance.\n\nScore the page against each rubric line from 0 to 2 and give one sentence of reason per line:\n{{rubric}}\nThen name the single change that would most improve it. Flag any acronym left unexplained, any estimate presented as final, any practice presented as a legal requirement, and any number that does not match the figures above.\n\nThe page:\n{{response}}"
+    "tutor": "You are reviewing a one-page compliance risk summary for a board, written as a training exercise by a health center finance leader. The health center is fictional (Kestrel Bay Community Health Centers), and every figure is invented. Three matters arose this year. (1) About {{nurseClaimsPerMonth|int}} nurse-only appointments a month were billed to Medicare as visits for {{nurseMonths|int}} months; the overpayment was {{p1|usd}}, returned through the Medicare contractor, with up to {{p2|usd}} of coinsurance billed on the same claims; a health center's agreement with Medicare requires it to refund promptly whatever part of that was collected. Federal law requires an overpayment to be reported and returned within 60 days of being identified, looking back 6 years. An overpayment alone is not eligible for OIG's self-disclosure protocol. (2) A billing clerk placed by a staffing agency for {{excludedMonths|int}} months was on OIG's exclusion list; she cost {{clerkCost|usd}}, and the estimated settlement under OIG's self-disclosure protocol is {{p3|usd}}. No rule sets how often to screen; monthly is OIG's recommendation and common practice. (3) An outsider had access to a billing employee's mailbox holding information on {{breachTotal|int}} people; each must be notified within 60 days of discovery, with {{p5|int}} days left, along with media in the one state with more than 500 affected residents and the Secretary of Health and Human Services. The known cost of the first two matters is {{p4|usd}} against an operating margin of {{operatingMargin|usd}}. OIG's compliance program guidance is voluntary; it says the board should oversee the program and the compliance officer should not report to finance.\n\nScore the page against each rubric line from 0 to 2 and give one sentence of reason per line:\n{{rubric}}\nThen name the single change that would most improve it. Flag any acronym left unexplained, any estimate presented as final, any practice presented as a legal requirement, and any number that does not match the figures above.\n\nThe page:\n{{response}}"
   }
 }

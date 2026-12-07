@@ -91,8 +91,8 @@
       "id": "hipaa-rules",
       "topic": "HIPAA Privacy, Security and Breach Notification Rules",
       "lastChecked": "2026-12-06",
-      "nextCheck": "2027-03-31",
-      "note": "eCFR shows an amendment to 45 CFR § 164.502 published at 91 FR 74963 (November 19, 2026) that was not read. The breach notification sections (45 CFR §§ 164.400 to 164.414) carried no such notice.",
+      "nextCheck": "2027-01-20",
+      "note": "The Privacy Rule amendment published at 91 FR 74963 (November 19, 2026) was read on December 6, 2026. It is effective January 19, 2027, with compliance by July 19, 2027. In 45 CFR § 164.502 it changes only paragraphs (a)(2), (a)(4)(ii) and (a)(5), on required disclosures and the right of access; it also shortens the time to answer a patient's request for records and changes the notice of privacy practices. It does not touch the breach notification sections or anything this module teaches. An activity on patient access would need it.",
       "affects": [
         "breach-clock",
         "five-compliance-beliefs"
@@ -102,8 +102,8 @@
       "id": "visit-definition",
       "topic": "Medicare's definition of a visit and the manual's incident-to rule",
       "lastChecked": "2026-12-06",
-      "nextCheck": "2027-03-31",
-      "note": "42 CFR § 405.2463 has an amendment published at 91 FR 71685 (November 9, 2026), already on Encounter's watch list. Chapter 13 of the Medicare Benefit Policy Manual was read at Rev. 13600 (February 20, 2026).",
+      "nextCheck": "2027-01-15",
+      "note": "The amendment to 42 CFR § 405.2463 published at 91 FR 71685 (November 9, 2026) was read on December 6, 2026. Effective January 1, 2027, it adds nutrition therapy and diabetes training visits for rural health clinics and moves a date for mental health visits by video or audio. It does not change the rule for nurse-only appointments, and CMS's preamble restates that a billable visit needs a face-to-face encounter with a practitioner. Chapter 13 of the Medicare Benefit Policy Manual was read at Rev. 13600 (February 20, 2026); check for a revised chapter after January 1, 2027.",
       "affects": [
         "sixty-days",
         "the-nurse-visits"
