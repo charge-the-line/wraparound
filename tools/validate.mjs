@@ -110,6 +110,21 @@ try { caseEnv = WA.caseEnv(profile); } catch (e) { err('profile.json', e.message
   chk(gr.ryanWhiteProgram.clientsWithCoverage <= gr.ryanWhiteProgram.clients, 'more Ryan White clients have coverage than there are clients');
   chk(gr.wrongAward.monthlyCost * gr.wrongAward.months > gr.wrongAward.schoolBasedBudgetLeft, 'the wrong-award example needs a cost larger than the budget left');
   chk(gr.indirect.capitalizationLevel < 10000 && gr.indirect.sterilizerCost > gr.indirect.capitalizationLevel && gr.indirect.sterilizerCost < 10000 && rwb.equipment >= 10000, 'the equipment examples are on the wrong side of the line');
+  // finance team: the department must fit inside the administration cost, and the examples must sit on the right side of each line
+  const ft = f.financeTeam, fr = ft.roles, ep = ft.executivePay, cmp = ft.comparability, kp = ft.keyPerson;
+  const ftSalaries = Object.values(fr).reduce((t, r) => t + r.salaries, 0);
+  const ftCost = ftSalaries * (1 + ft.fringeRate) + ft.otherCosts;
+  chk(ftCost <= f.costs.overhead.administration, 'the finance department costs more than the administration cost it sits inside');
+  chk(ft.auditFee <= ft.otherCosts, 'the audit fee must sit inside the other finance costs');
+  chk(fr.accounting.generalLedger + fr.accounting.accountsPayable === fr.accounting.headcount, 'the accounting team does not add up');
+  chk(Object.values(fr).every(r => r.headcount >= 1 && r.salaries > 0), 'every finance role needs a headcount and salaries');
+  chk(kp.documented <= kp.controllerOnly && kp.controllerOnly <= kp.closeTasks, 'the year-end task counts are out of order');
+  chk(cmp.low < cmp.median && cmp.median < cmp.high, 'the comparability range is out of order');
+  chk(ep.ceoSalary + ep.ceoOtherCompensation > cmp.low && ep.ceoSalary + ep.ceoOtherCompensation < cmp.high, "the chief executive's pay today must sit inside the survey range");
+  chk(ep.ceoSalary * (1 + ep.proposedRaise) + ep.ceoOtherCompensation > cmp.high, 'the proposed raise must take pay above the survey range');
+  chk(ep.ceoGrantEffort > 0 && ep.ceoGrantEffort <= 1 && ep.cfoGrantEffort > 0 && ep.cfoGrantEffort <= 1 && ep.psychiatristFte > 0 && ep.psychiatristFte < 1, 'the shares of time must be fractions');
+  chk(ep.psychiatristPay / ep.psychiatristFte > ep.psychiatristPay, 'the part-time example needs a full-time rate above the pay');
+  chk(fr.controller.salaries <= 150000 && fr.cfo.salaries > 150000, 'the Form 990 example needs the controller at or under the key employee test and the CFO over the Schedule J test');
   // debt: every derived figure must tie to its inputs
   const dx = f.debt.existing, dp = f.debt.proposed;
   chk(near(dx.bond.outstanding * dx.bond.rate, dx.bond.annualInterest), 'existing bond interest is not balance times rate');

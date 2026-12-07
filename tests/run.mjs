@@ -335,6 +335,51 @@ for (const f of fs.readdirSync(C('modules/grants/activities'))) {
   if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical|judgment)\)\)/.test(JSON.stringify(act.body)), true);
   eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
 }
+// finance team: headcount, cost, the salary limit, the pay comparison and the forecast must tie to the profile
+{
+  const LIMIT = 228000;
+  const salaries = env.cfoSalary + env.controllerSalary + env.accountingSalaries + env.grantsSalaries + env.payrollSalaries + env.rcDirectorSalary + env.rcSalaries + env.analyticsSalaries;
+  const cost = salaries * (1 + env.financeFringeRate) + env.financeOtherCosts;
+  const perAcct = env.accountingSalaries / env.accountingStaff * (1 + env.financeFringeRate);
+  const income = env.operatingMargin + env.rampRevenue - env.rampCost + env.depreciation + env.interestExpense;
+  eq('finance team: headcount', 1 + 1 + env.accountingStaff + env.grantsStaff + env.payrollStaff + 1 + env.rcStaff + env.analyticsStaff, 29);
+  eq('finance team: reports to the controller', env.accountingStaff + env.grantsStaff + env.payrollStaff, 8);
+  eq('finance team: salaries', salaries, 2170000);
+  eq('finance team: pay with fringe', Math.round(salaries * (1 + env.financeFringeRate)), 2712500);
+  eq('finance team: total cost', Math.round(cost), 3200000);
+  eq('finance team: inside administration', cost <= env.adminCost, true);
+  eq('finance team: share of operating expenses', WA.fmt(cost / env.operatingExpenses, 'pct1'), '3.8%');
+  eq('finance team: share of administration', WA.fmt(cost / env.adminCost, 'pct1'), '35.6%');
+  eq('finance team: cost per invoice', WA.fmt(perAcct * env.apStaff / env.invoices, 'usd2'), '$4.86');
+  eq('finance team: cost to collect', WA.fmt((env.rcDirectorSalary + env.rcSalaries) * (1 + env.financeFringeRate) / env.patientServicesRevenue, 'pct1'), '3.3%');
+  eq('finance team: people needed after automation', WA.fmt(env.apStaff * (1 - env.apTimeSaved), 'dec1'), '1.2');
+  eq('finance team: net saving on paper', Math.round(env.apStaff * env.apTimeSaved * perAcct - env.apSoftwareCost), 10000);
+  eq('salary limit: chief executive, no limit', env.ceoSalary * env.ceoGrantEffort, 165000);
+  eq('salary limit: chief executive, at the limit', LIMIT * env.ceoGrantEffort, 114000);
+  eq('salary limit: chief executive, moved off the grant', (env.ceoSalary - LIMIT) * env.ceoGrantEffort, 51000);
+  eq('salary limit: CFO, moved off the grant', (env.cfoSalary - LIMIT) * env.cfoGrantEffort, 4800);
+  eq('salary limit: psychiatrist full-time rate', env.psychPay / env.psychFte, 260000);
+  eq('salary limit: psychiatrist, at the limit', LIMIT * env.psychFte, 114000);
+  eq('salary limit: total moved', (env.ceoSalary - LIMIT) * env.ceoGrantEffort + (env.cfoSalary - LIMIT) * env.cfoGrantEffort + env.psychPay - LIMIT * env.psychFte, 71800);
+  eq('salary limit: executives only', (env.ceoSalary - LIMIT) * env.ceoGrantEffort + (env.cfoSalary - LIMIT) * env.cfoGrantEffort, 55800);
+  eq('pay: chief executive total', env.ceoSalary + env.ceoOtherComp, 375000);
+  eq('pay: against the median', WA.fmt((env.ceoSalary + env.ceoOtherComp) / env.compMedian, 'pct1'), '107.1%');
+  eq('pay: after the raise', Math.round(env.ceoSalary * (1 + env.proposedRaise) + env.ceoOtherComp), 414600);
+  eq('pay: above the range', Math.round(env.ceoSalary * (1 + env.proposedRaise) + env.ceoOtherComp - env.compHigh), 4600);
+  eq('pay: taxes in the illustration', [0.25, 2, 0.1].map(r => Math.round(r * env.excessIllustration)).join(), '10000,80000,4000');
+  eq('key person: unwritten tasks', env.controllerOnly - env.controllerDocumented, 7);
+  eq('key person: share of the year-end list', WA.fmt((env.controllerOnly - env.controllerDocumented) / env.closeTasks, 'pct1'), '17.5%');
+  eq('forecast: budgeted coverage', WA.fmt(income / env.newDebtService, 'x2'), '2.86x');
+  eq('forecast: coverage on the base case', WA.fmt((income - 3000000) / env.newDebtService, 'x2'), '1.21x');
+  eq('forecast: coverage on the softened case', WA.fmt((income - env.softenedFall) / env.newDebtService, 'x2'), '2.04x');
+  eq('forecast: base case is a call-in, not a default', (income - 3000000) / env.newDebtService < env.dscrCallIn && (income - 3000000) / env.newDebtService > env.dscrDefault, true);
+}
+for (const f of fs.readdirSync(C('modules/cfo-leadership/activities'))) {
+  const act = JSON.parse(fs.readFileSync(C('modules/cfo-leadership/activities/' + f), 'utf8'));
+  eq(f + ': declares a basis', ['rule', 'market-practice', 'mixed'].includes(act.basis), true);
+  if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical|judgment)\)\)/.test(JSON.stringify(act.body)), true);
+  eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
+}
 // every Covenant activity declares its basis, and market practice is always labeled
 for (const f of fs.readdirSync(C('modules/capital-debt/activities'))) {
   const act = JSON.parse(fs.readFileSync(C('modules/capital-debt/activities/' + f), 'utf8'));

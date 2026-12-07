@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "id": "reasonable-pay",
+  "type": "calc",
+  "title": "Reasonable pay",
+  "summary": "The federal tax rules on executive pay: where Kestrel Bay's chief executive sits against comparable data, what the board must do to earn the presumption that the pay is reasonable, what Form 990 shows, and what the tax is if pay is found excessive.",
+  "minutes": 18,
+  "difficulty": 3,
+  "objectives": [
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "usc-26-4958",
+      "locator": "26 U.S.C. § 4958(a), (b), (c)(1), (d)(2), (f)(1)"
+    },
+    {
+      "ref": "cfr26-53-4958-6",
+      "locator": "26 CFR § 53.4958-6(a), (b), (c)(1), (c)(2), (c)(3)"
+    },
+    {
+      "ref": "cfr26-53-4958-3",
+      "locator": "26 CFR § 53.4958-3(a), (c)(1) to (c)(3)"
+    },
+    {
+      "ref": "cfr26-53-4958-4",
+      "locator": "26 CFR § 53.4958-4(b)(1)(ii)"
+    },
+    {
+      "ref": "cfr26-53-4958-1",
+      "locator": "26 CFR § 53.4958-1(a), (b), (c), (d)"
+    },
+    {
+      "ref": "irs-990-instructions-2025",
+      "locator": "Part VI, line 15; Part VII, Section A (\"Officer\", \"Key employee\", \"Five highest compensated employees\", line 4); Part IV, line 23"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "setup": "A tax-exempt organization may pay well. It may not pay a person with influence over it more than the services are worth. The tax code calls the excess an [[excess benefit transaction]] and taxes the person who received it.\n\n**Who is covered.** A [[disqualified person]] is anyone \"in a position to exercise substantial influence over the affairs\" of the organization during the five years before the transaction. The regulations name voting board members, chief executives, and \"treasurers and chief financial officers,\" meaning \"any person who, regardless of title, has ultimate responsibility for managing the finances of the organization.\" So the rules apply to the CFO's own pay as well as the chief executive's.\n\n**What reasonable means.** \"The value of services is the amount that would ordinarily be paid for like services by like enterprises (whether taxable or tax-exempt) under like circumstances.\" Pay counts in every form: salary, bonuses, severance, deferred pay and benefits.\n\n**The protection.** Pay is presumed reasonable, a [[rebuttable presumption]], if three things are done:\n\n- It is \"approved in advance by an authorized body\" made up \"entirely of individuals who do not have a conflict of interest.\"\n- The body \"obtained and relied upon appropriate data as to comparability prior to making its determination.\"\n- The body \"adequately documented the basis for its determination concurrently with making that determination.\"\n\nThe record must show the terms and the date, who was present and who voted, the data and how it was obtained, and what any member with a conflict did. It must be prepared \"before the later of the next meeting of the authorized body or 60 days after the final action.\" If pay is set \"higher or lower than the range of comparability data,\" the body \"must record the basis for its determination.\"\n\nWith the presumption in place, the IRS can overturn it only with \"sufficient contrary evidence to rebut the probative value of the comparability data.\"\n\n**Kestrel Bay's figures.** The chief executive's salary is {{ceoSalary|usd}}, with {{ceoOtherComp|usd}} of retirement contributions and other benefits. The board's executive committee of {{execMembers|int}}, none of them employees, acts as the compensation committee. It has a survey from an independent firm covering {{compOrgs|int}} health centers of similar size: total compensation for chief executives runs from {{compLow|usd}} to {{compHigh|usd}}, with a median of {{compMedian|usd}}. The committee is considering a {{proposedRaise|pct0}} raise in salary.\n\nThe survey and its figures are invented for this drill. ((typical)) Boards commonly buy a survey from an independent firm, compare total compensation and not salary alone, and aim somewhere between the median and the upper end of the range. None of those choices is required; the regulation asks for appropriate data, relied on and written down.",
+    "inputs": [
+      "ceoSalary",
+      "ceoOtherComp",
+      "proposedRaise",
+      "compLow",
+      "compMedian",
+      "compHigh",
+      "compOrgs",
+      "excessIllustration",
+      "controllerSalary",
+      "cfoSalary"
+    ],
+    "values": {
+      "keyTest": 150000,
+      "fiveTest": 100000,
+      "managerCap": 20000,
+      "newSalary": "ceoSalary * (1 + proposedRaise)"
+    },
+    "steps": [
+      {
+        "id": "ceoTotal",
+        "prompt": "What is the chief executive's total compensation today?",
+        "expr": "ceoSalary + ceoOtherComp",
+        "expected": 375000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{ceoSalary|usd}} + {{ceoOtherComp|usd}} = {{ceoTotal|usd}}. Compare totals with totals. A salary that looks moderate can sit on top of benefits that are not."
+      },
+      {
+        "id": "vsMedian",
+        "prompt": "What is that as a percentage of the survey median? Answer to one decimal place.",
+        "expr": "ceoTotal / compMedian",
+        "expected": 1.0714,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{ceoTotal|usd}} ÷ {{compMedian|usd}} = {{vsMedian|pct1}}. Above the median and inside the range of {{compLow|usd}} to {{compHigh|usd}}."
+      },
+      {
+        "id": "newTotal",
+        "prompt": "What would total compensation be after a {{proposedRaise|pct0}} raise in salary, with benefits unchanged?",
+        "expr": "ceoSalary * (1 + proposedRaise) + ceoOtherComp",
+        "expected": 414600,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "The new salary is {{ceoSalary|usd}} × (1 + {{proposedRaise|pct0}}) = {{newSalary|usd}}. Add {{ceoOtherComp|usd}} of benefits: {{newTotal|usd}}."
+      },
+      {
+        "id": "aboveRange",
+        "prompt": "By how much would that exceed the top of the survey range?",
+        "expr": "newTotal - compHigh",
+        "expected": 4600,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{newTotal|usd}} − {{compHigh|usd}} = {{aboveRange|usd}}. Being above the range does not make the pay unreasonable. It does change what the committee must do: it \"must record the basis for its determination,\" for example a larger organization than the survey group or a competing written offer. Without that record the presumption is at risk."
+      },
+      {
+        "id": "initialTax",
+        "prompt": "An illustration. Suppose the IRS later found that {{excessIllustration|usd}} of a year's pay was an excess benefit. What is the first tax on the chief executive?",
+        "expr": "0.25 * excessIllustration",
+        "expected": 10000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "The tax on the disqualified person is \"equal to 25 percent of the excess benefit\": 25 percent × {{excessIllustration|usd}} = {{initialTax|usd}}. The person pays it, not Kestrel Bay."
+      },
+      {
+        "id": "secondTax",
+        "prompt": "If the excess were not corrected within the taxable period, what further tax would the chief executive owe?",
+        "expr": "2 * excessIllustration",
+        "expected": 80000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "\"An additional tax of 200 percent of the excess benefit\": 2 × {{excessIllustration|usd}} = {{secondTax|usd}}."
+      },
+      {
+        "id": "managerTax",
+        "prompt": "What tax would fall on a board member who approved the pay knowing it was an excess benefit?",
+        "expr": "0.10 * excessIllustration",
+        "expected": 4000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "An organization manager who takes part knowingly owes \"10 percent of the excess benefit, unless such participation is not willful and is due to reasonable cause\": {{managerTax|usd}}. The statute limits this tax to {{managerCap|usd}} for any one transaction. The CFO is an organization manager too, which is one more reason the CFO should want the committee's record to be complete."
+      }
+    ],
+    "takeaway": "**The figures above are an illustration.** Nothing suggests Kestrel Bay's pay is excessive, and the {{excessIllustration|usd}} is invented to show how the taxes work.\n\n**What the CFO does here.** The CFO does not set the chief executive's pay and should not sit in the room for the vote. ((typical)) The CFO's part is to see that the committee has the survey before it decides, that the minutes are written inside the 60 days, and that the tax return describes the process accurately.\n\n**What Form 990 shows the public.**\n\n- The CFO is listed by name whatever the pay. The form treats the \"top financial official,\" the person with \"ultimate responsibility for managing the organization's finances,\" as an officer.\n- Anyone listed whose reportable and other compensation is more than {{keyTest|usd}} also appears on Schedule J, with the pay broken into its parts. The chief executive and the CFO both do.\n- A [[key employee]] must be paid more than {{keyTest|usd}} and meet two further tests. The controller, at {{controllerSalary|usd}}, does not meet the first. The form also lists the five highest paid employees above {{fiveTest|usd}} who are not officers or key employees. At a health center those are usually physicians and dentists.\n- Part VI asks whether the process for setting the chief executive's pay, and separately the pay of other officers and key employees, included review by people without a conflict, comparability data and a record made at the time. Those are the three steps above, asked as yes or no on a public form.\n\n**The CFO's own pay.** The chief executive sets it. The course's reading is that the presumption covers the CFO's pay only if the same three steps are followed for it, by the board, a committee, or someone the board has authorized as state law allows. A chief executive who decides alone, without data or a record, has not earned it. That does not make the pay unreasonable; it means the organization would have to prove the point without the presumption's help."
+  }
+}

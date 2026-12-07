@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "id": "what-the-cfo-owns",
+  "type": "concept",
+  "title": "What the CFO owns",
+  "summary": "What HRSA's rules say about a health center's chief financial officer, what the board keeps for itself, and whom the CFO answers to outside the building.",
+  "minutes": 12,
+  "difficulty": 1,
+  "objectives": [
+    "o1"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "hrsa-compliance-manual-ch11",
+      "locator": "Chapter 11, Requirements; Demonstrating Compliance; Related Considerations; footnotes 2 and 5"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch19",
+      "locator": "Chapter 19, Requirements and Demonstrating Compliance"
+    },
+    {
+      "ref": "cfr2-200-303",
+      "locator": "2 CFR § 200.303(a), (d)"
+    },
+    {
+      "ref": "cfr2-200-308",
+      "locator": "2 CFR § 200.308(f)(2), (f)(3)"
+    },
+    {
+      "ref": "hhs-gps-2025",
+      "locator": "Section 3.1.6.3, Change in Status of Key Personnel"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "idea": "A health center CFO answers for the numbers and for the system that produces them. The CFO owns less than the title suggests: the board keeps the budget, the audit and the chief executive, and HRSA's rules mention the CFO only as an example.",
+    "explain": "Start with what the rules actually say, because it is less than most people assume.\n\n**HRSA requires [[key management staff]], not a CFO.** The Compliance Manual says a health center \"must maintain sufficient key personnel [also referred to as key management staff] to carry out the activities of the health center\" and \"must have position descriptions for key personnel [also referred to as key management staff] that set forth training and experience qualifications.\" A chief financial officer appears only in a footnote, in a list of examples. HRSA sets no qualifications for the job. The manual leaves the titles and the division of work to the health center, down to \"determining in a smaller health center whether it is appropriate to combine the CEO and CFO functions.\"\n\n**Only the chief executive has special rules.** The health center \"must directly employ its Project Director/CEO,\" who \"reports to the health center's governing board and is responsible for overseeing other key management staff.\" Other key positions may be filled by contract: the health center decides \"when and if it is appropriate and necessary to contract for key management staff positions (other than the CEO, who may not be a contractor).\"\n\n**The board keeps four things the CFO prepares.** Under the manual's chapter on board authority, the board:\n\n- approves the selection and dismissal of the chief executive, and nobody else's\n- \"must review and approve the annual Health Center Program project budget\"\n- adopts the financial management policies, \"including periodically reviewing the financial status of the health center and the results of the annual audit to ensure appropriate follow-up actions are taken\"\n- sets personnel policies, including \"salary and benefit scales\"\n\n**Internal control belongs to the organization.** The Uniform Guidance says the recipient must \"establish, document, and maintain effective internal control over the Federal award\" and \"take prompt action when instances of noncompliance are identified.\" The regulation does not name an officer. ((typical)) At most health centers the board's policies and the CFO's position description put that duty on the CFO.\n\n**Outside the building.** ((typical)) The CFO is usually the working contact for the auditors, the lenders and HRSA's grants staff. In each case the CFO speaks for someone else: the board engages the auditors and receives their report, the board approves borrowing, and the chief executive is the project director named in the award.\n\n**When the CFO changes.** The Uniform Guidance requires HRSA's prior approval for a \"change in key personnel (including employees and contractors) that are identified by name or position in the Federal award.\" The Compliance Manual applies this to \"the key person specified in\" the award, and its test is about the chief executive. The course's reading is that a change of CFO needs HRSA's approval only if the notice of award names the CFO or the position. No HRSA statement read for this course settles the point, so the first step in any change is to read the notice of award.",
+    "everyday": "Think of a ship's chief engineer. The owners decide where the ship goes and what they will spend. The captain commands. The chief engineer answers for the engine room: that it runs, that the gauges read true, and that the crew could keep it running if the engineer went ashore. The engineer's hardest duty is telling the captain what the gauges say when the captain would rather hear something else.",
+    "inPractice": "Kestrel Bay's finance department has {{headcount|int}} people. The CFO reports to the chief executive. Three people report to the CFO: the controller, the revenue cycle director and the manager of financial planning and analysis. The controller runs accounting, grants accounting and payroll.\n\nWho decides what at Kestrel Bay:\n\n- **The board** ({{boardMembers|int}} members, with a finance committee of {{financeCommittee|int}} and an audit committee of {{auditCommittee|int}}) approves the budget, receives the audit, adopts the financial policies and the salary scales, and hires the chief executive.\n- **The chief executive** hires the CFO, under the board's personnel policies. The board does not vote on the CFO. ((typical)) Many chief executives still consult the finance committee chair before hiring a CFO, because the committee will work with that person every month.\n- **The CFO** may approve budgeted spending up to {{doaCfo|usd}} under the board's [[delegation of authority]]. Above that the decision goes up.\n\nSo the CFO's own ground is narrower than the title: the accuracy of the figures, the controls, the team, and the advice. Everything else the CFO prepares for someone else to decide.",
+    "values": {
+      "headcount": "1 + 1 + accountingStaff + grantsStaff + payrollStaff + 1 + rcStaff + analyticsStaff"
+    },
+    "checks": [
+      {
+        "q": "Kestrel Bay's chief executive is about to hire a new CFO. Under HRSA's Compliance Manual, whose approval does the hire need?",
+        "options": [
+          {
+            "text": "The board's, because the board must approve the selection of all key management staff",
+            "correct": false
+          },
+          {
+            "text": "The chief executive's, working within the personnel policies the board has adopted",
+            "correct": true
+          },
+          {
+            "text": "HRSA's, because the CFO manages federal funds",
+            "correct": false
+          }
+        ],
+        "why": "The manual requires the board to approve the selection and dismissal of the Project Director/CEO only. The chief executive is \"responsible for overseeing other key management staff.\" The board's hand in a CFO hire is indirect: it sets the personnel policies and the salary scales. HRSA's approval is a separate question that turns on what the notice of award names."
+      },
+      {
+        "q": "The CFO resigns. Does Kestrel Bay need HRSA's prior approval before the successor starts?",
+        "options": [
+          {
+            "text": "Yes, always. The CFO is key management staff",
+            "correct": false
+          },
+          {
+            "text": "No, never. Only a change of chief executive matters to HRSA",
+            "correct": false
+          },
+          {
+            "text": "Only if the notice of award names the CFO or the position as key personnel, so read the notice first",
+            "correct": true
+          }
+        ],
+        "why": "The regulation requires prior approval for a change in key personnel \"identified by name or position in the Federal award.\" HRSA's manual applies it to the key person specified in the award, which for a health center is the Project Director/CEO. Whether a CFO is covered depends on the award document. That is the course's reading of the two sources together, and it is on the module's watch list."
+      },
+      {
+        "q": "Which of these belongs to the board and cannot be settled by the CFO?",
+        "options": [
+          {
+            "text": "Choosing the method for the monthly bank reconciliation",
+            "correct": false
+          },
+          {
+            "text": "Approving the annual budget for the health center project",
+            "correct": true
+          },
+          {
+            "text": "Assigning duties among the accounting staff",
+            "correct": false
+          }
+        ],
+        "why": "The board \"must review and approve the annual Health Center Program project budget.\" The CFO builds it, explains it and answers for its arithmetic. Reconciliations and staff assignments are management's work."
+      }
+    ]
+  }
+}

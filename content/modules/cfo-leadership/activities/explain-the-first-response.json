@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "explain-the-first-response",
+  "type": "teach-back",
+  "title": "Explain the first response",
+  "summary": "Explain to the finance committee chair why you let the controller take the first response to a new problem, and what that has to do with who could do your job.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": [
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "gao-green-book-2025",
+      "locator": "Paragraphs 3.08, 4.02, 4.06 to 4.08"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch11",
+      "locator": "Chapter 11, Requirements and Demonstrating Compliance (position descriptions; a process for filling vacant positions)"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "audience": "Arlene, a retired charge nurse and Kestrel Bay patient who chairs the board's finance committee. She trained new nurses for twenty years and has little patience for managers who cannot say who is next in line.",
+    "prompt": "Last month a payer sent Kestrel Bay a contract amendment with terms nobody in finance had seen before. Arlene noticed that the first analysis and the recommendation came from the controller, not from you. She asks: \"You're the CFO. Why did the controller answer that one? And if you were gone tomorrow, who could do your job?\" Answer her in plain words.\n\nBackground. The controller has been in the job {{controllerYears|int}} years and runs accounting, grants accounting and payroll. Until this year the controller's work was the routine: the close, the reconciliations, the audit schedules. New problems went to the CFO, and the controller took over each one only after the CFO had worked out what to do.\n\nThe federal internal control standards say management \"defines succession and contingency plans for key roles.\" A [[succession plan]] is about replacing people \"over the long term\"; management \"chooses succession candidates, and trains succession candidates to assume the key roles.\" A [[contingency plan]] is for a key role \"vacated without advance notice.\" HRSA's manual asks for position descriptions and, as necessary, a process for filling vacant key positions. Neither source says how to train a successor.\n\n((typical)) Handing a successor the first response to a new problem, and not only the routine that follows, is a common development practice. No rule requires it. What you delegate is the first analysis and a recommendation. The decision, and the answer for it, stay with you.",
+    "limits": {
+      "maxWords": 220,
+      "avoid": [
+        "succession planning without explaining it",
+        "bandwidth",
+        "stretch assignment",
+        "leverage"
+      ]
+    },
+    "mustCover": [
+      "The difference between routine work and the first response to something new: the routine is following a path, the first response is finding one",
+      "A person who has only ever done the routine cannot do the CFO's job, however good they are, because the CFO's job is mostly new problems",
+      "What was handed over is the first analysis and a recommendation; the decision and the responsibility stayed with the CFO, who reviewed the work before anything left the building",
+      "The honest answer to \"who could do your job\": the controller is being prepared for it and is not ready yet, and say what is still missing",
+      "The difference between the long-term plan to prepare a successor and the short-term plan for who covers if the CFO is suddenly gone"
+    ],
+    "values": {},
+    "modelAnswer": "Because that is how the controller learns my job.\n\nMost of what I do is deal with things we haven't seen before: a new contract term, a new rule, a number that doesn't look right. The controller has spent {{controllerYears|int}} years doing excellent routine work, the close and the audit schedules. But routine work is following a path. My job is finding the path. If I always go first and hand over only what I've already figured out, the controller never practises the hard part.\n\nSo on that amendment the controller went first: read it, worked out what it would cost us, and wrote a recommendation. I reviewed it before we answered the payer. The decision was still mine and so is the blame if it's wrong. It took longer than doing it myself. That is the price.\n\nCould the controller do my job tomorrow? Not yet. The controller hasn't presented to this committee alone or dealt with the bank. That is this year's plan.\n\nThere are really two plans. The long one is getting a successor ready. The short one is who covers if I'm suddenly out: for a few weeks, the controller runs the department and the chief executive signs what I sign. I'll bring both to you in writing.",
+    "tutor": "You are helping a learner practice explaining a leadership choice to a board member of a fictional health center, Kestrel Bay Community Health Centers. The board member, Arlene, is a retired charge nurse who chairs the finance committee and has no finance training. She asked why the controller, not the CFO, gave the first response to a new problem, and who could do the CFO's job if the CFO left.\n\nA good answer covers these points:\n{{mustCover}}\n\nFacts: the controller has {{controllerYears|int}} years in the job and runs accounting, grants accounting and payroll. The federal internal control standards (GAO's Green Book, paragraphs 4.06 to 4.08) say management defines succession plans and contingency plans for key roles; they do not say how to train a successor. HRSA's Compliance Manual, Chapter 11, asks for position descriptions and a process for filling vacant key positions. Delegating the first response is typical practice, not a rule; do not present it as a requirement, and do not bring in state law.\n\nThe learner's answer:\n{{response}}\n\nFirst say what the answer did well. Then name any point from the list that is missing or unclear, and any jargon a retired nurse would not follow. Check that the answer admits what the controller cannot yet do, and that it keeps the decision and the responsibility with the CFO. Then ask one follow-up question Arlene might ask, such as what happens if the controller leaves first. Keep your reply under 200 words."
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "kbchc",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "fictional": true,
   "name": "Kestrel Bay Community Health Centers",
   "shortName": "Kestrel Bay",
@@ -389,6 +389,86 @@
         "monthlyCost": 12000,
         "months": 7,
         "schoolBasedBudgetLeft": 50000
+      }
+    },
+    "financeTeam": {
+      "roles": {
+        "cfo": {
+          "headcount": 1,
+          "salaries": 240000,
+          "reportsTo": "chief executive"
+        },
+        "controller": {
+          "headcount": 1,
+          "salaries": 145000,
+          "reportsTo": "CFO"
+        },
+        "accounting": {
+          "headcount": 4,
+          "salaries": 280000,
+          "reportsTo": "controller",
+          "generalLedger": 2,
+          "accountsPayable": 2
+        },
+        "grants": {
+          "headcount": 2,
+          "salaries": 170000,
+          "reportsTo": "controller"
+        },
+        "payroll": {
+          "headcount": 2,
+          "salaries": 130000,
+          "reportsTo": "controller"
+        },
+        "revenueCycleDirector": {
+          "headcount": 1,
+          "salaries": 135000,
+          "reportsTo": "CFO"
+        },
+        "revenueCycle": {
+          "headcount": 16,
+          "salaries": 880000,
+          "reportsTo": "revenue cycle director"
+        },
+        "analytics": {
+          "headcount": 2,
+          "salaries": 190000,
+          "reportsTo": "CFO"
+        }
+      },
+      "fringeRate": 0.25,
+      "otherCosts": 487500,
+      "auditFee": 180000,
+      "executivePay": {
+        "ceoSalary": 330000,
+        "ceoOtherCompensation": 45000,
+        "ceoGrantEffort": 0.5,
+        "cfoGrantEffort": 0.4,
+        "psychiatristPay": 130000,
+        "psychiatristFte": 0.5,
+        "proposedRaise": 0.12
+      },
+      "comparability": {
+        "organizations": 14,
+        "low": 280000,
+        "median": 350000,
+        "high": 410000
+      },
+      "excessBenefitIllustration": 40000,
+      "keyPerson": {
+        "controllerYears": 11,
+        "closeTasks": 40,
+        "controllerOnly": 12,
+        "documented": 5,
+        "noticeDays": 14
+      },
+      "capacity": {
+        "invoices": 36000,
+        "softwareCost": 60000,
+        "timeSaved": 0.4
+      },
+      "forecast": {
+        "softenedFall": 1500000
       }
     }
   },
@@ -1501,6 +1581,201 @@
     "schoolBudgetLeft": {
       "path": "grants.wrongAward.schoolBasedBudgetLeft",
       "label": "Wrong-award example: unspent budget left on the school-based award",
+      "unit": "usd"
+    },
+    "cfoSalary": {
+      "path": "financeTeam.roles.cfo.salaries",
+      "label": "Chief financial officer: salary",
+      "unit": "usd"
+    },
+    "controllerSalary": {
+      "path": "financeTeam.roles.controller.salaries",
+      "label": "Controller: salary",
+      "unit": "usd"
+    },
+    "accountingStaff": {
+      "path": "financeTeam.roles.accounting.headcount",
+      "label": "Accounting staff (2 general ledger accountants, 2 accounts payable)",
+      "unit": "int"
+    },
+    "accountingSalaries": {
+      "path": "financeTeam.roles.accounting.salaries",
+      "label": "Accounting staff: salaries",
+      "unit": "usd"
+    },
+    "apStaff": {
+      "path": "financeTeam.roles.accounting.accountsPayable",
+      "label": "Accounts payable staff",
+      "unit": "int"
+    },
+    "glStaff": {
+      "path": "financeTeam.roles.accounting.generalLedger",
+      "label": "General ledger accountants",
+      "unit": "int"
+    },
+    "grantsStaff": {
+      "path": "financeTeam.roles.grants.headcount",
+      "label": "Grants accounting staff (a manager and an accountant)",
+      "unit": "int"
+    },
+    "grantsSalaries": {
+      "path": "financeTeam.roles.grants.salaries",
+      "label": "Grants accounting staff: salaries",
+      "unit": "usd"
+    },
+    "payrollStaff": {
+      "path": "financeTeam.roles.payroll.headcount",
+      "label": "Payroll staff",
+      "unit": "int"
+    },
+    "payrollSalaries": {
+      "path": "financeTeam.roles.payroll.salaries",
+      "label": "Payroll staff: salaries",
+      "unit": "usd"
+    },
+    "rcDirectorSalary": {
+      "path": "financeTeam.roles.revenueCycleDirector.salaries",
+      "label": "Revenue cycle director: salary",
+      "unit": "usd"
+    },
+    "rcStaff": {
+      "path": "financeTeam.roles.revenueCycle.headcount",
+      "label": "Revenue cycle staff (billing, coding, collections)",
+      "unit": "int"
+    },
+    "rcSalaries": {
+      "path": "financeTeam.roles.revenueCycle.salaries",
+      "label": "Revenue cycle staff: salaries",
+      "unit": "usd"
+    },
+    "analyticsStaff": {
+      "path": "financeTeam.roles.analytics.headcount",
+      "label": "Financial planning and analysis staff (a manager and an analyst)",
+      "unit": "int"
+    },
+    "analyticsSalaries": {
+      "path": "financeTeam.roles.analytics.salaries",
+      "label": "Financial planning and analysis staff: salaries",
+      "unit": "usd"
+    },
+    "financeFringeRate": {
+      "path": "financeTeam.fringeRate",
+      "label": "Fringe benefits as a share of salary (finance department)",
+      "unit": "pct0"
+    },
+    "financeOtherCosts": {
+      "path": "financeTeam.otherCosts",
+      "label": "Finance department: costs other than pay (audit fee, software, bank fees)",
+      "unit": "usd"
+    },
+    "auditFee": {
+      "path": "financeTeam.auditFee",
+      "label": "Yearly audit fee (inside the other finance costs)",
+      "unit": "usd"
+    },
+    "ceoSalary": {
+      "path": "financeTeam.executivePay.ceoSalary",
+      "label": "Chief executive: salary",
+      "unit": "usd"
+    },
+    "ceoOtherComp": {
+      "path": "financeTeam.executivePay.ceoOtherCompensation",
+      "label": "Chief executive: retirement contributions and other benefits",
+      "unit": "usd"
+    },
+    "ceoGrantEffort": {
+      "path": "financeTeam.executivePay.ceoGrantEffort",
+      "label": "Chief executive: share of salary budgeted to the Section 330 grant",
+      "unit": "pct0"
+    },
+    "cfoGrantEffort": {
+      "path": "financeTeam.executivePay.cfoGrantEffort",
+      "label": "CFO: share of salary budgeted to the Section 330 grant",
+      "unit": "pct0"
+    },
+    "psychPay": {
+      "path": "financeTeam.executivePay.psychiatristPay",
+      "label": "Half-time psychiatrist: yearly pay",
+      "unit": "usd"
+    },
+    "psychFte": {
+      "path": "financeTeam.executivePay.psychiatristFte",
+      "label": "Half-time psychiatrist: share of full time",
+      "unit": "dec1"
+    },
+    "proposedRaise": {
+      "path": "financeTeam.executivePay.proposedRaise",
+      "label": "Proposed raise in the chief executive's salary",
+      "unit": "pct0"
+    },
+    "compOrgs": {
+      "path": "financeTeam.comparability.organizations",
+      "label": "Health centers in the compensation survey group",
+      "unit": "int"
+    },
+    "compLow": {
+      "path": "financeTeam.comparability.low",
+      "label": "Survey: lowest chief executive total compensation",
+      "unit": "usd"
+    },
+    "compMedian": {
+      "path": "financeTeam.comparability.median",
+      "label": "Survey: median chief executive total compensation",
+      "unit": "usd"
+    },
+    "compHigh": {
+      "path": "financeTeam.comparability.high",
+      "label": "Survey: highest chief executive total compensation",
+      "unit": "usd"
+    },
+    "excessIllustration": {
+      "path": "financeTeam.excessBenefitIllustration",
+      "label": "Excess benefit used in the tax illustration",
+      "unit": "usd"
+    },
+    "controllerYears": {
+      "path": "financeTeam.keyPerson.controllerYears",
+      "label": "Controller's years in the job",
+      "unit": "int"
+    },
+    "closeTasks": {
+      "path": "financeTeam.keyPerson.closeTasks",
+      "label": "Tasks on the year-end close and audit list",
+      "unit": "int"
+    },
+    "controllerOnly": {
+      "path": "financeTeam.keyPerson.controllerOnly",
+      "label": "Year-end tasks only the controller has ever done",
+      "unit": "int"
+    },
+    "controllerDocumented": {
+      "path": "financeTeam.keyPerson.documented",
+      "label": "Controller-only tasks with a written procedure",
+      "unit": "int"
+    },
+    "noticeDays": {
+      "path": "financeTeam.keyPerson.noticeDays",
+      "label": "Controller's notice period in the scenario, days",
+      "unit": "int"
+    },
+    "invoices": {
+      "path": "financeTeam.capacity.invoices",
+      "label": "Vendor invoices paid in a year",
+      "unit": "int"
+    },
+    "apSoftwareCost": {
+      "path": "financeTeam.capacity.softwareCost",
+      "label": "Invoice automation software, yearly cost (illustration)",
+      "unit": "usd"
+    },
+    "apTimeSaved": {
+      "path": "financeTeam.capacity.timeSaved",
+      "label": "Share of invoice handling time the software saves (illustration)",
+      "unit": "pct0"
+    },
+    "softenedFall": {
+      "path": "financeTeam.forecast.softenedFall",
+      "label": "Pharmacy shortfall in the softened forecast (scenario)",
       "unit": "usd"
     }
   }

@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "id": "two-weeks-before-fieldwork",
+  "type": "scenario",
+  "title": "Two weeks before fieldwork",
+  "summary": "The controller resigns two weeks before the auditors arrive. Decide what to do first, what to tell the auditors, who covers the work and whom else to tell.",
+  "minutes": 18,
+  "difficulty": 3,
+  "objectives": [
+    "o2",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "gao-green-book-2025",
+      "locator": "Paragraphs 4.06 to 4.08, 10.21 to 10.23"
+    },
+    {
+      "ref": "gao-yellow-book-2024",
+      "locator": "Paragraphs 3.73 to 3.81, 3.87, 3.88"
+    },
+    {
+      "ref": "gao-yellow-book-2018",
+      "locator": "Paragraphs 3.78, 3.87, 3.88 and the requirements on management's oversight of nonaudit services; the revision that governs the fiscal year 2026 audit"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch11",
+      "locator": "Chapter 11, Demonstrating Compliance and Related Considerations"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch19",
+      "locator": "Chapter 19, Requirements (review of the annual audit)"
+    },
+    {
+      "ref": "cfr2-200-308",
+      "locator": "2 CFR § 200.308(f)(2)"
+    },
+    {
+      "ref": "cfr2-200-512",
+      "locator": "2 CFR § 200.512(a)(1)"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "situation": "It is the middle of November. Kestrel Bay's fiscal year ended on September 30, and the auditors start their fieldwork in {{noticeDays|int}} days.\n\nHelen Brandt, the controller, has just told you she is leaving for a job at a hospital system. She has been controller for {{controllerYears|int}} years. Her last day is the day before fieldwork begins.\n\nYou pull out the year-end close and audit list. It has {{closeTasks|int}} tasks. Helen is the only person who has ever done {{controllerOnly|int}} of them, among them the schedule of federal award spending, the reconciliation of the Medicare cost report to the ledger and the entries that close the year. Written procedures exist for {{controllerDocumented|int}} of the {{controllerOnly|int}}. The other {{undocumented|int}} are in Helen's head.\n\nHelen also performs two controls: she reviews the report of payroll changes before each payroll is released, and she approves each draw of federal cash. Dana Whitcomb, the senior of the two general ledger accountants, has helped Helen with the close for four years.\n\nYou are the CFO. The people and details in this scenario are invented for the course.",
+    "values": {
+      "undocumented": "controllerOnly - controllerDocumented"
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "Helen has just left your office. What do you do first?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Offer her whatever it takes to stay through the audit. Everything else can wait until that is settled.",
+            "guide": "Suppose she stays two more months on a retention payment. What will be different about the {{undocumented|int}} unwritten tasks on the day she does leave?"
+          },
+          {
+            "id": "b",
+            "text": "Ask Helen to spend her remaining days on the handover: write down the {{undocumented|int}} tasks that have no procedure and walk Dana through all {{controllerOnly|int}}.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "Keep it quiet for now to avoid alarm, and start recruiting.",
+            "guide": "Who has to plan around this in the next {{noticeDays|int}} days? What happens to their trust in you if they hear it from someone else?"
+          }
+        ],
+        "reveal": "The scarce thing is not Helen's time in January. It is what she knows, and it leaves in {{noticeDays|int}} days. Getting it onto paper and into a second head comes before anything else.\n\nThis is what the federal internal control standards mean by a [[contingency plan]]: \"Management defines contingency plans for assigning responsibilities if a key role in the entity is vacated without advance notice.\" Kestrel Bay did not have one for the controller, so you are writing it now, with the clock running.\n\n((typical)) Asking her to stay longer, or paying her to be available for questions afterwards, is common and may be worth doing. It is a second step. It buys time and fixes nothing unless the time is used for the handover."
+      },
+      "n2": {
+        "prompt": "Do you tell the audit firm, and what do you ask of them?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Call the audit partner today. Tell her what has changed, and agree which schedules will be ready on the first day and which will follow.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "text": "Call the audit partner and ask the firm to lend a senior accountant to act as controller for the close: prepare the schedules and post the closing entries.",
+            "guide": "Whose work would that person's colleagues be auditing three weeks later?"
+          },
+          {
+            "id": "c",
+            "text": "Say nothing. Have the team work nights and tell the auditors on the first day if anything is not ready.",
+            "guide": "What does an auditor conclude about management when a key departure is discovered and not disclosed?"
+          }
+        ],
+        "reveal": "Tell them early. The auditors plan their own staff around your schedules, and a controller's departure is something they would want to know in any case.\n\nWhat you cannot do is borrow their people to run your close. Under Government Auditing Standards, auditors who decide or change \"journal entries, account codes or classifications for transactions, or other accounting records for the entity without obtaining management's approval\" have impaired their independence, and management responsibilities performed by the auditors \"are impairments to independence.\" If the auditors cannot be independent, Kestrel Bay does not have an audit.\n\nWhich edition of the standards applies matters here. This is the audit of fiscal year 2026, which began on October 1, 2025. The 2024 revision of Government Auditing Standards applies to periods beginning on or after December 15, 2025, so this audit falls under the 2018 revision. The passages quoted in this scenario read the same in both.\n\nOne more consequence. If the firm drafts the financial statements, it needs a person at Kestrel Bay with \"suitable skill, knowledge, or experience\" to oversee that work. That was Helen. Now it is you, and the firm will ask.\n\nThere is room in the calendar. The federal deadline for the audit package is the earlier of 30 calendar days after Kestrel Bay receives the auditor's report or nine months after the year ends. ((practice)) Loan agreements usually set their own, earlier date for audited statements; that date comes from the contract, so read it before agreeing to any delay."
+      },
+      "n3": {
+        "prompt": "Who covers the controller's work until a new one starts?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "You do. You were a controller once. You will prepare the schedules and the closing entries yourself and approve them.",
+            "guide": "When the CFO prepares an entry and approves it, who has reviewed it?"
+          },
+          {
+            "id": "b",
+            "text": "Dana does. Give her Helen's full rights in the accounting system, including approval of journal entries, so she can close the year without waiting for anyone.",
+            "guide": "Which duties is the standard trying to keep out of one pair of hands? How many would Dana then hold?"
+          },
+          {
+            "id": "c",
+            "text": "Split it. Dana prepares and you review and approve. Bring in an interim controller on contract, from a firm other than the auditors, and reassign Helen's two controls to named people in writing.",
+            "best": true,
+            "next": "n4"
+          }
+        ],
+        "reveal": "A vacancy is when [[segregation of duties]] quietly collapses, because the fastest way to get the work done is to let one capable person do all of it. The standard for that moment is: \"If segregation of duties is not practical within a business process because of limited personnel or other factors, management designs alternative control activities to mitigate the risk.\"\n\nSo the cover has to be designed, not just assigned. Dana prepares; you approve; you post nothing yourself. The payroll change review and the approval of federal cash draws each get a named person for the interim, written down, so the auditors can see that the controls kept operating.\n\nAn interim controller on contract is allowed. HRSA's manual says a health center \"determines when and if it is appropriate and necessary to contract for key management staff positions (other than the CEO, who may not be a contractor).\"\n\n((judgment)) How much of the close you take on yourself is a judgment. The more you prepare, the less your approval is worth as a control."
+      },
+      "n4": {
+        "prompt": "Whom else do you tell, and what do you bring them?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Write to HRSA for prior approval of the interim controller before she starts.",
+            "guide": "Which people or positions does Kestrel Bay's notice of award name as key personnel?"
+          },
+          {
+            "id": "b",
+            "text": "Tell the chief executive today, and the chairs of the finance and audit committees this week, with a dated plan: who covers, which controls moved, what it does to the audit timetable, and how the job will be filled. Check the notice of award for named key personnel.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "c",
+            "text": "Tell the chief executive only. Staffing is management's business, and the board will hear about the audit when it is finished.",
+            "guide": "Whose duty is it to review the results of the audit? What would the audit committee make of learning this from the audit partner?"
+          }
+        ],
+        "reveal": "The board does not hire the controller, and it does not need to approve the interim arrangement. It does review \"the results of the annual audit,\" and a change that could delay the audit or weaken controls during it is something the committee chairs should hear from you, with a plan attached, before they hear it from the auditors.\n\nHRSA's prior approval is required for a change in key personnel \"identified by name or position in the Federal award.\" The course's reading is that a controller is not covered unless the notice of award names the position. Read the notice to be sure; it takes five minutes.\n\nHRSA's manual does expect a health center to have \"implemented, as necessary, a process for filling vacant key management staff positions.\" Posting the job with its written qualifications is part of the plan you bring."
+      }
+    },
+    "debrief": "Nothing in this scenario was a surprise except the date. Helen's {{controllerYears|int}} years, the {{controllerOnly|int}} tasks only she had done and the {{undocumented|int}} with no written procedure were all visible a year ago. That is a [[key-person risk]], and the time to deal with one is before the resignation letter.\n\nThe order of the moves matters:\n\n- **Knowledge first.** Use the notice period for the handover, not for negotiation.\n- **Tell the auditors early, and keep them auditors.** They can wait for a schedule. They cannot prepare it.\n- **Design the cover.** Decide who prepares and who approves, and reassign every control the departing person performed.\n- **Tell the people who oversee the audit**, with a dated plan.\n\nAfterwards, build what was missing. The federal standards ask management to define both a [[succession plan]] and a contingency plan for key roles, and say that \"the importance of the key role in the internal control system and the impact to the entity of its vacancy dictates the formality and depth of the contingency plan.\" For a controller that means written procedures for every year-end task and a second person who has done each one at least once."
+  }
+}

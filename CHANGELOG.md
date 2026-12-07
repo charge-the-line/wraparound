@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.10.0 (Phase 2j, released December 6, 2026)
+
+- Bench Strength (CFO Leadership): first 10 activities, federal only. All ten verified by the owner on December 6, 2026. The course now has all ten modules.
+- A Kestrel Bay finance team of 29 with reporting lines, salaries, a key-person risk and worked examples for the salary limit, executive pay and finance capacity, tied to the existing operating expenses and administration cost. The owner approved the figures on December 6, 2026.
+- After the owner's review: the salary limit drill rests its reading on HRSA's 2026 salary rate bulletin and the SF-424A instructions in the Service Area Competition notice, and the controller scenario says the fiscal year 2026 audit falls under the 2018 Yellow Book revision.
+- New sources: Compliance Manual Chapter 11, the Green Book, the Yellow Book, the tax code and Treasury regulations on excess benefit transactions, and HRSA's salary limit table and bulletins.
+- The dated "As of" card now also shows on calculation activities.
+- The validator and the tests recompute the finance team's cost, the salary limit figures, the pay comparison and the forecast coverage.
+- The Kestrel Bay figures page shows the new finance team section.
+
 ## 0.9.0 (Phase 2i, released December 6, 2026)
 
 - Drawdown (Grants): first 10 activities, federal only. All ten verified by the owner on December 6, 2026. Built on 2 CFR part 200 as revised in 2024 and adopted by HHS at 2 CFR part 300.

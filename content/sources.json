@@ -1248,6 +1248,110 @@
       "citation": "HRSA Bureau of Primary Health Care, page last reviewed December 2025",
       "publisher": "Health Resources and Services Administration",
       "url": "https://bphc.hrsa.gov/compliance/compliance-manual/chapter12"
+    },
+    {
+      "id": "hrsa-compliance-manual-ch11",
+      "kind": "agency-manual",
+      "title": "Health Center Program Compliance Manual, Chapter 11: Key Management Staff",
+      "citation": "HRSA Bureau of Primary Health Care, page last reviewed November 2025",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/compliance/compliance-manual/chapter11"
+    },
+    {
+      "id": "gao-green-book-2025",
+      "kind": "agency-manual",
+      "title": "Standards for Internal Control in the Federal Government (the Green Book), 2025 revision",
+      "citation": "U.S. Government Accountability Office, GAO-25-107721, May 2025",
+      "publisher": "U.S. Government Accountability Office",
+      "url": "https://www.gao.gov/products/gao-25-107721"
+    },
+    {
+      "id": "gao-yellow-book-2024",
+      "kind": "agency-manual",
+      "title": "Government Auditing Standards (the Yellow Book), 2024 revision",
+      "citation": "U.S. Government Accountability Office, GAO-24-106786, February 2024",
+      "publisher": "U.S. Government Accountability Office",
+      "url": "https://www.gao.gov/products/gao-24-106786"
+    },
+    {
+      "id": "usc-26-4958",
+      "kind": "statute",
+      "title": "Internal Revenue Code, Section 4958: Taxes on excess benefit transactions",
+      "citation": "26 U.S.C. § 4958",
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleD-chap42-subchapD-sec4958.htm"
+    },
+    {
+      "id": "cfr26-53-4958-1",
+      "kind": "regulation",
+      "title": "Excess benefit transactions: Taxes on excess benefit transactions",
+      "citation": "26 CFR § 53.4958-1",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-26/section-53.4958-1"
+    },
+    {
+      "id": "cfr26-53-4958-3",
+      "kind": "regulation",
+      "title": "Excess benefit transactions: Definition of disqualified person",
+      "citation": "26 CFR § 53.4958-3",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-26/section-53.4958-3"
+    },
+    {
+      "id": "cfr26-53-4958-4",
+      "kind": "regulation",
+      "title": "Excess benefit transactions: Excess benefit transaction",
+      "citation": "26 CFR § 53.4958-4",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-26/section-53.4958-4"
+    },
+    {
+      "id": "cfr26-53-4958-6",
+      "kind": "regulation",
+      "title": "Excess benefit transactions: Rebuttable presumption that a transaction is not an excess benefit transaction",
+      "citation": "26 CFR § 53.4958-6",
+      "publisher": "eCFR (National Archives)",
+      "url": "https://www.ecfr.gov/current/title-26/section-53.4958-6"
+    },
+    {
+      "id": "hrsa-salary-cap",
+      "kind": "agency-guidance",
+      "title": "HHS Salary Cap (Fiscal Year 2015 - Present)",
+      "citation": "HRSA, page last reviewed January 2026",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.hrsa.gov/grants/manage-your-grant/policies-regulations-guidance/hhs-salary-cap"
+    },
+    {
+      "id": "hrsa-gpb-2026-01e",
+      "kind": "agency-guidance",
+      "title": "Grants Policy Bulletin 2026-01E: HHS Salary Rate Limit",
+      "citation": "HRSA Grants Policy Bulletin 2026-01E, March 25, 2026",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.hrsa.gov/sites/default/files/hrsa/grants/manage/gpb-2026-01e-hhs-salary-rate-limit.pdf"
+    },
+    {
+      "id": "hrsa-gpb-2026-02e",
+      "kind": "agency-guidance",
+      "title": "Grants Policy Bulletin 2026-02E: Legislative Mandates in Grants Management for FY 2026",
+      "citation": "HRSA Grants Policy Bulletin 2026-02E, March 30, 2026",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.hrsa.gov/sites/default/files/hrsa/grants/manage/gpb-2026-02e-legislative-mandates-grants-fy26.pdf"
+    },
+    {
+      "id": "hrsa-sac-nofo-fy27",
+      "kind": "agency-guidance",
+      "title": "Fiscal Year 2027 Service Area Competition, Notice of Funding Opportunity",
+      "citation": "HRSA-27-005, posted September 18, 2026",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.grants.gov/search-results-detail/363423"
+    },
+    {
+      "id": "gao-yellow-book-2018",
+      "kind": "agency-manual",
+      "title": "Government Auditing Standards (the Yellow Book), 2018 revision, technical update April 2021",
+      "citation": "U.S. Government Accountability Office, GAO-21-368G, April 2021",
+      "publisher": "U.S. Government Accountability Office",
+      "url": "https://www.gao.gov/products/gao-21-368g"
     }
   ]
 }

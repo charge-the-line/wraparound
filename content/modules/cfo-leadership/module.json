@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "id": "cfo-leadership",
+  "title": "Bench Strength",
+  "subject": "CFO Leadership",
+  "summary": "What a health center CFO answers for, how to build a finance team whose duties are kept apart and whose key roles are covered, what the rules say about executive pay, and what to do when a key person leaves or a forecast is under pressure.",
+  "version": "0.1.0",
+  "jurisdiction": [
+    "federal"
+  ],
+  "requireBasis": true,
+  "basisNotes": "More of this module is judgment than in any other. Rules exist for a few things and the module states them as rules: HRSA's Compliance Manual on key management staff and board authority, the Uniform Guidance on internal controls and key personnel, the federal tax rules on executive pay, the limit on salaries paid from HHS awards, and the federal standards for auditors and for internal control. Everything else is labeled on screen as typical practice, an accounting judgment or the course's reading.",
+  "bestAfter": [
+    "governance",
+    "grants",
+    "capital-debt"
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Say what a health center CFO answers for, what the board keeps, and how the CFO works with the board, the auditors, lenders and HRSA."
+    },
+    {
+      "id": "o2",
+      "text": "Design a finance team whose duties are kept apart and whose key roles have cover."
+    },
+    {
+      "id": "o3",
+      "text": "Work out the federal limit on salaries charged to awards, the tax rules on executive pay, and what the finance function costs."
+    },
+    {
+      "id": "o4",
+      "text": "Act under pressure: a key departure before the audit, and a request to change a forecast."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "The job",
+      "activities": [
+        "what-the-cfo-owns",
+        "duties-kept-apart",
+        "five-audit-beliefs"
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "What the team costs",
+      "activities": [
+        "the-salary-limit",
+        "reasonable-pay",
+        "cost-of-the-finance-team"
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Bench",
+      "activities": [
+        "explain-the-first-response",
+        "two-weeks-before-fieldwork",
+        "soften-the-forecast",
+        "the-bench-plan"
+      ]
+    }
+  ],
+  "regulatoryWatch": [
+    {
+      "id": "salary-rate-limit",
+      "topic": "The limit on salaries paid from HHS awards (Executive Level II) and the appropriations law that carries it",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-01-15",
+      "note": "HRSA's table shows the rate in force from January 1, 2026 through September 30, 2026 and had no later row on December 6, 2026; HRSA's fiscal year 2027 Service Area Competition notice gives the same rate. The federal pay scale usually changes each January. Check HRSA's table and the current appropriations law, update the rate in the two activities that use it, and recheck whether any HRSA source says in terms that program income may pay salary above the limit.",
+      "affects": [
+        "the-salary-limit",
+        "the-bench-plan"
+      ]
+    },
+    {
+      "id": "yellow-book",
+      "topic": "Government Auditing Standards (the Yellow Book)",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-03-31",
+      "note": "The 2024 revision applies to financial audits of periods beginning on or after December 15, 2025, which for a fiscal year starting in October means the year that began October 1, 2026. The audit of fiscal year 2026 falls under the 2018 revision, and the controller scenario says so. The passages quoted were checked in both revisions on December 6, 2026 and read the same.",
+      "affects": [
+        "five-audit-beliefs",
+        "two-weeks-before-fieldwork"
+      ]
+    },
+    {
+      "id": "internal-control-standards",
+      "topic": "2 CFR 200.303 and the Green Book it points to",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-03-31",
+      "note": "The regulation says internal controls should align with the Green Book or the COSO framework. The 2025 Green Book took effect for federal agencies with fiscal year 2026. The COSO framework is a copyrighted document and was not read.",
+      "affects": [
+        "duties-kept-apart",
+        "explain-the-first-response",
+        "the-bench-plan"
+      ]
+    },
+    {
+      "id": "form-990-pay",
+      "topic": "Form 990 compensation reporting and the excess benefit rules",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-03-31",
+      "note": "The dollar tests for key employees, highest compensated employees and Schedule J were read in the 2025 instructions. Check each year's instructions.",
+      "affects": [
+        "reasonable-pay"
+      ]
+    },
+    {
+      "id": "key-management-staff",
+      "topic": "HRSA Compliance Manual, Chapter 11 (Key Management Staff) and Chapter 19 (Board Authority)",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-03-31",
+      "note": "Both pages were last reviewed by HRSA in November 2025. Check for changes, and for any HRSA statement on whether a change of CFO needs prior approval when the award names only the project director.",
+      "affects": [
+        "what-the-cfo-owns",
+        "two-weeks-before-fieldwork"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "id": "duties-kept-apart",
+  "type": "concept",
+  "title": "Duties kept apart",
+  "summary": "Segregation of duties as a decision about the organization chart: Kestrel Bay's finance team mapped against the federal internal control standards, and what a small team does where it cannot separate the work.",
+  "minutes": 14,
+  "difficulty": 2,
+  "objectives": [
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr2-200-303",
+      "locator": "2 CFR § 200.303(a)"
+    },
+    {
+      "ref": "gao-green-book-2025",
+      "locator": "Paragraphs 3.08, 10.21 to 10.23, and \"Segregation of duties\" in the list of control activities under principle 10"
+    },
+    {
+      "ref": "gao-green-book-2025",
+      "locator": "Overview, statement that nonfederal entities may use the Green Book as a framework"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "idea": "No one person should be able to approve a transaction, record it and hold the money. That is settled by who reports to whom and who can do what in the system, so it is an organization design question before it is an accounting one. Where a team is too small to separate the work, a different check has to stand in.",
+    "explain": "**What the regulation says.** The Uniform Guidance requires a recipient to \"establish, document, and maintain effective internal control over the Federal award that provides reasonable assurance that the recipient or subrecipient is managing the Federal award in compliance with Federal statutes, regulations, and the terms and conditions of the Federal award.\" It then says these controls \"should align with\" one of two frameworks: the federal government's own standards, known as the Green Book, or the COSO framework.\n\nThe regulation itself never uses the words [[segregation of duties]]. The Green Book does. This matters when someone asks \"where does it say that?\" The honest answer is: in the framework the regulation points to, and the regulation says \"should,\" not \"must.\" The Green Book is written for federal agencies and says other organizations \"may use the Green Book as a framework.\" The course's reading is that a health center is not bound by each Green Book paragraph, but its auditors will test its controls against one of the two frameworks, and both treat separated duties as basic. The COSO framework is copyrighted and was not read for this course.\n\n**What the Green Book says.** \"Management divides or segregates key duties and responsibilities among different people to reduce the risk of error, misuse, or fraud. This includes separating the responsibilities for authorizing transactions, processing and recording them, reviewing the transactions, and handling any related assets so that no one individual controls all key aspects of a transaction or event.\"\n\nIt puts the three things to keep apart in three words: \"authority, custody, and accounting.\"\n\n**What a small team does.** \"If segregation of duties is not practical within a business process because of limited personnel or other factors, management designs alternative control activities to mitigate the risk of fraud, waste, or abuse in the business process.\" Auditors call such a stand-in a [[compensating control]]: a review by someone outside the process, a report of every change, a reconciliation done by a person who cannot move money.\n\n**What it cannot do.** Separation \"can mitigate the risk of management override,\" but management \"cannot absolutely prevent it because of the risk of collusion, where two or more employees act together.\"\n\n**Why it is an organization chart question.** The Green Book places the duty at the point of delegation: \"As part of delegating authority, management evaluates each delegation for proper segregation of duties within the organizational structure.\" Every time the CFO hands a duty to someone, or a vacancy forces duties to be combined, the question is asked again.",
+    "everyday": "In a restaurant the server writes the order, the cook makes it, the cashier takes the money, and at night the owner counts the till against the order slips. Nobody planned it as a control. It simply means no one person can make a meal disappear.\n\nA food truck with one person cannot do any of that. The owner there does something different: counts the buns bought against the burgers sold. That count is the stand-in for the people the truck does not have.",
+    "inPractice": "Map Kestrel Bay's finance team of {{headcount|int}} against authority, custody and accounting.\n\n- **Paying vendors.** There are {{apStaff|int}} accounts payable staff. One sets up vendors and the other enters invoices. Department heads approve invoices, the controller releases payments, and a general ledger accountant who cannot release payments reconciles the bank account. The duties are apart.\n- **Revenue cycle.** With {{rcStaff|int}} staff there is room to separate. The people who post payments cannot write off balances, and write-offs above a set level need the director.\n- **Payroll.** There are only {{payrollStaff|int}} payroll specialists, and each must be able to cover for the other. Either one could add an employee, set a pay rate and run the payroll. The duties cannot be fully separated inside a team of two. Kestrel Bay's stand-in: human resources, outside finance, enters new employees and pay rates, and the controller reviews a report of every change before each payroll is released.\n- **Grants.** The grants accounting manager prepares each draw of federal cash and each federal financial report. The controller approves the draw and the CFO signs the report.\n- **The controller.** After {{controllerYears|int}} years the controller can post journal entries, approve other people's entries and change user rights in the accounting system. That is authority and accounting in one pair of hands. Kestrel Bay's stand-in: the information technology department now holds the administrator rights, and the CFO reviews a monthly list of every entry the controller posted.\n\n((typical)) These particular stand-ins are common ones. No rule prescribes them. The rule is the result: reasonable assurance, with the design written down.\n\n((judgment)) How much review is enough for a two-person team is a judgment. A stand-in that depends on one reviewer is also only as good as that reviewer's attention, which is why the controller's departure, later in this module, is a control problem and not only a staffing one.",
+    "values": {
+      "headcount": "1 + 1 + accountingStaff + grantsStaff + payrollStaff + 1 + rcStaff + analyticsStaff"
+    },
+    "checks": [
+      {
+        "q": "Kestrel Bay's {{payrollStaff|int}} payroll specialists can each add an employee and run a payroll. What is the best response?",
+        "options": [
+          {
+            "text": "Nothing. A team of two cannot separate duties, and the rules make allowance for small teams",
+            "correct": false
+          },
+          {
+            "text": "Take away one specialist's ability to run payroll, so the two duties are always apart",
+            "correct": false
+          },
+          {
+            "text": "Have someone outside payroll enter new employees and pay rates, and have the controller review every change before payroll is released",
+            "correct": true
+          }
+        ],
+        "why": "The allowance for small teams is not permission to do nothing. Where separation is not practical, management \"designs alternative control activities to mitigate the risk.\" Removing one specialist's access would leave Kestrel Bay unable to pay its staff when the other is away, trading a control risk for a [[key-person risk]]."
+      },
+      {
+        "q": "A board member asks where federal rules require segregation of duties. Which answer is accurate?",
+        "options": [
+          {
+            "text": "The Uniform Guidance requires it in those words at 2 CFR 200.303",
+            "correct": false
+          },
+          {
+            "text": "The Uniform Guidance requires effective internal control and says the controls should align with the Green Book or the COSO framework; the Green Book is where separated duties are spelled out",
+            "correct": true
+          },
+          {
+            "text": "No federal source mentions it. It is only an auditing custom",
+            "correct": false
+          }
+        ],
+        "why": "The regulation requires \"effective internal control\" and points to two frameworks. The words about dividing duties are in the Green Book. Saying the regulation requires it in terms overstates the text; saying it is only custom understates it."
+      },
+      {
+        "q": "Kestrel Bay separates approving, recording and paying across three people. What risk remains that separation cannot remove?",
+        "options": [
+          {
+            "text": "Two of the three agreeing to act together",
+            "correct": true
+          },
+          {
+            "text": "An honest mistake by one of them",
+            "correct": false
+          },
+          {
+            "text": "None. Full separation removes the risk of fraud",
+            "correct": false
+          }
+        ],
+        "why": "The Green Book says management \"cannot absolutely prevent it because of the risk of collusion, where two or more employees act together to commit fraud, waste, or abuse.\" Separation makes an honest mistake more likely to be caught, because a second person sees the transaction."
+      }
+    ]
+  }
+}
