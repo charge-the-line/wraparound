@@ -632,6 +632,14 @@
       "citation": "Internal Revenue Service, Instructions for Form 990 (2025)",
       "publisher": "Internal Revenue Service",
       "url": "https://www.irs.gov/instructions/i990"
+    },
+    {
+      "id": "fasb-asu-2016-14",
+      "kind": "accounting-standard",
+      "title": "Accounting Standards Update No. 2016-14, Not-for-Profit Entities (Topic 958): Presentation of Financial Statements of Not-for-Profit Entities",
+      "citation": "FASB Accounting Standards Update No. 2016-14 (August 2016)",
+      "publisher": "Financial Accounting Standards Board",
+      "url": "https://www.fasb.org/projects/recently-completed-projects/statements-notforprofit"
     }
   ]
 }

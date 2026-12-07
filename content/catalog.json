@@ -891,8 +891,8 @@
               "id": "three-kinds-of-money",
               "type": "concept",
               "title": "Three kinds of money",
-              "summary": "Undesignated, board-designated and donor-restricted: who put the limit on each, who can lift it, and which ones a lender counts.",
-              "minutes": 10,
+              "summary": "Undesignated, board-designated and donor-restricted: who put the limit on each, who can lift it, what the financial statements must say, and which ones a lender counts.",
+              "minutes": 12,
               "difficulty": 2,
               "jurisdiction": [
                 "federal"
@@ -1015,7 +1015,7 @@
       "lastVerified": null,
       "counts": {
         "activities": 10,
-        "minutes": 162,
+        "minutes": 164,
         "draft": 0,
         "checked": 10,
         "verified": 0,
