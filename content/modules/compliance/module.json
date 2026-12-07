@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "id": "compliance",
+  "title": "Covered Entity",
+  "subject": "Compliance",
+  "summary": "What a compliance program is and who owns it, how to find and return an overpayment, where kickback, inducement and exclusion rules reach a health center, what a privacy breach sets in motion, and what malpractice coverage under the Federal Tort Claims Act does and does not do.",
+  "version": "0.1.0",
+  "jurisdiction": [
+    "federal"
+  ],
+  "requireBasis": true,
+  "bestAfter": [
+    "reimbursement",
+    "governance"
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Describe the parts of a compliance program and what the board, the compliance officer and the CFO each own."
+    },
+    {
+      "id": "o2",
+      "text": "Quantify and return an overpayment on time, and explain what turns a billing error into a false claim."
+    },
+    {
+      "id": "o3",
+      "text": "Recognize kickback, self-referral, patient inducement and exclusion risks in dealings with vendors, staff and patients."
+    },
+    {
+      "id": "o4",
+      "text": "Apply the breach notification deadlines, and explain what Federal Tort Claims Act coverage does and does not do."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "The program and the money",
+      "activities": [
+        "the-compliance-program",
+        "sixty-days",
+        "error-or-false-claim",
+        "the-nurse-visits"
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Vendors, patients and staff",
+      "activities": [
+        "free-for-referrals",
+        "five-compliance-beliefs",
+        "the-excluded-employee"
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Records, coverage and the board",
+      "activities": [
+        "breach-clock",
+        "explain-ftca",
+        "risk-on-one-page"
+      ]
+    }
+  ],
+  "regulatoryWatch": [
+    {
+      "id": "overpayment-rule",
+      "topic": "The Medicare overpayment rule (42 CFR § 401.305)",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-06-30",
+      "note": "Read on ecfr.gov as up to date on December 3, 2026. The section was last amended at 89 FR 98553 (December 9, 2024), which changed when an overpayment is \"identified\" and added the suspension of the deadline during a good-faith investigation.",
+      "affects": [
+        "sixty-days",
+        "error-or-false-claim",
+        "the-nurse-visits",
+        "risk-on-one-page"
+      ]
+    },
+    {
+      "id": "penalty-amounts",
+      "topic": "Inflation-adjusted penalty amounts (28 CFR § 85.5 and 45 CFR § 102.3)",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-03-31",
+      "note": "Both tables are adjusted every year. The False Claims Act range used is the one for penalties assessed after July 3, 2025; the HHS table read shows 2025 as its latest column.",
+      "affects": [
+        "error-or-false-claim",
+        "the-excluded-employee",
+        "risk-on-one-page"
+      ]
+    },
+    {
+      "id": "hipaa-rules",
+      "topic": "HIPAA Privacy, Security and Breach Notification Rules",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-01-20",
+      "note": "The Privacy Rule amendment published at 91 FR 74963 (November 19, 2026) was read on December 6, 2026. It is effective January 19, 2027, with compliance by July 19, 2027. In 45 CFR § 164.502 it changes only paragraphs (a)(2), (a)(4)(ii) and (a)(5), on required disclosures and the right of access; it also shortens the time to answer a patient's request for records and changes the notice of privacy practices. It does not touch the breach notification sections or anything this module teaches. An activity on patient access would need it.",
+      "affects": [
+        "breach-clock",
+        "five-compliance-beliefs"
+      ]
+    },
+    {
+      "id": "visit-definition",
+      "topic": "Medicare's definition of a visit and the manual's incident-to rule",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-01-15",
+      "note": "The amendment to 42 CFR § 405.2463 published at 91 FR 71685 (November 9, 2026) was read on December 6, 2026. Effective January 1, 2027, it adds nutrition therapy and diabetes training visits for rural health clinics and moves a date for mental health visits by video or audio. It does not change the rule for nurse-only appointments, and CMS's preamble restates that a billable visit needs a face-to-face encounter with a practitioner. Chapter 13 of the Medicare Benefit Policy Manual was read at Rev. 13600 (February 20, 2026); check for a revised chapter after January 1, 2027.",
+      "affects": [
+        "sixty-days",
+        "the-nurse-visits"
+      ]
+    },
+    {
+      "id": "ftca-materials",
+      "topic": "HRSA's FTCA requirements and policy manual",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-06-30",
+      "note": "Compliance Manual Chapter 21 was read as last reviewed December 2025. The FTCA Health Center Policy Manual is dated July 21, 2014 and predates coverage for volunteer health professionals.",
+      "affects": [
+        "explain-ftca",
+        "risk-on-one-page"
+      ]
+    }
+  ],
+  "basisNotes": {
+    "mixed": "This activity mixes federal law with guidance and an organization's own choices. HHS-OIG's compliance guidance is voluntary, and anything marked “Typical practice” is not law.",
+    "market-practice": "This activity is about typical practice and an organization's own policies, not law."
+  }
+}

@@ -236,6 +236,34 @@ for (const f of fs.readdirSync(C('modules/governance/activities'))) {
   if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical|judgment)\)\)/.test(JSON.stringify(act.body)), true);
   eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
 }
+// compliance: the overpayment, exclusion and breach figures must tie to Encounter's rates and to each other
+{
+  const claims = env.nurseClaimsPerMonth * env.nurseMonths, over = claims * env.medicarePaidShare * env.medicarePpsRate;
+  eq('overpayment: claims', claims, 1120);
+  eq('overpayment: paid per claim', env.medicarePaidShare * env.medicarePpsRate, 168);
+  eq('overpayment: amount', over, 188160);
+  eq('overpayment: coinsurance billed', Math.round(claims * (1 - env.medicarePaidShare) * env.medicarePpsRate), 47040);
+  eq('overpayment: paid share matches the coinsurance in Step-Down', Math.round((1 - env.medicarePaidShare) * env.medicareRevenue), 2041200);
+  eq('overpayment: six years of the pattern', 72 * env.nurseClaimsPerMonth * env.medicarePaidShare * env.medicarePpsRate, 483840);
+  eq('overpayment: illustration of treble damages plus minimum penalties', 3 * over + claims * 14308, 16589440);
+  const cost = env.excludedMonths * env.excludedMonthlyCost, share = (env.medicareRevenue + env.medicaidRevenue) / env.patientServicesRevenue;
+  eq('exclusion: names screened a year', (env.screenedPeople + env.screenedVendors) * 12, 12720);
+  eq('exclusion: cost of the clerk', cost, 67200);
+  eq('exclusion: federal share', WA.fmt(share, 'pct1'), '80.9%');
+  eq('exclusion: single damages', Math.round(cost * share), 54337);
+  eq('exclusion: settlement estimate', Math.round(1.5 * cost * share), 81505);
+  eq('exclusion: assessment ceiling', 3 * cost, 201600);
+  eq('breach: people affected', env.breachHomeState + env.breachOtherA + env.breachOtherB, 2300);
+  eq('breach: days left', 60 - env.breachEarlyNoticeDays - env.breachAssessmentDays, 33);
+  eq('breach: small breach report', 365 - env.smallBreachDay + 60, 175);
+  eq('capstone: known cost', Math.round(over + claims * (1 - env.medicarePaidShare) * env.medicarePpsRate + 1.5 * cost * share), 316705);
+}
+for (const f of fs.readdirSync(C('modules/compliance/activities'))) {
+  const act = JSON.parse(fs.readFileSync(C('modules/compliance/activities/' + f), 'utf8'));
+  eq(f + ': declares a basis', ['rule', 'market-practice', 'mixed'].includes(act.basis), true);
+  if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical|judgment)\)\)/.test(JSON.stringify(act.body)), true);
+  eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
+}
 // every Covenant activity declares its basis, and market practice is always labeled
 for (const f of fs.readdirSync(C('modules/capital-debt/activities'))) {
   const act = JSON.parse(fs.readFileSync(C('modules/capital-debt/activities/' + f), 'utf8'));

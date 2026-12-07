@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "id": "breach-clock",
+  "type": "calc",
+  "title": "The breach clock",
+  "summary": "A billing employee's mailbox is opened by an outsider. Work out when the clock started, who must be told, and by when.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": [
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "rule",
+  "sources": [
+    {
+      "ref": "cfr45-160-103",
+      "locator": "45 CFR § 160.103, definitions of \"Covered entity\", \"Business associate\" and \"Protected health information\""
+    },
+    {
+      "ref": "cfr45-164-502",
+      "locator": "45 CFR § 164.502(a), (b), (e)"
+    },
+    {
+      "ref": "cfr45-164-308",
+      "locator": "45 CFR § 164.308(a)(1)(ii)(A)"
+    },
+    {
+      "ref": "cfr45-164-402",
+      "locator": "45 CFR § 164.402, definitions of \"Breach\" and \"Unsecured protected health information\""
+    },
+    {
+      "ref": "cfr45-164-404",
+      "locator": "45 CFR § 164.404(a)(2), (b), (c), (d)"
+    },
+    {
+      "ref": "cfr45-164-406",
+      "locator": "45 CFR § 164.406(a), (b)"
+    },
+    {
+      "ref": "cfr45-164-408",
+      "locator": "45 CFR § 164.408(a), (b), (c)"
+    },
+    {
+      "ref": "cfr45-164-410",
+      "locator": "45 CFR § 164.410(a), (b)"
+    },
+    {
+      "ref": "hhs-ocr-breach",
+      "locator": "\"Breach Notification Requirements\" (individual, media and Secretary notice)"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "setup": "A health center that bills electronically is a covered entity under the federal privacy law known as HIPAA, and three sets of rules follow from that.\n\n- **Privacy.** Protected health information may be used or disclosed only as the Privacy Rule permits, and for most purposes only the minimum necessary. A vendor that handles the information for Kestrel Bay is a business associate and needs a written contract.\n- **Security.** Electronic information has to be safeguarded. The first required step is \"an accurate and thorough assessment of the potential risks and vulnerabilities\" to it, usually called a risk analysis.\n- **Breach notification.** When unsecured information is acquired, accessed, used or disclosed in a way the Privacy Rule does not permit, the people affected are told, and so is the government.\n\nA breach is presumed unless a documented risk assessment shows a \"low probability that the protected health information has been compromised.\" Information that was encrypted to the government's standard is not \"unsecured,\" and losing it does not start this clock.\n\n**What happened at Kestrel Bay.** These facts are invented for the course. A billing employee typed her password into a fake sign-in page. An outsider could read her mailbox for {{breachUndetectedDays|int}} days. She then noticed messages she had not sent and told the help desk that day. The help desk reset her password and logged it as spam. Information technology staff confirmed the outside access {{breachEarlyNoticeDays|int}} days later. The risk assessment that followed took {{breachAssessmentDays|int}} more days and finished today. The mailbox held unencrypted statements with names, birth dates, insurance numbers and visit dates for {{breachHomeState|int}} residents of Kestrel Bay's home state and {{breachOtherA|int}} and {{breachOtherB|int}} residents of two neighboring states. The assessment could not show a low probability of compromise.\n\nThe deadlines, from the rule:\n\n- **Each person:** in writing, \"without unreasonable delay and in no case later than 60 calendar days after discovery.\"\n- **Discovery:** the first day the breach is known to the covered entity, or would have been known \"by exercising reasonable diligence.\" The entity knows what any member of its workforce knows, other than the person who committed the breach.\n- **The media:** when a breach involves \"more than 500 residents of a State or jurisdiction,\" prominent media outlets serving that state, on the same deadline.\n- **The Secretary of Health and Human Services:** for 500 or more people, at the same time as the notice to individuals. For fewer than 500, a log, reported no later than 60 days after the end of the calendar year.",
+    "inputs": [
+      "breachHomeState",
+      "breachOtherA",
+      "breachOtherB",
+      "breachUndetectedDays",
+      "breachEarlyNoticeDays",
+      "breachAssessmentDays",
+      "smallBreachRecords",
+      "smallBreachDay"
+    ],
+    "values": {
+      "noticeDays": 60,
+      "mediaLine": 500,
+      "yearDays": 365,
+      "lateStart": "noticeDays - breachAssessmentDays"
+    },
+    "steps": [
+      {
+        "id": "total",
+        "prompt": "How many people are affected in all?",
+        "expr": "breachHomeState + breachOtherA + breachOtherB",
+        "expected": 2300,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{breachHomeState|int}} + {{breachOtherA|int}} + {{breachOtherB|int}} = {{total|int}}. Every one of them gets a written notice by first-class mail, or by e-mail if they have agreed to that, wherever they live."
+      },
+      {
+        "id": "daysUsed",
+        "prompt": "The employee told the help desk {{breachEarlyNoticeDays|int}} days before information technology confirmed the access, and the assessment took {{breachAssessmentDays|int}} more days. Counting from the day she reported it, how many days have been used?",
+        "expr": "breachEarlyNoticeDays + breachAssessmentDays",
+        "expected": 27,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{breachEarlyNoticeDays|int}} + {{breachAssessmentDays|int}} = {{daysUsed|int}} days. The rule counts what any workforce member knew, and what reasonable diligence would have found. The course's reading is that the clock started the day she reported the messages, not the day the access was confirmed. Counting from the later day would be a bet that a regulator agrees."
+      },
+      {
+        "id": "daysLeft",
+        "prompt": "The outer limit is {{noticeDays|int}} days from discovery. How many days are left?",
+        "expr": "noticeDays - breachEarlyNoticeDays - breachAssessmentDays",
+        "expected": 33,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{noticeDays|int}} − {{daysUsed|int}} = {{daysLeft|int}} days. Counted from the confirmation instead, it would look like {{lateStart|int}}. And {{noticeDays|int}} days is the outer limit. The rule says \"without unreasonable delay,\" so letters that are ready should go."
+      },
+      {
+        "id": "overLine",
+        "prompt": "Media notice is required when more than {{mediaLine|int}} residents of one state are affected. By how many is Kestrel Bay's home state over that line?",
+        "expr": "breachHomeState - mediaLine",
+        "expected": 1680,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{breachHomeState|int}} − {{mediaLine|int}} = {{overLine|int}} over. So Kestrel Bay notifies prominent media outlets serving its home state within the same {{noticeDays|int}} days. The test is state by state. The neighboring states have {{breachOtherA|int}} and {{breachOtherB|int}} affected residents, so no media notice is required there. Those residents still get their letters."
+      },
+      {
+        "id": "secretaryMargin",
+        "prompt": "The Secretary is told at the same time as individuals when 500 or more people are affected in all. By how many does this breach exceed that number?",
+        "expr": "breachHomeState + breachOtherA + breachOtherB - mediaLine",
+        "expected": 1800,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{total|int}} − {{mediaLine|int}} = {{secretaryMargin|int}}. This test uses the total, not the count in one state. Kestrel Bay files the report on the department's website when the letters go out."
+      },
+      {
+        "id": "smallDeadline",
+        "prompt": "Earlier in the year a fax with {{smallBreachRecords|int}} patients' results went to the wrong number. It was discovered on day {{smallBreachDay|int}} of a {{yearDays|int}}-day year. Breaches under 500 are reported to the Secretary within {{noticeDays|int}} days after the calendar year ends. How many days after discovery is that?",
+        "expr": "yearDays - smallBreachDay + noticeDays",
+        "expected": 175,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "({{yearDays|int}} − {{smallBreachDay|int}}) + {{noticeDays|int}} = {{smallDeadline|int}} days. Only the report to the Secretary waits. The {{smallBreachRecords|int}} patients were owed their letters within {{noticeDays|int}} days of discovery, like anyone else."
+      }
+    ],
+    "takeaway": "One mailbox produced three notices on one clock: {{total|int}} letters, a media notice in one state, and a report to the Secretary, all within {{daysLeft|int}} days from today.\n\nThree things decide whether an organization makes that deadline.\n\n- **The clock starts with the first person who knew.** Here that was a billing employee and a help desk ticket. Staff who know to say \"this might be a breach\" are worth more than any tool, which is why training is in every compliance program.\n- **The size of the breach changes who is told, not whether people are told.** Every affected person gets a letter. The media and the timing of the Secretary's report depend on the count.\n- **Vendors run on the same clock.** A business associate that discovers a breach must tell Kestrel Bay without unreasonable delay and within 60 days, and Kestrel Bay still owes the letters.\n\nA letter says what happened and when, what kinds of information were involved, what people should do to protect themselves, what Kestrel Bay is doing about it, and how to reach someone with questions.\n\nState law is a separate layer. A state may have its own breach notice law, with its own deadline and its own list of who is told. This module covers the federal rule only.\n\nThe cost that follows is not in this drill: mailing, a call line, credit monitoring if offered, and the security work the risk analysis should have prompted."
+  }
+}

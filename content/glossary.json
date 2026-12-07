@@ -445,6 +445,106 @@
           "locator": "2 CFR § 200.303(a)"
         }
       ]
+    },
+    {
+      "term": "overpayment",
+      "definition": "Medicare or Medicaid money a provider received or kept that, after any reconciliation, it was not entitled to.",
+      "sources": [
+        {
+          "ref": "usc-1320a-7k",
+          "locator": "42 U.S.C. § 1320a-7k(d)(4)(B)"
+        }
+      ]
+    },
+    {
+      "term": "lookback period",
+      "definition": "How far back the duty to report and return an overpayment reaches: six years from the date the money was received.",
+      "sources": [
+        {
+          "ref": "cfr-401-305",
+          "locator": "42 CFR § 401.305(f)"
+        }
+      ]
+    },
+    {
+      "term": "False Claims Act",
+      "definition": "The federal law that makes a person who knowingly submits a false claim, or knowingly keeps money owed to the government, liable for three times the damage plus a penalty.",
+      "sources": [
+        {
+          "ref": "usc-31-3729",
+          "locator": "31 U.S.C. § 3729(a)(1), (b)(1)"
+        }
+      ]
+    },
+    {
+      "term": "Anti-Kickback Statute",
+      "definition": "The federal criminal law against offering, paying, asking for or receiving anything of value to induce or reward referrals of items or services a federal health care program pays for.",
+      "sources": [
+        {
+          "ref": "usc-1320a-7b",
+          "locator": "42 U.S.C. § 1320a-7b(b)(1)-(2)"
+        }
+      ]
+    },
+    {
+      "term": "safe harbor",
+      "definition": "A payment practice described in regulation that is not treated as a kickback when every one of its conditions is met.",
+      "sources": [
+        {
+          "ref": "cfr-1001-952",
+          "locator": "42 CFR § 1001.952, opening sentence"
+        }
+      ]
+    },
+    {
+      "term": "exclusion",
+      "definition": "A bar on federal health care program payment for anything an excluded person or entity furnishes, orders or prescribes.",
+      "sources": [
+        {
+          "ref": "cfr-1001-1901",
+          "locator": "42 CFR § 1001.1901(b)(1)"
+        }
+      ]
+    },
+    {
+      "term": "protected health information",
+      "definition": "Individually identifiable health information held or sent in any form by a covered entity or its business associate.",
+      "sources": [
+        {
+          "ref": "cfr45-160-103",
+          "locator": "45 CFR § 160.103, \"Protected health information\""
+        }
+      ]
+    },
+    {
+      "term": "breach",
+      "definition": "A use or disclosure of protected health information that the Privacy Rule does not permit and that compromises its security or privacy. It is presumed unless a risk assessment shows a low probability of compromise.",
+      "sources": [
+        {
+          "ref": "cfr45-164-402",
+          "locator": "45 CFR § 164.402, \"Breach\""
+        }
+      ]
+    },
+    {
+      "term": "business associate",
+      "definition": "A person or company outside the workforce that creates, receives, keeps or sends protected health information on a covered entity's behalf.",
+      "sources": [
+        {
+          "ref": "cfr45-160-103",
+          "locator": "45 CFR § 160.103, \"Business associate\""
+        }
+      ]
+    },
+    {
+      "term": "deemed employee",
+      "definition": "A health center, or one of its board members, officers, employees or qualifying contractors, treated as a Public Health Service employee for medical malpractice claims, so that the claim is brought against the United States.",
+      "sources": [
+        {
+          "ref": "usc-233",
+          "locator": "42 U.S.C. § 233(g)(1)(A)"
+        }
+      ]
     }
   ]
 }

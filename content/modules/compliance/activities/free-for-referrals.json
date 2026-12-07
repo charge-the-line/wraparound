@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "id": "free-for-referrals",
+  "type": "scenario",
+  "title": "Free, in exchange for referrals",
+  "summary": "An imaging company offers Kestrel Bay a free staff member and free patient transport if its referrals go one way. Find the problem and the lawful version of the deal.",
+  "minutes": 16,
+  "difficulty": 3,
+  "objectives": [
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "usc-1320a-7b",
+      "locator": "42 U.S.C. § 1320a-7b(b)(1), (b)(2), (b)(3)(I), (g), (h)"
+    },
+    {
+      "ref": "cfr-1001-952",
+      "locator": "42 CFR § 1001.952(w)(1)-(9) and the note to paragraph (w)"
+    },
+    {
+      "ref": "usc-1320a-7a",
+      "locator": "42 U.S.C. § 1320a-7a(a)(7)"
+    },
+    {
+      "ref": "oig-gcpg-2023",
+      "locator": "Section II, Federal anti-kickback statute (questions to ask about an arrangement)"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "situation": "A regional imaging company asks to meet Kestrel Bay's chief operating officer and CFO. Its offer, all at no charge:\n\n- a full-time referral coordinator, employed by the imaging company, placed at Kestrel Bay's largest medical site to schedule imaging and chase results;\n- a van to take Kestrel Bay patients to the company's imaging centers.\n\n\"All we ask,\" the representative says, \"is that your providers send their imaging to us. We can put that in a side letter or just shake on it.\"\n\nKestrel Bay's providers order a great deal of imaging, and much of it is paid for by Medicare and Medicaid. Patients miss imaging appointments mostly because they cannot get there. The chief operating officer likes the offer.\n\nThe company and its offer are invented for the course.",
+    "values": {},
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "What is the problem with the offer as made?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "There is none. Kestrel Bay pays nothing and patients benefit.",
+            "guide": "What is the imaging company getting in return? Who pays for most of the imaging it would receive?"
+          },
+          {
+            "id": "b",
+            "text": "Something of value is being offered to get referrals of services that Medicare and Medicaid pay for.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "It would only be a problem if the company paid Kestrel Bay in cash.",
+            "guide": "Read how the statute describes remuneration. Does it stop at cash?"
+          }
+        ],
+        "reveal": "The Anti-Kickback Statute makes it a felony to offer or pay \"any remuneration (including any kickback, bribe, or rebate) directly or indirectly, overtly or covertly, in cash or in kind\" to induce a person \"to refer an individual\" for a service paid for by a federal health care program. A matching paragraph covers whoever \"solicits or receives\" it. A free employee and a free van are remuneration in kind, and the representative said aloud what they are for.\n\nThree more things the statute says:\n\n- Both sides are exposed: the one who offers and the one who accepts.\n- \"A person need not have actual knowledge of this section or specific intent to commit a violation of this section.\"\n- A claim that includes services resulting from a violation is a false claim, so the imaging company's Medicare claims for Kestrel Bay's patients would be tainted.\n\nOIG can also impose civil penalties for the same conduct."
+      },
+      "n2": {
+        "prompt": "Congress wrote an exception for health centers, and OIG's regulations turn it into a safe harbor with nine standards. Which part of this offer can never fit inside it?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "That the help is free. A safe harbor cannot cover gifts.",
+            "guide": "The safe harbor covers \"goods, items, services, donations or loans.\" Is a donation free?"
+          },
+          {
+            "id": "b",
+            "text": "The condition that Kestrel Bay's providers send their imaging to the company.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "text": "That the coordinator would work on Kestrel Bay's premises.",
+            "guide": "Does any of the nine standards say where the donated service has to be performed?"
+          }
+        ],
+        "reveal": "The safe harbor protects the transfer of \"goods, items, services, donations or loans (whether the donation or loan is in cash or in-kind)\" to a health center. So free help is allowed. That is the point of the exception: Congress wanted health centers to be able to accept support that helps them serve a medically underserved population.\n\nWhat the donor may not do is tie the help to referrals. Under the safe harbor the donor does not \"require the health center (or its affiliated health care professionals) to refer patients to a particular individual or entity,\" and does not \"restrict the health center (or its affiliated health care professionals) from referring patients to any individual or entity.\" The amount given also \"may not be conditioned on the volume or value of Federal health care program business generated between the parties.\"\n\nA handshake fails the first standard as well. The arrangement must be \"set out in writing,\" \"signed by the parties,\" and must cover and specify the amount of everything provided."
+      },
+      "n3": {
+        "prompt": "The transport and the coordinator would help patients. What should the CFO propose?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Accept as offered. The benefit to patients outweighs a technicality.",
+            "guide": "Who carries the criminal and civil exposure if the arrangement is later examined? Is the referral condition a technicality or the purpose of the offer?"
+          },
+          {
+            "id": "b",
+            "text": "Decline the condition and offer the company a written donation agreement that meets the safe harbor, with no promise of referrals.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "c",
+            "text": "Accept, but have providers split referrals among several imaging companies so it does not look exclusive.",
+            "guide": "If the help is still given because of referrals, does spreading the referrals around change why it was given? What would the written agreement say?"
+          }
+        ],
+        "reveal": "A lawful version of the arrangement exists, and it is the safe harbor's nine standards put into a contract. In plain words:\n\n1. A written, signed agreement that covers everything the company will provide, in an amount that does not depend on federal program business.\n2. The help is medical or clinical, or relates directly to services within the health center's Section 330 scope. The rule gives transportation and case management as examples.\n3. Before signing, Kestrel Bay documents why it reasonably expects the arrangement to help it \"maintain or increase the availability, or enhance the quality, of services provided to a medically underserved population.\"\n4. Kestrel Bay re-evaluates the arrangement at least once a year and documents it.\n5. No requirement to refer to the company, and no restriction on referring elsewhere.\n6. The company serves every Kestrel Bay patient who clinically qualifies, \"regardless of the patient's payor status or ability to pay.\"\n7. Kestrel Bay stays free to make similar agreements with others. If several companies offer comparable help, it chooses by a reasonable, documented method, looking to federal procurement standards.\n8. Patients are told they are free \"to choose any willing provider or supplier,\" and anyone who asks is told about the agreement.\n9. Kestrel Bay may require the company to charge its patients no more than others, or a reduced rate.\n\nIf the company withdraws once the referral promise is gone, that tells Kestrel Bay what the offer was for.\n\n((typical)) An arrangement like this is usually reviewed by health care counsel before it is signed. OIG also has an advisory opinion process for organizations that want its view of a specific arrangement in advance."
+      }
+    },
+    "debrief": "The offer was a good idea attached to an illegal condition. The CFO's work was to separate the two.\n\nThree habits carry over.\n\n- **Ask what the other side gets.** When something is free, look for what it is meant to produce. If the answer is referrals paid for by Medicare or Medicaid, stop and read the statute.\n- **A safe harbor is all or nothing.** Meeting eight of nine standards is not protection. The agreement has to meet every one, on paper, before the first van runs.\n- **Good motives are not a defense.** The statute does not ask whether patients benefited.\n\nOne neighbor of this rule deserves a sentence. The physician self-referral law, often called the Stark law, is a separate statute about physicians referring Medicare patients for certain services to entities they have a financial relationship with. It was not the issue here, because the remuneration went to the health center and not to a physician. The gap check that follows returns to it."
+  }
+}

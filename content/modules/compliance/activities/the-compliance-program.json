@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "id": "the-compliance-program",
+  "type": "concept",
+  "title": "The compliance program",
+  "summary": "What a compliance program is made of, and what the board, the compliance officer and the CFO each own.",
+  "minutes": 10,
+  "difficulty": 1,
+  "objectives": [
+    "o1"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "oig-gcpg-2023",
+      "locator": "Introductory page (voluntary guidance); Section III, \"Compliance Program Infrastructure: The Seven Elements\"; Element 2, \"Compliance Officer\" and \"Board Compliance Oversight\"; Element 6 (routine monitoring); Element 7 (investigations and repayment)"
+    },
+    {
+      "ref": "usc-1320a-7k",
+      "locator": "42 U.S.C. § 1320a-7k(d)(2) (the 60-day deadline the guidance refers to)"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "idea": "A compliance program is how an organization finds its own mistakes before someone else does. The board oversees it, a compliance officer runs it, and the CFO owns many of the numbers it checks, which is why the CFO should not be its boss.",
+    "explain": "No single federal rule tells a health center to have a compliance program built a certain way. The usual blueprint is guidance from the Office of Inspector General (OIG) at the Department of Health and Human Services, published in 2023. OIG says of it that it uses the word \"should\" to present \"voluntary, nonbinding guidance.\" So the list below is guidance. The laws the program exists to keep you inside of are not voluntary, and the rest of this module is about them.\n\nOIG names seven elements.\n\n1. Written policies and procedures, starting with a code of conduct.\n2. Compliance leadership and oversight: a compliance officer, a compliance committee and the board.\n3. Training and education.\n4. Effective lines of communication with the compliance officer, and disclosure programs such as a hotline.\n5. Enforcing standards: consequences and incentives.\n6. Risk assessment, auditing and monitoring.\n7. Responding to detected offenses and developing corrective action.\n\n**The compliance officer.** OIG says the officer should report \"either to the CEO with direct and independent access to the board or to the board directly.\" It also says the officer \"should not lead or report to the entity's legal or financial functions.\" The reason is plain once you see the work: much of what a compliance officer tests is billing, and billing belongs to finance.\n\n**The board.** OIG quotes the federal sentencing guidelines: an organization's governing authority \"shall be knowledgeable about the content and operation of the compliance and ethics program and shall exercise reasonable oversight.\" Oversight means the board hears from the compliance officer directly and asks what was found and what was done.\n\n**The CFO.** OIG's guidance does not list a CFO's duties. The course's reading is that the CFO owns four things the program depends on: accurate billing and coding, working controls over cash and refunds, prompt repayment when an error is found, and a budget that lets the compliance officer do the job. The CFO answers the compliance officer's questions and does not supervise the person asking them.",
+    "everyday": "A restaurant owner walks her own kitchen with the health inspector's checklist every week. She finds the fridge running warm on a Tuesday and fixes it before anyone is ill. The inspector may still come, but he will find a logbook, a repair receipt and a cold fridge. The checklist did not make the food safe. Looking did.",
+    "inPractice": "Kestrel Bay's arrangements below are invented for the course.\n\n- The compliance officer reports to the chief executive and meets the board's audit committee, {{auditCommittee|int}} members, every quarter, with part of each meeting held without management.\n- A compliance committee of managers from billing, clinical operations, pharmacy, human resources and information technology meets monthly.\n- Staff can report a concern by a telephone line or a web form, with or without their name.\n- Each year the compliance officer writes a work plan from a risk assessment. This year's plan put two things at the top: Medicare visits billed from nurse-only appointments, and screening for excluded people.\n- Every month {{screenedPeople|int}} people and {{screenedVendors|int}} vendors are checked against the federal exclusion list.\n\n((typical)) Health centers of this size usually give the compliance officer a line to the chief executive and a standing place on a board committee's agenda. Smaller ones often combine the role with another job, and OIG's guidance has a section on how small organizations can adapt.\n\nThe CFO at Kestrel Bay sits on the compliance committee. The CFO does not chair it and does not write the compliance officer's review.",
+    "values": {},
+    "checks": [
+      {
+        "q": "Kestrel Bay's chief executive proposes moving the compliance officer under the CFO \"since most of it is billing anyway.\" What does OIG's guidance say?",
+        "options": [
+          {
+            "text": "That is the usual arrangement and OIG recommends it",
+            "correct": false
+          },
+          {
+            "text": "The compliance officer should not report to the financial function",
+            "correct": true
+          },
+          {
+            "text": "It is allowed if the board is told once a year",
+            "correct": false
+          }
+        ],
+        "why": "OIG says the officer \"should not lead or report to the entity's legal or financial functions.\" Billing is the thing being checked, so the person checking it should not answer to the person who runs it."
+      },
+      {
+        "q": "Is a health center breaking the law if its compliance program has six of OIG's seven elements?",
+        "options": [
+          {
+            "text": "Yes. The seven elements are a federal requirement",
+            "correct": false
+          },
+          {
+            "text": "No. The guidance is voluntary; the laws it helps you follow are not",
+            "correct": true
+          },
+          {
+            "text": "Only if it bills Medicare",
+            "correct": false
+          }
+        ],
+        "why": "OIG calls its guidance \"voluntary, nonbinding.\" A weak program is not itself a violation. It is the reason violations go unnoticed, and unnoticed overpayments and excluded staff are where the penalties are."
+      },
+      {
+        "q": "The compliance officer finds that a group of Medicare claims should not have been billed. What is the CFO's part?",
+        "options": [
+          {
+            "text": "Decide whether the finding is serious enough to report to the board",
+            "correct": false
+          },
+          {
+            "text": "Stop the billing, help measure the amount and get the money returned on time",
+            "correct": true
+          },
+          {
+            "text": "Wait for Medicare to ask for the money",
+            "correct": false
+          }
+        ],
+        "why": "What reaches the board is for the compliance officer and the board to settle, not the person whose department made the error. The CFO's part is to stop it, size it and repay it. Federal law gives 60 days from the date an overpayment is identified, and the next activity works through that clock."
+      }
+    ]
+  }
+}

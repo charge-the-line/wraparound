@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "id": "sixty-days",
+  "type": "calc",
+  "title": "Sixty days",
+  "summary": "Size an overpayment from nurse-only visits billed to Medicare as encounters, find how far back the duty reaches, and follow the deadline.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": [
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "usc-1320a-7k",
+      "locator": "42 U.S.C. § 1320a-7k(d)(1)-(4)"
+    },
+    {
+      "ref": "cfr-401-305",
+      "locator": "42 CFR § 401.305(a)(2), (b)(1), (b)(3), (d)(1), (e), (f)"
+    },
+    {
+      "ref": "cfr-405-2463",
+      "locator": "42 CFR § 405.2463(a), (b)(1)"
+    },
+    {
+      "ref": "cms-mbpm-ch13",
+      "locator": "Section 120.3, \"Payment for Incident to Services and Supplies\""
+    },
+    {
+      "ref": "usc-31-3729",
+      "locator": "31 U.S.C. § 3729(b)(1) (\"knowingly\")"
+    },
+    {
+      "ref": "cfr-405-2434",
+      "locator": "42 CFR § 405.2434(c)(3), (d)(1), (d)(2)"
+    },
+    {
+      "ref": "cms-pfs-2027",
+      "locator": "91 Fed. Reg. at 71110 (response to comments on shared medical appointments); amendatory instruction for § 405.2463 at 71685"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "setup": "Kestrel Bay's compliance work plan called for a look at Medicare visits. The internal auditor pulled {{auditSample|int}} Medicare claims from two medical sites and found {{auditSampleErrors|int}} where the patient saw only a nurse: a blood pressure check, an allergy injection, a dressing change. Each had been billed as an encounter.\n\nMedicare pays a health center for a visit, and a visit is a face-to-face encounter with a physician, physician assistant, nurse practitioner or one of the other practitioners the regulation lists. CMS's manual says services such as \"blood pressure checks, allergy injections, prescriptions, nursing services\" are incident to a practitioner's care. Their cost can go on the cost report, but \"the provision of these services does not generate a billable visit.\" CMS said it again in its payment rule of November 2026: \"A billable RHC or FQHC visit requires a medically necessary, face-to-face, one-on-one encounter between a beneficiary and an RHC or FQHC practitioner.\" That rule changes the visit regulation from January 1, 2027, but not for nurse appointments.\n\nA full review then found the cause and the size. A scheduling template had been changed {{nurseMonths|int}} months ago so that nurse appointments dropped onto a billable visit type. Since then about {{nurseClaimsPerMonth|int}} such claims a month had gone to Medicare. These figures are invented for the course.\n\nThe federal rule, in four parts:\n\n- **Return it.** A provider that has received an overpayment must report and return it, and say in writing why it arose.\n- **By when.** By the later of 60 days after the overpayment was identified or the date a corresponding cost report is due.\n- **Identified.** A person has identified an overpayment when the person \"knowingly receives or retains\" it. \"Knowingly\" covers actual knowledge, deliberate ignorance and reckless disregard.\n- **How far back.** The duty applies to an overpayment identified \"within 6 years of the date the overpayment was received.\"\n\nTwo simplifications, as in Encounter: Medicare's rate is held at {{medicarePpsRate|usd}} for the whole period, and Medicare is taken to have paid {{medicarePaidShare|pct0}} of it on every claim, with the rest owed as coinsurance.",
+    "inputs": [
+      "nurseClaimsPerMonth",
+      "nurseMonths",
+      "medicarePpsRate",
+      "medicarePaidShare",
+      "auditSample",
+      "auditSampleErrors",
+      "investigationDays"
+    ],
+    "values": {
+      "claims": "nurseClaimsPerMonth * nurseMonths",
+      "paidPerClaim": "medicarePaidShare * medicarePpsRate",
+      "coinsPerClaim": "(1 - medicarePaidShare) * medicarePpsRate",
+      "overpaid": "nurseClaimsPerMonth * nurseMonths * medicarePaidShare * medicarePpsRate",
+      "coinsOwed": "nurseClaimsPerMonth * nurseMonths * (1 - medicarePaidShare) * medicarePpsRate",
+      "deadlineDays": 60,
+      "suspensionMax": 180,
+      "lookbackYears": 6,
+      "longMonths": 96,
+      "outside": "(longMonths - lookbackYears * 12) * nurseClaimsPerMonth * medicarePaidShare * medicarePpsRate",
+      "sampleRate": "auditSampleErrors / auditSample"
+    },
+    "steps": [
+      {
+        "id": "claimCount",
+        "prompt": "About {{nurseClaimsPerMonth|int}} nurse-only claims a month went to Medicare for {{nurseMonths|int}} months. How many claims is that?",
+        "expr": "nurseClaimsPerMonth * nurseMonths",
+        "expected": 1120,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{nurseClaimsPerMonth|int}} × {{nurseMonths|int}} = {{claimCount|int}} claims. The sample found {{auditSampleErrors|int}} in {{auditSample|int}}, or {{sampleRate|pct0}}, which is what sent the auditor looking for the cause. The repayment is built from the full review, claim by claim, not from the sample."
+      },
+      {
+        "id": "perClaim",
+        "prompt": "Medicare paid {{medicarePaidShare|pct0}} of the {{medicarePpsRate|usd}} rate on each claim. How much did Medicare pay per claim?",
+        "expr": "medicarePaidShare * medicarePpsRate",
+        "expected": 168,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{medicarePaidShare|pct0}} × {{medicarePpsRate|usd}} = {{perClaim|usd}}. The other {{coinsPerClaim|usd}} was billed to the patient or a second insurer as coinsurance."
+      },
+      {
+        "id": "overpayment",
+        "prompt": "What is the overpayment owed to Medicare?",
+        "expr": "nurseClaimsPerMonth * nurseMonths * medicarePaidShare * medicarePpsRate",
+        "expected": 188160,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{claimCount|int}} × {{perClaim|usd}} = {{overpayment|usd}}."
+      },
+      {
+        "id": "coinsurance",
+        "prompt": "How much coinsurance was billed on those claims?",
+        "expr": "nurseClaimsPerMonth * nurseMonths * (1 - medicarePaidShare) * medicarePpsRate",
+        "expected": 47040,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{claimCount|int}} × {{coinsPerClaim|usd}} = {{coinsurance|usd}}. That is not part of the Medicare overpayment, and it has a rule of its own. In its agreement with Medicare a health center promises \"to refund as promptly as possible any money incorrectly collected from Medicare beneficiaries or from someone on their behalf.\" Money is incorrectly collected when it is more than the coinsurance the patient was liable for. A nurse-only appointment is not a billable visit, so the course's reading is that no coinsurance was due on it. So whatever was actually collected goes back, to the patient or to the second insurer that paid for the patient. {{coinsurance|usd}} is the most that could be; the amount collected will be lower."
+      },
+      {
+        "id": "lookbackMonths",
+        "prompt": "The duty reaches overpayments received within {{lookbackYears|int}} years. How many months is that?",
+        "expr": "lookbackYears * 12",
+        "expected": 72,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{lookbackYears|int}} × 12 = {{lookbackMonths|int}} months. Kestrel Bay's pattern is {{nurseMonths|int}} months old, so every claim is inside the period."
+      },
+      {
+        "id": "reachable",
+        "prompt": "Suppose the template had been wrong for {{longMonths|int}} months instead. How much would fall inside the lookback period?",
+        "expr": "lookbackYears * 12 * nurseClaimsPerMonth * medicarePaidShare * medicarePpsRate",
+        "expected": 483840,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{lookbackMonths|int}} months × {{nurseClaimsPerMonth|int}} claims × {{perClaim|usd}} = {{reachable|usd}}. The oldest months, worth {{outside|usd}}, would be more than {{lookbackYears|int}} years old. The overpayment rule would not require them to be reported and returned."
+      },
+      {
+        "id": "unused",
+        "prompt": "While a timely, good-faith investigation of related overpayments is under way, the deadline is suspended until the investigation concludes and the total is calculated, or until day {{suspensionMax|int}} after the first identification, whichever is earlier. Kestrel Bay finished on day {{investigationDays|int}}. How many days of the longest possible suspension did it leave unused?",
+        "expr": "suspensionMax - investigationDays",
+        "expected": 105,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{suspensionMax|int}} − {{investigationDays|int}} = {{unused|int}} days. The suspension ended on day {{investigationDays|int}}, when the total was known. An organization that lets an investigation drift cannot count on day {{suspensionMax|int}}: the suspension is only for an investigation that is timely and in good faith."
+      }
+    ],
+    "takeaway": "The amount was the easy part: {{claimCount|int}} claims at {{perClaim|usd}}, or {{overpayment|usd}}. Three things about the clock matter more.\n\n- **It starts with knowledge, not with certainty about the amount.** The auditor's {{auditSampleErrors|int}} claims were identified the day the auditor confirmed them. The investigation that followed sized the rest.\n- **The investigation buys time only if it is real.** The rule suspends the deadline while a timely, good-faith investigation finds related overpayments, and never past day {{suspensionMax|int}}.\n- **Six years is a long way back.** Billing systems, staff and templates change in that time. Keeping the records that let you rebuild old claims is part of compliance.\n\n((typical)) Organizations usually return the money through the Medicare contractor's voluntary refund or claim adjustment process as soon as the total is calculated, with a short written explanation of the cause. Kestrel Bay's policy is to pay then and not to wait for a deadline. This course did not read CMS's explanation of how any remaining days are counted once a suspension ends, so treat the end of the investigation as the day to pay.\n\nMedicaid is a separate question. The federal duty covers Medicaid overpayments too, but what counts as a Medicaid visit is set by each state, so the same nurse appointments need their own review under the state's rules."
+  }
+}

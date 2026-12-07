@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "id": "error-or-false-claim",
+  "type": "concept",
+  "title": "Error or false claim",
+  "summary": "A billing mistake is a debt. What the False Claims Act adds, and the point at which a mistake becomes one.",
+  "minutes": 10,
+  "difficulty": 2,
+  "objectives": [
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "usc-31-3729",
+      "locator": "31 U.S.C. § 3729(a)(1)(A), (a)(1)(G), (b)(1), (b)(3)"
+    },
+    {
+      "ref": "cfr28-85-5",
+      "locator": "28 CFR § 85.5(a) and Table 1, row for 31 U.S.C. § 3729(a)"
+    },
+    {
+      "ref": "usc-1320a-7k",
+      "locator": "42 U.S.C. § 1320a-7k(d)(3)"
+    },
+    {
+      "ref": "cfr-401-305",
+      "locator": "42 CFR § 401.305(a)(2), (e)"
+    },
+    {
+      "ref": "usc-1320a-7b",
+      "locator": "42 U.S.C. § 1320a-7b(g)"
+    },
+    {
+      "ref": "cfr-1003-210",
+      "locator": "42 CFR § 1003.210(a)(8)"
+    },
+    {
+      "ref": "oig-gcpg-2023",
+      "locator": "Section II, False Claims Act (\"innocent billing mistake\")"
+    },
+    {
+      "ref": "cfr45-102-3",
+      "locator": "45 CFR § 102.3, table, row for 42 CFR § 1003.210(a)(8) (2025 column)"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "idea": "A billing error creates a debt, and paying it back ends the matter. It becomes a false claim when someone knew, or chose not to find out, and the claim was sent or the money was kept anyway.",
+    "explain": "The False Claims Act reaches a person who \"knowingly presents, or causes to be presented, a false or fraudulent claim for payment.\" Everything turns on one word. The Act says \"knowingly\" means that a person:\n\n- \"has actual knowledge of the information\";\n- \"acts in deliberate ignorance of the truth or falsity of the information\"; or\n- \"acts in reckless disregard of the truth or falsity of the information.\"\n\nIt adds that these \"require no proof of specific intent to defraud.\" So an honest mistake is not a false claim. A mistake nobody was willing to look at can be.\n\n**The second way in: keeping the money.** The Act also reaches a person who \"knowingly conceals or knowingly and improperly avoids or decreases an obligation to pay or transmit money or property to the Government.\" The overpayment law connects the two. An overpayment kept past its deadline \"is an obligation\" for purposes of the False Claims Act. A claim that was innocent when it was sent can become a violation later, because of what the organization did after it knew.\n\n**What the Act costs.** A person who violates it is liable for \"3 times the amount of damages which the Government sustains\" plus a civil penalty. The penalty is adjusted for inflation every year. For penalties assessed after July 3, 2025, it runs from {{fcaPenaltyMin|usd}} to {{fcaPenaltyMax|usd}}. ((typical)) In settlements and court cases the penalty is usually counted claim by claim, which is why small claims in large numbers are so dangerous. How penalties would be counted for one retained overpayment is a question for a court, and this course did not read cases.\n\nSeparately, OIG may impose its own penalty for \"each item or service related to an overpayment that is not reported and returned,\" up to {{cmpPerItem|usd}} in the regulation, which the yearly inflation table has raised to {{cmpAdjusted|usd}}.\n\n**Kickbacks lead here too.** A claim \"that includes items or services resulting from a violation\" of the Anti-Kickback Statute is a false claim. The scenario on free services for referrals picks that up.\n\nOIG puts the practical point in one sentence: even if an organization \"makes an innocent billing mistake,\" it \"still has an obligation to repay the money to the Government.\"",
+    "everyday": "A shop gives you change for a fifty when you paid with a twenty. Walking out without noticing is a mistake. Noticing at the door, counting it, and putting it in your pocket is a different act, even though the shopkeeper's error was the same.",
+    "inPractice": "Take the nurse-only visits from the last activity: {{claims|int}} Medicare claims and an overpayment of {{overpaid|usd}}.\n\n**If Kestrel Bay investigates and repays on time,** it returns {{overpaid|usd}}. The error cost what it was worth, plus the work.\n\n**If someone decides to fix the template and say nothing about the past,** Kestrel Bay now knows and is keeping the money. Once the deadline passes, the overpayment is an obligation under the False Claims Act. An illustration of what that could mean, counting one minimum penalty for each claim:\n\n- three times the damages: 3 × {{overpaid|usd}} = {{treble|usd}};\n- penalties: {{claims|int}} × {{fcaPenaltyMin|usd}} = {{penalties|usd}};\n- together, {{exposure|usd}}.\n\nThat is an illustration of the statute's arithmetic, not a prediction. Cases settle for far less than the maximum, and a court decides how penalties are counted. What it shows is the proportion. The penalties are many times the money, and Kestrel Bay's operating margin for a whole year is {{operatingMargin|usd}}.\n\nNothing about the nurse visits themselves changed between the first outcome and the second. Only what Kestrel Bay did after the audit changed.",
+    "values": {
+      "claims": "nurseClaimsPerMonth * nurseMonths",
+      "paidPerClaim": "medicarePaidShare * medicarePpsRate",
+      "coinsPerClaim": "(1 - medicarePaidShare) * medicarePpsRate",
+      "overpaid": "nurseClaimsPerMonth * nurseMonths * medicarePaidShare * medicarePpsRate",
+      "coinsOwed": "nurseClaimsPerMonth * nurseMonths * (1 - medicarePaidShare) * medicarePpsRate",
+      "fcaPenaltyMin": 14308,
+      "fcaPenaltyMax": 28619,
+      "cmpPerItem": 20000,
+      "treble": "3 * overpaid",
+      "penalties": "nurseClaimsPerMonth * nurseMonths * fcaPenaltyMin",
+      "exposure": "3 * overpaid + nurseClaimsPerMonth * nurseMonths * fcaPenaltyMin",
+      "cmpAdjusted": 25595
+    },
+    "checks": [
+      {
+        "q": "A coder at Kestrel Bay keys the wrong visit type on forty claims in a week. A supervisor catches it at month end and the claims are corrected. Is that a false claim under the Act?",
+        "options": [
+          {
+            "text": "Yes. Any wrong claim to Medicare is a false claim",
+            "correct": false
+          },
+          {
+            "text": "No. Nobody acted knowingly, and the error was corrected when it was found",
+            "correct": true
+          },
+          {
+            "text": "Only if the amount is large",
+            "correct": false
+          }
+        ],
+        "why": "The Act requires knowledge, deliberate ignorance or reckless disregard. A mistake that is caught and corrected is what the controls are for. The size of the amount is not the test."
+      },
+      {
+        "q": "The billing manager has heard twice from staff that nurse appointments are going out as visits. She does not look, because \"if I check, I'll have to deal with it.\" Which word in the Act describes that?",
+        "options": [
+          {
+            "text": "None. She has no actual knowledge",
+            "correct": false
+          },
+          {
+            "text": "Deliberate ignorance",
+            "correct": true
+          },
+          {
+            "text": "Specific intent to defraud",
+            "correct": false
+          }
+        ],
+        "why": "\"Knowingly\" includes acting \"in deliberate ignorance of the truth or falsity of the information.\" The Act does not require an intent to defraud, and choosing not to look does not keep you outside it."
+      },
+      {
+        "q": "Kestrel Bay's claims were innocent when they were submitted. How can they still lead to False Claims Act liability?",
+        "options": [
+          {
+            "text": "They cannot. Only the claim itself can be false",
+            "correct": false
+          },
+          {
+            "text": "By knowingly keeping the overpayment after the deadline to return it",
+            "correct": true
+          },
+          {
+            "text": "By repaying it late with interest",
+            "correct": false
+          }
+        ],
+        "why": "An overpayment kept past the deadline \"is an obligation\" under the Act, and knowingly avoiding an obligation to pay the government is its own violation. The conduct that matters is what happens after the organization knows."
+      }
+    ]
+  }
+}

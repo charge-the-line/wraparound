@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "id": "risk-on-one-page",
+  "type": "capstone",
+  "title": "Risk on one page",
+  "summary": "Write the one-page compliance risk summary for Kestrel Bay's board: what was found this year, what it cost, what is still open, and what the board is asked to do.",
+  "minutes": 40,
+  "difficulty": 3,
+  "objectives": [
+    "o1",
+    "o2",
+    "o3",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "oig-gcpg-2023",
+      "locator": "Section III, Element 2 (\"Board Compliance Oversight\"), Element 6 and Element 7"
+    },
+    {
+      "ref": "usc-1320a-7k",
+      "locator": "42 U.S.C. § 1320a-7k(d)"
+    },
+    {
+      "ref": "cfr-401-305",
+      "locator": "42 CFR § 401.305(a)(2), (b), (f)"
+    },
+    {
+      "ref": "cfr-1003-200",
+      "locator": "42 CFR § 1003.200(b)(4)"
+    },
+    {
+      "ref": "oig-sdp",
+      "locator": "Sections on eligibility, excluded persons and minimum settlement amounts"
+    },
+    {
+      "ref": "cfr45-164-404",
+      "locator": "45 CFR § 164.404(b)"
+    },
+    {
+      "ref": "cfr45-164-408",
+      "locator": "45 CFR § 164.408(b)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch21",
+      "locator": "\"Demonstrating Compliance\" a through d"
+    },
+    {
+      "ref": "cfr-405-2434",
+      "locator": "42 CFR § 405.2434(d)"
+    }
+  ],
+  "status": "verified",
+  "checkedOn": "2026-12-06",
+  "lastVerified": "2026-12-06",
+  "body": {
+    "brief": "The audit committee meets next week. Its chair asks the CFO and the compliance officer for one page the full board can read in five minutes: \"Three things went wrong this year. Tell us what each one was, what it cost or could cost, what you have done, and what you need from us. No acronyms.\" Build it in eight parts.\n\nThe three matters are the ones from this module: nurse-only appointments billed to Medicare as visits, an excluded clerk placed by a staffing agency, and an outsider in a billing employee's mailbox.\n\n((typical)) A board risk summary usually ranks risks by how likely and how costly they are, and says who owns each one. The ranking is Kestrel Bay's judgment. State only what the law requires as a requirement.",
+    "uses": [
+      "the-compliance-program",
+      "sixty-days",
+      "error-or-false-claim",
+      "the-nurse-visits",
+      "free-for-referrals",
+      "five-compliance-beliefs",
+      "the-excluded-employee",
+      "breach-clock",
+      "explain-ftca"
+    ],
+    "values": {
+      "sdpMultiplier": 1.5,
+      "noticeDays": 60,
+      "deadlineDays": 60,
+      "lookbackYears": 6,
+      "claims": "nurseClaimsPerMonth * nurseMonths",
+      "breachTotal": "breachHomeState + breachOtherA + breachOtherB",
+      "clerkCost": "excludedMonths * excludedMonthlyCost",
+      "coinsShare": "1 - medicarePaidShare"
+    },
+    "parts": [
+      {
+        "id": "p1",
+        "kind": "calc",
+        "title": "The Medicare overpayment",
+        "prompt": "About {{nurseClaimsPerMonth|int}} nurse-only claims a month for {{nurseMonths|int}} months, with Medicare paying {{medicarePaidShare|pct0}} of the {{medicarePpsRate|usd}} rate. What was repaid to Medicare?",
+        "expr": "nurseClaimsPerMonth * nurseMonths * medicarePaidShare * medicarePpsRate",
+        "expected": 188160,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{claims|int}} claims × {{medicarePaidShare|pct0}} × {{medicarePpsRate|usd}} = {{p1|usd}}."
+      },
+      {
+        "id": "p2",
+        "kind": "calc",
+        "title": "The coinsurance",
+        "prompt": "How much coinsurance was billed on the same claims? Whatever part of it was collected has to be refunded.",
+        "expr": "nurseClaimsPerMonth * nurseMonths * (1 - medicarePaidShare) * medicarePpsRate",
+        "expected": 47040,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{claims|int}} claims × the other {{coinsShare|pct0}} of {{medicarePpsRate|usd}} = {{p2|usd}}. This is the most that could be refunded. The amount actually collected will be lower."
+      },
+      {
+        "id": "p3",
+        "kind": "calc",
+        "title": "The excluded clerk",
+        "prompt": "The clerk cost {{clerkCost|usd}}. Medicare and Medicaid are {{medicareRevenue|usd}} and {{medicaidRevenue|usd}} of {{patientServicesRevenue|usd}} of patient services revenue. What is the estimated settlement at {{sdpMultiplier|dec1}} times single damages?",
+        "expr": "sdpMultiplier * excludedMonths * excludedMonthlyCost * (medicareRevenue + medicaidRevenue) / patientServicesRevenue",
+        "expected": 81505,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{clerkCost|usd}} × the federal share × {{sdpMultiplier|dec1}} = {{p3|usd}}. It is an estimate until OIG agrees to it."
+      },
+      {
+        "id": "p4",
+        "kind": "calc",
+        "title": "The year's known cost",
+        "prompt": "Add the overpayment, the most that could be refunded in coinsurance, and the estimated settlement.",
+        "expr": "nurseClaimsPerMonth * nurseMonths * medicarePaidShare * medicarePpsRate + nurseClaimsPerMonth * nurseMonths * (1 - medicarePaidShare) * medicarePpsRate + sdpMultiplier * excludedMonths * excludedMonthlyCost * (medicareRevenue + medicaidRevenue) / patientServicesRevenue",
+        "expected": 316705,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{p1|usd}} + {{p2|usd}} + {{p3|usd}} = {{p4|usd}}, against an operating margin of {{operatingMargin|usd}}. The breach's costs are not in this figure, and neither is the staff time."
+      },
+      {
+        "id": "p5",
+        "kind": "calc",
+        "title": "The breach deadline",
+        "prompt": "The breach was first reported {{breachEarlyNoticeDays|int}} days before it was confirmed, and the assessment took {{breachAssessmentDays|int}} days. How many of the {{noticeDays|int}} days are left to notify {{breachTotal|int}} people?",
+        "expr": "noticeDays - breachEarlyNoticeDays - breachAssessmentDays",
+        "expected": 33,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{noticeDays|int}} − {{breachEarlyNoticeDays|int}} − {{breachAssessmentDays|int}} = {{p5|int}} days."
+      },
+      {
+        "id": "p6",
+        "kind": "write",
+        "title": "Three matters, plainly",
+        "prompt": "For each of the three matters write what happened, how it was found, what it cost or may cost, and what has been done. Three or four sentences each.",
+        "guidance": [
+          "Say how each was found. Two were found by Kestrel Bay's own checks, and that is the program working",
+          "Give the dollar figure and say whether it is paid, estimated or unknown",
+          "Say where each one went: the overpayment to the Medicare contractor, the excluded clerk to OIG's self-disclosure process, the breach to patients, the media and the department",
+          "Name the cause in one plain phrase: a scheduling template, a screening list built from payroll, a password typed into a fake page"
+        ],
+        "maxWords": 260
+      },
+      {
+        "id": "p7",
+        "kind": "write",
+        "title": "What is still open, and what the board is asked to do",
+        "prompt": "Rank the risks that remain, say who owns each, and ask the board for specific decisions.",
+        "guidance": [
+          "Separate what is finished from what is still running: the breach deadline, the OIG settlement, the Medicaid review of the same nurse appointments",
+          "Give each open item an owner and a date",
+          "Ask for decisions only a board can make: resources for the compliance officer, the audit committee's reporting line, approval of revised policies",
+          "Say what the board will see next and when, so that oversight continues after this meeting"
+        ],
+        "maxWords": 200
+      },
+      {
+        "id": "p8",
+        "kind": "checklist",
+        "title": "Before you send it",
+        "items": [
+          "Every dollar figure matches the calculations, and estimates are labeled as estimates",
+          "No acronym appears without its meaning, and a board member with no health care background could follow it",
+          "Legal requirements (returning the overpayment, refunding coinsurance that was collected, notifying patients) are told apart from Kestrel Bay's choices (monthly screening, how the risks are ranked)",
+          "Nothing blames a named person, and no patient could be identified",
+          "The compliance officer wrote or agreed to the page, and it does not read as finance grading itself",
+          "Each open item has an owner and a date, and each request to the board is a decision it can make"
+        ]
+      }
+    ],
+    "rubric": [
+      {
+        "criterion": "States each matter accurately: what happened, how it was found, and the right dollar figure",
+        "weight": 2
+      },
+      {
+        "criterion": "Sends each matter to the right place and gets the deadlines right",
+        "weight": 2
+      },
+      {
+        "criterion": "Tells legal requirements from Kestrel Bay's own choices and from estimates",
+        "weight": 2
+      },
+      {
+        "criterion": "Ranks what is still open, with owners and dates",
+        "weight": 2
+      },
+      {
+        "criterion": "Asks the board for decisions that belong to a board, in language a non-specialist can read",
+        "weight": 2
+      }
+    ],
+    "tutor": "You are reviewing a one-page compliance risk summary for a board, written as a training exercise by a health center finance leader. The health center is fictional (Kestrel Bay Community Health Centers), and every figure is invented. Three matters arose this year. (1) About {{nurseClaimsPerMonth|int}} nurse-only appointments a month were billed to Medicare as visits for {{nurseMonths|int}} months; the overpayment was {{p1|usd}}, returned through the Medicare contractor, with up to {{p2|usd}} of coinsurance billed on the same claims; a health center's agreement with Medicare requires it to refund promptly whatever part of that was collected. Federal law requires an overpayment to be reported and returned within 60 days of being identified, looking back 6 years. An overpayment alone is not eligible for OIG's self-disclosure protocol. (2) A billing clerk placed by a staffing agency for {{excludedMonths|int}} months was on OIG's exclusion list; she cost {{clerkCost|usd}}, and the estimated settlement under OIG's self-disclosure protocol is {{p3|usd}}. No rule sets how often to screen; monthly is OIG's recommendation and common practice. (3) An outsider had access to a billing employee's mailbox holding information on {{breachTotal|int}} people; each must be notified within 60 days of discovery, with {{p5|int}} days left, along with media in the one state with more than 500 affected residents and the Secretary of Health and Human Services. The known cost of the first two matters is {{p4|usd}} against an operating margin of {{operatingMargin|usd}}. OIG's compliance program guidance is voluntary; it says the board should oversee the program and the compliance officer should not report to finance.\n\nScore the page against each rubric line from 0 to 2 and give one sentence of reason per line:\n{{rubric}}\nThen name the single change that would most improve it. Flag any acronym left unexplained, any estimate presented as final, any practice presented as a legal requirement, and any number that does not match the figures above.\n\nThe page:\n{{response}}"
+  }
+}
