@@ -58,9 +58,9 @@
       "locator": "Section 2.c, \"Program income\""
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "brief": "The finance committee chair has asked for one page before the next meeting: \"We approve a budget with eight million dollars of grants in it and I could not tell you what they are, which are federal, or what could go wrong with them. Give me a map.\"\n\nKestrel Bay's grants and contracts, apart from the Section 330 grant of {{section330Grant|usd}}:\n\n- Ryan White HIV/AIDS Program Part C award, direct from HRSA: {{rwAward|usd}}\n- School-based health award, federal funds passed through the state: {{schoolAward|usd}}\n- State awards, state funds: {{stateAward|usd}}\n- Local government awards and contracts: {{localAward|usd}}\n- Foundation grants: {{foundationAward|usd}}\n\nWork out the figures first, then write the page, then check it. Use only Kestrel Bay's figures.\n\n((typical)) A funding map of this kind is a common management tool. No rule requires one. What the rules require is the system underneath it: accounts that identify each award, written procedures, and records.",
     "uses": [

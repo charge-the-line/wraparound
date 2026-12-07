@@ -39,9 +39,9 @@
       "locator": "2 CFR § 200.302(b)(6)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "setup": "Federal awards are mostly paid in advance. Kestrel Bay asks for cash through the HHS Payment Management System, a [[drawdown]], and the money arrives within a day or so. The condition is that the cash does not sit. The regulation says advances \"must be limited to the minimum amounts needed and be timed with actual, immediate cash requirements\" of the recipient. The HHS Grants Policy Statement makes it concrete: \"At time of draw down, you will certify you will not hold cash beyond three working days.\"\n\nKestrel Bay spends {{federalAwards|usd}} of federal awards a year: the Section 330 grant of {{section330Grant|usd}} and {{otherFederal|usd}} of other federal awards. Assume the spending is even through the year and use a year of 365 days.\n\nA review of last year's draws finds a habit: cash was drawn on a fixed schedule, on average {{drawLeadDays|int}} days before the payroll and bills it paid for. The operating account earns {{depositRate|pct1}} a year.\n\nThe school-based award's federal funds arrive through the state, not the Payment Management System. For this exercise treat all {{federalAwards|usd}} the same way.",
     "inputs": [

@@ -43,9 +43,9 @@
       "locator": "42 U.S.C. § 300ff-64(g)(3)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "idea": "A federal award is not a pot of money to be spent on good things. It pays only for costs that are allowed, that belong to it, that are sensible in amount, and that are handled the same way every time.",
     "explain": "The rules are the federal cost principles, in the Uniform Guidance at 2 CFR part 200. Since October 1, 2025 they reach every HHS award through 2 CFR part 300, where HHS \"adopts the Office of Management and Budget (OMB) guidance in 2 CFR part 200.\" The older HHS rule, 45 CFR part 75, has been repealed. Training material that still cites it is out of date.\n\nA cost has to pass four tests. People run them together, and they are different questions.\n\n- **Allowable.** Is this kind of cost permitted at all? The cost must fit the cost principles and the award's own terms, and it must be \"adequately documented.\" An award can be stricter than the general rules.\n- **Allocable.** Does it belong to this award? An [[allocable cost]] is defined by benefit: \"A cost is allocable to a Federal award or other cost objective if the cost is assignable to that Federal award or other cost objective in accordance with the relative benefits received.\" The test is who benefited, not which budget has room.\n- **Reasonable.** Is the amount sensible? \"A cost is reasonable if it does not exceed an amount that a prudent person would incur under the circumstances prevailing when the decision was made to incur the cost.\"\n- **Consistently treated.** Is it handled the same way everywhere? A cost must \"be accorded consistent treatment\": it cannot go on an award as a direct cost if the same kind of cost, for the same purpose, is already being recovered as an [[indirect cost]].\n\nA cost that fails any one test stays off the award, however worthy it is.",

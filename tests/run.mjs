@@ -305,6 +305,9 @@ for (const f of fs.readdirSync(C('modules/fqhc-foundations/activities'))) {
   eq('grants: administrative cap', 0.10 * env.rwAward, 150000);
   eq('grants: room for indirect', 0.10 * env.rwAward - env.rwDirectAdmin, env.rwIndirectCharged);
   eq('grants: unrecovered', 0.15 * mtdc - env.rwIndirectCharged, 45000);
+  eq('grants: base without laboratory services', mtdc - env.rwServices, 1040000);
+  eq('grants: the cap still binds without them', 0.15 * (mtdc - env.rwServices) > env.rwIndirectCharged, true);
+  eq('grants: unrecovered without them', 0.15 * (mtdc - env.rwServices) - env.rwIndirectCharged, 36000);
   eq('grants: Ryan White budget adds up', env.rwSalaries + env.rwSupplies + env.rwTravel + env.rwServices + env.rwSubaward + env.rwEquipment + env.rwRent + env.rwIndirectCharged, env.rwAward);
   eq('grants: school-based budget adds up', env.schoolDirect + env.schoolIndirect, env.schoolAward);
   eq('grants: school-based indirect', 0.15 * env.schoolMtdc, env.schoolIndirect);

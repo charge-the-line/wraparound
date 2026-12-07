@@ -1351,7 +1351,7 @@ Each could change an answer in `the-eye-clinic`, `what-a-health-center-is` or `p
 
 # Drawdown (Grants): verification log
 
-Phase 2i. All ten activities are `checked`, not `verified`. Nothing in this module is verified until the owner approves it. Every source below was read on 2026-12-06. The Kestrel Bay figures added for this module are invented and **await the owner's approval**; they are listed under "Kestrel Bay figures" with every other invented detail.
+Phase 2i. **All ten Drawdown activities were marked `verified` by the owner on 2026-12-06**, after the owner's review of this log. The owner approved the Kestrel Bay grants figures, the invented details and all five judgment calls on December 6, 2026, with two improvements made that day: `the-indirect-rate` names contracted laboratory services as the item most likely to be "charges for patient care" and shows that leaving them out does not change the result; `the-wrong-award` rests "no disclosure for an innocent, corrected error" on the scope of 2 CFR § 200.113 and still tells the learner to correct affected financial reports and check the award terms. Every source below was read on 2026-12-06.
 
 ## Which HHS grants regulation is in force
 
@@ -1467,7 +1467,7 @@ No primary source stands behind these; each carries "Typical practice" in the ap
 
 ## The course's readings, stated as readings on screen
 
-1. **No separate notice to HRSA is required for a corrected, innocent charging error** (wrong). 2 CFR § 200.113 is limited to credible evidence of the listed violations. No rule read requires more. The activity says this is the course's reading and tells the learner to check the award terms.
+1. **No formal disclosure is owed for an innocent, corrected charging error** (wrong). Approved by the owner on December 6, 2026, on this footing: 2 CFR § 200.113 reaches only credible evidence of fraud, conflict of interest, bribery or gratuity violations under Title 18 and violations of the civil False Claims Act (claim D46). An innocent error that has been corrected is outside that scope. The activity cites the section, and still tells the learner to correct any affected financial reports and to check the award's own terms.
 2. **The statutory cap outranks the rate** (ind). § 200.414(c)(1) allows a different rate "when required by Federal statute or regulation"; applying that to the Ryan White cap, and to the de minimis rate as well as a negotiated one, is the course's reading.
 3. **Program income can carry the overhead the cap shuts out** (inc). PCN 15-03 says program income may pay for administrative activities "that might exceed statutory caps." Applying it to unrecovered indirect cost is the course's reading.
 4. **If the auditors had found the error it would likely have been a questioned cost and a control finding** (wrong). A judgment about what auditors do, stated as likely.
@@ -1475,7 +1475,7 @@ No primary source stands behind these; each carries "Typical practice" in the ap
 
 ## Kestrel Bay figures
 
-**New. All invented. Awaiting the owner's approval.**
+**New. All invented. All approved by the owner on December 6, 2026.**
 
 | Figure | Amount | Tied to |
 |---|---|---|
@@ -1514,6 +1514,7 @@ No primary source stands behind these; each carries "Typical practice" in the ap
 | Administrative cap | 10% × $1,500,000 | $150,000 |
 | Room for the indirect charge | $150,000 − $30,000 | $120,000 |
 | Unrecovered | $165,000 − $120,000 | $45,000 |
+| Base if contracted laboratory services are left out as charges for patient care | $1,100,000 − $60,000 | $1,040,000; 15% is $156,000, still above $120,000, so the cap still binds and $36,000 goes unrecovered |
 | School-based award at the illustrative rate | 22% × $1,600,000 | $352,000 |
 | Federal spending per day | $13,000,000 ÷ 365 | $35,616 |
 | Federal cash held early | × 10 days | $356,164 |
@@ -1529,7 +1530,7 @@ No primary source stands behind these; each carries "Typical practice" in the ap
 | Shared position by records | 45/30/25 | $54,000, $36,000, $30,000 ($6,000 moves) |
 | Wrong-award total; from own funds | $12,000 × 7; − $50,000 | $84,000; $34,000 |
 
-**Invented details that are not numbers. Also awaiting approval.**
+**Invented details that are not numbers. Approved by the owner on December 6, 2026.**
 
 - **Ryan White Part C** was chosen because it is the part HRSA awards directly to clinics for outpatient early intervention services. At $1,500,000 the award is large for that part; it was sized so the two federal awards reach the existing $3,500,000.
 - **The school-based health award is federal money passed through the state.** The owner's brief did not say which awards are federal. Only two named awards could be, and the existing $3,500,000 had to be met. The course does not name the federal program behind it or the state agency. In `draw-only-what-you-need` all $13,000,000 is treated as drawn through the Payment Management System, and the activity says that is a simplification.
@@ -1544,7 +1545,7 @@ No primary source stands behind these; each carries "Typical practice" in the ap
 
 ## Still not confirmed (Drawdown)
 
-1. **"Charges for patient care" in the definition of modified total direct costs.** The definition leaves them out of the base. No source read says whether that reaches a health center's own clinical salaries or only payments made for patients' care. The course keeps Kestrel Bay's clinical salaries in the base, labels that an accounting judgment and the course's reading, and has it on the watch list. If the other reading is right, the Ryan White base and every figure built on it would be much smaller. **The owner should decide whether to keep this treatment.**
+1. **"Charges for patient care" in the definition of modified total direct costs.** The definition leaves them out of the base. No source read says whether that reaches a health center's own clinical salaries or only payments made for patients' care. The course keeps Kestrel Bay's clinical salaries in the base, labels that an accounting judgment and the course's reading, and has it on the watch list. **The owner approved this treatment on December 6, 2026.** The activity now names the contracted laboratory services ($60,000) as the item most likely to be "charges for patient care" if the phrase means purchased services, and shows that leaving them out lowers the base to $1,040,000 without changing the charge, because the cap still binds. The reading that would exclude Kestrel Bay's own clinical salaries is still not confirmed either way.
 2. **Whether the Ryan White cap limits a de minimis indirect charge in the way the calculation assumes.** The statute caps administrative expenses and PCN 15-01 lists what counts. Neither says in terms that a Part C recipient's indirect charge counts in full. The course treats it as counting in full, as Kestrel Bay's own choice.
 3. **Issue dates of the three Ryan White notices,** and whether any has been revised since. They are listed as current on HRSA's page.
 4. **Whether HHS has finalized the interim final rule** or amended part 300 since October 2024.

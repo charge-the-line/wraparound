@@ -43,9 +43,9 @@
       "locator": "2 CFR § 200.414(d), (f)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "situation": "Kestrel Bay's Ryan White budget includes {{rwSubaward|usd}} for Second Tide Outreach, a small nonprofit in Port Ellis. Under the draft agreement Second Tide will find people with HIV who have fallen out of care, decide which of them meet the Ryan White eligibility rules, bring them back into care, and report its results against the program's goals. Second Tide and Port Ellis are invented for the course.\n\nThe same budget has {{rwServices|usd}} for a commercial laboratory that runs tests for Kestrel Bay and for many other clinics at its published prices.\n\nThe program director sends you both agreements. The Second Tide one is titled \"Professional Services Contract,\" drafted from the template Kestrel Bay uses for vendors. \"They're both contracts,\" she says. \"Can you just sign them?\"\n\nYou are the CFO.",
     "values": {

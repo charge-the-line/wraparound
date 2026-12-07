@@ -35,9 +35,9 @@
       "locator": "\"Use of Program Income\""
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "audience": "Marisol Vega, a Kestrel Bay patient in her first year on the board's finance committee. She runs a small bakery and reads the grants schedule line by line.",
     "prompt": "Ms. Vega has seen that the HIV program both receives a federal award and bills insurance. She asks: \"If the Ryan White grant pays for HIV care, why are we billing those patients' insurance too? Isn't that getting paid twice? And why does the report say only a tenth of the grant can go to administration?\" Answer her in plain words.\n\nBackground. Kestrel Bay's Ryan White award is {{rwAward|usd}}, under Part C of the program, which funds outpatient early intervention services. The HIV program serves {{rwClients|int}} clients; {{rwClientsCovered|int}} of them, {{coveredShare|pct0}}, have Medicaid, Medicare or other insurance. Billing for their care brought in {{rwProgramIncome|usd}} last year. Administrative expenses on the award are limited to {{cap|usd}}.\n\n((typical)) Health centers commonly check each client's coverage at intake and again at set intervals, and help clients without coverage apply for it. HRSA's notice requires policies and documented effort; it leaves the schedule to the recipient.",
