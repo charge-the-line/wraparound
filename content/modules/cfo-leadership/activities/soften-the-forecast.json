@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "id": "soften-the-forecast",
+  "type": "scenario",
+  "title": "Soften the forecast",
+  "summary": "The chief executive asks you to make a bad forecast look better before the board meets. Decide what can honestly change, what cannot, and what to do if she insists.",
+  "minutes": 18,
+  "difficulty": 3,
+  "objectives": [
+    "o1",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "hrsa-compliance-manual-ch19",
+      "locator": "Chapter 19, Requirements (financial management policies; reviewing the financial status of the health center)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch11",
+      "locator": "Chapter 11, Demonstrating Compliance (the Project Director/CEO reports to the governing board)"
+    },
+    {
+      "ref": "gao-green-book-2025",
+      "locator": "Principle 13 (definition of quality information); paragraphs 5.07, 5.08"
+    },
+    {
+      "ref": "cfr2-200-303",
+      "locator": "2 CFR § 200.303(a), (d)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "situation": "Suppose the new bond has been issued and it is six months into the first year in the new building.\n\nYour mid-year forecast is finished. A dispute with a drug manufacturer has cut payments at the contract pharmacies, and you expect [[net pharmacy margin]] to finish the year {{fall|usd}} below budget. On that forecast, debt service coverage for the year is {{stressed|x2}}. The loan agreement's first threshold is {{dscrCallIn|x2}}: below it, Kestrel Bay must hire an independent consultant. Default is at {{dscrDefault|x2}}, and the forecast stays above that.\n\nThe board meets on Thursday. On Monday the chief executive, Dr. Elena Morrow, reads your draft and comes to your office. \"Half of that pharmacy money will come back when the dispute settles. Show the shortfall as {{softenedFall|usd}}. That puts coverage at {{softened|x2}} and nobody panics. And take out the covenant slide. There is no reason to frighten the board over a consultant.\"\n\nYou are the CFO. ((practice)) The coverage thresholds and what follows from them come from Kestrel Bay's loan agreement, not from law. The people and details in this scenario are invented for the course.",
+    "values": {
+      "fall": 3000000,
+      "stressed": "(operatingMargin + rampRevenue - rampCost + depreciation + interestExpense - fall) / newDebtService",
+      "softened": "(operatingMargin + rampRevenue - rampCost + depreciation + interestExpense - softenedFall) / newDebtService",
+      "budgeted": "(operatingMargin + rampRevenue - rampCost + depreciation + interestExpense) / newDebtService"
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "Dr. Morrow is waiting for an answer. What do you say?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "\"All right.\" She is the chief executive and she answers to the board. A forecast is only an estimate.",
+            "guide": "Whose estimate is it? If a board member asks you on Thursday what you expect, which number will you say?"
+          },
+          {
+            "id": "b",
+            "text": "Ask what she is most worried about. Then tell her the base case will stay your best estimate, and offer to show her recovery case beside it with its assumptions stated.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "Refuse, and email your forecast to the board chair tonight so it cannot be changed.",
+            "guide": "What do you know so far about why she is asking? What does going around her cost you if an honest answer was available in the room?"
+          }
+        ],
+        "reveal": "A forecast is a judgment, and two honest people can read the same dispute differently. What is not open to negotiation is whose judgment the base case states. If the page says \"forecast\" under the CFO's name, it has to be what the CFO expects.\n\nThe board's side of this is in HRSA's manual: the board is responsible for \"periodically reviewing the financial status of the health center.\" It can only do that with figures that are, in the words of the federal internal control standards, \"appropriate, current, complete, accurate, accessible, verifiable.\"\n\nStart by listening. A chief executive who asks for this is usually worried about something specific: a board member who overreacts, a lender who will hear of it, a staff rumor. Most of those have an honest answer. Going over her head before you have looked for one damages a working relationship you will need on Friday.\n\n((typical)) No rule tells a CFO how to handle this conversation. What follows is the course's reading of sound practice."
+      },
+      "n2": {
+        "prompt": "She says: \"I have talked to the manufacturer's people. Half comes back.\" What would make her figure the base case?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Evidence you can date and show: a signed agreement, or restored payments in the claims data. Until then it is a second case, shown beside the base case with its assumption named.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "text": "Her confidence. She knows these people and you do not.",
+            "guide": "If the money does not come back, what will the board ask about how the forecast was built?"
+          },
+          {
+            "id": "c",
+            "text": "Nothing. You have published a number and changing it now would be giving in.",
+            "guide": "If a signed settlement arrived on Wednesday, would holding to Monday's number still be your best estimate?"
+          }
+        ],
+        "reveal": "Changing a forecast for a reason is forecasting. Changing it to get a calmer meeting is something else. The test is whether there is evidence you could show the finance committee.\n\nHer conversations are information, and they belong in the paper: \"Management expects a settlement; if half the shortfall is recovered, coverage would be {{softened|x2}}.\" That is a labeled case with a named assumption. The board then sees the range, {{stressed|x2}} to {{softened|x2}} against a budget of {{budgeted|x2}}, and can judge the odds for itself.\n\n((judgment)) Which case to call the base case is the forecaster's judgment. It should be the outcome the forecaster thinks most likely, held until the evidence changes."
+      },
+      "n3": {
+        "prompt": "She accepts two cases but still wants the covenant slide gone. \"It is a consultant, not a default.\"",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Take the slide out, and answer truthfully if a board member asks about covenants.",
+            "guide": "How likely is a board member to ask about a threshold nobody has mentioned? Whose decision is it whether this is worth worrying about?"
+          },
+          {
+            "id": "b",
+            "text": "Keep it. Offer to rebuild it so it leads with what the threshold means and the plan to stay above it.",
+            "best": true,
+            "next": "n4"
+          },
+          {
+            "id": "c",
+            "text": "Take the slide out, and send the coverage figure to the finance committee chair privately after the meeting.",
+            "guide": "What would the rest of the board conclude on learning that one member was told and they were not?"
+          }
+        ],
+        "reveal": "She is right about the facts and wrong about the slide. On your base case coverage is {{stressed|x2}}, below {{dscrCallIn|x2}} and above {{dscrDefault|x2}}. That is a [[consultant call-in]], not a default. Saying so plainly is what keeps the board from panicking.\n\nThe board approved this borrowing and its terms. Whether a forecast breach of the first threshold matters is the board's call, and it cannot make a call about something it has not been shown. Leaving a fact out so that a question will not be asked is a way of deciding for the board.\n\nHer real concern, a frightened board, has an honest answer: put the plan on the same slide. What the threshold triggers, what the consultant would do, what management is already doing about the pharmacy shortfall, and when the board will next see the figure."
+      },
+      "n4": {
+        "prompt": "She stands up. \"Present it my way. That is an instruction.\"",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Present her version and say nothing. If it goes badly, resign afterwards.",
+            "guide": "After you resign, what does the board know that it did not know before?"
+          },
+          {
+            "id": "b",
+            "text": "Tell her you cannot present a figure as your forecast when it is not. Offer the two-case paper again. Say that if it is kept from the board you will have to take it to the finance committee chair, and that you are telling her first.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "c",
+            "text": "Present her version to the board, and give the lender the true figures when the compliance certificate is due.",
+            "guide": "What happens on the day the board's numbers and the lender's numbers meet?"
+          }
+        ],
+        "reveal": "This is the hard end of the job, and no federal rule scripts it. The course's reading rests on three things the sources do say.\n\n- The chief executive \"reports to the health center's governing board.\" She is not the last stop.\n- The board must review the financial status of the health center. It needs the CFO's real forecast to do that.\n- The health center must \"take prompt action when instances of noncompliance are identified.\" A forecast breach is not yet noncompliance with anything, but a board kept from seeing it cannot act in time.\n\nSo you refuse one specific thing, presenting a number you do not believe as your own, and you offer everything else. You tell her what you will do next and you do it in the open. ((typical)) Most boards give the CFO a direct line to the finance or audit committee chair for exactly this, and many put it in the committee's charter.\n\nTwo sets of numbers, one for the board and one for the lender, is the worst choice. ((practice)) The lender's compliance certificate is signed by an officer under the loan agreement, and the two sets will meet.\n\nResigning quietly protects only you. The board still does not know."
+      }
+    },
+    "debrief": "You never refused to change the forecast. You refused to change it without a reason. Everything else moved: a second case was added, the covenant slide was rebuilt around the plan, and the chief executive's concern about a frightened board was met.\n\nThree lines to hold:\n\n- **The base case is the forecaster's honest best estimate.** Other views go beside it, labeled.\n- **The board sees what it needs to do its job.** Here that included a coverage forecast of {{stressed|x2}} against a threshold of {{dscrCallIn|x2}}.\n- **Everyone gets the same numbers.** The board, the lender and the auditors.\n\nAnd one habit: disagree in the open. Tell the chief executive what you will do before you do it.\n\nThe federal internal control standards make a point here that is easy to miss. Management \"adjusts excessive pressures on personnel,\" because pressure \"can result in personnel 'cutting corners.'\" The same applies upward. A CFO who is pressed to shade a forecast and gives way has taught the finance team what the numbers are for."
+  }
+}

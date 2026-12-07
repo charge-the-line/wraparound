@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "id": "cost-of-the-finance-team",
+  "type": "calc",
+  "title": "The cost of the finance team",
+  "summary": "What Kestrel Bay's finance department costs, what one invoice and one dollar collected cost to process, and what automation would and would not save. A labeled illustration.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": [
+    "o2",
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "hrsa-compliance-manual-ch11",
+      "locator": "Chapter 11, Requirements (sufficient key personnel)"
+    },
+    {
+      "ref": "gao-green-book-2025",
+      "locator": "Paragraphs 4.06 to 4.08, 5.07, 5.08, 10.21 to 10.23"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "setup": "No federal rule says what a finance department should cost or how many people it needs. HRSA asks only for \"sufficient key personnel.\" Everything in this drill is management arithmetic, and the comparisons are an illustration.\n\nKestrel Bay's finance department:\n\n- CFO: {{cfoSalary|usd}}\n- Controller: {{controllerSalary|usd}}\n- Accounting, {{accountingStaff|int}} people ({{glStaff|int}} general ledger accountants and {{apStaff|int}} in accounts payable): {{accountingSalaries|usd}}\n- Grants accounting, {{grantsStaff|int}} people: {{grantsSalaries|usd}}\n- Payroll, {{payrollStaff|int}} people: {{payrollSalaries|usd}}\n- Revenue cycle director: {{rcDirectorSalary|usd}}\n- Revenue cycle, {{rcStaff|int}} people in billing, coding and collections: {{rcSalaries|usd}}\n- Financial planning and analysis, {{analyticsStaff|int}} people: {{analyticsSalaries|usd}}\n\nThat is {{headcount|int}} people and {{salaries|usd}} of salaries. Fringe benefits add {{financeFringeRate|pct0}} of salary. Other costs, including the audit fee of {{auditFee|usd}}, software and bank fees, are {{financeOtherCosts|usd}}. All of it sits inside Kestrel Bay's administration cost of {{adminCost|usd}}.\n\nAccounts payable handles {{invoices|int}} vendor invoices a year. A vendor offers software for {{apSoftwareCost|usd}} a year that reads and routes invoices and, the vendor says, cuts handling time by {{apTimeSaved|pct0}}.\n\n((typical)) Finance cost as a share of operating expenses, cost per invoice and cost to collect are common measures for comparing one year with another. Comparisons with other organizations are rough, because each counts different work as \"finance.\" The invoice count, the software price and the time saving are invented for this drill.",
+    "inputs": [
+      "cfoSalary",
+      "controllerSalary",
+      "accountingSalaries",
+      "grantsSalaries",
+      "payrollSalaries",
+      "rcDirectorSalary",
+      "rcSalaries",
+      "analyticsSalaries",
+      "financeFringeRate",
+      "financeOtherCosts",
+      "operatingExpenses",
+      "patientServicesRevenue",
+      "invoices",
+      "apStaff",
+      "accountingStaff",
+      "apSoftwareCost",
+      "apTimeSaved"
+    ],
+    "values": {
+      "headcount": "1 + 1 + accountingStaff + grantsStaff + payrollStaff + 1 + rcStaff + analyticsStaff",
+      "salaries": "cfoSalary + controllerSalary + accountingSalaries + grantsSalaries + payrollSalaries + rcDirectorSalary + rcSalaries + analyticsSalaries",
+      "loadedPerAccountant": "accountingSalaries / accountingStaff * (1 + financeFringeRate)",
+      "apCost": "accountingSalaries / accountingStaff * (1 + financeFringeRate) * apStaff",
+      "rcCost": "(rcDirectorSalary + rcSalaries) * (1 + financeFringeRate)",
+      "freed": "apStaff * apTimeSaved",
+      "freedCost": "apStaff * apTimeSaved * accountingSalaries / accountingStaff * (1 + financeFringeRate)",
+      "shareOfAdmin": "((cfoSalary + controllerSalary + accountingSalaries + grantsSalaries + payrollSalaries + rcDirectorSalary + rcSalaries + analyticsSalaries) * (1 + financeFringeRate) + financeOtherCosts) / adminCost"
+    },
+    "steps": [
+      {
+        "id": "personnel",
+        "prompt": "What do the department's people cost, with fringe benefits?",
+        "expr": "(cfoSalary + controllerSalary + accountingSalaries + grantsSalaries + payrollSalaries + rcDirectorSalary + rcSalaries + analyticsSalaries) * (1 + financeFringeRate)",
+        "expected": 2712500,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{salaries|usd}} × (1 + {{financeFringeRate|pct0}}) = {{personnel|usd}}."
+      },
+      {
+        "id": "financeCost",
+        "prompt": "What does the finance department cost in total?",
+        "expr": "personnel + financeOtherCosts",
+        "expected": 3200000,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{personnel|usd}} + {{financeOtherCosts|usd}} = {{financeCost|usd}}. That is {{shareOfAdmin|pct1}} of the {{adminCost|usd}} administration cost."
+      },
+      {
+        "id": "shareOfExpenses",
+        "prompt": "What share of Kestrel Bay's operating expenses of {{operatingExpenses|usd}} is that? Answer to one decimal place.",
+        "expr": "financeCost / operatingExpenses",
+        "expected": 0.0376,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{financeCost|usd}} ÷ {{operatingExpenses|usd}} = {{shareOfExpenses|pct1}}. Track it year to year. A falling share while the organization grows may be efficiency, or it may be a team stretched past the point where reviews still happen."
+      },
+      {
+        "id": "perInvoice",
+        "prompt": "The {{apStaff|int}} accounts payable staff are paid the accounting team's average salary. What does it cost in pay and benefits to process one invoice?",
+        "expr": "accountingSalaries / accountingStaff * (1 + financeFringeRate) * apStaff / invoices",
+        "expected": 4.86,
+        "format": "usd2",
+        "tolerance": 0.005,
+        "worked": "Average salary with fringe is {{loadedPerAccountant|usd}} a person, so accounts payable costs {{apCost|usd}}. Divided by {{invoices|int}} invoices: {{perInvoice|usd2}} each."
+      },
+      {
+        "id": "costToCollect",
+        "prompt": "The revenue cycle director and staff bring in patient service revenue of {{patientServicesRevenue|usd}}. What does their pay and benefits come to as a share of what they collect? Answer to one decimal place.",
+        "expr": "(rcDirectorSalary + rcSalaries) * (1 + financeFringeRate) / patientServicesRevenue",
+        "expected": 0.0334,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "({{rcDirectorSalary|usd}} + {{rcSalaries|usd}}) × (1 + {{financeFringeRate|pct0}}) = {{rcCost|usd}}. Divided by {{patientServicesRevenue|usd}}: {{costToCollect|pct1}}. This counts pay only, not billing software or clearinghouse fees."
+      },
+      {
+        "id": "fteAfter",
+        "prompt": "If the software cuts invoice handling time by {{apTimeSaved|pct0}}, how many people does the same invoice volume need? Answer to one decimal place.",
+        "expr": "apStaff * (1 - apTimeSaved)",
+        "expected": 1.2,
+        "format": "dec1",
+        "tolerance": 0.05,
+        "worked": "{{apStaff|int}} × (1 − {{apTimeSaved|pct0}}) = {{fteAfter|dec1}} people."
+      },
+      {
+        "id": "netSaving",
+        "prompt": "Value the freed time at pay and benefits, then subtract the software's yearly cost. What is the net saving on paper?",
+        "expr": "(apStaff - fteAfter) * accountingSalaries / accountingStaff * (1 + financeFringeRate) - apSoftwareCost",
+        "expected": 10000,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "The freed time is {{freed|dec1}} of a person, worth {{freedCost|usd}}. Less the software at {{apSoftwareCost|usd}}: {{netSaving|usd}}."
+      }
+    ],
+    "takeaway": "**The saving on paper is {{netSaving|usd}}, and it is not cash.** Three things stand between the arithmetic and the budget.\n\n- **Nobody can employ {{fteAfter|dec1}} people.** The saving turns into money only if a position is cut or left unfilled.\n- **Cutting to one person breaks a control.** With one person in accounts payable, the same person would set up vendors and enter invoices. Kestrel Bay would need a [[compensating control]], and would have no cover for leave. [[segregation of duties]] sets a floor under headcount that a cost-per-transaction figure cannot see.\n- **The time is worth more than the position.** ((judgment)) The better use of {{freed|dec1}} of a person is work the department is short of: writing down the year-end procedures only the controller knows, or reviewing vendor changes. That is a management judgment, and it means the software is a capacity purchase, not a cost cut. Present it to the finance committee that way.\n\nThe federal internal control standards make a related point about workload: management \"adjusts excessive pressures on personnel,\" because excessive pressure \"can result in personnel 'cutting corners.'\" A lean finance team is not automatically a well-run one."
+  }
+}

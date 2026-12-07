@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "id": "five-audit-beliefs",
+  "type": "gap-check",
+  "title": "Five beliefs about the auditors",
+  "summary": "Five quick statements about what the auditors must tell the board, what they may not do for Kestrel Bay, and where the CFO stands between them.",
+  "minutes": 10,
+  "difficulty": 2,
+  "objectives": [
+    "o1"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "gao-yellow-book-2024",
+      "locator": "Paragraphs 3.21, 3.73 to 3.81, 3.87, 3.88, 6.06 to 6.09, 6.40, 6.41, 6.58, 6.59"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch19",
+      "locator": "Chapter 19, Requirements (review of the annual audit)"
+    },
+    {
+      "ref": "cfr2-200-508",
+      "locator": "2 CFR § 200.508"
+    },
+    {
+      "ref": "cfr2-200-511",
+      "locator": "2 CFR § 200.511(a), (c)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "intro": "Answer quickly, from what you already believe. The feedback is about your thinking, not your score.\n\nBackground. Kestrel Bay spends more than the federal threshold in awards each year, so its yearly audit is a [[Single Audit]] carried out under Government Auditing Standards, the Yellow Book. The quotations below are from the Yellow Book's 2024 revision, which applies to audits of fiscal years beginning on or after December 15, 2025.\n\n((typical)) At most health centers the audit firm also drafts the financial statements and prepares the tax return. Both are extra services, outside the audit itself.",
+    "values": {},
+    "questions": [
+      {
+        "q": "The audit firm is engaged to help the finance department, so its findings go to the CFO, who decides what the board needs to see.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You placed the auditor inside management. The auditor's audience is [[those charged with governance]], which at a health center is the board. HRSA's manual gives the board the duty of \"reviewing the financial status of the health center and the results of the annual audit to ensure appropriate follow-up actions are taken.\" The CFO prepares the books and answers the auditors' questions. A CFO who filters what the board hears has taken over a duty that is the board's."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You kept the auditor independent of the people being audited. The board reviews \"the results of the annual audit,\" and the Yellow Book has auditors communicate with those charged with governance. ((typical)) In practice the audit committee meets the audit partner at least once a year without management in the room, so that nothing has to pass through the CFO."
+          }
+        ]
+      },
+      {
+        "q": "Kestrel Bay's audit firm drafts the financial statements from Kestrel Bay's trial balance. That is acceptable only if someone at Kestrel Bay with suitable skill, knowledge or experience oversees the work and takes responsibility for the result.",
+        "options": [
+          {
+            "text": "True",
+            "correct": true,
+            "shows": "You know the condition attached to a [[nonaudit service]]. The Yellow Book says that preparing financial statements in their entirety from a client-provided trial balance \"creates significant threats to auditors' independence.\" Before agreeing, the auditors must determine that the audited entity \"has designated an individual who possesses suitable skill, knowledge, or experience and that the individual understands the services to be provided sufficiently to oversee them.\" At Kestrel Bay that person is the controller or the CFO. The person need not be able to redo the work, but must be able \"to recognize a material error, omission, or misstatement\" in it."
+          },
+          {
+            "text": "False",
+            "correct": false,
+            "shows": "You may have assumed either that the firm can never draft the statements or that it can do so freely. The Yellow Book allows it with a safeguard: a designated person at the organization \"who possesses suitable skill, knowledge, or experience\" oversees the service and accepts responsibility for the results. If no such person exists, \"auditors should conclude that the provision of these services is an impairment to independence.\" That is why a finance team without anyone able to review its own statements is an audit problem."
+          }
+        ]
+      },
+      {
+        "q": "In a year when the auditors find no control weaknesses and no noncompliance, they issue no report on internal control and compliance.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You treated the report as an exception report. Under the Yellow Book, \"Auditors should report on internal control and compliance with provisions of laws, regulations, contracts, or grant agreements regardless of whether they identify internal control deficiencies or instances of noncompliance.\" The board should expect that report every year and should ask for it if it is missing from the packet."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know the report comes every year. Auditors report on internal control and compliance \"regardless of whether they identify internal control deficiencies or instances of noncompliance.\" When they do find significant deficiencies or material weaknesses, those are reported as findings."
+          }
+        ]
+      },
+      {
+        "q": "After the auditors report a control weakness, the CFO may ask the audit firm to design the new control and to decide which of its own recommendations Kestrel Bay will adopt. The firm knows best.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You handed the auditors management's job. The Yellow Book lists as management responsibilities \"deciding which of the audit organization's or outside third party's recommendations to implement\" and \"accepting responsibility for designing, implementing, or maintaining internal control.\" It says that management responsibilities performed by auditors for an audited entity \"are impairments to independence.\" The auditors can explain the weakness and react to a proposed fix. The design and the decision are Kestrel Bay's."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You kept the decision with management. Choosing which recommendations to adopt and designing internal control are on the Yellow Book's list of management responsibilities, and auditors who take them on have impaired their independence. The CFO designs the fix, and can ask the auditors whether it would address the finding."
+          }
+        ]
+      },
+      {
+        "q": "When the audit report includes a finding, it also carries Kestrel Bay's own response to it.",
+        "options": [
+          {
+            "text": "True",
+            "correct": true,
+            "shows": "You know the finding is not the last word. \"Auditors should obtain and report the views of responsible officials of the audited entity concerning the findings, conclusions, and recommendations in the audit report, as well as any planned corrective actions.\" For a Single Audit the Uniform Guidance also requires the auditee to prepare a [[corrective action plan]]. Writing those two documents is one of the CFO's most visible jobs, and the board reads them."
+          },
+          {
+            "text": "False",
+            "correct": false,
+            "shows": "You pictured the report as the auditors' document alone. The Yellow Book requires auditors to \"obtain and report the views of responsible officials,\" and when officials give written comments the report includes them or a summary. The Uniform Guidance adds a corrective action plan prepared by the auditee. A CFO who learns of a finding should start drafting the response at once."
+          }
+        ]
+      }
+    ]
+  }
+}

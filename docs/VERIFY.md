@@ -1564,3 +1564,224 @@ Nothing Michigan-specific was read for this module and nothing is in it. For Pha
 - **Ryan White Part B in the state,** which flows through the state and has its own subrecipient cap on administrative costs, if Kestrel Bay is ever given a Part B subaward.
 - **State rules on billing Medicaid for services to Ryan White clients,** which decide what "can reasonably be expected to be paid" means in practice.
 - **State single audit or grant audit requirements** that apply in addition to the federal Single Audit.
+
+# Bench Strength (CFO Leadership): verification log
+
+Phase 2j. All ten activities are `checked`, not `verified`. Nothing in this module is verified until the owner approves it. Every source below was read on 2026-12-06. The Kestrel Bay figures added for this module are invented and **await the owner's approval**; they are listed under "Kestrel Bay figures" with every other invented detail.
+
+**More of this module is judgment than in any other.** Rules exist for six things, and only those are written as rules: key management staff and board authority (HRSA's Compliance Manual), internal control and key personnel (2 CFR part 200), executive pay (the tax code, Treasury regulations and the Form 990 instructions), the limit on salaries paid from HHS awards, what auditors must do (the Yellow Book), and what the federal internal control standards say (the Green Book). Everything else carries a label on screen: `((typical))`, `((practice))`, `((judgment))` or the words "the course's reading."
+
+## Sources read, and how current each is
+
+| Source | What it is | Read where | Current through |
+|---|---|---|---|
+| `hrsa-compliance-manual-ch11` | Compliance Manual, Chapter 11, Key Management Staff, whole page | bphc.hrsa.gov, in the browser pane | "Date Last Reviewed: November 2025" |
+| `hrsa-compliance-manual-ch19` | Compliance Manual, Chapter 19, Board Authority | bphc.hrsa.gov | Page last reviewed November 2025 (as recorded in `sources.json`) |
+| `cfr2-200-303`, `cfr2-200-308`, `cfr2-200-512` | 2 CFR §§ 200.303 (whole section), 200.308(f), 200.512(a)(1) | ecfr.gov | Title 2 up to date as of December 3, 2026; last amended August 17, 2026 |
+| `cfr2-200-508`, `cfr2-200-511` | 2 CFR §§ 200.508, 200.511 | Not re-read for this module; see the Consumer Majority log | As logged there |
+| `cfr26-53-4958-1`, `-3`, `-4`, `-6` | Treasury regulations on excess benefit transactions | ecfr.gov | Title 26 up to date as of December 3, 2026; last amended December 1, 2026 |
+| `usc-26-4958` | 26 U.S.C. § 4958(a) to (f) | govinfo.gov | United States Code, 2024 Edition |
+| `irs-990-instructions-2025` | Instructions for Form 990 (2025): Part IV line 23; Part VI line 15; Part VII Section A | irs.gov | The 2025 instructions |
+| `hhs-gps-2025` | HHS Grants Policy Statement, Version 2.0, Sections 2.3.4.8 and 3.1.6.3 | hhs.gov, the web page version | "Effective date: October 1, 2025" |
+| `hrsa-salary-cap` | HRSA, "HHS Salary Cap (Fiscal Year 2015 - Present)" | hrsa.gov | "Date Last Reviewed: January 2026" |
+| `hrsa-gpb-2026-01e` | HRSA Grants Policy Bulletin 2026-01E, HHS Salary Rate Limit, and its revision | hrsa.gov, PDF text extracted in the browser pane | Release date March 25, 2026 |
+| `hrsa-gpb-2026-02e` | HRSA Grants Policy Bulletin 2026-02E, legislative mandates for FY 2026 | hrsa.gov, PDF text extracted | Release date March 30, 2026 |
+| `hrsa-general-terms-fy27` | FY 2027 HRSA General Terms and Conditions, section 2.a | Read for the Drawdown module | Dated October 30, 2026 |
+| `gao-yellow-book-2024` | Government Auditing Standards, 2024 revision (GAO-24-106786) | gao.gov, PDF text extracted | February 2024. GAO's page: effective "for financial audits, attestation engagements, and reviews of financial statements for periods beginning on or after December 15, 2025" |
+| `gao-green-book-2025` | Standards for Internal Control in the Federal Government (GAO-25-107721) | gao.gov, PDF text extracted | May 2025. GAO's page: "The 2025 Green Book was effective beginning with fiscal year 2026" |
+
+**Extracted text.** The Yellow Book, the Green Book and the two HRSA bulletins are PDFs read by extracting their text in the browser. Word spacing is lost in places ("Before auditors agr ee") and page headers fall in the middle of sentences. Quotations from them are re-spaced by hand.
+
+**Every quotation in the ten activities was checked by machine** against the source text after the activities were written, with spacing and punctuation stripped from both sides: 19 strings against the eCFR sections, 12 against the two Compliance Manual chapters, 25 against the two GAO documents, 4 against the Grants Policy Statement and 2 against the Form 990 instructions. Three did not match and were looked at by hand:
+
+- "10 percent of the excess benefit, unless such participation is not willful and is due to reasonable cause" is the statute's wording (26 U.S.C. § 4958(a)(2)), not the regulation's, which uses the past tense. The activity cites the statute.
+- "reports to the health center's governing board and is responsible for overseeing other key management staff": the manual has a footnote mark between "board" and "and." The words are exact.
+- "to recognize a material error, omission, or misstatement": a page header falls between "material" and "error" in the PDF. The words are exact.
+
+**The validator does not allow four-digit numbers in activity text**, so the section number of the tax code provision is never written on screen (it is in each activity's source list), and the dollar tests in the Form 990 instructions and the salary limit are held as activity values.
+
+## Which Yellow Book applies to which audit
+
+The 2024 revision applies to financial audits of periods beginning on or after December 15, 2025. For a fiscal year that starts on October 1, the first year audited under it is the one that began October 1, 2026. The audit of the year ended September 30, 2026, which is the audit in the scenario `two-weeks-before-fieldwork`, falls under the 2018 revision (as updated in 2021). **Only the 2024 revision was read.** The gap-check says which revision it quotes. The scenario quotes the independence paragraphs without naming a revision. Whether the 2018 revision's independence and reporting paragraphs say the same thing was not checked; it is listed under "Still not confirmed."
+
+## Claims stated as rules
+
+| # | Claim | Source | Pinpoint | Where used |
+|---|---|---|---|---|
+| B1 | A health center "must maintain sufficient key personnel [also referred to as key management staff] to carry out the activities of the health center" and "must have position descriptions for key personnel ... that set forth training and experience qualifications necessary to carry out the activities of the health center" | `hrsa-compliance-manual-ch11` | Requirements | what-the-cfo-owns, cost-of-the-finance-team, the-bench-plan |
+| B2 | A chief financial officer is named only as an example: "Examples of key management staff may include Project Director/CEO, Clinical Director/Chief Medical Officer, Chief Financial Officer, Chief Operating Officer, Nursing/Health Services Director, or Chief Information Officer." | `hrsa-compliance-manual-ch11` | Footnote 2 | what-the-cfo-owns |
+| B3 | The health center "must directly employ its Project Director/CEO"; the Project Director/CEO "is directly employed by the health center, reports to the health center's governing board and is responsible for overseeing other key management staff" | `hrsa-compliance-manual-ch11` | Requirements; Demonstrating Compliance | what-the-cfo-owns, soften-the-forecast |
+| B4 | "The health center determines when and if it is appropriate and necessary to contract for key management staff positions (other than the CEO, who may not be a contractor)"; the health center decides titles and the distribution of functions, "for example, determining in a smaller health center whether it is appropriate to combine the CEO and CFO functions" | `hrsa-compliance-manual-ch11` | Related Considerations | what-the-cfo-owns, two-weeks-before-fieldwork |
+| B5 | The health center "has implemented, as necessary, a process for filling vacant key management staff positions (for example, vacancy announcements have been published and reflect the identified qualifications)" | `hrsa-compliance-manual-ch11` | Demonstrating Compliance | two-weeks-before-fieldwork, explain-the-first-response |
+| B6 | "The health center must request prior approval from HRSA for a change in the key person specified in the Health Center Program award or Health Center Program look-alike designation." A post-award change in the Project Director/CEO needs prior approval | `hrsa-compliance-manual-ch11` | Requirements; Demonstrating Compliance; footnote 5 | what-the-cfo-owns, two-weeks-before-fieldwork |
+| B7 | Prior approval is required for "Change in key personnel (including employees and contractors) that are identified by name or position in the Federal award" | `cfr2-200-308` | 2 CFR § 200.308(f)(2) | what-the-cfo-owns, two-weeks-before-fieldwork |
+| B8 | "Key personnel include the PI or PD, and any other key personnel named in the NoA." | `hhs-gps-2025` | Section 3.1.6.3 | Supports B6 and B7; not quoted on screen |
+| B9 | The board approves the selection and dismissal of the Project Director/CEO; "must review and approve the annual Health Center Program project budget"; adopts financial management policies "including periodically reviewing the financial status of the health center and the results of the annual audit to ensure appropriate follow-up actions are taken"; and sets personnel policies including "salary and benefit scales" | `hrsa-compliance-manual-ch19` | Requirements | what-the-cfo-owns, five-audit-beliefs, two-weeks-before-fieldwork, soften-the-forecast, the-bench-plan |
+| B10 | A recipient must "Establish, document, and maintain effective internal control over the Federal award that provides reasonable assurance that the recipient or subrecipient is managing the Federal award in compliance with Federal statutes, regulations, and the terms and conditions of the Federal award." The controls "should align with" the Green Book or the COSO framework. The recipient must "Take prompt action when instances of noncompliance are identified." | `cfr2-200-303` | 2 CFR § 200.303(a), (d) | what-the-cfo-owns, duties-kept-apart, soften-the-forecast, the-bench-plan |
+| B11 | The text of 2 CFR § 200.303 does not contain the words "segregation of duties" | `cfr2-200-303` | Whole section, read in full | duties-kept-apart |
+| B12 | "Management divides or segregates key duties and responsibilities among different people to reduce the risk of error, misuse, or fraud. This includes separating the responsibilities for authorizing transactions, processing and recording them, reviewing the transactions, and handling any related assets so that no one individual controls all key aspects of a transaction or event." | `gao-green-book-2025` | List of control activities under principle 10 | duties-kept-apart |
+| B13 | "Management considers the need to separate control activities related to authority, custody, and accounting of operations"; segregation "can mitigate the risk of management override"; management "cannot absolutely prevent it because of the risk of collusion, where two or more employees act together to commit fraud, waste, or abuse" | `gao-green-book-2025` | Paragraph 10.22 | duties-kept-apart |
+| B14 | "If segregation of duties is not practical within a business process because of limited personnel or other factors, management designs alternative control activities to mitigate the risk of fraud, waste, or abuse in the business process." | `gao-green-book-2025` | Paragraphs 10.21, 10.23 | duties-kept-apart, two-weeks-before-fieldwork, cost-of-the-finance-team |
+| B15 | "As part of delegating authority, management evaluates each delegation for proper segregation of duties within the organizational structure." | `gao-green-book-2025` | Paragraph 3.08 | duties-kept-apart |
+| B16 | "Nonfederal entities may use the Green Book as a framework to design, implement, and operate an internal control system." | `gao-green-book-2025` | Overview | duties-kept-apart |
+| B17 | "Management defines succession and contingency plans for key roles to help the entity continue achieving its objectives. Succession plans address the entity's need to replace competent personnel over the long term, whereas contingency plans address the entity's need to respond to sudden personnel changes that could compromise the internal control system." | `gao-green-book-2025` | Paragraph 4.06 | explain-the-first-response, two-weeks-before-fieldwork, the-bench-plan |
+| B18 | "Management defines succession plans for key roles, chooses succession candidates, and trains succession candidates to assume the key roles." | `gao-green-book-2025` | Paragraph 4.07 | explain-the-first-response |
+| B19 | "Management defines contingency plans for assigning responsibilities if a key role in the entity is vacated without advance notice. The importance of the key role in the internal control system and the impact to the entity of its vacancy dictates the formality and depth of the contingency plan." | `gao-green-book-2025` | Paragraph 4.08 | two-weeks-before-fieldwork |
+| B20 | "Management adjusts excessive pressures on personnel in the entity ... Excessive pressure can result in personnel 'cutting corners' to meet the established goals." | `gao-green-book-2025` | Paragraph 5.07 | cost-of-the-finance-team, soften-the-forecast |
+| B21 | "Quality information is appropriate, current, complete, accurate, accessible, verifiable, retained as appropriate, and provided on a timely basis." | `gao-green-book-2025` | Principle 13 and glossary | soften-the-forecast |
+| B22 | The salary rate limitation "limits the amount of funds under a grant or other extramural mechanism that can be used to pay individual salaries (including executive salaries) at a rate above the Executive Level II. Recipients may pay salaries at a rate higher than the Executive Level II if the amount beyond the HHS SRL is paid with non-HHS funds." | `hhs-gps-2025` | Section 2.3.4.8 | the-salary-limit, the-bench-plan |
+| B23 | The limit reaches "both direct and indirect costs" and "any portion of a salary that at a full-time equivalent exceeds the SRL"; recipients without an approved indirect cost rate that complies with the limit must identify the awards affected and "Have written policies and procedures that ensure the recipient does not draw down HHS award funds, whether as direct or indirect costs, to pay for salaries above the HHS SRL." | `hhs-gps-2025`; `hrsa-general-terms-fy27` | Section 2.3.4.8; section 2.a | the-salary-limit |
+| B24 | The rate: "January 1, 2026 through September 30, 2026 (Executive Level II) $228,000"; "October 1, 2025 through December 31, 2025 (Executive Level II) $225,700" | `hrsa-salary-cap` | Table | the-salary-limit, the-bench-plan |
+| B25 | "The salary rate limit applies to all individuals working on the award. This includes staff, contractors, or consultants." "HRSA will not award funding for salaries that exceed the limit. For staff whose salary rates exceed Executive Level II, recipients may pay the excess from non-federal funds." | `hrsa-gpb-2026-01e` | Background; Implementation (re-spaced) | the-salary-limit |
+| B26 | The limit is carried in the appropriations law: "The FY 2026 Consolidated Appropriations Act was signed into law on February 3, 2026"; its mandates include "Salary Rate Limitation (Section 202)"; "The Executive Level II salary is $228,000 as of January 2026." | `hrsa-gpb-2026-02e` | Body and note (re-spaced) | the-salary-limit |
+| B27 | Tax of 25 percent of the excess benefit on the disqualified person; 200 percent if not corrected within the taxable period; 10 percent on an organization manager who participates knowing it is such a transaction, "unless such participation is not willful and is due to reasonable cause"; the manager tax "shall not exceed $20,000" for any one transaction | `usc-26-4958` | 26 U.S.C. § 4958(a)(1), (a)(2), (b), (d)(2) | reasonable-pay |
+| B28 | A disqualified person is one "in a position to exercise substantial influence over the affairs of" the organization during the five-year lookback period; voting members of the governing body, presidents and chief executives, and "Treasurers and chief financial officers. This category includes any person who, regardless of title, has ultimate responsibility for managing the finances of the organization." | `usc-26-4958`; `cfr26-53-4958-3` | § 4958(f)(1); 26 CFR § 53.4958-3(a), (c)(1) to (c)(3) | reasonable-pay |
+| B29 | "The value of services is the amount that would ordinarily be paid for like services by like enterprises (whether taxable or tax-exempt) under like circumstances (i.e., reasonable compensation)." Compensation includes all forms of cash and noncash compensation | `cfr26-53-4958-4` | 26 CFR § 53.4958-4(b)(1)(ii) | reasonable-pay |
+| B30 | The three conditions of the rebuttable presumption: approval in advance by an authorized body "composed entirely of individuals who do not have a conflict of interest"; the body "obtained and relied upon appropriate data as to comparability prior to making its determination"; and "adequately documented the basis for its determination concurrently with making that determination" | `cfr26-53-4958-6` | 26 CFR § 53.4958-6(a) | reasonable-pay |
+| B31 | The IRS may rebut the presumption only with "sufficient contrary evidence to rebut the probative value of the comparability data" | `cfr26-53-4958-6` | 26 CFR § 53.4958-6(b) | reasonable-pay |
+| B32 | What the record must show; if pay is "higher or lower than the range of comparability data obtained, the authorized body must record the basis for its determination"; records "must be prepared before the later of the next meeting of the authorized body or 60 days after the final action or actions" | `cfr26-53-4958-6` | 26 CFR § 53.4958-6(c)(3) | reasonable-pay |
+| B33 | Form 990 treats the "Top financial official. The person who has ultimate responsibility for managing the organization's finances, for example, the organization's treasurer or chief financial officer" as an officer; current officers are listed whatever their pay | `irs-990-instructions-2025` | Part VII, Section A, "Officer" and the matrix for lines 3 and 4 | reasonable-pay |
+| B34 | A key employee "Receives reportable compensation from the organization and all related organizations in excess of $150,000," meets the Responsibility Test and is among the top 20; the five highest compensated employees are those above $100,000 who are not officers, directors, trustees or key employees; Schedule J is completed for each person listed "who received or accrued more than $150,000 of reportable and other compensation" | `irs-990-instructions-2025` | Part VII, Section A, "Key employee", "Five highest compensated employees", line 4; Part IV, line 23 | reasonable-pay |
+| B35 | Part VI, line 15 asks whether the process for determining the pay of the top management official (15a) and of other officers or key employees (15b) included review and approval by a governing body or compensation committee without conflicts, "Use of data as to comparable compensation for similarly qualified persons in functionally comparable positions at similarly situated organizations," and "Contemporaneous documentation and recordkeeping" | `irs-990-instructions-2025` | Part VI, line 15 | reasonable-pay |
+| B36 | "Independence comprises ... Independence of mind ... Independence in appearance" | `gao-yellow-book-2024` | Paragraph 3.21 | Background to five-audit-beliefs; not quoted on screen |
+| B37 | Before agreeing to a nonaudit service, "auditors should determine that the audited entity has designated an individual who possesses suitable skill, knowledge, or experience and that the individual understands the services to be provided sufficiently to oversee them"; if the entity cannot, "auditors should conclude that the provision of these services is an impairment to independence"; management need not be able to re-perform the service but should be able "to recognize a material error, omission, or misstatement" | `gao-yellow-book-2024` | Paragraphs 3.73, 3.75, 3.76, 3.79 | five-audit-beliefs, two-weeks-before-fieldwork |
+| B38 | "Auditors should conclude that management responsibilities that the auditors perform for an audited entity are impairments to independence." Management responsibilities include "deciding which of the audit organization's or outside third party's recommendations to implement" and "accepting responsibility for designing, implementing, or maintaining internal control" | `gao-yellow-book-2024` | Paragraphs 3.78, 3.81 | five-audit-beliefs, two-weeks-before-fieldwork |
+| B39 | "determining or changing journal entries, account codes or classifications for transactions, or other accounting records for the entity without obtaining management's approval" impairs independence; "preparing financial statements in their entirety from a client-provided trial balance or underlying accounting records creates significant threats to auditors' independence" | `gao-yellow-book-2024` | Paragraphs 3.87, 3.88 | five-audit-beliefs, two-weeks-before-fieldwork |
+| B40 | "Auditors should report on internal control and compliance with provisions of laws, regulations, contracts, or grant agreements regardless of whether they identify internal control deficiencies or instances of noncompliance." Significant deficiencies and material weaknesses are reported as findings | `gao-yellow-book-2024` | Paragraphs 6.40, 6.41 | five-audit-beliefs |
+| B41 | "Auditors should obtain and report the views of responsible officials of the audited entity concerning the findings, conclusions, and recommendations in the audit report, as well as any planned corrective actions." Written comments, or a summary, are included in the report | `gao-yellow-book-2024` | Paragraphs 6.58, 6.59 | five-audit-beliefs |
+| B42 | Auditor communication with those charged with governance; the Single Audit Act is given as an example of a law requiring an audit | `gao-yellow-book-2024` | Paragraphs 6.06 to 6.09 | five-audit-beliefs |
+| B43 | The Single Audit package is due "within 30 calendar days after the auditee receives the auditor's report(s) or nine months after the end of the audit period (whichever is earlier)" | `cfr2-200-512` | 2 CFR § 200.512(a)(1) | two-weeks-before-fieldwork (paraphrased) |
+| B44 | The auditee prepares a corrective action plan for each finding | `cfr2-200-511` | 2 CFR § 200.511(a), (c); logged in the Consumer Majority log | five-audit-beliefs |
+
+## Statements of practice, labeled on screen
+
+All are labeled `((typical))` unless marked. None is stated as a rule.
+
+1. Board policies and the CFO's position description usually put the internal control duty on the CFO (`what-the-cfo-owns`).
+2. The CFO is usually the working contact for the auditors, the lenders and HRSA's grants staff (`what-the-cfo-owns`).
+3. Many chief executives consult the finance committee chair before hiring a CFO (`what-the-cfo-owns`).
+4. The stand-in controls described for payroll and for the controller are common ones (`duties-kept-apart`).
+5. At most health centers the audit firm also drafts the financial statements and prepares the tax return (`five-audit-beliefs`).
+6. The audit committee usually meets the audit partner at least once a year without management present (`five-audit-beliefs`).
+7. Health centers commonly budget a share of each executive's salary to the Section 330 grant in line with time spent (`the-salary-limit`).
+8. Boards commonly buy a survey from an independent firm, compare total compensation, and aim between the median and the upper end of the range (`reasonable-pay`).
+9. The CFO's part in the chief executive's pay is to see that the committee has the data, that the minutes are written in time and that the tax return describes the process accurately (`reasonable-pay`).
+10. Finance cost as a share of expenses, cost per invoice and cost to collect are common measures (`cost-of-the-finance-team`).
+11. Handing a successor the first response to a new problem is a common development practice; no rule requires it (`explain-the-first-response`).
+12. Asking a departing employee to stay longer or to be available afterwards is common (`two-weeks-before-fieldwork`).
+13. `((practice))` Loan agreements usually set their own, earlier date for audited statements (`two-weeks-before-fieldwork`).
+14. No rule tells a CFO how to handle a request to change a forecast; most boards give the CFO a direct line to the finance or audit committee chair (`soften-the-forecast`).
+15. `((practice))` Coverage thresholds come from the loan agreement, and the lender's compliance certificate is signed by an officer under it (`soften-the-forecast`).
+16. A written finance organization and succession plan is a common thing for a board to ask for; no federal rule requires the document (`the-bench-plan`).
+
+## Judgments, labeled on screen
+
+1. How much review is enough for a two-person team (`duties-kept-apart`).
+2. Kestrel Bay pays salary above the limit from patient service revenue (`the-salary-limit`). See also reading 3 below.
+3. The freed accounts payable time is better used on work the department is short of than cut (`cost-of-the-finance-team`).
+4. How much of the close the CFO takes on personally during the vacancy (`two-weeks-before-fieldwork`).
+5. Which case a forecaster calls the base case (`soften-the-forecast`).
+
+## The course's readings, stated as readings on screen
+
+**The owner should look at these six most closely.** Each is an inference from the sources, not something a source says.
+
+1. **A change of CFO or controller needs HRSA's prior approval only if the notice of award names the person or the position.** 2 CFR § 200.308(f)(2) covers key personnel "identified by name or position in the Federal award"; the Compliance Manual speaks of "the key person specified in" the award and tests only the Project Director/CEO. No HRSA statement read says a CFO change is or is not covered. The activities tell the learner to read the notice of award. On the watch list.
+2. **A health center is not bound by each Green Book paragraph.** 2 CFR § 200.303(a) says controls "should align with" the Green Book or COSO, and the Green Book says nonfederal entities "may use" it. The activity says auditors will still test controls against one of the two frameworks.
+3. **Payments from patients and insurers count as funds that are not HHS award funds** for paying salary above the limit. The Grants Policy Statement says "non-HHS funds"; HRSA's bulletin says "non-federal funds." Neither says whether program income or Medicaid and Medicare payments qualify. On the watch list.
+4. **The written-policy duty in the Grants Policy Statement applies to Kestrel Bay** because it uses the de minimis rate and so has no approved indirect cost rate with the limit built in.
+5. **The presumption covers the CFO's pay only if the three steps are followed for it** by the board, a committee, or someone the board has authorized as state law allows. The regulation allows "other parties authorized by the governing body ... to the extent permitted under State law"; whether a chief executive acting alone can be that party was not worked through and is a Phase 3 item.
+6. **How to respond when a chief executive asks for a forecast to be changed.** No rule scripts it. The scenario rests on three things the sources do say (the chief executive reports to the board; the board reviews the financial status; the recipient takes prompt action on noncompliance) and says the rest is the course's reading of sound practice.
+
+## Kestrel Bay figures
+
+**New. All invented. Awaiting the owner's approval.**
+
+| Figure | Amount | Tied to |
+|---|---|---|
+| Finance department headcount | 29 | Of the existing 640 people screened each month |
+| CFO, reporting to the chief executive | 1 person, salary $240,000 | |
+| Controller, reporting to the CFO | 1 person, salary $145,000 | Under the Form 990 key employee test of more than $150,000 |
+| Accounting, reporting to the controller | 4 people (2 general ledger, 2 accounts payable), salaries $280,000 | |
+| Grants accounting, reporting to the controller | 2 people (a manager and an accountant), salaries $170,000 | The existing grants accountant in Drawdown is one of them |
+| Payroll, reporting to the controller | 2 people, salaries $130,000 | |
+| Revenue cycle director, reporting to the CFO | 1 person, salary $135,000 | |
+| Revenue cycle, reporting to the director | 16 people, salaries $880,000 | |
+| Financial planning and analysis, reporting to the CFO | 2 people (a manager and an analyst), salaries $190,000 | |
+| Fringe benefits | 25% of salary | |
+| Other finance costs | $487,500, including an audit fee of $180,000 | |
+| Chief executive | Salary $330,000; other compensation $45,000; 50% of salary budgeted to the Section 330 grant | |
+| CFO's salary budgeted to the grant | 40% | |
+| Half-time psychiatrist | $130,000 for 0.5 of full time, all budgeted to the grant | |
+| Proposed raise for the chief executive | 12% of salary | |
+| Compensation survey | 14 health centers; total compensation from $280,000 to $410,000, median $350,000 | Invented; not drawn from any real survey |
+| Excess benefit in the tax illustration | $40,000 | Labeled an illustration |
+| Controller | 11 years in the job | |
+| Year-end close and audit list | 40 tasks; 12 only the controller has done; 5 of those have a written procedure | |
+| Notice period in the scenario | 14 days | |
+| Vendor invoices | 36,000 a year | |
+| Invoice software | $60,000 a year, said to save 40% of handling time | Labeled an illustration |
+| Softened forecast | A pharmacy shortfall of $1,500,000 in place of $3,000,000 | The $3,000,000 fall is the existing approved Covenant figure |
+
+**Derived, recomputed by the validator and the tests**
+
+| Figure | Working | Result |
+|---|---|---|
+| Finance salaries | Sum of the eight lines | $2,170,000 |
+| Pay with fringe | × 1.25 | $2,712,500 |
+| Finance department cost | + $487,500 | $3,200,000 |
+| Share of operating expenses | ÷ $85,000,000 | 3.8% |
+| Share of the existing administration cost | ÷ $9,000,000 | 35.6% |
+| People reporting to the controller | 4 + 2 + 2 | 8 |
+| Accounts payable cost per invoice | 2 × $87,500 ÷ 36,000 | $4.86 |
+| Revenue cycle pay as a share of patient service revenue | $1,268,750 ÷ $38,000,000 | 3.3% |
+| People needed after the software | 2 × (1 − 40%) | 1.2 |
+| Net saving on paper | 0.8 × $87,500 − $60,000 | $10,000 |
+| Chief executive: grant share without the limit, and at it | $330,000 × 50%; $228,000 × 50% | $165,000; $114,000; $51,000 moves off the grant |
+| CFO: amount moved off the grant | ($240,000 − $228,000) × 40% | $4,800 |
+| Psychiatrist: full-time rate, and what the grant may pay | $130,000 ÷ 0.5; $228,000 × 0.5 | $260,000; $114,000; $16,000 moves off the grant |
+| Total moved off the grant | $51,000 + $4,800 + $16,000 | $71,800 ($55,800 for the two executives) |
+| Chief executive's total compensation | $330,000 + $45,000 | $375,000, 107.1% of the median |
+| After the raise | $369,600 + $45,000 | $414,600, $4,600 above the top of the range |
+| Taxes in the illustration | 25%, 200% and 10% of $40,000 | $10,000; $80,000; $4,000 |
+| Unwritten controller-only tasks | 12 − 5 | 7, or 17.5% of the list |
+| Coverage: budget, base case, softened case | $5,210,000, less $3,000,000 or $1,500,000, ÷ $1,821,440 | 2.86x; 1.21x; 2.04x |
+
+**Invented details that are not numbers. Also awaiting approval.**
+
+- **The reporting lines:** the CFO reports to the chief executive; the controller, the revenue cycle director and the planning and analysis manager report to the CFO; accounting, grants accounting and payroll report to the controller.
+- **The key-person risk is the controller:** the only person who has done 12 year-end tasks, among them the schedule of federal award spending, the reconciliation of the Medicare cost report to the ledger and the closing entries.
+- **Kestrel Bay's controls:** one accounts payable clerk sets up vendors and the other enters invoices; the controller releases payments; a general ledger accountant reconciles the bank; human resources enters new employees and pay rates and the controller reviews payroll changes; the controller approves federal cash draws and the CFO signs federal financial reports; the information technology department holds the accounting system's administrator rights and the CFO reviews the controller's entries monthly.
+- **The executive committee acts as the compensation committee**, and none of its 5 members is an employee.
+- **Kestrel Bay's audit firm drafts the financial statements.**
+- **People:** Helen Brandt, controller; Dana Whitcomb, senior general ledger accountant; Dr. Elena Morrow, chief executive; Arlene, the finance committee chair, a retired charge nurse and patient. All invented.
+- **The scenario settings:** the controller leaves for a hospital system with 14 days' notice in mid-November; a dispute with a drug manufacturer cuts contract pharmacy payments in the first year after the bond; a payer sends a contract amendment with unfamiliar terms.
+
+**Simplifications, labeled on screen:** the salary limit drill works with salary only and leaves fringe benefits out; the controller's reportable compensation is taken to equal salary; accounts payable staff are paid the accounting team's average; the cost-to-collect figure counts pay only; the salary limit is the rate in HRSA's table for January to September 2026 and is shown with an "As of" card.
+
+**One change to the app.** The dated "As of" card, until now shown only on concept activities, is also shown on calculation activities, so that the salary limit drill carries its date. One line in `index.html`.
+
+## Still not confirmed (Bench Strength)
+
+1. **The salary limit after September 30, 2026.** HRSA's table had no later row and HRSA had issued no bulletin for the fiscal year that began October 1, 2026. Whether a full-year appropriations law or a continuing resolution was in force on December 6, 2026 was not established, and the appropriations law itself was not read; the limit is described from the Grants Policy Statement and HRSA's bulletins. Bulletin 2026-02E places Section 202 under "Division B, Title II" in one place and "Division D, Title II" in another in the extracted text. Watch item `salary-rate-limit`, next check January 15, 2027.
+2. **Fringe benefits on salary above the limit.** Not addressed in the sources read. The drill says so.
+3. **Whether patient service revenue is "non-HHS funds."** Reading 3 above.
+4. **The revised bulletin 2026-01E.** Its text extracted only in part; the sentence saying what the limit "does not apply" to was lost. The original bulletin was read in full.
+5. **The 2018 Yellow Book.** Not read. It governs the audit in the controller scenario.
+6. **AICPA auditing standards** on communication with those charged with governance and on internal control matters (the Yellow Book's footnotes point to AU-C sections 250 and 265). Copyrighted and not read. The module states only what the Yellow Book and HRSA's manual say.
+7. **The COSO framework.** Copyrighted and not read.
+8. **Whether HRSA requires prior approval for a change of CFO.** Reading 1 above.
+9. **Correction of an excess benefit** (what "corrected within the taxable period" requires) was not read in detail; the drill gives the two tax rates and does not describe correction.
+10. **2 CFR § 200.509** (selecting an auditor) was not read and is not cited.
+
+## Phase 3 – Michigan (added in Phase 2j)
+
+Nothing state-specific is in the module. To read before any state content is written:
+
+1. **State nonprofit corporation law** on the board's power to set officer pay and to delegate it to a committee or an officer. The federal presumption allows a committee or other authorized party only "to the extent permitted under State law" (26 CFR § 53.4958-6(c)(1)(i)).
+2. **State oversight of charities:** the attorney general's registration and reporting rules, and any state rule on executive pay or on related-party transactions.
+3. **State law protecting employees who report wrongdoing**, which bears on the forecast scenario and on a CFO who takes a concern to the board.
+4. **State audit requirements for state awards:** whether the state requires its own audit or accepts the federal Single Audit, and any state rule on auditor selection or rotation.
+5. **State Medicaid cost report and rate-setting filings:** who must sign and certify them, and whether a change of CFO or controller must be reported to the state.
+6. **State rules on final pay and notice** for a departing employee, for the controller scenario.
+7. **State salary limits on state-funded grants**, if any, as the counterpart of the federal salary rate limitation.

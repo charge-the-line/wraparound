@@ -843,6 +843,144 @@
           "locator": "2 CFR § 200.403(f)"
         }
       ]
+    },
+    {
+      "term": "key management staff",
+      "definition": "The senior people a health center relies on to run its project, such as the chief executive, the clinical director and the chief financial officer. HRSA requires enough of them, with written position descriptions, and requires the chief executive to be the health center's own employee. The health center decides the titles and how the work is divided.",
+      "sources": [
+        {
+          "ref": "hrsa-compliance-manual-ch11",
+          "locator": "Chapter 11, Requirements and footnote 2"
+        }
+      ]
+    },
+    {
+      "term": "segregation of duties",
+      "definition": "Dividing a process among different people so that no one person can authorize a transaction, record it and handle the asset. It reduces the risk of error and fraud.",
+      "sources": [
+        {
+          "ref": "gao-green-book-2025",
+          "locator": "Paragraphs 10.21 to 10.23 and the control activities list under principle 10"
+        }
+      ]
+    },
+    {
+      "term": "compensating control",
+      "definition": "A different check put in place when duties cannot be fully separated, for example because the team is small: a review by someone outside the process, a report of changes, or a reconciliation. The federal internal control standards call these alternative control activities.",
+      "sources": [
+        {
+          "ref": "gao-green-book-2025",
+          "locator": "Paragraphs 10.21 and 10.23"
+        }
+      ]
+    },
+    {
+      "term": "salary rate limitation",
+      "definition": "A limit, set each year in the HHS appropriations law, on the rate of salary that HHS award funds may pay any one person. The rate is Executive Level II of the federal pay scale. An organization may pay more, but the amount above the limit must come from funds that are not HHS award funds.",
+      "sources": [
+        {
+          "ref": "hhs-gps-2025",
+          "locator": "Section 2.3.4.8, Salary Rate Limit"
+        },
+        {
+          "ref": "hrsa-salary-cap",
+          "locator": "Table of rates"
+        }
+      ]
+    },
+    {
+      "term": "rebuttable presumption",
+      "definition": "A protection in the federal tax rules on pay. If a body with no conflicts of interest approves the pay in advance, relies on data about comparable pay, and writes down its reasons at the time, the pay is presumed reasonable and the IRS must bring evidence to show otherwise.",
+      "sources": [
+        {
+          "ref": "cfr26-53-4958-6",
+          "locator": "26 CFR § 53.4958-6(a), (b)"
+        }
+      ]
+    },
+    {
+      "term": "excess benefit transaction",
+      "definition": "A transaction in which a tax-exempt organization gives a person with substantial influence over it more than the value of what it receives in return, for example pay above what the services are worth. The excess is taxed to the person who received it.",
+      "sources": [
+        {
+          "ref": "usc-26-4958",
+          "locator": "26 U.S.C. § 4958(a), (c)(1)"
+        }
+      ]
+    },
+    {
+      "term": "disqualified person",
+      "definition": "In the excess benefit rules, a person who was in a position to exercise substantial influence over a tax-exempt organization at any time in the five years before a transaction. Voting board members, the chief executive and the chief financial officer are included, as are their family members.",
+      "sources": [
+        {
+          "ref": "usc-26-4958",
+          "locator": "26 U.S.C. § 4958(f)(1)"
+        },
+        {
+          "ref": "cfr26-53-4958-3",
+          "locator": "26 CFR § 53.4958-3(a), (b), (c)"
+        }
+      ]
+    },
+    {
+      "term": "key employee",
+      "definition": "On Form 990, an employee who is not an officer or board member, is paid more than a set dollar amount, has organization-wide influence or manages or controls at least a tenth of the organization, and is among the 20 highest paid people who meet those tests.",
+      "sources": [
+        {
+          "ref": "irs-990-instructions-2025",
+          "locator": "Part VII, Section A, \"Key employee\""
+        }
+      ]
+    },
+    {
+      "term": "those charged with governance",
+      "definition": "The people who oversee an organization's direction and its financial reporting. At a health center this is the governing board, often working through an audit or finance committee. Auditing standards use the term for the people the auditor must report to. This wording is the course's summary, not a quotation.",
+      "sources": [
+        {
+          "ref": "gao-yellow-book-2024",
+          "locator": "Paragraphs 6.06 to 6.09"
+        }
+      ]
+    },
+    {
+      "term": "nonaudit service",
+      "definition": "Work an audit firm does for an organization it audits, other than the audit, such as drafting the financial statements. Government auditing standards allow some of it only if a person at the organization with suitable skill, knowledge or experience oversees the work and accepts responsibility for the result.",
+      "sources": [
+        {
+          "ref": "gao-yellow-book-2024",
+          "locator": "Paragraphs 3.73 to 3.76, 3.87, 3.88"
+        }
+      ]
+    },
+    {
+      "term": "succession plan",
+      "definition": "A plan for replacing the people in key roles over the long term: who could step up, and what training they need first.",
+      "sources": [
+        {
+          "ref": "gao-green-book-2025",
+          "locator": "Paragraphs 4.06, 4.07"
+        }
+      ]
+    },
+    {
+      "term": "contingency plan",
+      "definition": "A plan for who takes over the duties of a key role if it is vacated without advance notice.",
+      "sources": [
+        {
+          "ref": "gao-green-book-2025",
+          "locator": "Paragraphs 4.06, 4.08"
+        }
+      ]
+    },
+    {
+      "term": "key-person risk",
+      "definition": "The risk that work stops or goes wrong because only one person knows how to do it. A working term, not one a regulation defines.",
+      "sources": [
+        {
+          "ref": "gao-green-book-2025",
+          "locator": "Paragraphs 4.06 to 4.08"
+        }
+      ]
     }
   ]
 }

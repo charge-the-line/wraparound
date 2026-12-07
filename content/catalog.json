@@ -59,8 +59,8 @@
     {
       "id": "cfo-leadership",
       "subject": "CFO Leadership",
-      "title": null,
-      "built": false
+      "title": "Bench Strength",
+      "built": true
     }
   ],
   "modules": {
@@ -544,6 +544,266 @@
         "draft": 0,
         "checked": 0,
         "verified": 10,
+        "needsRecheck": 0
+      }
+    },
+    "cfo-leadership": {
+      "id": "cfo-leadership",
+      "title": "Bench Strength",
+      "subject": "CFO Leadership",
+      "summary": "What a health center CFO answers for, how to build a finance team whose duties are kept apart and whose key roles are covered, what the rules say about executive pay, and what to do when a key person leaves or a forecast is under pressure.",
+      "version": "0.1.0",
+      "jurisdiction": [
+        "federal"
+      ],
+      "bestAfter": [
+        "governance",
+        "grants",
+        "capital-debt"
+      ],
+      "objectives": [
+        {
+          "id": "o1",
+          "text": "Say what a health center CFO answers for, what the board keeps, and how the CFO works with the board, the auditors, lenders and HRSA."
+        },
+        {
+          "id": "o2",
+          "text": "Design a finance team whose duties are kept apart and whose key roles have cover."
+        },
+        {
+          "id": "o3",
+          "text": "Work out the federal limit on salaries charged to awards, the tax rules on executive pay, and what the finance function costs."
+        },
+        {
+          "id": "o4",
+          "text": "Act under pressure: a key departure before the audit, and a request to change a forecast."
+        }
+      ],
+      "units": [
+        {
+          "id": "u1",
+          "title": "The job",
+          "activities": [
+            {
+              "id": "what-the-cfo-owns",
+              "type": "concept",
+              "title": "What the CFO owns",
+              "summary": "What HRSA's rules say about a health center's chief financial officer, what the board keeps for itself, and whom the CFO answers to outside the building.",
+              "minutes": 12,
+              "difficulty": 1,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "duties-kept-apart",
+              "type": "concept",
+              "title": "Duties kept apart",
+              "summary": "Segregation of duties as a decision about the organization chart: Kestrel Bay's finance team mapped against the federal internal control standards, and what a small team does where it cannot separate the work.",
+              "minutes": 14,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "five-audit-beliefs",
+              "type": "gap-check",
+              "title": "Five beliefs about the auditors",
+              "summary": "Five quick statements about what the auditors must tell the board, what they may not do for Kestrel Bay, and where the CFO stands between them.",
+              "minutes": 10,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "id": "u2",
+          "title": "What the team costs",
+          "activities": [
+            {
+              "id": "the-salary-limit",
+              "type": "calc",
+              "title": "The salary limit",
+              "summary": "How much of an executive's salary HHS award funds may pay, how the limit works for a part-time person, and where the rest of the pay comes from.",
+              "minutes": 15,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "reasonable-pay",
+              "type": "calc",
+              "title": "Reasonable pay",
+              "summary": "The federal tax rules on executive pay: where Kestrel Bay's chief executive sits against comparable data, what the board must do to earn the presumption that the pay is reasonable, what Form 990 shows, and what the tax is if pay is found excessive.",
+              "minutes": 18,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "cost-of-the-finance-team",
+              "type": "calc",
+              "title": "The cost of the finance team",
+              "summary": "What Kestrel Bay's finance department costs, what one invoice and one dollar collected cost to process, and what automation would and would not save. A labeled illustration.",
+              "minutes": 15,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        },
+        {
+          "id": "u3",
+          "title": "Bench",
+          "activities": [
+            {
+              "id": "explain-the-first-response",
+              "type": "teach-back",
+              "title": "Explain the first response",
+              "summary": "Explain to the finance committee chair why you let the controller take the first response to a new problem, and what that has to do with who could do your job.",
+              "minutes": 15,
+              "difficulty": 2,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "two-weeks-before-fieldwork",
+              "type": "scenario",
+              "title": "Two weeks before fieldwork",
+              "summary": "The controller resigns two weeks before the auditors arrive. Decide what to do first, what to tell the auditors, who covers the work and whom else to tell.",
+              "minutes": 18,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "soften-the-forecast",
+              "type": "scenario",
+              "title": "Soften the forecast",
+              "summary": "The chief executive asks you to make a bad forecast look better before the board meets. Decide what can honestly change, what cannot, and what to do if she insists.",
+              "minutes": 18,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            },
+            {
+              "id": "the-bench-plan",
+              "type": "capstone",
+              "title": "The bench plan",
+              "summary": "A one-page finance organization and succession plan for the Kestrel Bay board: who does what, where duties are kept apart, what the department costs, and who covers each key role.",
+              "minutes": 40,
+              "difficulty": 3,
+              "jurisdiction": [
+                "federal"
+              ],
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-06"
+            }
+          ]
+        }
+      ],
+      "regulatoryWatch": [
+        {
+          "id": "salary-rate-limit",
+          "topic": "The limit on salaries paid from HHS awards (Executive Level II) and the appropriations law that carries it",
+          "lastChecked": "2026-12-06",
+          "nextCheck": "2027-01-15",
+          "note": "HRSA's table shows the rate in force from January 1, 2026 through September 30, 2026 and had no later row on December 6, 2026. The federal pay scale usually changes each January. Check HRSA's table and the current appropriations law, update the rate in the two activities that use it, and recheck whether patient service revenue counts as funds that are not HHS award funds.",
+          "affects": [
+            "the-salary-limit",
+            "the-bench-plan"
+          ]
+        },
+        {
+          "id": "yellow-book",
+          "topic": "Government Auditing Standards (the Yellow Book)",
+          "lastChecked": "2026-12-06",
+          "nextCheck": "2027-03-31",
+          "note": "The 2024 revision applies to financial audits of periods beginning on or after December 15, 2025, which for a fiscal year starting in October means the year that began October 1, 2026. The paragraphs cited were read in the 2024 revision; the 2018 revision, which governs the audit of the year before, was not reread.",
+          "affects": [
+            "five-audit-beliefs",
+            "two-weeks-before-fieldwork"
+          ]
+        },
+        {
+          "id": "internal-control-standards",
+          "topic": "2 CFR 200.303 and the Green Book it points to",
+          "lastChecked": "2026-12-06",
+          "nextCheck": "2027-03-31",
+          "note": "The regulation says internal controls should align with the Green Book or the COSO framework. The 2025 Green Book took effect for federal agencies with fiscal year 2026. The COSO framework is a copyrighted document and was not read.",
+          "affects": [
+            "duties-kept-apart",
+            "explain-the-first-response",
+            "the-bench-plan"
+          ]
+        },
+        {
+          "id": "form-990-pay",
+          "topic": "Form 990 compensation reporting and the excess benefit rules",
+          "lastChecked": "2026-12-06",
+          "nextCheck": "2027-03-31",
+          "note": "The dollar tests for key employees, highest compensated employees and Schedule J were read in the 2025 instructions. Check each year's instructions.",
+          "affects": [
+            "reasonable-pay"
+          ]
+        },
+        {
+          "id": "key-management-staff",
+          "topic": "HRSA Compliance Manual, Chapter 11 (Key Management Staff) and Chapter 19 (Board Authority)",
+          "lastChecked": "2026-12-06",
+          "nextCheck": "2027-03-31",
+          "note": "Both pages were last reviewed by HRSA in November 2025. Check for changes, and for any HRSA statement on whether a change of CFO needs prior approval when the award names only the project director.",
+          "affects": [
+            "what-the-cfo-owns",
+            "two-weeks-before-fieldwork"
+          ]
+        }
+      ],
+      "basisNotes": "More of this module is judgment than in any other. Rules exist for a few things and the module states them as rules: HRSA's Compliance Manual on key management staff and board authority, the Uniform Guidance on internal controls and key personnel, the federal tax rules on executive pay, the limit on salaries paid from HHS awards, and the federal standards for auditors and for internal control. Everything else is labeled on screen as typical practice, an accounting judgment or the course's reading.",
+      "lastVerified": null,
+      "counts": {
+        "activities": 10,
+        "minutes": 175,
+        "draft": 0,
+        "checked": 10,
+        "verified": 0,
         "needsRecheck": 0
       }
     },

@@ -101,7 +101,7 @@ html[data-contrast="day"] .card{border-left-color:var(--acc)}
 
 <script>
 'use strict';
-const APP_VERSION = '0.9.0';
+const APP_VERSION = '0.10.0';
 const KEY = 'wraparound';
 const $ = id => document.getElementById(id);
 const esc = WA.esc;
@@ -376,7 +376,7 @@ const PLAYERS = {
     const b = ctx.act.body; let i = 0; const sts = b.steps.map(() => ({ tries: 0, done: false, right: false }));
     function draw(focus) {
       const step = b.steps[i], st = sts[i];
-      ctx.host.innerHTML = ctx.T(b.setup) + inputsTable(b.inputs) +
+      ctx.host.innerHTML = (b.status ? statusCard(ctx, b.status) : '') + ctx.T(b.setup) + inputsTable(b.inputs) +
         '<div class="seg">' + b.steps.map((_, k) => '<i class="' + (sts[k].done ? 'on' : '') + '"></i>').join('') + '</div><p class="small" style="margin-top:10px">Step ' + (i + 1) + ' of ' + b.steps.length + '</p>' +
         calcStepHtml(ctx, step, st) + (st.done ? '<button class="go" data-a="next">' + (i + 1 < b.steps.length ? 'Next step' : 'See the takeaway') + '</button>' : '');
       const a = $('ans'); if (a) { a.onkeydown = e => { if (e.key === 'Enter') { calcCheck(step, st); draw(true); } }; if (focus) a.focus(); }
@@ -582,7 +582,7 @@ function importFile(e) {
 }
 function viewCase() {
   const groups = {}; Object.keys(PROFILE.vars).forEach(k => { const top = PROFILE.vars[k].path.split('.')[0]; (groups[top] = groups[top] || []).push(k); });
-  const names = { visits: 'People served', patients: 'People served', revenue: 'Revenue', expenses: 'Expenses and result', operatingMargin: 'Expenses and result', cash: 'Expenses and result', pharmacy: 'Pharmacy', reimbursement: 'Payment by payer', costs: 'Cost centers and allocation statistics', newSite: 'The new site', valueBased: 'Value-based contract examples', governance: 'Board, reserves and authority', compliance: 'Compliance examples', foundations: 'Service area and patients by service', grants: 'Grants and awards', sites: 'Sites', medicareCoinsurance: 'Medicare coinsurance' };
+  const names = { visits: 'People served', patients: 'People served', revenue: 'Revenue', expenses: 'Expenses and result', operatingMargin: 'Expenses and result', cash: 'Expenses and result', pharmacy: 'Pharmacy', reimbursement: 'Payment by payer', costs: 'Cost centers and allocation statistics', newSite: 'The new site', valueBased: 'Value-based contract examples', governance: 'Board, reserves and authority', compliance: 'Compliance examples', foundations: 'Service area and patients by service', grants: 'Grants and awards', financeTeam: 'Finance team and executive pay', sites: 'Sites', medicareCoinsurance: 'Medicare coinsurance' };
   const merged = {}; Object.keys(PROFILE.vars).forEach(k => { const path = PROFILE.vars[k].path, g = path.split('.')[0];
     const n = g !== 'debt' ? (names[g] || g) : path.indexOf('debt.existing') === 0 ? 'Debt today' : path.indexOf('covenants') > 0 ? 'Proposed bond: covenants' : path.indexOf('building') > 0 ? 'Proposed bond: the new site' : 'Proposed bond';
     (merged[n] = merged[n] || []).push(k); });

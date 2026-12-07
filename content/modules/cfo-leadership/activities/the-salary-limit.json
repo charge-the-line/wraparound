@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "id": "the-salary-limit",
+  "type": "calc",
+  "title": "The salary limit",
+  "summary": "How much of an executive's salary HHS award funds may pay, how the limit works for a part-time person, and where the rest of the pay comes from.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": [
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "hhs-gps-2025",
+      "locator": "Section 2.3.4.8, Salary Rate Limit"
+    },
+    {
+      "ref": "hrsa-salary-cap",
+      "locator": "Table: \"January 1, 2026 through September 30, 2026 (Executive Level II)\" and the row before it"
+    },
+    {
+      "ref": "hrsa-gpb-2026-01e",
+      "locator": "Background and Implementation"
+    },
+    {
+      "ref": "hrsa-gpb-2026-02e",
+      "locator": "Salary Rate Limitation (Section 202) and the note on the Executive Level II salary"
+    },
+    {
+      "ref": "hrsa-general-terms-fy27",
+      "locator": "Section 2.a"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "status": {
+      "asOf": "2026-12-06",
+      "text": "HRSA's table shows the rate used here as in force from January 1, 2026 through September 30, 2026. On December 6, 2026 HRSA had posted no later rate and no bulletin for the fiscal year that began October 1, 2026. The federal pay scale usually changes in January. Check HRSA's table before using this figure."
+    },
+    "setup": "Each year the HHS appropriations law carries a [[salary rate limitation]]. The HHS Grants Policy Statement describes it: the requirement \"limits the amount of funds under a grant or other extramural mechanism that can be used to pay individual salaries (including executive salaries) at a rate above the Executive Level II.\" Executive Level II is a step on the federal pay scale. HRSA's table gives the rate as {{limit|usd}} a year.\n\nThree points decide every calculation.\n\n- **It limits what the award pays, not what the person earns.** \"Recipients may pay salaries at a rate higher than the Executive Level II if the amount beyond the HHS SRL is paid with non-HHS funds.\"\n- **It is a rate.** It applies to \"any portion of a salary that at a full-time equivalent exceeds\" the limit. So a part-time person is tested at what the pay would be for full time, and the award pays the limited rate times the share of time.\n- **It reaches everyone and every kind of cost.** HRSA's bulletin says the limit \"applies to all individuals working on the award. This includes staff, contractors, or consultants.\" HRSA's terms say it \"applies to both direct and indirect costs.\"\n\nKestrel Bay's figures:\n\n- The chief executive's salary is {{ceoSalary|usd}}, and {{ceoGrantEffort|pct0}} of it is budgeted to the Section 330 grant.\n- The CFO's salary is {{cfoSalary|usd}}, and {{cfoGrantEffort|pct0}} of it is budgeted to the grant.\n- A psychiatrist works half time, {{psychFte|dec1}} of full time, for {{psychPay|usd}} a year, all of it budgeted to the grant.\n\n((typical)) Health centers commonly budget a share of each executive's salary to the Section 330 grant in line with the share of time spent on the health center project. Kestrel Bay's shares are invented for this drill.\n\nThis drill works with salary only. The sources read for this course do not say how fringe benefits on the part of a salary above the limit are treated. Ask the grants management specialist named on the award.",
+    "inputs": [
+      "ceoSalary",
+      "ceoGrantEffort",
+      "cfoSalary",
+      "cfoGrantEffort",
+      "psychPay",
+      "psychFte"
+    ],
+    "values": {
+      "limit": 228000,
+      "priorLimit": 225700,
+      "psychRate": "psychPay / psychFte",
+      "psychGap": "psychPay - limit * psychFte",
+      "cfoUncapped": "cfoSalary * cfoGrantEffort",
+      "cfoCharge": "limit * cfoGrantEffort"
+    },
+    "steps": [
+      {
+        "id": "ceoUncapped",
+        "prompt": "Ignore the limit for a moment. How much of the chief executive's salary would the grant budget carry?",
+        "expr": "ceoSalary * ceoGrantEffort",
+        "expected": 165000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{ceoSalary|usd}} × {{ceoGrantEffort|pct0}} = {{ceoUncapped|usd}}."
+      },
+      {
+        "id": "ceoCharge",
+        "prompt": "Now apply the limit of {{limit|usd}}. How much of the chief executive's salary may the grant pay?",
+        "expr": "228000 * ceoGrantEffort",
+        "expected": 114000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "The grant may pay at a rate of no more than {{limit|usd}} a year. {{limit|usd}} × {{ceoGrantEffort|pct0}} = {{ceoCharge|usd}}. The limit is applied to the rate first and the share of time second."
+      },
+      {
+        "id": "ceoGap",
+        "prompt": "How much of the chief executive's salary moves off the grant and onto other funds?",
+        "expr": "ceoUncapped - ceoCharge",
+        "expected": 51000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{ceoUncapped|usd}} − {{ceoCharge|usd}} = {{ceoGap|usd}}. The chief executive is still paid {{ceoSalary|usd}}. Nothing in the limit changes the salary; it changes who pays for it."
+      },
+      {
+        "id": "cfoGap",
+        "prompt": "Do the same for the CFO. How much of the CFO's salary moves off the grant?",
+        "expr": "(cfoSalary - 228000) * cfoGrantEffort",
+        "expected": 4800,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "Without the limit: {{cfoSalary|usd}} × {{cfoGrantEffort|pct0}} = {{cfoUncapped|usd}}. With it: {{limit|usd}} × {{cfoGrantEffort|pct0}} = {{cfoCharge|usd}}. The difference is {{cfoGap|usd}}. A salary only a little above the limit still needs the adjustment."
+      },
+      {
+        "id": "psychCharge",
+        "prompt": "The psychiatrist is paid {{psychPay|usd}} for half time. How much of that may the grant pay?",
+        "expr": "228000 * psychFte",
+        "expected": 114000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{psychPay|usd}} for {{psychFte|dec1}} of full time is a full-time rate of {{psychRate|usd}}, which is above the limit. The grant may pay {{limit|usd}} × {{psychFte|dec1}} = {{psychCharge|usd}}. The pay itself, {{psychPay|usd}}, is below the limit, and that is the trap: the test is the rate, not the amount on the paycheck."
+      },
+      {
+        "id": "total",
+        "prompt": "Across all three people, how much salary must Kestrel Bay pay from funds that are not HHS award funds?",
+        "expr": "ceoGap + cfoGap + (psychPay - psychCharge)",
+        "expected": 71800,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{ceoGap|usd}} + {{cfoGap|usd}} + {{psychGap|usd}} = {{total|usd}}."
+      }
+    ],
+    "takeaway": "**What happens to the rest.** The {{total|usd}} is still paid. It cannot be charged to any HHS award, directly or through an indirect cost charge, so it has to be found in the budget somewhere else. The policy statement tells recipients that do not have an approved indirect cost rate with the limit built in to identify every award affected and to have \"written policies and procedures that ensure the recipient does not draw down HHS award funds, whether as direct or indirect costs, to pay for salaries above the HHS SRL.\" Kestrel Bay has no negotiated rate, so the course reads that as applying to it.\n\n((judgment)) Kestrel Bay pays these amounts from patient service revenue. The policy statement says \"non-HHS funds\" and HRSA's bulletin says \"non-federal funds.\" That payments from patients and insurers qualify is the course's reading; no source read for this course says so in terms, and it is on the module's watch list.\n\n**Three habits follow.**\n\n- Test the rate, not the paycheck. Part-time clinicians and contractors are where this is missed.\n- Recheck every January. The rate was {{priorLimit|usd}} through December 31, 2025 and {{limit|usd}} after it. Kestrel Bay's fiscal year starts in October, so one fiscal year can span two rates.\n- Keep the limit out of pay decisions. What the chief executive should be paid is the board's question, answered with other evidence. The limit only says how much of the answer the grant can carry."
+  }
+}

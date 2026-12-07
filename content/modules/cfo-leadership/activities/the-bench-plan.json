@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "id": "the-bench-plan",
+  "type": "capstone",
+  "title": "The bench plan",
+  "summary": "A one-page finance organization and succession plan for the Kestrel Bay board: who does what, where duties are kept apart, what the department costs, and who covers each key role.",
+  "minutes": 40,
+  "difficulty": 3,
+  "objectives": [
+    "o1",
+    "o2",
+    "o3",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "hrsa-compliance-manual-ch11",
+      "locator": "Chapter 11, Requirements; Demonstrating Compliance; Related Considerations"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch19",
+      "locator": "Chapter 19, Requirements"
+    },
+    {
+      "ref": "cfr2-200-303",
+      "locator": "2 CFR § 200.303(a)"
+    },
+    {
+      "ref": "gao-green-book-2025",
+      "locator": "Paragraphs 3.08, 4.06 to 4.08, 10.21 to 10.23"
+    },
+    {
+      "ref": "gao-yellow-book-2024",
+      "locator": "Paragraphs 3.73 to 3.76"
+    },
+    {
+      "ref": "hhs-gps-2025",
+      "locator": "Section 2.3.4.8, Salary Rate Limit"
+    },
+    {
+      "ref": "hrsa-salary-cap",
+      "locator": "Table: \"January 1, 2026 through September 30, 2026 (Executive Level II)\""
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "brief": "The board chair has asked for one page before the annual meeting: \"Who is in finance, who reports to whom, what does it cost us, and what happens if you or the controller walk out the door? One page. I will read it twice.\"\n\nKestrel Bay's finance department:\n\n- CFO, reporting to the chief executive: {{cfoSalary|usd}}\n- Controller, reporting to the CFO, {{controllerYears|int}} years in the job: {{controllerSalary|usd}}\n- Accounting, {{accountingStaff|int}} people, reporting to the controller: {{accountingSalaries|usd}}\n- Grants accounting, {{grantsStaff|int}} people, reporting to the controller: {{grantsSalaries|usd}}\n- Payroll, {{payrollStaff|int}} people, reporting to the controller: {{payrollSalaries|usd}}\n- Revenue cycle director, reporting to the CFO: {{rcDirectorSalary|usd}}\n- Revenue cycle, {{rcStaff|int}} people, reporting to the director: {{rcSalaries|usd}}\n- Financial planning and analysis, {{analyticsStaff|int}} people, reporting to the CFO: {{analyticsSalaries|usd}}\n\nFringe benefits add {{financeFringeRate|pct0}} of salary, and other finance costs are {{financeOtherCosts|usd}}. Of the {{closeTasks|int}} tasks on the year-end list, {{controllerOnly|int}} have only ever been done by the controller and {{controllerDocumented|int}} of those have a written procedure. The chief executive's salary is {{ceoSalary|usd}}, with {{ceoGrantEffort|pct0}} budgeted to the Section 330 grant; {{cfoGrantEffort|pct0}} of the CFO's salary is budgeted to it. The limit on salaries paid from HHS awards is a rate of {{limit|usd}} a year.\n\nWork out the figures first, then write the page, then check it. Use only Kestrel Bay's figures.\n\n((typical)) A written finance organization and succession plan is a common thing for a board to ask for. No federal rule requires this document. The rules behind it are narrower: HRSA asks for sufficient key management staff with position descriptions, the Uniform Guidance asks for effective internal control, and the federal internal control standards say management defines succession and contingency plans for key roles.",
+    "uses": [
+      "what-the-cfo-owns",
+      "duties-kept-apart",
+      "five-audit-beliefs",
+      "the-salary-limit",
+      "reasonable-pay",
+      "cost-of-the-finance-team",
+      "explain-the-first-response",
+      "two-weeks-before-fieldwork",
+      "soften-the-forecast"
+    ],
+    "values": {
+      "limit": 228000,
+      "headcount": "1 + 1 + accountingStaff + grantsStaff + payrollStaff + 1 + rcStaff + analyticsStaff",
+      "salaries": "cfoSalary + controllerSalary + accountingSalaries + grantsSalaries + payrollSalaries + rcDirectorSalary + rcSalaries + analyticsSalaries",
+      "undocumented": "controllerOnly - controllerDocumented",
+      "ceoGap": "(ceoSalary - limit) * ceoGrantEffort",
+      "cfoGap": "(cfoSalary - limit) * cfoGrantEffort"
+    },
+    "parts": [
+      {
+        "id": "p1",
+        "kind": "calc",
+        "title": "The controller's span",
+        "prompt": "How many people report to the controller?",
+        "expr": "accountingStaff + grantsStaff + payrollStaff",
+        "expected": 8,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{accountingStaff|int}} + {{grantsStaff|int}} + {{payrollStaff|int}} = {{p1|int}} of the department's {{headcount|int}} people. Accounting, grants accounting and payroll all run through one person. The CFO has three direct reports: the controller, the revenue cycle director and the planning and analysis manager."
+      },
+      {
+        "id": "p2",
+        "kind": "calc",
+        "title": "What finance costs",
+        "prompt": "What does the finance department cost in a year, with fringe benefits and other costs?",
+        "expr": "(cfoSalary + controllerSalary + accountingSalaries + grantsSalaries + payrollSalaries + rcDirectorSalary + rcSalaries + analyticsSalaries) * (1 + financeFringeRate) + financeOtherCosts",
+        "expected": 3200000,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "Salaries of {{salaries|usd}} × (1 + {{financeFringeRate|pct0}}), plus {{financeOtherCosts|usd}} of other costs, is {{p2|usd}}."
+      },
+      {
+        "id": "p3",
+        "kind": "calc",
+        "title": "What only the controller knows",
+        "prompt": "What share of the year-end list is made up of tasks only the controller has done and that have no written procedure? Answer to one decimal place.",
+        "expr": "(controllerOnly - controllerDocumented) / closeTasks",
+        "expected": 0.175,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "({{controllerOnly|int}} − {{controllerDocumented|int}}) ÷ {{closeTasks|int}} = {{p3|pct1}}. That is {{undocumented|int}} tasks. This number is the size of the [[key-person risk]], and it is the one figure on the page the board can watch fall."
+      },
+      {
+        "id": "p4",
+        "kind": "calc",
+        "title": "Executive salary the grant cannot pay",
+        "prompt": "At the limit of {{limit|usd}}, how much of the chief executive's and the CFO's salaries, taken together, must be paid from funds that are not HHS award funds?",
+        "expr": "(ceoSalary - 228000) * ceoGrantEffort + (cfoSalary - 228000) * cfoGrantEffort",
+        "expected": 55800,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "Chief executive: ({{ceoSalary|usd}} − {{limit|usd}}) × {{ceoGrantEffort|pct0}} = {{ceoGap|usd}}. CFO: ({{cfoSalary|usd}} − {{limit|usd}}) × {{cfoGrantEffort|pct0}} = {{cfoGap|usd}}. Together {{p4|usd}}. Both people are paid in full; the question is only which funds pay."
+      },
+      {
+        "id": "p5",
+        "kind": "write",
+        "title": "The plan",
+        "prompt": "Write the one-page plan for the board. Show who is in finance and who reports to whom, where duties are kept apart and where a stand-in control is used, what the department costs, the main key-person risk, and who covers the CFO and the controller in the short term and the long term.",
+        "guidance": [
+          "Open with the shape of the department: headcount, the CFO's three direct reports, and what runs through the controller",
+          "Say what the department costs, and as a share of what",
+          "Name one place where duties are fully apart and one where a small team relies on a stand-in control, and who performs it",
+          "State the key-person risk with its number, and what will be done about it by when",
+          "Give two plans for each of the CFO and the controller: who covers tomorrow, and who is being prepared for the long term and what they still lack",
+          "Say who would oversee the auditors' work on the financial statements if the controller left",
+          "Tell rules apart from practice: what HRSA and the Uniform Guidance require, and what is Kestrel Bay's own choice",
+          "Say what you are asking the board to do, if anything. Remember which hires are the board's and which are not"
+        ],
+        "maxWords": 400
+      },
+      {
+        "id": "p6",
+        "kind": "checklist",
+        "title": "Before you send it",
+        "items": [
+          "Headcount and cost on the page match the figures you worked out",
+          "The board is not asked to approve the hiring of anyone but the chief executive",
+          "Every stand-in control names the person who performs it",
+          "The key-person risk has a number, an owner and a date",
+          "The short-term cover and the long-term successor are different plans, and each key role has both",
+          "Nothing suggests the audit firm could run the close or act as controller",
+          "Nothing says the salary limit caps what an executive is paid",
+          "Practice and Kestrel Bay's own choices are told apart from federal requirements",
+          "No one is named whose pay or performance the board should hear about in private",
+          "It fits on one page and a board member with no finance background could follow it"
+        ]
+      }
+    ],
+    "rubric": [
+      {
+        "criterion": "Describes the department accurately: headcount, reporting lines, cost, and what runs through the controller",
+        "weight": 2
+      },
+      {
+        "criterion": "Shows where duties are kept apart and where a stand-in control is used, with a named person for each",
+        "weight": 2
+      },
+      {
+        "criterion": "States the key-person risk with a figure, and a dated action that would reduce it",
+        "weight": 2
+      },
+      {
+        "criterion": "Gives both a short-term cover and a long-term successor for the CFO and the controller, and is honest about what each successor still lacks",
+        "weight": 3
+      },
+      {
+        "criterion": "Keeps the board's role right: the board hires the chief executive, approves the budget and reviews the audit; it does not hire the CFO or the controller",
+        "weight": 2
+      },
+      {
+        "criterion": "Tells federal requirements apart from typical practice and from Kestrel Bay's own choices",
+        "weight": 2
+      },
+      {
+        "criterion": "One page, plain words, and a clear statement of what the board is asked to do",
+        "weight": 1
+      }
+    ],
+    "tutor": "You are reviewing a learner's one-page finance organization and succession plan for the board of a fictional health center, Kestrel Bay Community Health Centers. The learner is practicing the work of a health center CFO.\n\nFacts: the finance department has {{headcount|int}} people and costs {{p2|usd}} a year. The CFO reports to the chief executive and has three direct reports: the controller, the revenue cycle director and the planning and analysis manager. The controller, {{controllerYears|int}} years in the job, runs accounting ({{accountingStaff|int}} people), grants accounting ({{grantsStaff|int}}) and payroll ({{payrollStaff|int}}). Of {{closeTasks|int}} year-end tasks, {{controllerOnly|int}} have only been done by the controller and {{undocumented|int}} of those have no written procedure. Payroll has only {{payrollStaff|int}} people, so it relies on a stand-in control: human resources enters new employees and pay rates, and the controller reviews every change.\n\nRules: HRSA's Compliance Manual, Chapter 11, requires sufficient key management staff with position descriptions, and Chapter 19 has the board approve the selection of the chief executive only. 2 CFR 200.303 requires effective internal control and points to GAO's Green Book, which covers segregation of duties (paragraphs 10.21 to 10.23) and succession and contingency plans (4.06 to 4.08). No federal rule requires a written succession plan from a health center. Use only federal rules; do not bring in state law. Kestrel Bay is fictional; do not compare it with any real health center.\n\nScore the plan against this rubric, one line per criterion:\n{{rubric}}\n\nThe learner's plan:\n{{response}}\n\nAfter the scores, name the single most important thing to fix and show one sentence rewritten. Then ask one question a board chair would ask after reading it. Keep your reply under 300 words."
+  }
+}
