@@ -69,7 +69,7 @@
       "topic": "The limit on salaries paid from HHS awards (Executive Level II) and the appropriations law that carries it",
       "lastChecked": "2026-12-06",
       "nextCheck": "2027-01-15",
-      "note": "HRSA's table shows the rate in force from January 1, 2026 through September 30, 2026 and had no later row on December 6, 2026. The federal pay scale usually changes each January. Check HRSA's table and the current appropriations law, update the rate in the two activities that use it, and recheck whether patient service revenue counts as funds that are not HHS award funds.",
+      "note": "HRSA's table shows the rate in force from January 1, 2026 through September 30, 2026 and had no later row on December 6, 2026; HRSA's fiscal year 2027 Service Area Competition notice gives the same rate. The federal pay scale usually changes each January. Check HRSA's table and the current appropriations law, update the rate in the two activities that use it, and recheck whether any HRSA source says in terms that program income may pay salary above the limit.",
       "affects": [
         "the-salary-limit",
         "the-bench-plan"
@@ -80,7 +80,7 @@
       "topic": "Government Auditing Standards (the Yellow Book)",
       "lastChecked": "2026-12-06",
       "nextCheck": "2027-03-31",
-      "note": "The 2024 revision applies to financial audits of periods beginning on or after December 15, 2025, which for a fiscal year starting in October means the year that began October 1, 2026. The paragraphs cited were read in the 2024 revision; the 2018 revision, which governs the audit of the year before, was not reread.",
+      "note": "The 2024 revision applies to financial audits of periods beginning on or after December 15, 2025, which for a fiscal year starting in October means the year that began October 1, 2026. The audit of fiscal year 2026 falls under the 2018 revision, and the controller scenario says so. The passages quoted were checked in both revisions on December 6, 2026 and read the same.",
       "affects": [
         "five-audit-beliefs",
         "two-weeks-before-fieldwork"

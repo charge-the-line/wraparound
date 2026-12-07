@@ -32,9 +32,9 @@
       "locator": "2 CFR § 200.303(a), (d)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "situation": "Suppose the new bond has been issued and it is six months into the first year in the new building.\n\nYour mid-year forecast is finished. A dispute with a drug manufacturer has cut payments at the contract pharmacies, and you expect [[net pharmacy margin]] to finish the year {{fall|usd}} below budget. On that forecast, debt service coverage for the year is {{stressed|x2}}. The loan agreement's first threshold is {{dscrCallIn|x2}}: below it, Kestrel Bay must hire an independent consultant. Default is at {{dscrDefault|x2}}, and the forecast stays above that.\n\nThe board meets on Thursday. On Monday the chief executive, Dr. Elena Morrow, reads your draft and comes to your office. \"Half of that pharmacy money will come back when the dispute settles. Show the shortfall as {{softenedFall|usd}}. That puts coverage at {{softened|x2}} and nobody panics. And take out the covenant slide. There is no reason to frighten the board over a consultant.\"\n\nYou are the CFO. ((practice)) The coverage thresholds and what follows from them come from Kestrel Bay's loan agreement, not from law. The people and details in this scenario are invented for the course.",
     "values": {

@@ -24,6 +24,10 @@
       "locator": "Paragraphs 3.73 to 3.81, 3.87, 3.88"
     },
     {
+      "ref": "gao-yellow-book-2018",
+      "locator": "Paragraphs 3.78, 3.87, 3.88 and the requirements on management's oversight of nonaudit services; the revision that governs the fiscal year 2026 audit"
+    },
+    {
       "ref": "hrsa-compliance-manual-ch11",
       "locator": "Chapter 11, Demonstrating Compliance and Related Considerations"
     },
@@ -40,9 +44,9 @@
       "locator": "2 CFR § 200.512(a)(1)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "situation": "It is the middle of November. Kestrel Bay's fiscal year ended on September 30, and the auditors start their fieldwork in {{noticeDays|int}} days.\n\nHelen Brandt, the controller, has just told you she is leaving for a job at a hospital system. She has been controller for {{controllerYears|int}} years. Her last day is the day before fieldwork begins.\n\nYou pull out the year-end close and audit list. It has {{closeTasks|int}} tasks. Helen is the only person who has ever done {{controllerOnly|int}} of them, among them the schedule of federal award spending, the reconciliation of the Medicare cost report to the ledger and the entries that close the year. Written procedures exist for {{controllerDocumented|int}} of the {{controllerOnly|int}}. The other {{undocumented|int}} are in Helen's head.\n\nHelen also performs two controls: she reviews the report of payroll changes before each payroll is released, and she approves each draw of federal cash. Dana Whitcomb, the senior of the two general ledger accountants, has helped Helen with the close for four years.\n\nYou are the CFO. The people and details in this scenario are invented for the course.",
     "values": {
@@ -92,7 +96,7 @@
             "guide": "What does an auditor conclude about management when a key departure is discovered and not disclosed?"
           }
         ],
-        "reveal": "Tell them early. The auditors plan their own staff around your schedules, and a controller's departure is something they would want to know in any case.\n\nWhat you cannot do is borrow their people to run your close. Under Government Auditing Standards, auditors who decide or change \"journal entries, account codes or classifications for transactions, or other accounting records for the entity without obtaining management's approval\" have impaired their independence, and management responsibilities performed by the auditors \"are impairments to independence.\" If the auditors cannot be independent, Kestrel Bay does not have an audit.\n\nOne more consequence. If the firm drafts the financial statements, it needs a person at Kestrel Bay with \"suitable skill, knowledge, or experience\" to oversee that work. That was Helen. Now it is you, and the firm will ask.\n\nThere is room in the calendar. The federal deadline for the audit package is the earlier of 30 calendar days after Kestrel Bay receives the auditor's report or nine months after the year ends. ((practice)) Loan agreements usually set their own, earlier date for audited statements; that date comes from the contract, so read it before agreeing to any delay."
+        "reveal": "Tell them early. The auditors plan their own staff around your schedules, and a controller's departure is something they would want to know in any case.\n\nWhat you cannot do is borrow their people to run your close. Under Government Auditing Standards, auditors who decide or change \"journal entries, account codes or classifications for transactions, or other accounting records for the entity without obtaining management's approval\" have impaired their independence, and management responsibilities performed by the auditors \"are impairments to independence.\" If the auditors cannot be independent, Kestrel Bay does not have an audit.\n\nWhich edition of the standards applies matters here. This is the audit of fiscal year 2026, which began on October 1, 2025. The 2024 revision of Government Auditing Standards applies to periods beginning on or after December 15, 2025, so this audit falls under the 2018 revision. The passages quoted in this scenario read the same in both.\n\nOne more consequence. If the firm drafts the financial statements, it needs a person at Kestrel Bay with \"suitable skill, knowledge, or experience\" to oversee that work. That was Helen. Now it is you, and the firm will ask.\n\nThere is room in the calendar. The federal deadline for the audit package is the earlier of 30 calendar days after Kestrel Bay receives the auditor's report or nine months after the year ends. ((practice)) Loan agreements usually set their own, earlier date for audited statements; that date comes from the contract, so read it before agreeing to any delay."
       },
       "n3": {
         "prompt": "Who covers the controller's work until a new one starts?",

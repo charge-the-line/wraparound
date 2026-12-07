@@ -1336,6 +1336,22 @@
       "citation": "HRSA Grants Policy Bulletin 2026-02E, March 30, 2026",
       "publisher": "Health Resources and Services Administration",
       "url": "https://www.hrsa.gov/sites/default/files/hrsa/grants/manage/gpb-2026-02e-legislative-mandates-grants-fy26.pdf"
+    },
+    {
+      "id": "hrsa-sac-nofo-fy27",
+      "kind": "agency-guidance",
+      "title": "Fiscal Year 2027 Service Area Competition, Notice of Funding Opportunity",
+      "citation": "HRSA-27-005, posted September 18, 2026",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.grants.gov/search-results-detail/363423"
+    },
+    {
+      "id": "gao-yellow-book-2018",
+      "kind": "agency-manual",
+      "title": "Government Auditing Standards (the Yellow Book), 2018 revision, technical update April 2021",
+      "citation": "U.S. Government Accountability Office, GAO-21-368G, April 2021",
+      "publisher": "U.S. Government Accountability Office",
+      "url": "https://www.gao.gov/products/gao-21-368g"
     }
   ]
 }

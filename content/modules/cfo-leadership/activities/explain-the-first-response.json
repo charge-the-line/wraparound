@@ -23,9 +23,9 @@
       "locator": "Chapter 11, Requirements and Demonstrating Compliance (position descriptions; a process for filling vacant positions)"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "audience": "Arlene, a retired charge nurse and Kestrel Bay patient who chairs the board's finance committee. She trained new nurses for twenty years and has little patience for managers who cannot say who is next in line.",
     "prompt": "Last month a payer sent Kestrel Bay a contract amendment with terms nobody in finance had seen before. Arlene noticed that the first analysis and the recommendation came from the controller, not from you. She asks: \"You're the CFO. Why did the controller answer that one? And if you were gone tomorrow, who could do your job?\" Answer her in plain words.\n\nBackground. The controller has been in the job {{controllerYears|int}} years and runs accounting, grants accounting and payroll. Until this year the controller's work was the routine: the close, the reconciliations, the audit schedules. New problems went to the CFO, and the controller took over each one only after the CFO had worked out what to do.\n\nThe federal internal control standards say management \"defines succession and contingency plans for key roles.\" A [[succession plan]] is about replacing people \"over the long term\"; management \"chooses succession candidates, and trains succession candidates to assume the key roles.\" A [[contingency plan]] is for a key role \"vacated without advance notice.\" HRSA's manual asks for position descriptions and, as necessary, a process for filling vacant key positions. Neither source says how to train a successor.\n\n((typical)) Handing a successor the first response to a new problem, and not only the routine that follows, is a common development practice. No rule requires it. What you delegate is the first analysis and a recommendation. The decision, and the answer for it, stay with you.",

@@ -24,9 +24,9 @@
       "locator": "Paragraphs 4.06 to 4.08, 5.07, 5.08, 10.21 to 10.23"
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "setup": "No federal rule says what a finance department should cost or how many people it needs. HRSA asks only for \"sufficient key personnel.\" Everything in this drill is management arithmetic, and the comparisons are an illustration.\n\nKestrel Bay's finance department:\n\n- CFO: {{cfoSalary|usd}}\n- Controller: {{controllerSalary|usd}}\n- Accounting, {{accountingStaff|int}} people ({{glStaff|int}} general ledger accountants and {{apStaff|int}} in accounts payable): {{accountingSalaries|usd}}\n- Grants accounting, {{grantsStaff|int}} people: {{grantsSalaries|usd}}\n- Payroll, {{payrollStaff|int}} people: {{payrollSalaries|usd}}\n- Revenue cycle director: {{rcDirectorSalary|usd}}\n- Revenue cycle, {{rcStaff|int}} people in billing, coding and collections: {{rcSalaries|usd}}\n- Financial planning and analysis, {{analyticsStaff|int}} people: {{analyticsSalaries|usd}}\n\nThat is {{headcount|int}} people and {{salaries|usd}} of salaries. Fringe benefits add {{financeFringeRate|pct0}} of salary. Other costs, including the audit fee of {{auditFee|usd}}, software and bank fees, are {{financeOtherCosts|usd}}. All of it sits inside Kestrel Bay's administration cost of {{adminCost|usd}}.\n\nAccounts payable handles {{invoices|int}} vendor invoices a year. A vendor offers software for {{apSoftwareCost|usd}} a year that reads and routes invoices and, the vendor says, cuts handling time by {{apTimeSaved|pct0}}.\n\n((typical)) Finance cost as a share of operating expenses, cost per invoice and cost to collect are common measures for comparing one year with another. Comparisons with other organizations are rough, because each counts different work as \"finance.\" The invoice count, the software price and the time saving are invented for this drill.",
     "inputs": [

@@ -46,9 +46,9 @@
       "locator": "Table: \"January 1, 2026 through September 30, 2026 (Executive Level II)\""
     }
   ],
-  "status": "checked",
+  "status": "verified",
   "checkedOn": "2026-12-06",
-  "lastVerified": null,
+  "lastVerified": "2026-12-06",
   "body": {
     "brief": "The board chair has asked for one page before the annual meeting: \"Who is in finance, who reports to whom, what does it cost us, and what happens if you or the controller walk out the door? One page. I will read it twice.\"\n\nKestrel Bay's finance department:\n\n- CFO, reporting to the chief executive: {{cfoSalary|usd}}\n- Controller, reporting to the CFO, {{controllerYears|int}} years in the job: {{controllerSalary|usd}}\n- Accounting, {{accountingStaff|int}} people, reporting to the controller: {{accountingSalaries|usd}}\n- Grants accounting, {{grantsStaff|int}} people, reporting to the controller: {{grantsSalaries|usd}}\n- Payroll, {{payrollStaff|int}} people, reporting to the controller: {{payrollSalaries|usd}}\n- Revenue cycle director, reporting to the CFO: {{rcDirectorSalary|usd}}\n- Revenue cycle, {{rcStaff|int}} people, reporting to the director: {{rcSalaries|usd}}\n- Financial planning and analysis, {{analyticsStaff|int}} people, reporting to the CFO: {{analyticsSalaries|usd}}\n\nFringe benefits add {{financeFringeRate|pct0}} of salary, and other finance costs are {{financeOtherCosts|usd}}. Of the {{closeTasks|int}} tasks on the year-end list, {{controllerOnly|int}} have only ever been done by the controller and {{controllerDocumented|int}} of those have a written procedure. The chief executive's salary is {{ceoSalary|usd}}, with {{ceoGrantEffort|pct0}} budgeted to the Section 330 grant; {{cfoGrantEffort|pct0}} of the CFO's salary is budgeted to it. The limit on salaries paid from HHS awards is a rate of {{limit|usd}} a year.\n\nWork out the figures first, then write the page, then check it. Use only Kestrel Bay's figures.\n\n((typical)) A written finance organization and succession plan is a common thing for a board to ask for. No federal rule requires this document. The rules behind it are narrower: HRSA asks for sufficient key management staff with position descriptions, the Uniform Guidance asks for effective internal control, and the federal internal control standards say management defines succession and contingency plans for key roles.",
     "uses": [
