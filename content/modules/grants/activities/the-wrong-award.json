@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "id": "the-wrong-award",
+  "type": "scenario",
+  "title": "The wrong award",
+  "summary": "At year end a salary turns out to have been charged to the wrong federal award for seven months. Fix it, and decide who needs to be told.",
+  "minutes": 15,
+  "difficulty": 3,
+  "objectives": [
+    "o4",
+    "o1"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr2-200-405",
+      "locator": "2 CFR § 200.405(a), (c)"
+    },
+    {
+      "ref": "cfr2-200-430",
+      "locator": "2 CFR § 200.430(g)(1)(vii)"
+    },
+    {
+      "ref": "cfr2-200-113",
+      "locator": "2 CFR § 200.113"
+    },
+    {
+      "ref": "cfr2-200-303",
+      "locator": "2 CFR § 200.303"
+    },
+    {
+      "ref": "cfr2-200-305",
+      "locator": "2 CFR § 200.305(b), (b)(1)"
+    },
+    {
+      "ref": "cfr2-200-410",
+      "locator": "2 CFR § 200.410"
+    },
+    {
+      "ref": "pms-returning-funds",
+      "locator": "\"Returning Principal\""
+    },
+    {
+      "ref": "cfr2-200-511",
+      "locator": "2 CFR § 200.511(a), (c)"
+    },
+    {
+      "ref": "usc-31-3729",
+      "locator": "31 U.S.C. § 3729(a)(1)(G), (b)(1)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "situation": "It is the second week of October and the books for the fiscal year are closing. Tomás Rivera, Kestrel Bay's grants accountant, brings you a reconciliation he does not like.\n\nIn March a behavioral health clinician moved from the HIV program to the school-based sites. Her payroll coding was never changed. For {{wrongMonths|int}} months her salary and fringe benefits, {{wrongMonthly|usd}} a month, went on charging the Ryan White award. That is {{wrongTotal|usd}} on an award her work no longer benefited. Cash for it was drawn from the Payment Management System along with everything else.\n\nHer work since March has been for the school-based health award. That award has {{schoolBudgetLeft|usd}} of unspent budget left for the year. Neither award's financial report for the year has been filed yet, and the auditors arrive next month.\n\nYou are the CFO. The people and details in this scenario are invented for the course.",
+    "values": {
+      "wrongTotal": "wrongMonthly * wrongMonths",
+      "ownFunds": "wrongMonthly * wrongMonths - schoolBudgetLeft"
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "Tomás asks what to do with the {{wrongTotal|usd}}.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Leave it. The Ryan White budget had room for it, the money went to patient care, and the award year is nearly over.",
+            "guide": "Which test decides where a cost belongs: whether the budget had room, or which award's work benefited?"
+          },
+          {
+            "id": "b",
+            "text": "Take all of it off the Ryan White award and charge it to the award and the funds her work actually benefited.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "Leave the past months and fix the coding from here on.",
+            "guide": "Fixing the coding stops the error growing. What is the status of the months already charged to an award that did not benefit?"
+          }
+        ],
+        "reveal": "The cost is allocable to the school-based award, because that is the work it paid for. It is not allocable to the Ryan White award, and a cost allocable to one award \"may not be charged to other Federal awards.\" Room in the budget and a good purpose do not change that.\n\nThe salary rules point the same way. Payroll coding set in advance is a budget estimate, allowed for interim charges on condition that it is reviewed after the fact and that \"all necessary adjustments\" are made so the final charge is \"accurate, allowable, and properly allocated.\" Tomás's reconciliation is that review, working late."
+      },
+      "n2": {
+        "prompt": "Where does the {{wrongTotal|usd}} go? The school-based award has {{schoolBudgetLeft|usd}} of budget left.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Charge {{schoolBudgetLeft|usd}} to the school-based award and the other {{ownFunds|usd}} to Kestrel Bay's own funds.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "text": "Charge all {{wrongTotal|usd}} to the school-based award and sort out the overrun with the state later.",
+            "guide": "An award pays up to its approved amount. What is Kestrel Bay doing if it charges and draws more than that?"
+          },
+          {
+            "id": "c",
+            "text": "Charge {{schoolBudgetLeft|usd}} to the school-based award and put the other {{ownFunds|usd}} on the Section 330 grant, which is large enough to absorb it.",
+            "guide": "The clinician's work benefited the school-based program. Why would a third federal award be a better home for the overflow than the Ryan White award was?"
+          }
+        ],
+        "reveal": "The whole cost belongs to the school-based program. The award pays for as much of it as its budget allows, {{schoolBudgetLeft|usd}}, and Kestrel Bay carries the remaining {{ownFunds|usd}} from its own funds. Moving the overflow to the Section 330 grant would repeat the original error with a different award: shifting a cost \"to overcome fund deficiencies\" is the regulation's own example of what is not allowed.\n\n((typical)) If the program truly needs more than the award provides, health centers commonly ask the funder for a budget change or more funds before the year ends, and do not absorb the cost in silence year after year. A cost the health center pays itself is still a cost of the program and should stay visible as one."
+      },
+      "n3": {
+        "prompt": "The ledger is corrected. The cash is not: {{wrongTotal|usd}} was drawn on the Ryan White award for a cost that has now left it. What about the cash?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Nothing. The cash was spent on a real salary.",
+            "guide": "Federal cash is drawn against a particular award's allowable costs. After the correction, do the Ryan White award's draws still match its costs?"
+          },
+          {
+            "id": "b",
+            "text": "Bring the Ryan White draws back into line with its corrected costs: reduce the next draw by the excess or return it through the Payment Management System, and request the school-based share from the state.",
+            "best": true,
+            "next": "n4"
+          },
+          {
+            "id": "c",
+            "text": "Wait and settle it when the award closes out in a later year.",
+            "guide": "How long does the Grants Policy Statement say drawn cash may be held before it is paid out for the award's costs?"
+          }
+        ],
+        "reveal": "After the correction, Kestrel Bay has drawn {{wrongTotal|usd}} more on the Ryan White award than the award's costs support. That is federal cash on hand with no cost behind it, and the rule is that advances are held only for immediate needs. The Payment Management System takes returns of principal, identified by account and award.\n\n((typical)) Where an award still has allowable costs to pay, health centers commonly clear a small excess by drawing that much less the next time, and return the cash outright when there is nothing left to offset it against. Either way the financial report for the year is filed on the corrected figures, and the working papers show what was found, when, and what was done."
+      },
+      "n4": {
+        "prompt": "Last question from Tomás: \"Who do we tell?\"",
+        "choices": [
+          {
+            "id": "a",
+            "text": "No one. It is fixed, and raising it only invites questions.",
+            "guide": "The auditors will test payroll charged to federal awards. Would you prefer they hear about a seven-month coding error from you or find the correcting entry themselves?"
+          },
+          {
+            "id": "b",
+            "text": "Report it to the HHS Office of Inspector General as a violation under the mandatory disclosure rule.",
+            "guide": "Read what triggers that rule: credible evidence of what kinds of violation? Does a payroll code that nobody updated meet it?"
+          },
+          {
+            "id": "c",
+            "text": "Document it, tell the auditors and the audit committee, tell the funders' grants contacts as part of correcting the reports and draws, and fix the control that failed.",
+            "best": true,
+            "next": "end"
+          }
+        ],
+        "reveal": "The mandatory disclosure rule is narrower than its name. It applies when an organization \"has credible evidence of the commission of a violation of Federal criminal law involving fraud, conflict of interest, bribery, or gratuity violations\" or a violation of the civil False Claims Act. A payroll code that was not updated, found by Kestrel Bay's own review and corrected before any report was filed, is an error, not evidence of fraud. The answer would change if someone had moved the cost on purpose, or if Kestrel Bay found the error and chose to keep the money: knowingly keeping federal funds it is not entitled to is the kind of conduct the False Claims Act reaches. Covered Entity takes that up.\n\n((typical)) Health centers commonly tell their auditors about an error like this before fieldwork, report it to the audit committee, and explain the corrected draw to the grants management contact at each funder. No rule read for this course requires a separate notice to HRSA for a corrected error of this kind; this is the course's reading, and a health center should check its own award terms.\n\nThe control matters as much as the entry. A federal award recipient must maintain effective internal control over its awards. Here a staffing change did not reach payroll, and nobody compared charges with actual work for seven months."
+      }
+    },
+    "debrief": "An honest error, found late, handled properly.\n\n- **Benefit decides.** The cost left the Ryan White award because the work did not benefit it. Budget room is not a reason to charge an award.\n- **Overflow is not another award's problem.** What the right award could not pay, Kestrel Bay paid: {{ownFunds|usd}} of its own funds.\n- **Cash follows cost.** Correcting the ledger is half the job. The draw has to be corrected too.\n- **Disclosure has levels.** Tell the people who rely on the numbers: auditors, the audit committee, the funders' grants contacts. The formal disclosure to the Inspector General is for credible evidence of fraud and similar violations, and keeping money you know is not yours can turn an error into one.\n- **Fix the cause.** A review of payroll charges against actual work each quarter, not once a year, would have caught this in June at less than half the size.\n\nIf the auditors had found it first, the same {{wrongTotal|usd}} would likely have been a questioned cost and a finding on internal control, with a corrective action plan to write. Consumer Majority covers how those reach the board."
+  }
+}

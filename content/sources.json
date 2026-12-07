@@ -1024,6 +1024,230 @@
       "citation": "HRSA, OMB No. 0915-0285, expiration date June 30, 2029",
       "publisher": "Health Resources and Services Administration",
       "url": "https://bphc.hrsa.gov/sites/default/files/bphc/about/form5c.pdf"
+    },
+    {
+      "id": "cfr2-200-1",
+      "kind": "regulation",
+      "title": "Definitions (Uniform Guidance), including equipment, supply, modified total direct cost, program income, subaward and subrecipient",
+      "citation": "2 CFR § 200.1",
+      "publisher": "Office of Management and Budget",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.1"
+    },
+    {
+      "id": "cfr2-200-113",
+      "kind": "regulation",
+      "title": "Mandatory disclosures",
+      "citation": "2 CFR § 200.113",
+      "publisher": "Office of Management and Budget",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.113"
+    },
+    {
+      "id": "cfr2-200-302",
+      "kind": "regulation",
+      "title": "Financial management",
+      "citation": "2 CFR § 200.302",
+      "publisher": "Office of Management and Budget",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.302"
+    },
+    {
+      "id": "cfr2-200-305",
+      "kind": "regulation",
+      "title": "Federal payment",
+      "citation": "2 CFR § 200.305",
+      "publisher": "Office of Management and Budget",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.305"
+    },
+    {
+      "id": "cfr2-200-307",
+      "kind": "regulation",
+      "title": "Program income",
+      "citation": "2 CFR § 200.307",
+      "publisher": "Office of Management and Budget",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.307"
+    },
+    {
+      "id": "cfr2-200-313",
+      "kind": "regulation",
+      "title": "Equipment",
+      "citation": "2 CFR § 200.313",
+      "publisher": "Office of Management and Budget",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.313"
+    },
+    {
+      "id": "cfr2-200-314",
+      "kind": "regulation",
+      "title": "Supplies",
+      "citation": "2 CFR § 200.314",
+      "publisher": "Office of Management and Budget",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.314"
+    },
+    {
+      "id": "cfr2-200-331",
+      "kind": "regulation",
+      "title": "Subrecipient and contractor determinations",
+      "citation": "2 CFR § 200.331",
+      "publisher": "Office of Management and Budget",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.331"
+    },
+    {
+      "id": "cfr2-200-332",
+      "kind": "regulation",
+      "title": "Requirements for pass-through entities",
+      "citation": "2 CFR § 200.332",
+      "publisher": "Office of Management and Budget",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.332"
+    },
+    {
+      "id": "cfr2-200-403",
+      "kind": "regulation",
+      "title": "Factors affecting allowability of costs",
+      "citation": "2 CFR § 200.403",
+      "publisher": "Office of Management and Budget",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+    },
+    {
+      "id": "cfr2-200-404",
+      "kind": "regulation",
+      "title": "Reasonable costs",
+      "citation": "2 CFR § 200.404",
+      "publisher": "Office of Management and Budget",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.404"
+    },
+    {
+      "id": "cfr2-200-405",
+      "kind": "regulation",
+      "title": "Allocable costs",
+      "citation": "2 CFR § 200.405",
+      "publisher": "Office of Management and Budget",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.405"
+    },
+    {
+      "id": "cfr2-200-410",
+      "kind": "regulation",
+      "title": "Collection of unallowable costs",
+      "citation": "2 CFR § 200.410",
+      "publisher": "Office of Management and Budget",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.410"
+    },
+    {
+      "id": "cfr2-200-413",
+      "kind": "regulation",
+      "title": "Direct costs",
+      "citation": "2 CFR § 200.413",
+      "publisher": "Office of Management and Budget",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.413"
+    },
+    {
+      "id": "cfr2-200-414",
+      "kind": "regulation",
+      "title": "Indirect costs",
+      "citation": "2 CFR § 200.414",
+      "publisher": "Office of Management and Budget",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.414"
+    },
+    {
+      "id": "cfr2-200-430",
+      "kind": "regulation",
+      "title": "Compensation: personal services",
+      "citation": "2 CFR § 200.430",
+      "publisher": "Office of Management and Budget",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.430"
+    },
+    {
+      "id": "cfr2-200-439",
+      "kind": "regulation",
+      "title": "Equipment and other capital expenditures",
+      "citation": "2 CFR § 200.439",
+      "publisher": "Office of Management and Budget",
+      "url": "https://www.ecfr.gov/current/title-2/section-200.439"
+    },
+    {
+      "id": "fr-89-80055",
+      "kind": "federal-register",
+      "title": "Health and Human Services Adoption of the Uniform Administrative Requirements, Cost Principles, and Audit Requirements for Federal Awards (interim final rule)",
+      "citation": "89 Fed. Reg. 80055 (October 2, 2024)",
+      "publisher": "U.S. Department of Health and Human Services",
+      "url": "https://www.federalregister.gov/citation/89-FR-80055"
+    },
+    {
+      "id": "usc-300ff-51",
+      "kind": "statute",
+      "title": "Public Health Service Act, Section 2651: Establishment of a program (Ryan White Part C, early intervention services)",
+      "citation": "42 U.S.C. § 300ff-51",
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap6A-subchapXXIV-partC-subparti-sec300ff-51.htm"
+    },
+    {
+      "id": "usc-300ff-64",
+      "kind": "statute",
+      "title": "Public Health Service Act, Section 2664: Additional required agreements (Ryan White Part C)",
+      "citation": "42 U.S.C. § 300ff-64",
+      "publisher": "U.S. Government Publishing Office, United States Code, 2024 Edition",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap6A-subchapXXIV-partC-subpartii-sec300ff-64.htm"
+    },
+    {
+      "id": "hab-pcn-15-01",
+      "kind": "agency-guidance",
+      "title": "Policy Clarification Notice 15-01: Treatment of Costs under the 10% Administrative Cap for Ryan White HIV/AIDS Program Parts A, B, C, and D",
+      "citation": "HRSA HIV/AIDS Bureau, PCN 15-01, as posted on the Policy Notices page (page last reviewed January 2026)",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://ryanwhite.hrsa.gov/sites/default/files/ryanwhite/grants/pcn-15-01.pdf"
+    },
+    {
+      "id": "hab-pcn-15-03",
+      "kind": "agency-guidance",
+      "title": "Policy Clarification Notice 15-03: Clarifications Regarding the Ryan White HIV/AIDS Program and Program Income",
+      "citation": "HRSA HIV/AIDS Bureau, PCN 15-03, as posted on the Policy Notices page (page last reviewed January 2026)",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://ryanwhite.hrsa.gov/sites/default/files/ryanwhite/grants/pcn-15-03-program-income.pdf"
+    },
+    {
+      "id": "hab-pcn-21-02",
+      "kind": "agency-guidance",
+      "title": "Policy Clarification Notice 21-02: Determining Client Eligibility & Payor of Last Resort in the Ryan White HIV/AIDS Program",
+      "citation": "HRSA HIV/AIDS Bureau, PCN 21-02, as posted on the Policy Notices page (page last reviewed January 2026)",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://ryanwhite.hrsa.gov/sites/default/files/ryanwhite/grants/pcn-21-02-determining-eligibility-polr.pdf"
+    },
+    {
+      "id": "hhs-gps-2025",
+      "kind": "agency-guidance",
+      "title": "HHS Grants Policy Statement, Version 2.0",
+      "citation": "HHS Grants Policy Statement, effective October 1, 2025",
+      "publisher": "U.S. Department of Health and Human Services",
+      "url": "https://www.hhs.gov/grants-contracts/grants/grants-policies-regulations/grants-policy-statement/index.html"
+    },
+    {
+      "id": "hrsa-general-terms-fy27",
+      "kind": "agency-guidance",
+      "title": "FY 2027 HRSA General Terms and Conditions",
+      "citation": "HRSA, dated October 30, 2026",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.hrsa.gov/sites/default/files/hrsa/grants/manage/fy27-hrsa-general-terms-conditions.pdf"
+    },
+    {
+      "id": "hrsa-gpb-2025-03e",
+      "kind": "agency-guidance",
+      "title": "Grants Policy Bulletin 2025-03E: Adopting 2 CFR Part 200 and the HHS Grants Policy Statement",
+      "citation": "HRSA Grants Policy Bulletin 2025-03E",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://www.hrsa.gov/sites/default/files/hrsa/grants/manage/gpb-2025-03e-adopting-2-cfr-part-200-and-hhs-gps.pdf"
+    },
+    {
+      "id": "pms-returning-funds",
+      "kind": "agency-guidance",
+      "title": "Payment Management Services: Returning Funds/Interest (web page)",
+      "citation": "HHS Program Support Center, Payment Management Services, as posted December 6, 2026",
+      "publisher": "U.S. Department of Health and Human Services",
+      "url": "https://pms.psc.gov/grant-recipients/returning-funds-interest.html"
+    },
+    {
+      "id": "hrsa-compliance-manual-ch12",
+      "kind": "agency-manual",
+      "title": "Health Center Program Compliance Manual, Chapter 12: Contracts and Subawards",
+      "citation": "HRSA Bureau of Primary Health Care, page last reviewed December 2025",
+      "publisher": "Health Resources and Services Administration",
+      "url": "https://bphc.hrsa.gov/compliance/compliance-manual/chapter12"
     }
   ]
 }

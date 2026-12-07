@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "id": "five-grant-beliefs",
+  "type": "gap-check",
+  "title": "Five grant beliefs",
+  "summary": "Five statements about equipment, time records, interest, indirect rates and Ryan White funds that sound right and are worth testing.",
+  "minutes": 10,
+  "difficulty": 2,
+  "objectives": [
+    "o1",
+    "o2",
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "rule",
+  "sources": [
+    {
+      "ref": "cfr2-200-1",
+      "locator": "2 CFR § 200.1, \"Equipment\", \"Supply\", \"Program income\""
+    },
+    {
+      "ref": "cfr2-200-313",
+      "locator": "2 CFR § 200.313(e)"
+    },
+    {
+      "ref": "cfr2-200-314",
+      "locator": "2 CFR § 200.314(a)"
+    },
+    {
+      "ref": "cfr2-200-439",
+      "locator": "2 CFR § 200.439(b)(1), (2)"
+    },
+    {
+      "ref": "cfr2-200-430",
+      "locator": "2 CFR § 200.430(g)(1)(vii)"
+    },
+    {
+      "ref": "cfr2-200-305",
+      "locator": "2 CFR § 200.305(b)(11), (12)"
+    },
+    {
+      "ref": "cfr2-200-414",
+      "locator": "2 CFR § 200.414(f)"
+    },
+    {
+      "ref": "usc-300ff-64",
+      "locator": "42 U.S.C. § 300ff-64(f)(1)"
+    },
+    {
+      "ref": "hab-pcn-21-02",
+      "locator": "\"Payor of Last Resort\""
+    },
+    {
+      "ref": "fr-89-80055",
+      "locator": "89 Fed. Reg. 80055, Section II (provisions adopted October 1, 2024)"
+    },
+    {
+      "ref": "hrsa-gpb-2025-03e",
+      "locator": "Appendix 1"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "intro": "Answer quickly, from what you already believe. The feedback is about your thinking, not your score.\n\nOne piece of background. The Uniform Guidance was revised in 2024. HHS applied eight of the changes to its awards on October 1, 2024, among them higher dollar lines for equipment and supplies and a higher de minimis indirect rate, and adopted the rest on October 1, 2025.",
+    "values": {
+      "threshold": 10000,
+      "oldThreshold": 5000,
+      "keep": 500
+    },
+    "questions": [
+      {
+        "q": "The federal line between equipment and supplies is now {{threshold|usd}}. So the {{sterilizerCost|usd}} sterilizer Kestrel Bay bought with award funds is a supply.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You took the federal figure as the whole rule. Equipment is tangible property with a useful life over one year and a per-unit cost at or above \"the lesser of the capitalization level established by the recipient or subrecipient for financial statement purposes, or\" {{threshold|usd}}. Kestrel Bay capitalizes at {{capitalizationLevel|usd}}, so for Kestrel Bay the line is {{capitalizationLevel|usd}} and the sterilizer is equipment. It gets tagged, inventoried and left out of the indirect cost base. The higher federal line helps only an organization that raises its own."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You read the definition to the end. The line is the lesser of the organization's own capitalization level and {{threshold|usd}}. Kestrel Bay capitalizes at {{capitalizationLevel|usd}}, so the sterilizer is equipment. The federal figure rose from {{oldThreshold|usd}}; whether Kestrel Bay should raise its own level to match is an accounting policy decision for the board's audit and finance committees, not something the rule did for it."
+          }
+        ]
+      },
+      {
+        "q": "The approved budget shows a manager spending half her time on the school-based award. Charging half her salary to that award all year is supported by the budget.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are treating the funder's approval of a plan as proof of what happened. Budget estimates \"alone do not qualify as support for charges to Federal awards.\" They may be used for interim charges only if someone reviews them after the fact against the work actually done and adjusts. One Cost, Several Awards works an example."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know a plan from a record. The budget may drive interim charges through the year. The final charge has to rest on records of the work performed, and significant changes in the work have to be picked up and entered."
+          }
+        ]
+      },
+      {
+        "q": "Interest that federal cash earns while it sits in Kestrel Bay's bank account is program income, and Kestrel Bay can spend it on the program.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are reasoning that money earned because of the award belongs to the program. The definition says otherwise: \"Interest earned on advances of Federal funds is not program income.\" Kestrel Bay may keep up to {{keep|usd}} a year for administrative expenses and must send the rest back each year through the Payment Management System. Draw Only What You Need works the figures."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know interest on advances has its own rule. Up to {{keep|usd}} a year may be kept for administrative expenses; the rest goes back. The better answer is to have very little of it, by not drawing cash early."
+          }
+        ]
+      },
+      {
+        "q": "An organization that elects the de minimis indirect rate does not have to document how it arrived at the rate.",
+        "options": [
+          {
+            "text": "True",
+            "correct": true,
+            "shows": "You know what the rate is for. \"The de minimis rate does not require documentation to justify its use and may be used indefinitely.\" What still has to be right is everything around it: the base it is applied to, charging each kind of cost consistently as direct or indirect, and using the rate on all federal awards until a rate is negotiated."
+          },
+          {
+            "text": "False",
+            "correct": false,
+            "shows": "You expect every charge to need its own proof, which is a sound instinct elsewhere. Here the regulation makes an exception: \"The de minimis rate does not require documentation to justify its use and may be used indefinitely.\" The base still has to be computed correctly, and costs still have to be treated consistently."
+          }
+        ]
+      },
+      {
+        "q": "Ryan White funds may pay for a service only to the extent that no insurer or other health benefits program has paid for it or can reasonably be expected to.",
+        "options": [
+          {
+            "text": "True",
+            "correct": true,
+            "shows": "You know the grant comes last. The statute bars using the grant \"to make payment for any such service to the extent that payment has been made, or can reasonably be expected to be made\" under an insurance policy or a federal or state health benefits program. The words \"to the extent\" matter: where coverage pays part, the grant can pay the rest. The statute excepts programs of the Indian Health Service."
+          },
+          {
+            "text": "False",
+            "correct": false,
+            "shows": "You may be thinking that a grant for HIV care simply pays for HIV care. It pays last. The statute bars payment \"to the extent that payment has been made, or can reasonably be expected to be made\" by insurance or a federal or state health benefits program, which is why the HIV program bills coverage first. Explain Payer of Last Resort takes this further."
+          }
+        ]
+      }
+    ]
+  }
+}

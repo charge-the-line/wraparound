@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0 (Phase 2i, awaiting the owner's review)
+
+- Drawdown (Grants): first 10 activities, federal only, all `checked`. Built on 2 CFR part 200 as revised in 2024 and adopted by HHS at 2 CFR part 300.
+- Kestrel Bay's other grants and contracts split into five named awards, with a Ryan White budget, an indirect cost approach and worked examples, tied to the existing grants line and the existing federal awards total. These figures await the owner's approval.
+- The validator and the tests recompute the award totals, the indirect cost base and cap, the cash figures and the program income figures.
+- The Kestrel Bay figures page shows the new grants section.
+
 ## 0.8.0 (Phase 2h, released December 6, 2026)
 
 - Scope of Project (FQHC Foundations): first 10 activities, federal only. All ten verified by the owner on December 6, 2026. It is the first module in the course order and points forward to the others by name.

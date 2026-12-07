@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "id": "four-tests-for-a-cost",
+  "type": "concept",
+  "title": "Four tests for a cost",
+  "summary": "Before a cost goes on a federal award it has to pass four tests: allowable, allocable, reasonable and consistently treated.",
+  "minutes": 10,
+  "difficulty": 1,
+  "objectives": [
+    "o1"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "rule",
+  "sources": [
+    {
+      "ref": "cfr2-200-403",
+      "locator": "2 CFR § 200.403(a)-(g)"
+    },
+    {
+      "ref": "cfr2-200-404",
+      "locator": "2 CFR § 200.404"
+    },
+    {
+      "ref": "cfr2-200-405",
+      "locator": "2 CFR § 200.405(a), (c)"
+    },
+    {
+      "ref": "cfr2-200-413",
+      "locator": "2 CFR § 200.413(a), (c)"
+    },
+    {
+      "ref": "cfr2-300-106",
+      "locator": "2 CFR § 300.106"
+    },
+    {
+      "ref": "fr-89-80055",
+      "locator": "89 Fed. Reg. 80055, \"Dates\" and Section II"
+    },
+    {
+      "ref": "usc-300ff-64",
+      "locator": "42 U.S.C. § 300ff-64(g)(3)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "idea": "A federal award is not a pot of money to be spent on good things. It pays only for costs that are allowed, that belong to it, that are sensible in amount, and that are handled the same way every time.",
+    "explain": "The rules are the federal cost principles, in the Uniform Guidance at 2 CFR part 200. Since October 1, 2025 they reach every HHS award through 2 CFR part 300, where HHS \"adopts the Office of Management and Budget (OMB) guidance in 2 CFR part 200.\" The older HHS rule, 45 CFR part 75, has been repealed. Training material that still cites it is out of date.\n\nA cost has to pass four tests. People run them together, and they are different questions.\n\n- **Allowable.** Is this kind of cost permitted at all? The cost must fit the cost principles and the award's own terms, and it must be \"adequately documented.\" An award can be stricter than the general rules.\n- **Allocable.** Does it belong to this award? An [[allocable cost]] is defined by benefit: \"A cost is allocable to a Federal award or other cost objective if the cost is assignable to that Federal award or other cost objective in accordance with the relative benefits received.\" The test is who benefited, not which budget has room.\n- **Reasonable.** Is the amount sensible? \"A cost is reasonable if it does not exceed an amount that a prudent person would incur under the circumstances prevailing when the decision was made to incur the cost.\"\n- **Consistently treated.** Is it handled the same way everywhere? A cost must \"be accorded consistent treatment\": it cannot go on an award as a direct cost if the same kind of cost, for the same purpose, is already being recovered as an [[indirect cost]].\n\nA cost that fails any one test stays off the award, however worthy it is.",
+    "everyday": "A parent gives a college student a card \"for school expenses.\" Textbooks pass. A concert ticket fails the first test: not that kind of cost. A roommate's textbooks fail the second: a fine thing to buy, for someone else's benefit. A textbook bought new at three times the used price, with the used copy on the same shelf, fails the third. And charging the card for a bus pass while also collecting the parent's monthly travel allowance fails the fourth: the same cost, recovered twice.",
+    "inPractice": "Kestrel Bay holds a Ryan White award of {{rwAward|usd}} for HIV care. Four charges are proposed.\n\n- **The HIV program's nurse case manager.** Her time is spent on the program's patients, her pay matches the scale for every nurse, and her time records show it. Passes all four.\n- **A behavioral health clinician who works at the school-based sites.** The Ryan White budget has room and the school-based award does not. It fails the allocable test. The regulation says so directly: a cost allocable to one award \"may not be charged to other Federal awards (for example, to overcome fund deficiencies ...).\"\n- **Rent of {{rwRent|usd}} for the leased clinic space the HIV program uses.** Allowable and allocable. Whether it is reasonable depends on what comparable space costs: the regulation lists \"market prices for comparable costs for the geographic area\" among the things to weigh.\n- **{{rwDirectAdmin|usd}} for the share of a grants accountant's time spent on this award.** The rest of the finance office is an indirect cost. Charging one accountant directly is permitted only if the work is integral to the award, the person can be specifically identified with it, and the cost is \"not also recovered as indirect costs.\" It also counts against a limit in the Ryan White statute: no more than 10 percent of the grant for administrative expenses. The award's own terms are part of the first test.",
+    "values": {},
+    "checks": [
+      {
+        "q": "The dental program is over budget in September and the Ryan White award has unspent funds. A manager proposes charging a month of dental supplies to the Ryan White award. Which test does that fail first?",
+        "options": [
+          {
+            "text": "Reasonable: the supplies cost too much.",
+            "correct": false
+          },
+          {
+            "text": "Allocable: the supplies did not benefit the Ryan White program.",
+            "correct": true
+          },
+          {
+            "text": "None: unspent funds may be used for any health center purpose.",
+            "correct": false
+          }
+        ],
+        "why": "Nothing suggests the price was wrong. The trouble is whose benefit the supplies served. A cost follows the benefit, and the regulation specifically rules out moving a cost to another federal award to cover a shortfall."
+      },
+      {
+        "q": "Kestrel Bay recovers its finance office through an indirect cost charge. It then also bills part of the controller's salary directly to an award. What is the problem?",
+        "options": [
+          {
+            "text": "Consistent treatment: the same kind of cost would be recovered twice, once directly and once through the indirect charge.",
+            "correct": true
+          },
+          {
+            "text": "Allowable: salaries of finance staff can never be charged to an award.",
+            "correct": false
+          },
+          {
+            "text": "Nothing, as long as the controller keeps a timesheet.",
+            "correct": false
+          }
+        ],
+        "why": "Finance salaries can be charged, usually as indirect costs. What the rules forbid is treating like costs differently so that one is paid for twice. A timesheet documents the time; it does not cure the double recovery."
+      },
+      {
+        "q": "A cost is on the list of permitted costs, benefits only the award, and is priced fairly. The only record of it is a line on a credit card statement. Can it stay on the award?",
+        "options": [
+          {
+            "text": "Yes. It passes all four tests.",
+            "correct": false
+          },
+          {
+            "text": "No. To be allowable a cost must also be adequately documented.",
+            "correct": true
+          },
+          {
+            "text": "Yes, if the amount is small.",
+            "correct": false
+          }
+        ],
+        "why": "Documentation is part of the allowable test itself. A cost that cannot be shown to be what it claims to be is treated as if it were not. This is the most common way a sound cost becomes a questioned one in an audit."
+      }
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "id": "partner-or-vendor",
+  "type": "scenario",
+  "title": "Partner or vendor",
+  "summary": "A community organization will receive part of the Ryan White award. Decide whether it is a subrecipient or a contractor, and what follows from the answer.",
+  "minutes": 15,
+  "difficulty": 3,
+  "objectives": [
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr2-200-331",
+      "locator": "2 CFR § 200.331, (a), (b)"
+    },
+    {
+      "ref": "cfr2-200-332",
+      "locator": "2 CFR § 200.332(a), (b), (b)(4), (c), (e), (g)"
+    },
+    {
+      "ref": "cfr2-200-1",
+      "locator": "2 CFR § 200.1, \"Subaward\", \"Subrecipient\", \"Contractor\", \"Pass-through entity\""
+    },
+    {
+      "ref": "hab-pcn-15-01",
+      "locator": "\"RWHAP Parts C and D Subrecipients\""
+    },
+    {
+      "ref": "hab-pcn-15-03",
+      "locator": "\"Use of Program Income\""
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch12",
+      "locator": "\"Requirements\": \"Subawards: Monitoring and Management\""
+    },
+    {
+      "ref": "cfr2-200-414",
+      "locator": "2 CFR § 200.414(d), (f)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "situation": "Kestrel Bay's Ryan White budget includes {{rwSubaward|usd}} for Second Tide Outreach, a small nonprofit in Port Ellis. Under the draft agreement Second Tide will find people with HIV who have fallen out of care, decide which of them meet the Ryan White eligibility rules, bring them back into care, and report its results against the program's goals. Second Tide and Port Ellis are invented for the course.\n\nThe same budget has {{rwServices|usd}} for a commercial laboratory that runs tests for Kestrel Bay and for many other clinics at its published prices.\n\nThe program director sends you both agreements. The Second Tide one is titled \"Professional Services Contract,\" drafted from the template Kestrel Bay uses for vendors. \"They're both contracts,\" she says. \"Can you just sign them?\"\n\nYou are the CFO.",
+    "values": {
+      "firstSubaward": 50000,
+      "outOfBase": "rwSubaward - firstSubaward"
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "prompt": "What is Second Tide: a contractor or a [[subrecipient]]?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A contractor. The agreement is titled a contract, and that is what the parties intended.",
+            "guide": "What does the regulation say counts for more: the form of the agreement or the substance of the relationship?"
+          },
+          {
+            "id": "b",
+            "text": "A subrecipient. It decides who is eligible, makes program decisions and is measured against the program's goals. It is carrying out part of the award.",
+            "best": true,
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "text": "A contractor. It is being paid to perform a service, just as the laboratory is.",
+            "guide": "Compare what each one does. Which of them decides who gets federal assistance and is answerable for the program's rules?"
+          }
+        ],
+        "reveal": "Kestrel Bay has to make the call case by case, and \"the substance of the relationship is more important than the form of the agreement.\" The definition of a subaward says it can be made through any form of legal agreement, \"including an agreement the pass-through entity considers a contract.\"\n\nThe regulation lists the marks of each. A subrecipient determines who is eligible for the federal assistance, has its performance measured against the objectives of the federal program, is responsible for programmatic decision-making, must follow the program's requirements, and uses the funds to carry out a program for a public purpose. A contractor provides goods and services within its normal business, to many purchasers, in a competitive market, and is not subject to the program's compliance requirements. Second Tide fits the first list. The laboratory fits the second. No one factor decides; the regulation calls for judgment, and Kestrel Bay should write its reasoning down."
+      },
+      "n2": {
+        "prompt": "So Kestrel Bay is a [[pass-through entity]] for Second Tide. What has to happen before the agreement is signed?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Nothing more than for a vendor: agree a price and a scope of work.",
+            "guide": "A subrecipient takes on the federal award's rules. How would Second Tide know which award, which rules and how much federal money?"
+          },
+          {
+            "id": "b",
+            "text": "Confirm Second Tide is not excluded from federal funds, assess its risk, and write the agreement as a subaward that identifies the federal award and passes down its requirements.",
+            "best": true,
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "text": "Ask HRSA to pay Second Tide directly so that Kestrel Bay is not responsible for it.",
+            "guide": "The award was made to Kestrel Bay. Who is answerable to HRSA for every dollar of it, including dollars passed on?"
+          }
+        ],
+        "reveal": "A pass-through entity must verify that the subrecipient is not suspended, debarred or otherwise excluded, which includes checking SAM.gov. It must make sure the subaward \"is clearly identified to the subrecipient as a subaward\" and carries the required information: the federal award's identification, the amounts, the requirements that come with the money, an indirect cost rate, a right of access to records, and closeout terms. And it must evaluate the subrecipient's \"fraud risk and risk of noncompliance\" to decide how closely to monitor.\n\nHRSA's Compliance Manual applies the same steps to subawards under the health center award and adds one: HRSA's approval of the subaward. For this Ryan White award, check the award's own terms for what HRSA must approve.\n\nThe vendor template does none of this. The agreement needs rewriting, not retitling."
+      },
+      "n3": {
+        "prompt": "Second Tide's director asks for 25 percent on top of its direct costs for overhead. Second Tide has no indirect cost rate negotiated with the federal government. What do you offer?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Nothing. Overhead is Second Tide's own business, and a subrecipient is not entitled to any.",
+            "guide": "Look at what the pass-through rules list as required content of every subaward. Is an indirect cost rate on the list?"
+          },
+          {
+            "id": "b",
+            "text": "Either a rate Kestrel Bay negotiates with Second Tide from its actual costs, or the de minimis rate of up to 15 percent of its modified total direct costs.",
+            "best": true,
+            "next": "n4"
+          },
+          {
+            "id": "c",
+            "text": "The 25 percent, as long as the total stays inside the {{rwSubaward|usd}}.",
+            "guide": "Staying inside the total answers whether the award can afford it. What would support 25 percent as the right rate?"
+          }
+        ],
+        "reveal": "Every subaward must state an indirect cost rate. If the subrecipient has a rate negotiated with the federal government, the pass-through entity must accept it. If not, the rate is either one the two negotiate or the [[de minimis rate]]. An unsupported 25 percent is neither.\n\nTwo Ryan White points. The statute's 10 percent limit on administrative expenses applies to Kestrel Bay as the Part C recipient. HRSA's notice says the limit \"does not apply to subrecipients under Parts C and D,\" and that the recipient is responsible for ensuring that a subrecipient's administrative costs are allowable, reasonable and allocable. And on Kestrel Bay's own books, only the first {{firstSubaward|usd}} of the subaward counts in the base for its indirect charge; the other {{outOfBase|usd}} does not.\n\n((typical)) Small nonprofits without a negotiated rate commonly take the de minimis rate, because negotiating a rate means preparing a cost proposal."
+      },
+      "n4": {
+        "prompt": "The subaward is signed. Six months in, what does Kestrel Bay owe the arrangement?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Pay the invoices. Second Tide is an independent organization and its compliance is its own affair.",
+            "guide": "If Second Tide spends Ryan White money on a client who was not eligible, whose award is that cost charged to?"
+          },
+          {
+            "id": "b",
+            "text": "Review its financial and performance reports, follow up on problems, and check whether it needs its own Single Audit. Treat the laboratory as a vendor: check that the work was done and the price is right.",
+            "best": true,
+            "next": "end"
+          },
+          {
+            "id": "c",
+            "text": "Monitor Second Tide and the laboratory identically, to be safe.",
+            "guide": "The laboratory sells the same tests to everyone at published prices. Which federal program rules has it taken on?"
+          }
+        ],
+        "reveal": "A pass-through entity must monitor a subrecipient \"as necessary to ensure that the subrecipient complies with Federal statutes, regulations, and the terms and conditions of the subaward.\" At a minimum that means reviewing financial and performance reports and making sure the subrecipient acts on problems. It must also verify that a subrecipient is audited when the audit rules require it; Consumer Majority covers the threshold. Site visits and training are tools to use according to the risk found before signing.\n\nA contractor is overseen as a purchase: was the work done to the terms of the contract, and was it procured properly.\n\nOne more thing Second Tide should hear from Kestrel Bay. If its work earns income, HRSA's Ryan White notice has subrecipients keep that program income and add it to their own program, and has the recipient track it."
+      }
+    },
+    "debrief": "The title on an agreement settles nothing. What the other party does settles it.\n\n- **Subrecipient or contractor is a judgment about substance.** Who decides eligibility, who makes program decisions, who answers for the program's rules. Write the reasoning down.\n- **A subaward carries the award with it.** Exclusion check, risk assessment, the award's identification and requirements, an indirect rate, access to records.\n- **The pass-through entity stays responsible.** Kestrel Bay monitors Second Tide for as long as the money flows, and Second Tide's findings can become Kestrel Bay's.\n- **The classification changes Kestrel Bay's own numbers.** Only the first {{firstSubaward|usd}} of a subaward enters the indirect cost base. A contract for services has no such limit in the definition, which is one reason the label is sometimes chosen for the wrong reason.\n\nA finance office meets this question whenever a program director brings a \"contract\" with a community partner. The safe habit is to ask what the partner will do before reading what the agreement is called."
+  }
+}

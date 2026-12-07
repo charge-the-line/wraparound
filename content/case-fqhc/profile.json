@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "kbchc",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "fictional": true,
   "name": "Kestrel Bay Community Health Centers",
   "shortName": "Kestrel Bay",
@@ -331,6 +331,64 @@
         "medical": 52000,
         "dental": 14400,
         "behavioralHealth": 6000
+      }
+    },
+    "grants": {
+      "awards": {
+        "ryanWhite": 1500000,
+        "schoolBased": 2000000,
+        "state": 2000000,
+        "local": 1000000,
+        "foundation": 1500000
+      },
+      "ryanWhiteBudget": {
+        "salariesAndFringe": 890000,
+        "supplies": 85000,
+        "travel": 15000,
+        "contractedServices": 60000,
+        "subaward": 200000,
+        "equipment": 50000,
+        "rent": 80000,
+        "directAdministration": 30000,
+        "indirectCharged": 120000
+      },
+      "schoolBasedBudget": {
+        "directCosts": 1760000,
+        "modifiedTotalDirectCosts": 1600000,
+        "indirectCharged": 240000
+      },
+      "indirect": {
+        "illustrativeNegotiatedRate": 0.22,
+        "capitalizationLevel": 5000,
+        "sterilizerCost": 7500
+      },
+      "cash": {
+        "drawLeadDays": 10,
+        "depositRate": 0.03,
+        "reimbursementLagDays": 30
+      },
+      "ryanWhiteProgram": {
+        "clients": 450,
+        "clientsWithCoverage": 360,
+        "programIncome": 420000
+      },
+      "sharedPosition": {
+        "salaryAndFringe": 120000,
+        "budget": {
+          "schoolBased": 0.5,
+          "state": 0.3,
+          "healthCenter": 0.2
+        },
+        "actual": {
+          "schoolBased": 0.45,
+          "state": 0.3,
+          "healthCenter": 0.25
+        }
+      },
+      "wrongAward": {
+        "monthlyCost": 12000,
+        "months": 7,
+        "schoolBasedBudgetLeft": 50000
       }
     }
   },
@@ -1264,6 +1322,186 @@
       "path": "sites.total",
       "label": "Sites",
       "unit": "int"
+    },
+    "rwAward": {
+      "path": "grants.awards.ryanWhite",
+      "label": "Ryan White HIV/AIDS Program Part C award (federal, direct from HRSA)",
+      "unit": "usd"
+    },
+    "schoolAward": {
+      "path": "grants.awards.schoolBased",
+      "label": "School-based health award (federal funds passed through the state)",
+      "unit": "usd"
+    },
+    "stateAward": {
+      "path": "grants.awards.state",
+      "label": "State awards (state funds)",
+      "unit": "usd"
+    },
+    "localAward": {
+      "path": "grants.awards.local",
+      "label": "Local government awards and contracts",
+      "unit": "usd"
+    },
+    "foundationAward": {
+      "path": "grants.awards.foundation",
+      "label": "Foundation grants",
+      "unit": "usd"
+    },
+    "rwSalaries": {
+      "path": "grants.ryanWhiteBudget.salariesAndFringe",
+      "label": "Ryan White budget: salaries and fringe benefits",
+      "unit": "usd"
+    },
+    "rwSupplies": {
+      "path": "grants.ryanWhiteBudget.supplies",
+      "label": "Ryan White budget: materials and supplies",
+      "unit": "usd"
+    },
+    "rwTravel": {
+      "path": "grants.ryanWhiteBudget.travel",
+      "label": "Ryan White budget: travel",
+      "unit": "usd"
+    },
+    "rwServices": {
+      "path": "grants.ryanWhiteBudget.contractedServices",
+      "label": "Ryan White budget: contracted laboratory services",
+      "unit": "usd"
+    },
+    "rwSubaward": {
+      "path": "grants.ryanWhiteBudget.subaward",
+      "label": "Ryan White budget: subaward to the outreach partner",
+      "unit": "usd"
+    },
+    "rwEquipment": {
+      "path": "grants.ryanWhiteBudget.equipment",
+      "label": "Ryan White budget: equipment (one item)",
+      "unit": "usd"
+    },
+    "rwRent": {
+      "path": "grants.ryanWhiteBudget.rent",
+      "label": "Ryan White budget: rent for leased clinic space",
+      "unit": "usd"
+    },
+    "rwDirectAdmin": {
+      "path": "grants.ryanWhiteBudget.directAdministration",
+      "label": "Ryan White budget: administrative salaries charged directly (inside salaries and fringe)",
+      "unit": "usd"
+    },
+    "rwIndirectCharged": {
+      "path": "grants.ryanWhiteBudget.indirectCharged",
+      "label": "Ryan White budget: indirect costs charged",
+      "unit": "usd"
+    },
+    "schoolDirect": {
+      "path": "grants.schoolBasedBudget.directCosts",
+      "label": "School-based award budget: direct costs",
+      "unit": "usd"
+    },
+    "schoolMtdc": {
+      "path": "grants.schoolBasedBudget.modifiedTotalDirectCosts",
+      "label": "School-based award budget: modified total direct costs",
+      "unit": "usd"
+    },
+    "schoolIndirect": {
+      "path": "grants.schoolBasedBudget.indirectCharged",
+      "label": "School-based award budget: indirect costs charged",
+      "unit": "usd"
+    },
+    "illustrativeRate": {
+      "path": "grants.indirect.illustrativeNegotiatedRate",
+      "label": "Illustration: a negotiated indirect cost rate",
+      "unit": "pct0"
+    },
+    "capitalizationLevel": {
+      "path": "grants.indirect.capitalizationLevel",
+      "label": "Kestrel Bay's capitalization level for its financial statements",
+      "unit": "usd"
+    },
+    "sterilizerCost": {
+      "path": "grants.indirect.sterilizerCost",
+      "label": "Example: cost of a sterilizer bought with award funds",
+      "unit": "usd"
+    },
+    "drawLeadDays": {
+      "path": "grants.cash.drawLeadDays",
+      "label": "Cash example: days between a draw and the payments it covers",
+      "unit": "int"
+    },
+    "depositRate": {
+      "path": "grants.cash.depositRate",
+      "label": "Cash example: interest rate on the operating account",
+      "unit": "pct1"
+    },
+    "reimbursementLagDays": {
+      "path": "grants.cash.reimbursementLagDays",
+      "label": "Cash example: days to be repaid under the reimbursement method",
+      "unit": "int"
+    },
+    "rwClients": {
+      "path": "grants.ryanWhiteProgram.clients",
+      "label": "Ryan White program: clients",
+      "unit": "int"
+    },
+    "rwClientsCovered": {
+      "path": "grants.ryanWhiteProgram.clientsWithCoverage",
+      "label": "Ryan White program: clients with Medicaid, Medicare or other insurance",
+      "unit": "int"
+    },
+    "rwProgramIncome": {
+      "path": "grants.ryanWhiteProgram.programIncome",
+      "label": "Ryan White program: payments from insurers and patients for its services (program income)",
+      "unit": "usd"
+    },
+    "sharedSalary": {
+      "path": "grants.sharedPosition.salaryAndFringe",
+      "label": "Shared position: salary and fringe benefits",
+      "unit": "usd"
+    },
+    "budgetShareSchool": {
+      "path": "grants.sharedPosition.budget.schoolBased",
+      "label": "Shared position, budgeted share: school-based award",
+      "unit": "pct0"
+    },
+    "budgetShareState": {
+      "path": "grants.sharedPosition.budget.state",
+      "label": "Shared position, budgeted share: state award",
+      "unit": "pct0"
+    },
+    "budgetShareCenter": {
+      "path": "grants.sharedPosition.budget.healthCenter",
+      "label": "Shared position, budgeted share: health center project",
+      "unit": "pct0"
+    },
+    "actualShareSchool": {
+      "path": "grants.sharedPosition.actual.schoolBased",
+      "label": "Shared position, share shown by time records: school-based award",
+      "unit": "pct0"
+    },
+    "actualShareState": {
+      "path": "grants.sharedPosition.actual.state",
+      "label": "Shared position, share shown by time records: state award",
+      "unit": "pct0"
+    },
+    "actualShareCenter": {
+      "path": "grants.sharedPosition.actual.healthCenter",
+      "label": "Shared position, share shown by time records: health center project",
+      "unit": "pct0"
+    },
+    "wrongMonthly": {
+      "path": "grants.wrongAward.monthlyCost",
+      "label": "Wrong-award example: salary and fringe charged each month",
+      "unit": "usd"
+    },
+    "wrongMonths": {
+      "path": "grants.wrongAward.months",
+      "label": "Wrong-award example: months charged to the wrong award",
+      "unit": "int"
+    },
+    "schoolBudgetLeft": {
+      "path": "grants.wrongAward.schoolBasedBudgetLeft",
+      "label": "Wrong-award example: unspent budget left on the school-based award",
+      "unit": "usd"
     }
   }
 }

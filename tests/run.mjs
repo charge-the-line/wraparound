@@ -291,6 +291,47 @@ for (const f of fs.readdirSync(C('modules/fqhc-foundations/activities'))) {
   if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical|judgment)\)\)/.test(JSON.stringify(act.body)), true);
   eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
 }
+// grants: the awards, the indirect charge, the cash figures and the program income must tie to the profile
+{
+  const mtdc = env.rwSalaries + env.rwSupplies + env.rwTravel + env.rwServices + 50000;
+  const fed = env.section330Grant + env.otherFederal;
+  eq('grants: awards add up', env.rwAward + env.schoolAward + env.stateAward + env.localAward + env.foundationAward, env.otherGrants);
+  eq('grants: federal awards add up', env.rwAward + env.schoolAward, env.otherFederal);
+  eq('grants: federal awards expended', env.section330Grant + env.rwAward + env.schoolAward, 13000000);
+  eq('grants: federal share of other grants', WA.fmt((env.rwAward + env.schoolAward) / env.otherGrants, 'pct1'), '43.8%');
+  eq('grants: modified total direct costs', mtdc, 1100000);
+  eq('grants: de minimis amount', 0.15 * mtdc, 165000);
+  eq('grants: illustrative negotiated amount', Math.round(env.illustrativeRate * mtdc), 242000);
+  eq('grants: administrative cap', 0.10 * env.rwAward, 150000);
+  eq('grants: room for indirect', 0.10 * env.rwAward - env.rwDirectAdmin, env.rwIndirectCharged);
+  eq('grants: unrecovered', 0.15 * mtdc - env.rwIndirectCharged, 45000);
+  eq('grants: Ryan White budget adds up', env.rwSalaries + env.rwSupplies + env.rwTravel + env.rwServices + env.rwSubaward + env.rwEquipment + env.rwRent + env.rwIndirectCharged, env.rwAward);
+  eq('grants: school-based budget adds up', env.schoolDirect + env.schoolIndirect, env.schoolAward);
+  eq('grants: school-based indirect', 0.15 * env.schoolMtdc, env.schoolIndirect);
+  eq('grants: federal spending per day', WA.fmt(fed / 365, 'usd'), '$35,616');
+  eq('grants: cash held early', WA.fmt(fed / 365 * env.drawLeadDays, 'usd'), '$356,164');
+  eq('grants: interest', WA.fmt(fed / 365 * env.drawLeadDays * env.depositRate, 'usd'), '$10,685');
+  eq('grants: interest to return', WA.fmt(fed / 365 * env.drawLeadDays * env.depositRate - 500, 'usd'), '$10,185');
+  eq('grants: cash tied up under reimbursement', WA.fmt(fed / 365 * env.reimbursementLagDays, 'usd'), '$1,068,493');
+  eq('grants: days cash tied up', WA.fmt(fed / 365 * env.reimbursementLagDays / ((env.operatingExpenses - env.depreciation) / 365), 'dec1'), '4.8');
+  eq('grants: days cash after', WA.fmt((env.unrestrictedCash - fed / 365 * env.reimbursementLagDays) / ((env.operatingExpenses - env.depreciation) / 365), 'dec1'), '57.6');
+  eq('grants: program income added', env.rwAward + env.rwProgramIncome, 1920000);
+  eq('grants: program income deducted', env.rwAward - env.rwProgramIncome, 1080000);
+  eq('grants: nongrant funds', env.totalRevenue - env.section330Grant, 78000000);
+  eq('grants: nongrant share', WA.fmt((env.totalRevenue - env.section330Grant) / env.totalRevenue, 'pct1'), '89.1%');
+  eq('grants: earned revenue to grant', WA.fmt((env.patientServicesRevenue + env.pharmacyRevenue) / env.section330Grant, 'x2'), '7.16x');
+  eq('grants: clients with coverage', env.rwClientsCovered / env.rwClients, 0.8);
+  eq('grants: shared position by budget', [env.budgetShareSchool, env.budgetShareState, env.budgetShareCenter].map(s => Math.round(s * env.sharedSalary)).join(), '60000,36000,24000');
+  eq('grants: shared position by records', [env.actualShareSchool, env.actualShareState, env.actualShareCenter].map(s => Math.round(s * env.sharedSalary)).join(), '54000,36000,30000');
+  eq('grants: wrong award total', env.wrongMonthly * env.wrongMonths, 84000);
+  eq('grants: wrong award, own funds', env.wrongMonthly * env.wrongMonths - env.schoolBudgetLeft, 34000);
+}
+for (const f of fs.readdirSync(C('modules/grants/activities'))) {
+  const act = JSON.parse(fs.readFileSync(C('modules/grants/activities/' + f), 'utf8'));
+  eq(f + ': declares a basis', ['rule', 'market-practice', 'mixed'].includes(act.basis), true);
+  if (act.basis !== 'rule') eq(f + ': shows a practice label', /\(\((practice|typical|judgment)\)\)/.test(JSON.stringify(act.body)), true);
+  eq(f + ': no Michigan rule', /michigan/i.test(JSON.stringify(act)), false);
+}
 // every Covenant activity declares its basis, and market practice is always labeled
 for (const f of fs.readdirSync(C('modules/capital-debt/activities'))) {
   const act = JSON.parse(fs.readFileSync(C('modules/capital-debt/activities/' + f), 'utf8'));

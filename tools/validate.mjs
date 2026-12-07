@@ -96,6 +96,20 @@ try { caseEnv = WA.caseEnv(profile); } catch (e) { err('profile.json', e.message
   chk(sa.lowIncomePatientsInArea <= sa.patientsInArea && sa.lowIncomePopulation < sa.population && sa.lowIncomePatientsInArea < sa.lowIncomePopulation && sa.patientsInArea < sa.population, 'the service area figures are out of order');
   chk(Object.values(pc).every(n => n <= f.patients.total) && sum(pc) >= f.patients.total, 'patients by service category must each fit inside total patients and together cover them');
   chk(pc.medical <= f.visits.byServiceLine.medical && pc.dental <= f.visits.byServiceLine.dental && pc.behavioralHealth <= f.visits.byServiceLine.behavioralHealth, 'a service category has more patients than visits');
+  // grants: the named awards must add up to the existing grants line and the existing federal total, and each budget must tie to its award
+  const gr = f.grants, rwb = gr.ryanWhiteBudget, sbb = gr.schoolBasedBudget, sp = gr.sharedPosition;
+  chk(sum(gr.awards) === f.revenue.otherGrantsAndContracts, 'the named awards must add up to other grants and contracts');
+  chk(gr.awards.ryanWhite + gr.awards.schoolBased === f.governance.audit.otherFederalAwards, 'the federal awards must add up to other federal awards');
+  const rwMtdc = rwb.salariesAndFringe + rwb.supplies + rwb.travel + rwb.contractedServices + Math.min(rwb.subaward, 50000);
+  const rwDirect = rwb.salariesAndFringe + rwb.supplies + rwb.travel + rwb.contractedServices + rwb.subaward + rwb.equipment + rwb.rent;
+  chk(rwDirect + rwb.indirectCharged === gr.awards.ryanWhite, 'the Ryan White budget must add up to the award');
+  chk(rwb.indirectCharged + rwb.directAdministration <= 0.10 * gr.awards.ryanWhite + 1e-6, 'Ryan White administrative costs are over the 10 percent limit');
+  chk(rwb.indirectCharged <= 0.15 * rwMtdc + 1e-6 && rwb.directAdministration <= rwb.salariesAndFringe, 'the Ryan White indirect charge is over the de minimis rate');
+  chk(sbb.directCosts + sbb.indirectCharged === gr.awards.schoolBased && Math.abs(sbb.indirectCharged - 0.15 * sbb.modifiedTotalDirectCosts) < 1e-6 && sbb.modifiedTotalDirectCosts <= sbb.directCosts, 'the school-based budget must add up to the award at the de minimis rate');
+  chk(Math.abs(sum(sp.budget) - 1) < 1e-9 && Math.abs(sum(sp.actual) - 1) < 1e-9, 'the shared position must be charged exactly once');
+  chk(gr.ryanWhiteProgram.clientsWithCoverage <= gr.ryanWhiteProgram.clients, 'more Ryan White clients have coverage than there are clients');
+  chk(gr.wrongAward.monthlyCost * gr.wrongAward.months > gr.wrongAward.schoolBasedBudgetLeft, 'the wrong-award example needs a cost larger than the budget left');
+  chk(gr.indirect.capitalizationLevel < 10000 && gr.indirect.sterilizerCost > gr.indirect.capitalizationLevel && gr.indirect.sterilizerCost < 10000 && rwb.equipment >= 10000, 'the equipment examples are on the wrong side of the line');
   // debt: every derived figure must tie to its inputs
   const dx = f.debt.existing, dp = f.debt.proposed;
   chk(near(dx.bond.outstanding * dx.bond.rate, dx.bond.annualInterest), 'existing bond interest is not balance times rate');

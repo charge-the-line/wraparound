@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "id": "draw-only-what-you-need",
+  "type": "calc",
+  "title": "Draw only what you need",
+  "summary": "Work out what it costs to hold federal cash too long, and what it would cost Kestrel Bay to lose advance payment altogether.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": [
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "cfr2-200-305",
+      "locator": "2 CFR § 200.305(b), (b)(1), (b)(3), (b)(5), (b)(11), (b)(12)"
+    },
+    {
+      "ref": "hhs-gps-2025",
+      "locator": "Sections 3.2.1, \"Payment\" and 3.2.3, \"Interest Earned on Advances of Award Funds\""
+    },
+    {
+      "ref": "hrsa-general-terms-fy27",
+      "locator": "Section 2.b, \"Payments\""
+    },
+    {
+      "ref": "pms-returning-funds",
+      "locator": "\"Returning Interest\" and \"Phase-Out of Paper Checks\""
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch15",
+      "locator": "\"Requirements\" and \"Demonstrating Compliance\" (drawdown procedures)"
+    },
+    {
+      "ref": "cfr2-200-302",
+      "locator": "2 CFR § 200.302(b)(6)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "setup": "Federal awards are mostly paid in advance. Kestrel Bay asks for cash through the HHS Payment Management System, a [[drawdown]], and the money arrives within a day or so. The condition is that the cash does not sit. The regulation says advances \"must be limited to the minimum amounts needed and be timed with actual, immediate cash requirements\" of the recipient. The HHS Grants Policy Statement makes it concrete: \"At time of draw down, you will certify you will not hold cash beyond three working days.\"\n\nKestrel Bay spends {{federalAwards|usd}} of federal awards a year: the Section 330 grant of {{section330Grant|usd}} and {{otherFederal|usd}} of other federal awards. Assume the spending is even through the year and use a year of 365 days.\n\nA review of last year's draws finds a habit: cash was drawn on a fixed schedule, on average {{drawLeadDays|int}} days before the payroll and bills it paid for. The operating account earns {{depositRate|pct1}} a year.\n\nThe school-based award's federal funds arrive through the state, not the Payment Management System. For this exercise treat all {{federalAwards|usd}} the same way.",
+    "inputs": [
+      "section330Grant",
+      "otherFederal",
+      "drawLeadDays",
+      "depositRate",
+      "reimbursementLagDays",
+      "operatingExpenses",
+      "depreciation",
+      "unrestrictedCash",
+      "daysCashMinimum"
+    ],
+    "values": {
+      "federalAwards": "section330Grant + otherFederal",
+      "keep": 500,
+      "cashPerDay": "(operatingExpenses - depreciation) / 365",
+      "daysNow": "unrestrictedCash / ((operatingExpenses - depreciation) / 365)",
+      "daysAfter": "(unrestrictedCash - (section330Grant + otherFederal) / 365 * reimbursementLagDays) / ((operatingExpenses - depreciation) / 365)"
+    },
+    "steps": [
+      {
+        "id": "perDay",
+        "prompt": "How much federal award money does Kestrel Bay spend in an average day? Round to the nearest dollar.",
+        "expr": "(section330Grant + otherFederal) / 365",
+        "expected": 35616.44,
+        "format": "usd",
+        "tolerance": 1,
+        "worked": "{{federalAwards|usd}} ÷ 365 = {{perDay|usd}} a day."
+      },
+      {
+        "id": "held",
+        "prompt": "If cash is drawn {{drawLeadDays|int}} days before it is paid out, how much federal cash is sitting in Kestrel Bay's account on an average day?",
+        "expr": "(section330Grant + otherFederal) / 365 * drawLeadDays",
+        "expected": 356164.38,
+        "format": "usd",
+        "tolerance": 10,
+        "worked": "{{perDay|usd}} × {{drawLeadDays|int}} days = {{held|usd}}. That is the federal government's money, drawn before it was needed."
+      },
+      {
+        "id": "interest",
+        "prompt": "How much interest does that balance earn in a year at {{depositRate|pct1}}?",
+        "expr": "(section330Grant + otherFederal) / 365 * drawLeadDays * depositRate",
+        "expected": 10684.93,
+        "format": "usd",
+        "tolerance": 5,
+        "worked": "{{held|usd}} × {{depositRate|pct1}} = {{interest|usd}}. Advances have to be kept in an interest-bearing account, with narrow exceptions, so the interest exists whether or not anyone tracks it."
+      },
+      {
+        "id": "remit",
+        "prompt": "Kestrel Bay may keep {{keep|usd}} of that interest a year for administrative expenses. How much must it send back?",
+        "expr": "(section330Grant + otherFederal) / 365 * drawLeadDays * depositRate - 500",
+        "expected": 10184.93,
+        "format": "usd",
+        "tolerance": 5,
+        "worked": "{{interest|usd}} − {{keep|usd}} = {{remit|usd}}, returned each year through the Payment Management System. Since October 1, 2026 that system takes returns only by electronic payment. Interest on federal advances is not [[program income]]; it is not Kestrel Bay's to spend."
+      },
+      {
+        "id": "float",
+        "prompt": "Now the worse case. HRSA moves Kestrel Bay to the reimbursement method: spend first, then be repaid. If repayment takes {{reimbursementLagDays|int}} days, how much of its own cash must Kestrel Bay have tied up at any time?",
+        "expr": "(section330Grant + otherFederal) / 365 * reimbursementLagDays",
+        "expected": 1068493.15,
+        "format": "usd",
+        "tolerance": 50,
+        "worked": "{{perDay|usd}} × {{reimbursementLagDays|int}} days = {{float|usd}}. The regulation has the agency pay within 30 calendar days of a proper request; {{reimbursementLagDays|int}} days is used here as the working figure."
+      },
+      {
+        "id": "daysLost",
+        "prompt": "Kestrel Bay's cash operating expenses are operating expenses of {{operatingExpenses|usd}} less depreciation of {{depreciation|usd}}. How many days cash on hand would that tied-up cash cost? Answer to one decimal place.",
+        "expr": "((section330Grant + otherFederal) / 365 * reimbursementLagDays) / ((operatingExpenses - depreciation) / 365)",
+        "expected": 4.76,
+        "format": "dec1",
+        "tolerance": 0.05,
+        "worked": "Cash expenses are {{cashPerDay|usd}} a day. {{float|usd}} ÷ {{cashPerDay|usd}} = {{daysLost|dec1}} days. Kestrel Bay's {{daysNow|dec1}} days cash on hand would become {{daysAfter|dec1}}."
+      }
+    ],
+    "takeaway": "Holding federal cash early earns Kestrel Bay almost nothing: {{keep|usd}} a year, with {{remit|usd}} to send back and a record to keep of it. The real cost is what the habit shows. Drawing on a calendar and not on need is a failure of the written procedures that both the Uniform Guidance and HRSA's Compliance Manual require, the ones that \"minimize the time elapsing\" between drawing funds and paying them out. An auditor testing cash management will find it.\n\nAdvance payment is conditional. An organization that cannot keep to it can be put on reimbursement, and for Kestrel Bay that would tie up {{float|usd}}, or {{daysLost|dec1}} days cash on hand. Covenant measures how much room Kestrel Bay has above its lender's minimum of {{daysCashMinimum|int}} days; a careless draw schedule is one way to spend some of it for nothing.\n\nTwo more rules belong in the procedure. Money already on hand from program income, rebates, refunds and audit recoveries is to be spent before more federal cash is requested. And cash is not to be drawn for bills that are not yet due to be paid.\n\n((typical)) Health centers commonly time each draw to a specific payroll or payment run and draw the day before or the day of the payment. The rule sets the limit, three working days; it does not set the method."
+  }
+}
