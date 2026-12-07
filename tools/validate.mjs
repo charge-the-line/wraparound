@@ -90,6 +90,12 @@ try { caseEnv = WA.caseEnv(profile); } catch (e) { err('profile.json', e.message
   chk(br.smallBreachRecords < 500 && br.smallBreachDayOfYear <= 365, 'the small breach must be under 500 records and inside the year');
   chk(br.earlyNoticeDays + br.assessmentDays < 60, 'the breach example must still be inside the 60-day notice period');
   chk(sc.people > f.governance.board.members && sc.excludedMonths > 0 && sc.excludedMonthlyCost > 0, 'the screening figures are out of range');
+  // foundations: the service area and the patient counts by service category must fit the rest of the profile
+  const fd = f.foundations, sa = fd.serviceArea, pc = fd.patientsByServiceCategory;
+  chk(sa.patientsInArea <= f.patients.total && sa.patientsInArea / f.patients.total >= 0.75, 'the service area must hold at least 75 percent of patients');
+  chk(sa.lowIncomePatientsInArea <= sa.patientsInArea && sa.lowIncomePopulation < sa.population && sa.lowIncomePatientsInArea < sa.lowIncomePopulation && sa.patientsInArea < sa.population, 'the service area figures are out of order');
+  chk(Object.values(pc).every(n => n <= f.patients.total) && sum(pc) >= f.patients.total, 'patients by service category must each fit inside total patients and together cover them');
+  chk(pc.medical <= f.visits.byServiceLine.medical && pc.dental <= f.visits.byServiceLine.dental && pc.behavioralHealth <= f.visits.byServiceLine.behavioralHealth, 'a service category has more patients than visits');
   // debt: every derived figure must tie to its inputs
   const dx = f.debt.existing, dp = f.debt.proposed;
   chk(near(dx.bond.outstanding * dx.bond.rate, dx.bond.annualInterest), 'existing bond interest is not balance times rate');

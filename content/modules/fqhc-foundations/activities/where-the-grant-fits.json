@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "id": "where-the-grant-fits",
+  "type": "calc",
+  "title": "Where the grant fits",
+  "summary": "Read Kestrel Bay's revenue to see how large the Section 330 grant is, and why its size understates what it does.",
+  "minutes": 12,
+  "difficulty": 1,
+  "objectives": [
+    "o1",
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "rule",
+  "sources": [
+    {
+      "ref": "hrsa-scope-manual",
+      "locator": "Chapter 1.A; Chapter 1.E"
+    },
+    {
+      "ref": "phsa-330",
+      "locator": "42 U.S.C. § 254b(k)(3)(G)(ii)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch17",
+      "locator": "\"Demonstrating Compliance\" a"
+    },
+    {
+      "ref": "hrsa-uds-manual-2026",
+      "locator": "Description of the Universal Report (all patients \"regardless of funding source\")"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "setup": "A new accountant hears \"federally funded health center\" and assumes Washington pays most of the bills. Kestrel Bay's revenue says otherwise.\n\n- Patient services, what insurers and patients pay for visits: {{patientServicesRevenue|usd}}\n- Pharmacy: {{pharmacyRevenue|usd}}\n- Section 330 grant: {{section330Grant|usd}}\n- Other grants and contracts: {{otherGrants|usd}}, of which {{otherFederal|usd}} is federal\n- Other revenue: {{otherRevenue|usd}}\n- Total: {{totalRevenue|usd}}\n\nKestrel Bay served {{totalPatients|int}} patients and ended the year with an operating margin of {{operatingMargin|usd}}.\n\nEnter percentages to one decimal place.",
+    "inputs": [
+      "totalRevenue",
+      "patientServicesRevenue",
+      "pharmacyRevenue",
+      "section330Grant",
+      "otherGrants",
+      "otherFederal",
+      "otherRevenue",
+      "totalPatients",
+      "operatingMargin"
+    ],
+    "values": {
+      "withoutPharmacy": "pharmacyRevenue - inHouseDrugCost - contractDrugCost - inHouseOperatingCost - contractFees - tpaFees - operatingMargin",
+      "earned": "patientServicesRevenue + pharmacyRevenue"
+    },
+    "steps": [
+      {
+        "id": "grantShare",
+        "prompt": "What share of total revenue is the Section 330 grant?",
+        "expr": "section330Grant / totalRevenue",
+        "expected": 0.1086,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{section330Grant|usd}} ÷ {{totalRevenue|usd}} = {{grantShare|pct1}}. About a ninth of the money."
+      },
+      {
+        "id": "earnedShare",
+        "prompt": "What share of total revenue is earned from care: patient services plus pharmacy?",
+        "expr": "(patientServicesRevenue + pharmacyRevenue) / totalRevenue",
+        "expected": 0.7771,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "({{patientServicesRevenue|usd}} + {{pharmacyRevenue|usd}}) ÷ {{totalRevenue|usd}} = {{earned|usd}} ÷ {{totalRevenue|usd}} = {{earnedShare|pct1}}. Kestrel Bay earns most of its living one visit and one prescription at a time."
+      },
+      {
+        "id": "grantPerPatient",
+        "prompt": "How much grant is that for each patient? Answer in dollars and cents.",
+        "expr": "section330Grant / totalPatients",
+        "expected": 158.33,
+        "format": "usd2",
+        "tolerance": 0.01,
+        "worked": "{{section330Grant|usd}} ÷ {{totalPatients|int}} patients = {{grantPerPatient|usd2}} a patient for the year. That would not pay for one visit at the simple cost per visit Encounter starts from."
+      },
+      {
+        "id": "lossWithoutGrant",
+        "prompt": "With everything else unchanged, how large a loss would Kestrel Bay run without the grant? Enter the loss as a positive number.",
+        "expr": "section330Grant - operatingMargin",
+        "expected": 7000000,
+        "format": "usd",
+        "tolerance": 0,
+        "worked": "{{section330Grant|usd}} − {{operatingMargin|usd}} = a loss of {{lossWithoutGrant|usd}}. Small as it is, the grant is larger than the whole margin."
+      },
+      {
+        "id": "federalShare",
+        "prompt": "Count every federal grant: the Section 330 grant plus the federal part of other grants. What share of total revenue is that?",
+        "expr": "(section330Grant + otherFederal) / totalRevenue",
+        "expected": 0.1486,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "({{section330Grant|usd}} + {{otherFederal|usd}}) ÷ {{totalRevenue|usd}} = {{federalShare|pct1}}. Consumer Majority uses this total when it reaches the yearly audit of federal awards."
+      }
+    ],
+    "takeaway": "The grant is {{grantShare|pct1}} of revenue and {{grantPerPatient|usd2}} a patient. Read by size alone it looks like a side line. Three things make it the center.\n\n- **It carries the status.** Receiving the grant is what makes Kestrel Bay a health center, and that status is what the per-visit rates from Medicare and Medicaid, the 340B discount and the federal malpractice coverage are tied to. The {{earnedShare|pct1}} of revenue that is earned leans on the {{grantShare|pct1}} that is granted.\n- **Its rules cover everything, not {{grantShare|pct1}} of everything.** HRSA defines the approved project as activities \"supported by Health Center Program award funds and other sources of revenue (non-grant funds).\" The budget HRSA approves is the total budget, and the yearly data report counts all patients \"regardless of funding source.\" A visit paid for entirely by a commercial insurer is still inside the project and under its rules.\n- **It does not excuse collecting.** The statute requires a health center to make every reasonable effort to collect from insurers and from patients who are able to pay. The grant fills the gap that is left. It is not a reason to leave money uncollected.\n\nKestrel Bay has two supports like this. Without the grant it loses {{lossWithoutGrant|usd}}. Without its pharmacy it loses {{withoutPharmacy|usd}}, which is where The Spread begins. Both rest on the same status."
+  }
+}

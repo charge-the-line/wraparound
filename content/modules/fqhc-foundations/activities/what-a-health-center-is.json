@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "id": "what-a-health-center-is",
+  "type": "concept",
+  "title": "What a health center is",
+  "summary": "Three labels that get used as if they were one: Section 330 health center, look-alike and Federally Qualified Health Center. What each means and what each unlocks.",
+  "minutes": 12,
+  "difficulty": 1,
+  "objectives": [
+    "o1"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "rule",
+  "sources": [
+    {
+      "ref": "phsa-330",
+      "locator": "42 U.S.C. § 254b(a)(1)"
+    },
+    {
+      "ref": "usc-1396d",
+      "locator": "42 U.S.C. § 1396d(l)(2)(B)"
+    },
+    {
+      "ref": "usc-1395x",
+      "locator": "42 U.S.C. § 1395x(aa)(4)"
+    },
+    {
+      "ref": "phsa-340b",
+      "locator": "42 U.S.C. § 256b(a)(4)(A)"
+    },
+    {
+      "ref": "usc-233",
+      "locator": "42 U.S.C. § 233(g)(1)(A), (g)(4)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-intro",
+      "locator": "\"Purpose\" and \"Applicability\""
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch1",
+      "locator": "\"Requirements\" and \"Demonstrating Compliance\""
+    },
+    {
+      "ref": "cfr-405-2430",
+      "locator": "42 CFR § 405.2430(a)(1), (b)"
+    },
+    {
+      "ref": "cfr-491-5",
+      "locator": "42 CFR § 491.5(a)(3)(iii)"
+    },
+    {
+      "ref": "hrsa-scope-manual",
+      "locator": "Chapter 1.E"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "idea": "\"Health center,\" \"look-alike\" and \"FQHC\" are three different labels. The first two come from HRSA, the federal agency that runs the Health Center Program. The third is a payment status in Medicare and Medicaid law. Each one opens different doors, and none of the doors opens by itself.",
+    "explain": "**A health center** is defined in Section 330 of the Public Health Service Act. It is an organization that serves a [[medically underserved population]] by providing [[required primary health services]], and other services where appropriate, \"for all residents of the area served by the center.\" It must be a private nonprofit or a public agency. An organization that wins a Section 330 grant is called an award recipient. The grant is the smallest part of the story, as the next activity shows, but everything else hangs on it.\n\n**A [[look-alike]]** meets the same requirements and gets no grant. HRSA's Compliance Manual puts it this way: \"Look-alikes do not receive Federal funding under section 330 of the PHS Act; however, to receive look-alike designation and associated Federal benefits, look-alikes must meet the Health Center Program requirements.\" An organization cannot be both at once.\n\n**A [[Federally Qualified Health Center]]** (FQHC) is a term from the Medicare and Medicaid statutes. Both define it to include an organization receiving a Section 330 grant and an organization that HRSA recommends as meeting the requirements for one, which is the look-alike. So award recipients and look-alikes are both FQHCs. FQHC status is what a per-visit payment rate attaches to.\n\n**What each status unlocks**\n\n- **The Section 330 grant:** award recipients only.\n- **FQHC payment by Medicare and Medicaid:** award recipients and look-alikes. Encounter is the module on how that payment works.\n- **340B drug pricing:** award recipients and look-alikes. The 340B statute lists as eligible a \"Federally-qualified health center\" as the Medicaid statute defines it. The Spread is the module on 340B.\n- **Federal malpractice coverage** under the Federal Tort Claims Act (FTCA): award recipients only. The law covers \"a public or non-profit private entity receiving Federal funds under section 254b,\" and a look-alike receives none. Covered Entity explains this coverage.\n\n**None of it is automatic.** Each program has its own office and its own application. For Medicare, the health center signs an agreement with CMS, the agency that runs Medicare, after \"HRSA approves the entity as meeting the requirements of section 330,\" and if services are furnished at permanent units in more than one location, \"each unit is independently considered for approval.\" For 340B the health center registers with a different HRSA office. For malpractice coverage it applies to be \"deemed\" every year. HRSA's scope manual says of all these programs: \"These benefits are not guaranteed solely by the inclusion of services, sites, and activities in a health center's HRSA-approved Health Center Program scope of project.\"",
+    "everyday": "Being admitted to a university does not put you in a class, give you a parking permit or get you a library card. Admission makes you eligible for each of them. Each has its own office, its own form and its own rules, and you can be admitted for years and still get a parking ticket.",
+    "inPractice": "Kestrel Bay is an award recipient. That its grant comes under subsection (e) of Section 330, the part for community health centers, is invented for the course.\n\n- **The grant:** {{section330Grant|usd}} of {{totalRevenue|usd}} in total revenue.\n- **FQHC payment:** Kestrel Bay has a Medicare agreement and is paid a rate per visit by Medicare and Medicaid. Patient services bring in {{patientServicesRevenue|usd}}.\n- **340B:** Kestrel Bay is registered, and its pharmacy brings in {{pharmacyRevenue|usd}}.\n- **Malpractice coverage:** Kestrel Bay applies and is deemed each calendar year, so its budget has no malpractice premium for its employed clinicians.\n\nAdd the second and third lines together and compare them with the first. The status is worth far more than the grant, and that is why the rest of this module is about keeping it.",
+    "values": {},
+    "checks": [
+      {
+        "q": "A clinic across the state has been designated a look-alike. Which of these does it not get?",
+        "options": [
+          {
+            "text": "The 340B drug discount",
+            "correct": false
+          },
+          {
+            "text": "A per-visit FQHC rate from Medicare and Medicaid",
+            "correct": false
+          },
+          {
+            "text": "Federal malpractice coverage as a deemed health center",
+            "correct": true
+          }
+        ],
+        "why": "The malpractice law covers an entity \"receiving Federal funds under section 254b,\" and a look-alike receives none. It also gets no grant. It is an FQHC under the Medicare and Medicaid statutes, and the 340B statute borrows the Medicaid definition, so the other two are open to it."
+      },
+      {
+        "q": "HRSA approves a new Kestrel Bay site on Monday. Can the site bill Medicare at the FQHC rate on Tuesday?",
+        "options": [
+          {
+            "text": "Yes. HRSA's approval is what makes a site an FQHC",
+            "correct": false
+          },
+          {
+            "text": "Not until CMS has approved that location too",
+            "correct": true
+          },
+          {
+            "text": "Yes, as long as the grant pays part of the site's cost",
+            "correct": false
+          }
+        ],
+        "why": "HRSA's approval comes first, and Medicare's is separate. The regulation says each permanent unit \"is independently considered for approval,\" and HRSA's scope manual says the benefits of other programs \"are not guaranteed solely by\" having a site in scope. The same is true of the 340B registration and the malpractice coverage."
+      },
+      {
+        "q": "Who decides that an organization meets the Section 330 requirements, which is what makes it an FQHC?",
+        "options": [
+          {
+            "text": "The organization certifies it for itself",
+            "correct": false
+          },
+          {
+            "text": "The state Medicaid agency",
+            "correct": false
+          },
+          {
+            "text": "HRSA",
+            "correct": true
+          }
+        ],
+        "why": "Both statutes turn on HRSA: an FQHC is an entity receiving a Section 330 grant or one that, \"based on the recommendation of the Health Resources and Services Administration,\" meets the requirements for one. CMS then enters into the Medicare agreement. That is why a problem with HRSA is never only a grant problem."
+      }
+    ]
+  }
+}

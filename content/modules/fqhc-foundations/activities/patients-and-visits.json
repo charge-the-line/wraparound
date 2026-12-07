@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "id": "patients-and-visits",
+  "type": "calc",
+  "title": "Patients and visits",
+  "summary": "The two counts every health center report starts from, how HRSA's yearly data report defines each, and how Kestrel Bay's figures would appear in it.",
+  "minutes": 12,
+  "difficulty": 1,
+  "objectives": [
+    "o3"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "rule",
+  "sources": [
+    {
+      "ref": "hrsa-uds-manual-2026",
+      "locator": "\"Countable Visits,\" p. 17; \"Patient,\" p. 19; Instructions for Table 5 (patients by service category); Table 4 (primary medical insurance)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch20",
+      "locator": "\"Demonstrating Compliance\" b (a different definition of patient, for the board)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "setup": "Every health center sends HRSA a yearly report called the [[Uniform Data System]], or UDS. It starts from two counts.\n\n- **A visit.** The UDS Manual says: \"Countable visits are encounters between a patient and a licensed or credentialed provider who exercises independent professional judgment in providing services that are: Documented, Individualized, and In-person or virtual.\" All of the criteria have to be met.\n- **A patient.** \"Patients are people who have at least one countable visit during the calendar year.\" A person is counted once, however many visits they make.\n\nThe report also counts patients inside each kind of service, and there the rule is: \"Report an individual only once as a patient in each service category (e.g., medical, dental) for which they received services, regardless of the number of visits.\"\n\nKestrel Bay's year:\n\n- {{totalPatients|int}} patients and {{totalVisits|int}} visits in all\n- Medical: {{medicalPatients|int}} patients, {{medicalVisits|int}} visits\n- Dental: {{dentalPatients|int}} patients, {{dentalVisits|int}} visits\n- Behavioral health: {{bhPatients|int}} patients, {{bhVisits|int}} visits\n\nTwo simplifications. The UDS covers a calendar year and Kestrel Bay's fiscal year runs October to September; the course uses one set of figures for both. The UDS reports mental health and substance use disorder as separate categories, and has categories for vision, other professional services and patient support; Kestrel Bay's behavioral health line is shown as one.",
+    "inputs": [
+      "totalPatients",
+      "totalVisits",
+      "medicalPatients",
+      "medicalVisits",
+      "dentalPatients",
+      "dentalVisits",
+      "bhPatients",
+      "bhVisits"
+    ],
+    "values": {},
+    "steps": [
+      {
+        "id": "visitsPerPatient",
+        "prompt": "How many visits did the average patient make? Answer to one decimal place.",
+        "expr": "totalVisits / totalPatients",
+        "expected": 3.5,
+        "format": "dec1",
+        "tolerance": 0.05,
+        "worked": "{{totalVisits|int}} ÷ {{totalPatients|int}} = {{visitsPerPatient|dec1}} visits a patient."
+      },
+      {
+        "id": "categorySum",
+        "prompt": "Add the patients in the three service categories.",
+        "expr": "medicalPatients + dentalPatients + bhPatients",
+        "expected": 72400,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{medicalPatients|int}} + {{dentalPatients|int}} + {{bhPatients|int}} = {{categorySum|int}}. That is more than Kestrel Bay's {{totalPatients|int}} patients, and both figures are right."
+      },
+      {
+        "id": "extraCounts",
+        "prompt": "How many more is that than the number of patients?",
+        "expr": "medicalPatients + dentalPatients + bhPatients - totalPatients",
+        "expected": 12400,
+        "format": "int",
+        "tolerance": 0,
+        "worked": "{{categorySum|int}} − {{totalPatients|int}} = {{extraCounts|int}}. A person who saw a physician and a dentist is one patient of Kestrel Bay, one medical patient and one dental patient. The category counts overlap, so they are never added up to get a total."
+      },
+      {
+        "id": "dentalPerPatient",
+        "prompt": "How many visits did the average dental patient make? Answer to one decimal place.",
+        "expr": "dentalVisits / dentalPatients",
+        "expected": 2.5,
+        "format": "dec1",
+        "tolerance": 0.05,
+        "worked": "{{dentalVisits|int}} ÷ {{dentalPatients|int}} = {{dentalPerPatient|dec1}} visits. The divisor is dental patients, not all patients."
+      },
+      {
+        "id": "medicalShare",
+        "prompt": "What share of Kestrel Bay's patients had at least one medical visit? Answer to one decimal place.",
+        "expr": "medicalPatients / totalPatients",
+        "expected": 0.8667,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{medicalPatients|int}} ÷ {{totalPatients|int}} = {{medicalShare|pct1}}. The rest came only for dental or behavioral health care. The UDS says the word patient applies to everyone seen in any category, \"NOT just those who receive medical services.\""
+      }
+    ],
+    "takeaway": "Whenever someone gives you a number, ask whether it counts people or visits, and over what period.\n\n- **Payer mix counts people.** Kestrel Bay's mix, half of it Medicaid, is patients by their primary medical insurance, taken from the UDS.\n- **Payment counts visits.** Medicare and Medicaid pay a health center by the visit, so revenue follows the {{totalVisits|int}}, not the {{totalPatients|int}}. Encounter starts there.\n- **A visit in one rulebook is not a visit in another.** The UDS says \"A visit does not need to be billable to be counted on the UDS Report.\" Medicare has its own definition of a billable visit, which Encounter and Covered Entity use. Never carry a count from one to the other without checking.\n- **\"Patient\" has more than one meaning too.** For the UDS it is a visit in the calendar year. For a seat on the board it is a visit in the past 24 months, which Consumer Majority covers. For a 340B prescription there is a third test, which The Spread covers.\n\nAnd because every patient has at least one visit, \"the number of patients cannot exceed the number of visits.\" If a report shows otherwise, the report is wrong."
+  }
+}

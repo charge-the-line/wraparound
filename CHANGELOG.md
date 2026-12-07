@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 (Phase 2h, awaiting the owner's review)
+
+- Scope of Project (FQHC Foundations): first 10 activities, federal only, all `checked`. It is the first module in the course order and points forward to the others by name.
+- Kestrel Bay's service area and its patients by service category, tied to the existing patients, visits and revenue. These figures await the owner's approval.
+- The validator and the tests recompute the revenue mix, the patient and visit counts and the service area figures.
+- The Kestrel Bay figures page shows the sites and the new service area section.
+
 ## 0.7.0 (Phase 2g, released December 6, 2026)
 
 - Covered Entity (Compliance): first 10 activities, federal only. All ten verified by the owner on December 6, 2026.

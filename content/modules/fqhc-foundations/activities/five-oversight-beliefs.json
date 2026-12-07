@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "id": "five-oversight-beliefs",
+  "type": "gap-check",
+  "title": "Five beliefs about oversight",
+  "summary": "Five quick questions on HRSA's Compliance Manual: what it is, whom it covers, and what happens when HRSA finds a health center out of compliance.",
+  "minutes": 8,
+  "difficulty": 2,
+  "objectives": [
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "rule",
+  "sources": [
+    {
+      "ref": "hrsa-compliance-manual-intro",
+      "locator": "\"Purpose\"; \"Applicability\"; \"Structure of the Health Center Program Compliance Manual\""
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch2",
+      "locator": "\"Progressive action process\"; \"Immediate enforcement actions\"; \"Program compliance and application review selection\""
+    },
+    {
+      "ref": "hrsa-svp-intro",
+      "locator": "\"Purpose\"; \"Site visit report and compliance determinations\""
+    },
+    {
+      "ref": "hrsa-scope-manual",
+      "locator": "Chapter 1.A"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "intro": "Answer quickly, from what you already believe. The feedback is about your thinking, not your score.\n\nHRSA's Health Center Program Compliance Manual is the document HRSA uses to decide whether a health center is meeting the program's requirements. It has an introduction and 21 chapters. Chapters 3 to 20 each take one requirement, from needs assessment to board composition, under four headings: Authority, Requirements, Demonstrating Compliance and Related Considerations.",
+    "values": {
+      "phaseOne": 90,
+      "phaseTwo": 60,
+      "phaseThree": 30,
+      "implement": 120,
+      "reportDays": 45
+    },
+    "questions": [
+      {
+        "q": "The Compliance Manual sets out the best way to run a health center.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are treating the manual as a guide to good management. HRSA says it \"is not intended to address best or promising practices.\" Each chapter states what the law requires and then lists, under Demonstrating Compliance, what a health center would show HRSA to prove it. A health center can meet every element and still be badly run, and the manual is silent on most of what makes one good."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know a compliance document from a management one. HRSA says the manual \"is not intended to address best or promising practices.\" It states requirements and how to demonstrate them. A fourth heading, Related Considerations, marks the areas where the health center decides for itself."
+          }
+        ]
+      },
+      {
+        "q": "A health center may show HRSA that it meets a requirement in a different way from the one the manual describes.",
+        "options": [
+          {
+            "text": "True",
+            "correct": true,
+            "shows": "You know the requirement is fixed and the proof is not. The manual lets a health center propose \"an alternative means of demonstrating compliance.\" The requirement comes from the statute and the regulations and cannot be traded away. The way of showing it can be, if HRSA accepts it."
+          },
+          {
+            "text": "False",
+            "correct": false,
+            "shows": "You are reading Demonstrating Compliance as the only path. The manual lets a health center propose \"an alternative means of demonstrating compliance.\" What cannot change is the requirement itself, which comes from the statute and the regulations."
+          }
+        ]
+      },
+      {
+        "q": "The manual's requirements apply only to the work the federal grant pays for.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You are following the money, and the rules follow the approved project. The manual applies to everything inside a health center's HRSA-approved scope of project, which HRSA says is \"supported by Health Center Program award funds and other sources of revenue.\" It also applies to look-alikes, which receive no grant at all. Where it stops is at the edge of the scope: it \"does not apply to activities conducted outside\" it."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know the rules cover the approved project, not the grant's share of it. The project is \"supported by Health Center Program award funds and other sources of revenue,\" and look-alikes follow the manual with no grant at all. The manual stops at the edge of the scope: it \"does not apply to activities conducted outside\" it."
+          }
+        ]
+      },
+      {
+        "q": "When a site visit finds that a health center has not met a requirement, HRSA's first step is to reduce the grant.",
+        "options": [
+          {
+            "text": "True",
+            "correct": false,
+            "shows": "You expect a penalty, and HRSA's ordinary first step is a deadline. A health center that fails to demonstrate compliance \"will receive a condition of award/designation.\" The condition says what was found, what must be done and by when. The first phase allows {{phaseOne|int}} days, then {{phaseTwo|int}} more, then {{phaseThree|int}} more. Only after that can HRSA find that the health center has failed to comply and end all or part of the award. HRSA can act at once in a few serious cases, such as misrepresentation or a threat to public health."
+          },
+          {
+            "text": "False",
+            "correct": true,
+            "shows": "You know the process is built to get the problem fixed. HRSA places a condition on the award, with {{phaseOne|int}} days in the first phase, then {{phaseTwo|int}}, then {{phaseThree|int}}, and {{implement|int}} days to carry out an approved plan where one is needed. Money is at risk at the end of that road, not the start. HRSA keeps faster remedies for a few serious cases, such as misrepresentation or a threat to public health."
+          }
+        ]
+      },
+      {
+        "q": "HRSA makes an Operational Site Visit about halfway through each period of performance, and sends its report within {{reportDays|int}} days of the visit.",
+        "options": [
+          {
+            "text": "True",
+            "correct": true,
+            "shows": "You know the rhythm. HRSA \"conducts OSVs approximately at the mid-point of each health center's period of performance\" and \"shares the site visit report with the health center within {{reportDays|int}} days after the visit.\" The visit follows a published protocol with the same elements as the Compliance Manual, so nothing on it should be a surprise."
+          },
+          {
+            "text": "False",
+            "correct": false,
+            "shows": "You may be expecting visits to be yearly, or unannounced, or the results to take months. HRSA \"conducts OSVs approximately at the mid-point of each health center's period of performance\" and shares its report \"within {{reportDays|int}} days after the visit.\" The protocol the reviewers use is published, with the same elements as the Compliance Manual."
+          }
+        ]
+      }
+    ]
+  }
+}

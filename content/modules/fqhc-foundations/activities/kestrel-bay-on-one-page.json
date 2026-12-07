@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "id": "kestrel-bay-on-one-page",
+  "type": "capstone",
+  "title": "Kestrel Bay on one page",
+  "summary": "Write the one-page orientation a new finance hire reads on day one: what Kestrel Bay is, where its money comes from, whom it serves, and which rules come with it.",
+  "minutes": 40,
+  "difficulty": 3,
+  "objectives": [
+    "o1",
+    "o2",
+    "o3",
+    "o4"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "mixed",
+  "sources": [
+    {
+      "ref": "phsa-330",
+      "locator": "42 U.S.C. § 254b(a)(1), (b)(1)(A), (k)(3)(G), (k)(3)(H)"
+    },
+    {
+      "ref": "usc-1396d",
+      "locator": "42 U.S.C. § 1396d(l)(2)(B)"
+    },
+    {
+      "ref": "hrsa-scope-manual",
+      "locator": "Chapter 1.A, 1.E; Chapter 2.B"
+    },
+    {
+      "ref": "hrsa-uds-manual-2026",
+      "locator": "\"Countable Visits,\" p. 17; \"Patient,\" p. 19"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch2",
+      "locator": "\"Progressive action process\""
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch3",
+      "locator": "\"Demonstrating Compliance\" a"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch20",
+      "locator": "\"Requirements\""
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "brief": "Imani starts Monday as a staff accountant. She comes from a manufacturing company and has never worked in health care. The controller asks you for one page she can read before her first meeting: \"Not the history. What we are, where the money comes from, who we serve, and what she must not get wrong.\"\n\nWork out the figures first, then write the page, then check it. Use only Kestrel Bay's figures.\n\n((typical)) The share of an area's low-income residents that a health center serves is a planning figure health centers commonly quote. No federal rule sets a level for it.",
+    "uses": [
+      "what-a-health-center-is",
+      "where-the-grant-fits",
+      "patients-and-visits",
+      "service-area-and-need"
+    ],
+    "values": {
+      "earned": "patientServicesRevenue + pharmacyRevenue",
+      "grantPct": "section330Grant / totalRevenue",
+      "perPatient": "totalVisits / totalPatients",
+      "inArea": "patientsInArea / totalPatients",
+      "reach": "lowIncomePatientsInArea / areaLowIncome"
+    },
+    "parts": [
+      {
+        "id": "p1",
+        "kind": "calc",
+        "title": "The grant's share",
+        "prompt": "The Section 330 grant is {{section330Grant|usd}} of {{totalRevenue|usd}} in revenue. What share is that? Answer to one decimal place.",
+        "expr": "section330Grant / totalRevenue",
+        "expected": 0.1086,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{section330Grant|usd}} ÷ {{totalRevenue|usd}} = {{p1|pct1}}."
+      },
+      {
+        "id": "p2",
+        "kind": "calc",
+        "title": "What the status supports",
+        "prompt": "Patient services bring in {{patientServicesRevenue|usd}} and the pharmacy {{pharmacyRevenue|usd}}. What share of revenue is the two together? Answer to one decimal place.",
+        "expr": "(patientServicesRevenue + pharmacyRevenue) / totalRevenue",
+        "expected": 0.7771,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{earned|usd}} ÷ {{totalRevenue|usd}} = {{p2|pct1}}. Not all of it would vanish without health center status, but the payment rates and the drug discount behind it depend on that status."
+      },
+      {
+        "id": "p3",
+        "kind": "calc",
+        "title": "Visits per patient",
+        "prompt": "Kestrel Bay had {{totalVisits|int}} visits from {{totalPatients|int}} patients. How many visits is that per patient? Answer to one decimal place.",
+        "expr": "totalVisits / totalPatients",
+        "expected": 3.5,
+        "format": "dec1",
+        "tolerance": 0.05,
+        "worked": "{{totalVisits|int}} ÷ {{totalPatients|int}} = {{p3|dec1}}."
+      },
+      {
+        "id": "p4",
+        "kind": "calc",
+        "title": "Reach",
+        "prompt": "Of {{areaLowIncome|int}} low-income residents of the service area, {{lowIncomePatientsInArea|int}} are Kestrel Bay patients. What share is that? Answer to one decimal place.",
+        "expr": "lowIncomePatientsInArea / areaLowIncome",
+        "expected": 0.42,
+        "format": "pct1",
+        "tolerance": 0.0005,
+        "worked": "{{lowIncomePatientsInArea|int}} ÷ {{areaLowIncome|int}} = {{p4|pct1}}."
+      },
+      {
+        "id": "p5",
+        "kind": "write",
+        "title": "The page",
+        "prompt": "Write the orientation for Imani. Cover what Kestrel Bay is, where its money comes from, whom it serves and how they are counted, and the rules that come with the status. End with the two or three mistakes a newcomer from another industry is most likely to make.",
+        "guidance": [
+          "Open with one sentence saying what Kestrel Bay is, in words she could repeat to a friend",
+          "Give the revenue picture with the grant's share, and say why the grant matters more than its size",
+          "Say whom Kestrel Bay serves: the area, the patients and the visits, and the difference between the two counts",
+          "Name the obligations in plain words: the required services, care regardless of ability to pay, a board with a patient majority, and HRSA's approval before sites or services change",
+          "Say what the status brings and that each benefit has its own enrollment",
+          "Point her to the module that goes deeper on each topic"
+        ],
+        "maxWords": 400
+      },
+      {
+        "id": "p6",
+        "kind": "checklist",
+        "title": "Before you send it",
+        "items": [
+          "Every figure matches Kestrel Bay's and has its unit: dollars, patients or visits",
+          "Patients and visits are never used as if they were the same count",
+          "The grant is described as a share of revenue, and not as what pays for the health center",
+          "Nothing says the status makes payment rates, drug discounts or malpractice coverage automatic",
+          "Net pharmacy margin and 340B savings are not confused, or are left for The Spread",
+          "The reach figure is called a planning figure, not a requirement",
+          "Every abbreviation is spelled out the first time",
+          "It fits on one page"
+        ]
+      }
+    ],
+    "rubric": [
+      {
+        "criterion": "Says accurately what Kestrel Bay is: a Section 330 award recipient, and what that status does and does not bring",
+        "weight": 2
+      },
+      {
+        "criterion": "Gets the money right: the revenue mix, the grant's share, and why the grant matters beyond its size",
+        "weight": 2
+      },
+      {
+        "criterion": "Gets the people right: service area, patients and visits, with the counts kept apart",
+        "weight": 2
+      },
+      {
+        "criterion": "States the obligations plainly and tells federal requirements from planning figures and Kestrel Bay's own choices",
+        "weight": 2
+      },
+      {
+        "criterion": "Could be read by someone new to health care in five minutes, with no unexplained jargon",
+        "weight": 1
+      }
+    ],
+    "tutor": "You are reviewing a one-page orientation written as a training exercise by a health center finance leader, for a new staff accountant who has never worked in health care. The health center is fictional (Kestrel Bay Community Health Centers), and all figures are invented.\n\nFacts to check against. Kestrel Bay receives a grant under Section 330 of the Public Health Service Act, so it is a health center and a Federally Qualified Health Center; a look-alike meets the same requirements without the grant. Total revenue {{totalRevenue|usd}}: patient services {{patientServicesRevenue|usd}}, pharmacy {{pharmacyRevenue|usd}}, Section 330 grant {{section330Grant|usd}} ({{grantPct|pct1}}), other grants and contracts {{otherGrants|usd}}, other {{otherRevenue|usd}}. Operating margin {{operatingMargin|usd}}. {{totalPatients|int}} patients and {{totalVisits|int}} visits a year ({{perPatient|dec1}} visits a patient) at {{totalSites|int}} sites. A patient is a person with at least one countable visit in the year; visits and patients are different counts. The service area is {{areaZips|int}} ZIP codes with {{areaPopulation|int}} residents, {{areaLowIncome|int}} of them at or below 200 percent of the poverty guidelines; {{patientsInArea|int}} patients ({{inArea|pct0}}) live in the area, and {{lowIncomePatientsInArea|int}} low-income residents are patients ({{reach|pct0}}), which is a planning figure and not a federal requirement. A health center must provide the required primary health services, serve all residents of its area regardless of ability to pay with a sliding fee discount schedule, be governed by a board with a patient majority, and get HRSA's approval before changing its sites or services. Health center payment from Medicare and Medicaid, 340B drug pricing and Federal Tort Claims Act malpractice coverage are linked to the status, and each needs its own enrollment. HRSA checks compliance against its Compliance Manual, including by site visit; a failure brings a condition on the award with deadlines, not an immediate loss of funds.\n\nScore the page against each rubric line from 0 to 2 and give one sentence of reason per line:\n{{rubric}}\nThen name the single change that would most improve it. Flag any abbreviation left unexplained, any suggestion that the grant pays for most of the health center or that the benefits of the status are automatic, any planning figure presented as a requirement, and any number that does not match the figures above.\n\nThe page:\n{{response}}"
+  }
+}

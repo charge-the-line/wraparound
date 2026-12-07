@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "fqhc-foundations",
+  "title": "Scope of Project",
+  "subject": "FQHC Foundations",
+  "summary": "What a health center is, what the law requires it to offer and to whom, what its approved project covers, how its people and visits are counted, and how HRSA checks that it is keeping its side of the award.",
+  "version": "0.1.0",
+  "jurisdiction": [
+    "federal"
+  ],
+  "requireBasis": true,
+  "basisNotes": "Most of this module states federal rules: Section 330 of the Public Health Service Act, the Medicare and Medicaid definitions of a Federally Qualified Health Center, and HRSA's Compliance Manual, Scope of Project Policy Manual, Site Visit Protocol and UDS Manual. Where an activity describes what health centers usually do, or draws a conclusion the sources do not state, it says so on screen.",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Tell a Section 330 award recipient, a look-alike and a Federally Qualified Health Center apart, and say what each status unlocks."
+    },
+    {
+      "id": "o2",
+      "text": "Describe what a health center must offer, to whom, and what its approved scope of project contains."
+    },
+    {
+      "id": "o3",
+      "text": "Read Kestrel Bay's revenue, patient, visit and service area figures the way HRSA's reports count them."
+    },
+    {
+      "id": "o4",
+      "text": "Explain how HRSA checks compliance, what a condition on the award is, and what is at risk if one is not resolved."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "What a health center is",
+      "activities": [
+        "what-a-health-center-is",
+        "where-the-grant-fits",
+        "required-and-additional"
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "The approved project",
+      "activities": [
+        "explain-scope-of-project",
+        "patients-and-visits",
+        "service-area-and-need",
+        "the-eye-clinic"
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "How HRSA checks",
+      "activities": [
+        "five-oversight-beliefs",
+        "the-site-visit-finding",
+        "kestrel-bay-on-one-page"
+      ]
+    }
+  ],
+  "regulatoryWatch": [
+    {
+      "id": "scope-manual",
+      "topic": "HRSA's Scope of Project Policy Manual and Forms 5A, 5B and 5C",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-03-31",
+      "note": "The manual read is the one last updated August 11, 2026. It does not mention Form 5C, and Form 5B now records \"other sites\"; Form 5C is still posted on HRSA's site with an approval running to June 30, 2029. Check whether HRSA retires the form or the manual takes it up.",
+      "affects": [
+        "explain-scope-of-project",
+        "the-eye-clinic",
+        "required-and-additional"
+      ]
+    },
+    {
+      "id": "compliance-manual-oversight",
+      "topic": "HRSA's Compliance Manual (oversight and progressive action) and Site Visit Protocol",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-03-31",
+      "note": "Compliance Manual Chapter 2 was read as last reviewed November 2025 and the Site Visit Protocol as last updated December 16, 2025. HRSA revises the protocol most years; the condition phases (90, 60 and 30 days, and 120 days to carry out a plan) and the 45-day report are the figures to recheck.",
+      "affects": [
+        "five-oversight-beliefs",
+        "the-site-visit-finding"
+      ]
+    },
+    {
+      "id": "uds-manual",
+      "topic": "The UDS Manual's definitions of patient and countable visit",
+      "lastChecked": "2026-12-06",
+      "nextCheck": "2027-06-30",
+      "note": "Read in the 2026 UDS Manual. HRSA issues a new manual for each reporting year.",
+      "affects": [
+        "patients-and-visits",
+        "service-area-and-need"
+      ]
+    }
+  ]
+}

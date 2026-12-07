@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "id": "explain-scope-of-project",
+  "type": "teach-back",
+  "title": "Explain scope of project",
+  "summary": "A new board member sees \"change in scope\" on the agenda and asks what the scope is. Explain it in plain words, and why the board votes on it.",
+  "minutes": 15,
+  "difficulty": 2,
+  "objectives": [
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "rule",
+  "sources": [
+    {
+      "ref": "hrsa-scope-manual",
+      "locator": "Chapter 1.A, 1.B, 1.D, 1.E; Chapter 2.B; Chapter 3.A; Chapter 5.B, 5.E; Chapter 8.A; Chapter 10.A, 10.B"
+    },
+    {
+      "ref": "hrsa-scope-page",
+      "locator": "Whole page"
+    },
+    {
+      "ref": "hrsa-form-5a",
+      "locator": "Pages 1-2"
+    },
+    {
+      "ref": "hrsa-form-5b",
+      "locator": "Pages 1-2"
+    },
+    {
+      "ref": "hrsa-form-5c",
+      "locator": "Page 1"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch19",
+      "locator": "\"Requirements\""
+    },
+    {
+      "ref": "cfr2-200-308",
+      "locator": "2 CFR § 200.308(f)(1)"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "audience": "Walt, a retired machinist and Kestrel Bay patient, at his first board meeting. He reads every page of the packet and asks about anything he does not follow.",
+    "prompt": "Walt taps the agenda: \"Item six says 'approve change in scope.' Scope of what? I thought we ran clinics. And why does the board vote on it?\" Answer him.\n\nBackground, from HRSA's Scope of Project Policy Manual and its forms. HRSA defines the scope of project as \"the HRSA-approved activities, related to the HRSA-approved Health Center Program project, carried out on behalf of a health center, whether directly, by subawards, contracts, or by cooperative arrangements.\" It has five core elements:\n\n- the medically underserved population or populations the health center serves\n- the service area, recorded as ZIP codes\n- services, listed on Form 5A\n- sites, listed on Form 5B: service sites where patients are seen, and other sites such as an administrative office\n- providers, the clinical staff who deliver the services\n\nA third form, 5C, lists other activities and locations, such as health fairs, home visits and hospital rounds.\n\nThe project is \"supported by Health Center Program award funds and other sources of revenue,\" so it is the whole operation HRSA has approved and not only the part the grant pays for. It \"does not include any other lines of business,\" and the cost of any other line of business must be kept out of the project's budget.\n\nThe board's required authorities include deciding the scope, and the board must approve the sites, hours, services and any proposed change. A health center must then ask HRSA for approval before the change is made, \"even if there is no associated budget revision.\" Adding or removing a service or a site takes a formal request. The change counts \"only after the change is approved by HRSA and verified as implemented and operational.\"\n\nPer-visit payment from Medicare and Medicaid, 340B drug pricing and federal malpractice coverage are all linked to the approved project, and each has its own separate enrollment. Margin & Mission follows a new site through this process, and Consumer Majority covers the board's other authorities.",
+    "limits": {
+      "maxWords": 220,
+      "avoid": [
+        "scope of project",
+        "Form 5A",
+        "Form 5B",
+        "catchment",
+        "prior approval",
+        "in-scope",
+        "CIS"
+      ]
+    },
+    "mustCover": [
+      "It is the official description of what Kestrel Bay is approved to do as a health center: which community, what area, which services, at which locations, by which clinical staff",
+      "It is written down on forms kept with HRSA, one listing services and one listing sites",
+      "It covers the whole approved operation, however each part is paid for, and not only what the federal grant pays for",
+      "The board decides what goes in it, and HRSA must approve a change before Kestrel Bay makes it",
+      "It matters for money and risk: payment rates, drug discounts and malpractice coverage are tied to what is approved, and anything outside is a separate business that carries itself"
+    ],
+    "values": {},
+    "modelAnswer": "Walt, we do run clinics. The question HRSA asks is which clinics, doing what, for whom. The answer is written down, and that written answer is what this item changes.\n\nIt has five parts: the community we exist to serve, the area we serve, measured in {{areaZips|int}} ZIP codes, the list of services we offer, our {{totalSites|int}} locations, and the clinical staff who give the care. The services are on one federal form and the locations on another.\n\nIt describes all of Kestrel Bay's health center work, not only what the grant pays for. The grant is about a ninth of our revenue, and the rules follow the whole thing.\n\nThe board votes because federal rules give this decision to the board, not to management. After you vote, we ask HRSA, and we do not start until HRSA says yes.\n\nIt matters because of what is attached. The rates Medicare and Medicaid pay us, our discount on drugs and our malpractice coverage are tied to what is on those forms. If we start something that is not on them, it is a side business. It has to pay its own way, and we cannot count on any of those three.",
+    "tutor": "You are a patient tutor helping a health center finance leader practice explaining a health center's scope of project to a brand-new board member who is a patient, a retired machinist, with no health care or finance background.\n\nContext: the health center is fictional (Kestrel Bay Community Health Centers). Under HRSA's Scope of Project Policy Manual, the scope of project is the HRSA-approved activities carried out on behalf of the health center. Its five core elements are the medically underserved population served, the service area, services (Form 5A), sites (Form 5B) and providers. It is supported by award funds and other revenue, so it is the whole approved operation, and it excludes other lines of business, whose costs stay out of the project budget. The governing board must approve sites, hours, services and proposed changes; the health center must get HRSA's approval before a change, and a change counts only after HRSA approves it and it is verified as operating. Medicare and Medicaid health center payment, 340B drug pricing and Federal Tort Claims Act coverage are linked to the approved project but each has separate enrollment and is not guaranteed by HRSA's approval alone.\n\nMy explanation is below. Please:\n1. Tell me which of these points I covered and which I missed:\n{{mustCover}}\n2. Point out any jargon a retired machinist would not follow.\n3. Point out anything I overstated, especially any suggestion that HRSA's approval automatically brings Medicare or Medicaid payment, drug discounts or malpractice coverage, or that the rules apply only to grant-funded work.\n4. Ask me one follow-up question Walt might ask.\nDo not rewrite it for me.\n\nMy explanation:\n{{response}}"
+  }
+}

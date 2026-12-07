@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "id": "required-and-additional",
+  "type": "concept",
+  "title": "Required and additional services",
+  "summary": "What every health center must offer, what it may add, the three ways it can deliver a service, and what \"regardless of ability to pay\" asks of the billing office.",
+  "minutes": 12,
+  "difficulty": 1,
+  "objectives": [
+    "o2"
+  ],
+  "jurisdiction": [
+    "federal"
+  ],
+  "basis": "rule",
+  "sources": [
+    {
+      "ref": "phsa-330",
+      "locator": "42 U.S.C. § 254b(a)(1), (b)(1)(A), (b)(2), (k)(3)(G)"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch4",
+      "locator": "\"Requirements\"; \"Demonstrating Compliance\" a; footnotes 1 and 7"
+    },
+    {
+      "ref": "hrsa-form-5a",
+      "locator": "Pages 1-2 (service types and the three columns)"
+    },
+    {
+      "ref": "hrsa-scope-manual",
+      "locator": "Chapter 3.A, 3.B, 3.D"
+    },
+    {
+      "ref": "hrsa-compliance-manual-ch9",
+      "locator": "\"Requirements\"; \"Demonstrating Compliance\" a, c"
+    }
+  ],
+  "status": "checked",
+  "checkedOn": "2026-12-06",
+  "lastVerified": null,
+  "body": {
+    "idea": "Every health center must offer the same list of primary care services, may add others that HRSA approves, and must make all of them available to everyone in its area whatever they can pay. It does not have to deliver every service with its own staff.",
+    "explain": "**The required list.** Section 330 sets out the [[required primary health services]]. In plain terms:\n\n- basic medical care: family medicine, internal medicine, pediatrics, obstetrics or gynecology\n- diagnostic laboratory and radiology\n- preventive care, including prenatal care, cancer screening, well-child visits, immunizations, family planning and preventive dental care\n- emergency medical services\n- pharmacy services \"as may be appropriate for particular centers\"\n- referrals to other providers, including specialists, mental health and substance use disorder care\n- case management, health education, and the services that help people use the health center, such as outreach, transportation and interpreters\n\n**Additional services.** A health center may add [[additional health services]] that are \"appropriate to meet the health needs of the population served.\" On HRSA's form these include more dental care, mental health and substance use disorder services, optometry, physical therapy and nutrition. Each one is \"subject to review and approval by HRSA,\" and HRSA's scope manual asks for three things: the service supports a required service the health center already provides, there is a demonstrated need for it, and the board has approved it.\n\n**Three ways to deliver.** [[Form 5A]] lists every service with three columns.\n\n- **Column I, direct.** The health center's own staff give the care, and the health center pays for it and bills for it.\n- **Column II, written contract.** Someone else gives the care under an agreement, and the health center pays them for it.\n- **Column III, formal written referral.** Someone else gives the care and bills for it. The health center does not pay. It is responsible for making the referral and for the follow-up care afterward.\n\n**Regardless of ability to pay.** The statute requires an assurance \"that no patient will be denied health care services due to an individual's inability to pay.\" It does not make care free. A health center sets fees meant to cover its reasonable costs, then applies a [[sliding fee discount schedule]] based on income and family size: a full discount at or below the federal poverty guidelines, though a nominal charge is allowed; no discount above twice the guidelines; and at least three steps in between. The sliding fee program covers the required and additional services in the approved project. The health center must still bill insurers and collect what patients are able to pay. Encounter works through the numbers.",
+    "everyday": "A city bus line has to run its whole route and take every rider, with reduced fares for riders with low incomes. It may add an airport express if the city approves the new route first. It does not have to own every vehicle: it can hire a van company for one stretch, or hand riders a transfer to the county line, as long as it makes sure they get there.",
+    "inPractice": "Kestrel Bay's Form 5A is invented for the course.\n\n- **Direct (Column I):** primary medical care at {{medicalSites|int}} medical and {{schoolSites|int}} school-based sites, preventive and additional dental care at {{dentalSites|int}} dental sites, mental health services, the in-house pharmacy, case management, help with insurance enrollment, health education, outreach and interpreters.\n- **By contract (Column II):** laboratory tests sent to an outside laboratory, X-rays read by a radiology group, and prescriptions filled at {{contractPharmacies|int}} contract pharmacies.\n- **By formal referral (Column III):** labor and delivery at the local hospital, and substance use disorder treatment at a county program.\n- **Not on the form:** optometry. Kestrel Bay has never offered eye exams. That matters in \"The eye clinic.\"\n\nThe sliding fee shows up in the accounts as {{slidingFeeDiscounts|usd}} of discounts given to self-pay patients in a year.",
+    "values": {},
+    "checks": [
+      {
+        "q": "A patient with income below the poverty guidelines owes a balance from last year and says she cannot pay it. May the front desk refuse to book her next visit until she does?",
+        "options": [
+          {
+            "text": "Yes. A health center must make every reasonable effort to collect",
+            "correct": false
+          },
+          {
+            "text": "No. She cannot be denied care because she is unable to pay",
+            "correct": true
+          },
+          {
+            "text": "Only if the board has approved the policy",
+            "correct": false
+          }
+        ],
+        "why": "Both duties are in the statute, and they do not conflict. Kestrel Bay bills and tries to collect, and it also assures \"that no patient will be denied health care services due to an individual's inability to pay.\" A board policy cannot override that. At her income the sliding fee would give her a full discount or a nominal charge."
+      },
+      {
+        "q": "Kestrel Bay sends patients to the local hospital for labor and delivery under a formal written referral arrangement. Who bills for the delivery?",
+        "options": [
+          {
+            "text": "The hospital and its clinicians",
+            "correct": true
+          },
+          {
+            "text": "Kestrel Bay, at its per-visit rate",
+            "correct": false
+          },
+          {
+            "text": "Nobody. Referred care has to be free",
+            "correct": false
+          }
+        ],
+        "why": "In Column III the service is \"provided and billed for by a third party.\" Kestrel Bay's part is the referral and the follow-up care. If Kestrel Bay paid the hospital under a contract, that would be Column II, and the delivery would be a service Kestrel Bay pays for."
+      },
+      {
+        "q": "Which of these is an additional service, not a required one?",
+        "options": [
+          {
+            "text": "Immunizations",
+            "correct": false
+          },
+          {
+            "text": "Preventive dental care",
+            "correct": false
+          },
+          {
+            "text": "Optometry",
+            "correct": true
+          }
+        ],
+        "why": "Immunizations and preventive dental care are on the required list in the statute. Optometry is on the second page of Form 5A with the additional services, so a health center offers it only after HRSA has approved it."
+      }
+    ]
+  }
+}
