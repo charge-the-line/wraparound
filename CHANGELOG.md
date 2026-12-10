@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1 (released December 10, 2026)
+
+- Ownership notice: a `LICENSE` file (proprietary, all rights reserved; personal, non-commercial educational viewing allowed), a copyright line in the app footer and a License section in the README. No course content changed.
+
 ## 0.10.0 (Phase 2j, released December 6, 2026)
 
 - Bench Strength (CFO Leadership): first 10 activities, federal only. All ten verified by the owner on December 6, 2026. The course now has all ten modules.

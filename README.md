@@ -14,3 +14,7 @@ node tools/build-catalog.mjs
 node tools/validate.mjs
 node tests/run.mjs
 ```
+
+## License
+
+Proprietary, all rights reserved. Viewing for personal, non-commercial education is allowed; copying, redistribution and commercial use are not. See `LICENSE`.
