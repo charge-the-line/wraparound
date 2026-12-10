@@ -101,7 +101,7 @@ html[data-contrast="day"] .card{border-left-color:var(--acc)}
 
 <script>
 'use strict';
-const APP_VERSION = '0.10.0';
+const APP_VERSION = '0.10.1';
 const KEY = 'wraparound';
 const $ = id => document.getElementById(id);
 const esc = WA.esc;
@@ -134,7 +134,7 @@ async function copyText(text) {
 }
 function footer() {
   return '<p class="legal">' + esc(PROFILE.disclaimer) + ' Wraparound is education, not legal, accounting or compliance advice. It is independent and is not affiliated with or endorsed by HRSA, CMS or any health center. ' +
-    '<a href="#/about">About</a> · <a href="#/sources">Sources</a> · <a href="#/glossary">Glossary</a> · Version ' + APP_VERSION + '</p>';
+    '<a href="#/about">About</a> · <a href="#/sources">Sources</a> · <a href="#/glossary">Glossary</a> · Version ' + APP_VERSION + ' · © 2026 Wraparound. All rights reserved.</p>';
 }
 function header() {
   return '<div class="flex" style="margin-bottom:2px"><a class="brand" href="#/" style="text-decoration:none">WRAPAROUND</a><div class="sp"></div><button class="gear" id="h-set">Settings</button></div>';
