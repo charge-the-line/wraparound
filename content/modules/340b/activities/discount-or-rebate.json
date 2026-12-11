@@ -29,18 +29,22 @@
     {
       "ref": "aha-v-kennedy-2026",
       "locator": "Order of Dec. 4, 2026 (ECF No. 108), introduction and conclusion"
+    },
+    {
+      "ref": "bakerlaw-rebate-2026-12",
+      "locator": "Paragraph on the notice of appeal filed December 7, 2026"
     }
   ],
-  "status": "verified",
-  "checkedOn": "2026-12-06",
-  "lastVerified": "2026-12-06",
+  "status": "checked",
+  "checkedOn": "2026-12-10",
+  "lastVerified": null,
   "watch": [
     "rebate-models"
   ],
   "body": {
     "status": {
-      "asOf": "2026-12-06",
-      "text": "HRSA's 340B Rebate Model Pilot Program is scheduled to begin January 1, 2027. HRSA's website lists ten drug makers with approved plans.\n\nThis is the second version. The first, approved in 2025, was blocked by a federal court in Maine in December 2025 and formally vacated in February 2026. HRSA then issued the revised pilot in a notice dated August 3, 2026. Hospitals sued again, and on December 4, 2026 the same court declined to block the revised pilot before it starts. That case is continuing, and the plaintiffs have said publicly that they will appeal, which has not been confirmed from a court filing.\n\nThis can change quickly. Check the date above before relying on it."
+      "asOf": "2026-12-10",
+      "text": "HRSA's 340B Rebate Model Pilot Program is scheduled to begin January 1, 2027. HRSA's website lists ten drug makers with approved plans.\n\nThis is the second version. The first, approved in 2025, was blocked by a federal court in Maine in December 2025 and formally vacated in February 2026. HRSA then issued the revised pilot in a notice dated August 3, 2026. Hospitals sued again, and on December 4, 2026 the same court declined to block the revised pilot before it starts. That case is continuing. The plaintiffs filed a notice of appeal to the federal appeals court in Boston on December 7, 2026 and have said they will ask it for emergency relief; this is from a law firm's published summary, and the court's docket was not read.\n\nThis can change quickly. Check the date above before relying on it."
     },
     "idea": "Under the usual arrangement the 340B price is on the invoice. Under a rebate model the health center pays the list price first and gets the difference back afterwards. The price is the same in the end. The timing, the paperwork and the risk of a denied claim are not.",
     "explain": "The statute limits what a covered entity ends up paying \"taking into account any rebate or discount.\" HRSA calls the usual arrangement \"the current upfront discount model.\" It has now approved a pilot in which some drug makers deliver the 340B price as a rebate instead.\n\nFor a drug in the pilot, the covered entity orders through its usual 340B wholesaler account but is charged the wholesale acquisition cost, which is the list price. It then sends claims data for each prescription to the drug maker's platform, and the drug maker pays a rebate equal to the list price minus the [[ceiling price]].\n\nThe rules HRSA set in its notice:\n\n- The pilot covers only the drugs selected for Medicare price negotiation for the first two years of that program, and only where HRSA has approved the drug maker's plan. Every other drug stays on the upfront discount.\n- A drug maker may not switch to rebates without HRSA's approval.\n- Once a plan is approved, the rebate route is mandatory for covered entities buying that drug at the 340B price. HRSA decided not to exempt health centers, though a drug maker's own plan may make exceptions.\n- The covered entity has at least 45 calendar days from the date of dispense to submit a claim.\n- The drug maker must pay each rebate, or deny it with documentation, within 10 calendar days of a complete submission. If a submission is sent back as incomplete, the 10 days start again.\n- A rebate may not be denied over doubts about eligibility, diversion or a Medicaid [[duplicate discount]]. Those concerns must go to HRSA or through audit and dispute resolution.\n- The drug maker pays for the data platform.\n\nHRSA says it expects the effect on cash flow to be minimal, because in most cases the wholesaler's bill would come due after the rebate arrives. The hospitals challenging the pilot dispute that.",

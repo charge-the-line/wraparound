@@ -1789,3 +1789,45 @@ Nothing state-specific is in the module. To read before any state content is wri
 5. **State Medicaid cost report and rate-setting filings:** who must sign and certify them, and whether a change of CFO or controller must be reported to the state.
 6. **State rules on final pay and notice** for a departing employee, for the controller scenario.
 7. **State salary limits on state-funded grants**, if any, as the counterpart of the federal salary rate limitation.
+
+---
+
+# Audit of December 10, 2026
+
+A second pass over the whole course, asked for by the owner before an outside expert review. **The four activities changed here are `checked`, not `verified`, until the owner approves them.**
+
+## What the audit covered
+
+- All 433 source references resolve to an entry in `sources.json` and carry a locator. The validator and the tests pass.
+- Every claim table in this log was re-read against the auditor's own knowledge of the rules.
+- Every on-screen sentence that states a number, a deadline, a date or a citation (306 sentences) was read.
+- The Reimbursement module was read in full. **The other nine modules were not read line by line.**
+- Ten items were checked again against current sources. Nine matched the course. The tenth is correction 1.
+
+## Corrections
+
+| # | Activity | What changed | Source | Read |
+|---|---|---|---|---|
+| A1 | the-salary-limit | The course quoted the bulletin of March 25, 2026: the limit "applies to all individuals working on the award. This includes staff, contractors, or consultants." That bulletin was replaced on August 25, 2026. The revision says the limit "applies to individuals in an employment relationship with a recipient or subrecipient (W-2 employee)" and "does not apply to a service relationship (e.g., a consulting fee)." The activity now quotes the revision and says what the earlier bulletin said. "Part-time clinicians and contractors" became "Part-time employed clinicians." | `hrsa-gpb-2026-01e` (revision), Implementation | **Extracts only.** The PDF was read through an automated fetch that returned the quoted phrases, not the full text. The owner should open the PDF and confirm both quotations. |
+| A2 | discount-or-rebate; 340B watch note | "The plaintiffs have said publicly that they will appeal" became: a notice of appeal was filed December 7, 2026, and the plaintiffs say they will ask for emergency relief. Status card and watch item dated December 10, 2026. | `bakerlaw-rebate-2026-12` | Secondary: a law firm's summary, seen as a search extract. Trade press reported the same and also a request to the district court for a pause. **The docket was not read.** The activity says so. |
+| A3 | the-encounter (first check question) | The explanation said the visit "is paid one rate, whatever covered services were part of it." The visit in the question includes a vaccine, and Step-Down teaches that pneumococcal, influenza, hepatitis B and COVID-19 vaccines are paid at 100 percent of reasonable cost outside the visit rate (claim S7). The explanation now says so. The answer, one encounter, is unchanged. | `cfr-405-2466`, § 405.2466(b)(1)(iv) | Not re-read; rests on claim S7 in the Step-Down log. |
+| A4 | cost-and-rate | "Two base years" now names fiscal years 1999 and 2000 and adds the rule for a health center that "first qualifies ... after fiscal year 2000": the first-year amount is based on rates for other centers "in the same or adjacent area with a similar case load," or, where there are none, on the paragraph (2) method or "other tests of reasonableness as the Secretary may specify"; later years follow paragraph (3). | `ssa-1902`, § 1396a(bb)(2), (4) | Direct on govinfo.gov (2024 Edition), through an automated fetch that returned extracts. |
+| A5 | the-encounter | "It pushes back, to no earlier than January 1, 2028" became a statement of the date only. CMS's health center announcements page (last modified November 24, 2026) gives the same date under both the 2026 and the 2027 payment rules, and a trade association's February 2026 fact sheet ties the date to an appropriations law. Which of them moved the date first was not established, so the activity no longer says. Claim E19 (the amendatory text) stands. | `cms-pfs-2027`; cms.gov/fqhc-rhc-news-announcements | Direct (CMS's page). The appropriations law was not read. |
+
+## Checked and unchanged
+
+- **Medicare base rate:** $207.72 for 2026, a 2.5 percent increase, confirmed in CMS Transmittal R13506BP. Transmittal R14057CP (November 25, 2026) exists for 2027; its rate was not read, and $213.12 equals $207.72 times 1.026.
+- **Salary limit:** $228,000 from January 1, 2026, confirmed in HRSA bulletin 2026-02E and NIH's notices.
+- **False Claims Act penalties:** $14,308 to $28,619 confirmed in 28 CFR 85.5 on ecfr.gov. A Federal Register notice from another agency says OMB's April 2026 memorandum produced no 2026 increase; DOJ's and HHS's own 2026 positions were not read.
+- **UDS Table 8A, Column B:** its removal for 2026 confirmed in HRSA's information collection request.
+- **42 CFR § 405.2463(a)(1), (c)(3), (c)(4); 2 CFR § 200.518(b)(1), (f); 42 CFR § 401.305(a)(2), (b)(1), (b)(3), (f):** re-read on ecfr.gov and match claims E2, E3, E3a, G24 and K6 to K9.
+- **340B rebate pilot:** the December 4, 2026 order and the January 1, 2027 start confirmed in several reports.
+
+## Not errors, but gaps an expert reviewer may raise
+
+1. Medicare Advantage: the supplemental payment Medicare makes for health center visits by plan members is not taught. The Reimbursement watch note mentions a rewording of that rule.
+2. Medicare payment for telehealth medical visits and for care management services is not taught.
+3. Laboratory tests and the technical part of diagnostic services are billed outside the visit rate. The course does not say so, and no source was read for it in this audit.
+4. HRSA bulletin 2026-02E still carries a note that the salary cap reaches "named contractors or consultants." It predates the revision in A1. The two were not reconciled with HRSA.
+5. The "Still not confirmed" lists and the course's labeled readings in each module's log are unchanged and still apply.
+

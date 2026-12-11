@@ -20,6 +20,7 @@ Read this file first in every session. The full schemas and one worked example o
 - **Phase 2b and the rest of Phase 2 (tax-exempt post-issuance compliance, finishing 340B and Covenant to 20, Michigan rules, Reimbursement, the light theme): not started. Do not start any of it until the owner says so.**
 - What exists: the app shell, ten modules of 10 activities each (Scope of Project, Encounter, The Spread, Drawdown, Step-Down, Covered Entity, Covenant, Consumer Majority, Margin & Mission and Bench Strength), the validator, the tests, and `docs/VERIFY.md`.
 - All 100 activities were marked `verified` by the owner on December 6, 2026, after spot-checks. `docs/VERIFY.md` lists every claim and, at the end, what is still not confirmed.
+- **Audit of December 10, 2026 (app version 0.10.2):** five corrections, logged in `docs/VERIFY.md` under "Audit of December 10, 2026". Four activities are `checked`, not `verified`, until the owner approves them: `the-salary-limit`, `the-encounter`, `cost-and-rate` and `discount-or-rebate`.
 - A second source pass on December 6, 2026 re-read every claim in official sources, added the rebate pilot activity and the Genesis ruling, and logged Michigan research for Phase 2.
 
 Update this section at the end of every phase.
