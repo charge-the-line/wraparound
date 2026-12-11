@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.2 (audit of December 10, 2026; awaiting the owner's approval)
+
+- Five corrections from a second-pass audit. The four activities they touch are back to `checked` until the owner approves them: The salary limit, The encounter, Cost and rate, Discount or rebate.
+- The salary limit now quotes HRSA's revised bulletin 2026-01E of August 25, 2026: the limit applies to employees and not to a service relationship such as a consulting fee. The March 2026 bulletin it replaced had named contractors and consultants.
+- Discount or rebate and the 340B watch note: the plaintiffs filed a notice of appeal on December 7, 2026. Status card dated December 10, 2026.
+- The encounter: the vaccine in the first check question is no longer described as paid inside the visit rate, matching Step-Down. The sentence on the in-person requirement for mental health visits by video or audio now states the date without saying which rule moved it.
+- Cost and rate: names the two base years and adds the statute's separate first-year rule for health centers that first qualified after fiscal year 2000.
+- `docs/VERIFY.md` has a new section, "Audit of December 10, 2026", with what was read and what was not.
+
 ## 0.10.1 (released December 10, 2026)
 
 - Ownership notice: a `LICENSE` file (proprietary, all rights reserved; personal, non-commercial educational viewing allowed), a copyright line in the app footer and a License section in the README. No course content changed.

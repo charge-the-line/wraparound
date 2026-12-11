@@ -157,9 +157,9 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "verified",
-              "lastVerified": "2026-12-06",
-              "checkedOn": "2026-12-06",
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-10",
               "watch": [
                 "rebate-models"
               ]
@@ -278,8 +278,8 @@
         {
           "id": "rebate-models",
           "topic": "Delivering the 340B price as a rebate after purchase instead of an upfront discount",
-          "lastChecked": "2026-12-06",
-          "note": "HRSA's revised Rebate Model Pilot is scheduled to begin January 1, 2027, with ten drug makers approved. An earlier pilot was vacated in February 2026. A federal court in Maine declined on December 4, 2026 to block the revised pilot; the plaintiffs say they will appeal. Separately, a federal appeals court in Washington held in July 2026 that drug makers may not adopt rebate models without HRSA's approval. See the activity \"Discount or rebate.\"",
+          "lastChecked": "2026-12-10",
+          "note": "HRSA's revised Rebate Model Pilot is scheduled to begin January 1, 2027, with ten drug makers approved. An earlier pilot was vacated in February 2026. A federal court in Maine declined on December 4, 2026 to block the revised pilot; the plaintiffs appealed on December 7, 2026 and say they will seek emergency relief. Separately, a federal appeals court in Washington held in July 2026 that drug makers may not adopt rebate models without HRSA's approval. See the activity \"Discount or rebate.\"",
           "affects": [
             "where-the-money-comes-from",
             "discount-or-rebate",
@@ -310,13 +310,13 @@
         }
       ],
       "basisNotes": null,
-      "lastVerified": "2026-12-06",
+      "lastVerified": null,
       "counts": {
         "activities": 10,
         "minutes": 141,
         "draft": 0,
-        "checked": 0,
-        "verified": 10,
+        "checked": 1,
+        "verified": 9,
         "needsRecheck": 0
       }
     },
@@ -642,9 +642,9 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "verified",
-              "lastVerified": "2026-12-06",
-              "checkedOn": "2026-12-06"
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-10"
             },
             {
               "id": "reasonable-pay",
@@ -797,13 +797,13 @@
         }
       ],
       "basisNotes": "More of this module is judgment than in any other. Rules exist for a few things and the module states them as rules: HRSA's Compliance Manual on key management staff and board authority, the Uniform Guidance on internal controls and key personnel, the federal tax rules on executive pay, the limit on salaries paid from HHS awards, and the federal standards for auditors and for internal control. Everything else is labeled on screen as typical practice, an accounting judgment or the course's reading.",
-      "lastVerified": "2026-12-06",
+      "lastVerified": null,
       "counts": {
         "activities": 10,
         "minutes": 175,
         "draft": 0,
-        "checked": 0,
-        "verified": 10,
+        "checked": 1,
+        "verified": 9,
         "needsRecheck": 0
       }
     },
@@ -2079,9 +2079,9 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "verified",
-              "lastVerified": "2026-12-06",
-              "checkedOn": "2026-12-06",
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-10",
               "watch": [
                 "medicare-visit-rule-amendment"
               ]
@@ -2163,9 +2163,9 @@
               "jurisdiction": [
                 "federal"
               ],
-              "status": "verified",
-              "lastVerified": "2026-12-06",
-              "checkedOn": "2026-12-06"
+              "status": "checked",
+              "lastVerified": null,
+              "checkedOn": "2026-12-10"
             }
           ]
         },
@@ -2268,13 +2268,13 @@
         "mixed": "This activity mixes rules with typical practice. Anything marked “Typical practice” describes what payers and states usually do, not law.",
         "market-practice": "This activity describes what payers and states usually do, not law."
       },
-      "lastVerified": "2026-12-06",
+      "lastVerified": null,
       "counts": {
         "activities": 10,
         "minutes": 150,
         "draft": 0,
-        "checked": 0,
-        "verified": 10,
+        "checked": 2,
+        "verified": 8,
         "needsRecheck": 0
       }
     },

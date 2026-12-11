@@ -1,5 +1,5 @@
 // Wraparound offline helper. Bump CACHE together with APP_VERSION in index.html so phones pick up a new version.
-const CACHE = 'wraparound-v0.10.1';
+const CACHE = 'wraparound-v0.10.2';
 const CORE = ['index.html', 'wa-lib.js', 'preconnect-core.js', 'manifest.json', 'icon-192.png', 'icon-512.png',
   'fonts/atkinson-hyperlegible-latin-400-normal.woff2', 'fonts/atkinson-hyperlegible-latin-700-normal.woff2',
   'fonts/saira-condensed-latin-500-normal.woff2', 'fonts/saira-condensed-latin-600-normal.woff2', 'fonts/saira-condensed-latin-700-normal.woff2',
